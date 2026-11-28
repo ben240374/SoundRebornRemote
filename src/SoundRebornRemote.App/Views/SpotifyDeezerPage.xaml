@@ -114,6 +114,14 @@
                                     IsEnabled="{Binding IsDeezerBusy, Converter={StaticResource InvertedBool}}" />
                         </Grid>
 
+                        <!-- Agent 1.10.0 : Deezer refuse la connexion actuelle, une ancienne du même compte est gardée. -->
+                        <VerticalStackLayout Spacing="6" IsVisible="{Binding CanUseOlderLogin}">
+                            <Label Text="{DynamicResource L_DeezerUseOlderNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                            <Button Text="{DynamicResource L_DeezerUseOlder}" FontSize="13"
+                                    Command="{Binding UseOlderDeezerLoginCommand}"
+                                    IsEnabled="{Binding IsDeezerBusy, Converter={StaticResource InvertedBool}}" />
+                        </VerticalStackLayout>
+
                         <ActivityIndicator IsRunning="{Binding IsDeezerBusy}" IsVisible="{Binding IsDeezerBusy}" />
 
                         <Label Text="{Binding DeezerMessage}"
@@ -148,6 +156,48 @@
                                TextColor="{Binding LinkMessageIsError, Converter={StaticResource ErrorColor}}"
                                FontSize="13" LineBreakMode="WordWrap"
                                IsVisible="{Binding LinkMessage, Converter={StaticResource StringNotEmpty}}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ================================================= Deezer dans la maison (agent 1.10.0) -->
+                <Border Style="{StaticResource Card}" IsVisible="{Binding HouseholdSupported}">
+                    <VerticalStackLayout Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{DynamicResource L_DeezerHhTitle}" Style="{StaticResource SectionLabel}" VerticalOptions="Center" />
+                            <ActivityIndicator Grid.Column="1" IsRunning="{Binding IsHouseholdLoading}" IsVisible="{Binding IsHouseholdLoading}"
+                                               WidthRequest="20" HeightRequest="20" />
+                        </Grid>
+                        <Label Text="{DynamicResource L_DeezerHhNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+
+                        <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Household}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DeezerHouseholdRow">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <VerticalStackLayout Grid.Column="0" Spacing="1" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="14" LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding StateText}" Style="{StaticResource SubtitleLabel}" FontSize="13" LineBreakMode="WordWrap" />
+                                            <Label Text="{Binding Detail}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap"
+                                                   IsVisible="{Binding HasDetail}" />
+                                        </VerticalStackLayout>
+                                        <Button Grid.Column="1" Text="{DynamicResource L_DeezerCopyHere}" FontSize="13"
+                                                VerticalOptions="Center"
+                                                Command="{Binding CopyCommand}" IsVisible="{Binding CanCopy}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+
+                        <Label Text="{DynamicResource L_DeezerHhAlone}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap"
+                               IsVisible="{Binding HouseholdAlone}" />
+
+                        <Button Text="{DynamicResource L_DeezerCopyAll}" FontSize="13"
+                                Command="{Binding CopyDeezerToAllCommand}" IsVisible="{Binding CanCopyToAll}"
+                                IsEnabled="{Binding IsDeezerBusy, Converter={StaticResource InvertedBool}}" />
+
+                        <Label Text="{Binding HouseholdMessage}"
+                               TextColor="{Binding HouseholdMessageIsError, Converter={StaticResource ErrorColor}}"
+                               FontSize="13" LineBreakMode="WordWrap"
+                               IsVisible="{Binding HouseholdMessage, Converter={StaticResource StringNotEmpty}}" />
                     </VerticalStackLayout>
                 </Border>
 

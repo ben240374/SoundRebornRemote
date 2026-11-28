@@ -59,8 +59,18 @@ public sealed partial class UpdateViewModel : BaseViewModel
         _directory = directory;
         _clock = clock;
         _autoCheck = Preferences.Default.Get(AutoKey, true);
-        CurrentVersionText = Localization.Get("L_UpdateInstalled", currentVersion);
+        _currentVersionLabel = currentVersion;
+
+        // « Version installée : … » et le titre de la bannière suivent la langue :
+        // posés une fois à la construction, ils restaient dans la langue de départ.
+        Localization.LanguageChanged += (_, _) => OnMainThread(() =>
+        {
+            OnPropertyChanged(nameof(CurrentVersionText));
+            OnPropertyChanged(nameof(UpdateTitle));
+        });
     }
+
+    private readonly string _currentVersionLabel;
 
     /// <summary>Faux dans la version Google Play : ni carte, ni bannière, ni vérification.</summary>
     public static bool IsAvailable =>
@@ -72,7 +82,7 @@ public sealed partial class UpdateViewModel : BaseViewModel
 
     public bool ShowCard => IsAvailable;
 
-    public string CurrentVersionText { get; }
+    public string CurrentVersionText => Localization.Get("L_UpdateInstalled", _currentVersionLabel);
 
     /// <summary>« Vérifier automatiquement » : une fois par jour au plus, au démarrage.</summary>
     [ObservableProperty]

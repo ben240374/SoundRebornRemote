@@ -33,7 +33,7 @@ public abstract partial class BaseViewModel : ObservableObject
         // langue de l'utilisateur. Tout le reste suit le chemin habituel.
         var message = DescribeRefusal(ex) ?? ex switch
         {
-            SpeakerException ste => ste.Message,
+            SpeakerException ste => Describe(ste),
             TaskCanceledException => Localization.Get("S_Timeout"),
             HttpRequestException => Localization.Get("S_Unreachable"),
             _ => ex.Message,
@@ -41,6 +41,34 @@ public abstract partial class BaseViewModel : ObservableObject
 
         IsError = true;
         StatusMessage = message;
+    }
+
+    /// <summary>
+    /// Une erreur de la bibliothèque commune, dans la langue de l'application : la
+    /// bibliothèque n'écrit ses messages qu'en français. Le texte d'un refus du
+    /// firmware, lui, reste tel que l'enceinte l'a écrit.
+    /// </summary>
+    internal static string DescribeError(SpeakerException ste) => Describe(ste);
+
+    protected static string Describe(SpeakerException ste)
+    {
+        if (ste.NoRadioMirror)
+        {
+            return Localization.Get("S_NoRadioMirror");
+        }
+
+        if (ste.RefusedByDevice && ste.Path is { } refusedPath)
+        {
+            return Localization.Get("S_DeviceRefused", refusedPath, ste.Detail ?? "?");
+        }
+
+        if (ste.StatusCode is { } code && ste.Path is { } path)
+        {
+            return Localization.Get(code == System.Net.HttpStatusCode.NotFound ? "S_HttpStatusNotFound" : "S_HttpStatus",
+                path, (int)code);
+        }
+
+        return ste.Message;
     }
 
     /// <summary>
@@ -157,6 +185,7 @@ public abstract partial class BaseViewModel : ObservableObject
 
         return ex switch
         {
+            SpeakerException ste => Describe(ste),
             TaskCanceledException => Localization.Get("S_Timeout"),
             HttpRequestException => Localization.Get("S_Unreachable"),
             _ => ex.Message,

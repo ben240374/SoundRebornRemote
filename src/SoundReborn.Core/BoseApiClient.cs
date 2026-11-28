@@ -177,7 +177,7 @@ public sealed class BoseApiClient
         {
             throw new SpeakerException(
                 $"{path} a répondu {(int)response.StatusCode} ({response.StatusCode}).",
-                text, statusCode: response.StatusCode);
+                text, statusCode: response.StatusCode, path: path);
         }
 
         if (string.IsNullOrWhiteSpace(text))
@@ -197,7 +197,7 @@ public sealed class BoseApiClient
                               .FirstOrDefault(v => !string.IsNullOrWhiteSpace(v)) ?? "erreur non détaillée";
 
             throw new SpeakerException(
-                $"{path} refusé par l'enceinte : {message.Trim()}", text, refusedByDevice: true);
+                $"{path} refusé par l'enceinte : {message.Trim()}", text, refusedByDevice: true, path: path, detail: message.Trim());
         }
 
         return root;
@@ -212,13 +212,26 @@ public sealed class SpeakerException : Exception
         string? responseBody = null,
         Exception? inner = null,
         HttpStatusCode? statusCode = null,
-        bool refusedByDevice = false)
+        bool refusedByDevice = false,
+        string? path = null,
+        string? detail = null)
         : base(message, inner)
     {
         ResponseBody = responseBody;
         StatusCode = statusCode;
         RefusedByDevice = refusedByDevice;
+        Path = path;
+        Detail = detail;
     }
+
+    /// <summary>Le chemin demandé, pour que l'application dise l'erreur dans sa langue.</summary>
+    public string? Path { get; }
+
+    /// <summary>Le refus tel que l'enceinte l'a écrit (texte du firmware, non traduit).</summary>
+    public string? Detail { get; }
+
+    /// <summary>Aucun miroir de l'annuaire radio-browser n'a répondu.</summary>
+    public bool NoRadioMirror { get; init; }
 
     public string? ResponseBody { get; }
 

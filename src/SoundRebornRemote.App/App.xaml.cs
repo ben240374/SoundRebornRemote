@@ -24,16 +24,18 @@ public partial class App : Application
     {
         var window = new Window(new AppShell()) { Title = "SoundReborn Remote" };
 
-        // Application à l'arrière-plan : l'écoute d'une station sur l'appareil s'arrête.
+        // Application à l'arrière-plan : l'écoute d'une station sur l'appareil s'arrête,
+        // et l'enceinte n'est plus interrogée (elle peut passer en veille profonde).
         window.Stopped += (_, _) =>
         {
             try
             {
                 ServiceHelper.Get<ViewModels.PresetsViewModel>().StopPreview();
+                ServiceHelper.Get<ViewModels.PlayerViewModel>().EnterBackground();
             }
             catch (Exception)
             {
-                // Conteneur pas encore prêt : aucune écoute n'a pu commencer.
+                // Conteneur pas encore prêt : rien n'a pu commencer.
             }
         };
 
@@ -43,6 +45,8 @@ public partial class App : Application
         {
             try
             {
+                _ = ServiceHelper.Get<ViewModels.PlayerViewModel>().LeaveBackgroundAsync();
+
                 var streaming = ServiceHelper.Get<ViewModels.SpotifyDeezerViewModel>();
 
                 if (streaming.IsOpen)

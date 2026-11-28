@@ -496,6 +496,234 @@ public static class SpotifyContext
 }
 
 /// <summary>Lecture tolérante de champs JSON.</summary>
+/// <summary>
+/// Lecture aléatoire et répétition du Spotify de STR (GET/POST /api/spotify/playmode,
+/// agent qui annonce « spotifyPlayModes »). Un champ que le moteur n'a pas pu lire
+/// reste null.
+/// </summary>
+public sealed class StrPlayMode
+{
+    public const string RepeatOff = "off";
+    public const string RepeatContext = "context";
+    public const string RepeatTrack = "track";
+
+    public bool? Shuffle { get; init; }
+
+    /// <summary>off, context (toute la playlist) ou track (le titre), ou null.</summary>
+    public string? Repeat { get; init; }
+
+    public static StrPlayMode Parse(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return new StrPlayMode();
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            var root = document.RootElement;
+
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                return new StrPlayMode();
+            }
+
+            bool? shuffle = root.TryGetProperty("shuffle", out var s) && s.ValueKind is JsonValueKind.True or JsonValueKind.False
+                ? s.GetBoolean()
+                : null;
+
+            var repeat = StreamingJson.Text(root, "repeat").ToLowerInvariant();
+
+            return new StrPlayMode
+            {
+                Shuffle = shuffle,
+                Repeat = repeat is RepeatOff or RepeatContext or RepeatTrack ? repeat : null,
+            };
+        }
+        catch (JsonException)
+        {
+            return new StrPlayMode();
+        }
+    }
+}
+
+/// <summary>
+/// Une ligne de GET /api/deezer/household (agent 1.10.0) : où en est Deezer sur
+/// une enceinte de la maison. Le compte lui-même n'est jamais donné, seulement
+/// s'il est le même que celui de l'enceinte interrogée.
+/// </summary>
+public sealed class StrDeezerHouseholdSpeaker
+{
+    public const string Works = "works";
+    public const string Connecting = "connecting";
+    public const string NoLogin = "no-login";
+    public const string Refused = "refused";
+    public const string NotSetUp = "not-set-up";
+    public const string Unknown = "unknown";
+
+    /// <summary>Adresse de l'enceinte dans la liste de l'agent, cible d'une copie. Vide : l'enceinte interrogée.</summary>
+    public string Id { get; init; } = "";
+
+    public string Name { get; init; } = "";
+
+    /// <summary>L'enceinte interrogée elle-même (toujours la première).</summary>
+    public bool Self { get; init; }
+
+    /// <summary>works, connecting, no-login, refused, not-set-up ou unknown, en minuscules.</summary>
+    public string State { get; init; } = "";
+
+    /// <summary>Avec « unknown » : unreachable ou old-agent.</summary>
+    public string Why { get; init; } = "";
+
+    /// <summary>L'agent de cette enceinte garde une connexion Deezer.</summary>
+    public bool Kept { get; init; }
+
+    /// <summary>D'où vient la connexion gardée : sources-file, registration, peer ou restored.</summary>
+    public string From { get; init; } = "";
+
+    /// <summary>Avec « peer » : l'enceinte qui l'a donnée.</summary>
+    public string FromName { get; init; } = "";
+
+    /// <summary>same ou other : même compte que l'enceinte interrogée, ou un autre.</summary>
+    public string Account { get; init; } = "";
+
+    /// <summary>« Copier ici » a un sens pour cette ligne.</summary>
+    public bool CanCopy { get; init; }
+
+    /// <summary>L'enceinte interrogée seulement : « Utiliser l'ancienne connexion » a un sens.</summary>
+    public bool CanUseOlder { get; init; }
+}
+
+/// <summary>Réponse de GET /api/deezer/household : l'enceinte interrogée d'abord, puis les autres.</summary>
+public sealed class StrDeezerHousehold
+{
+    public IReadOnlyList<StrDeezerHouseholdSpeaker> Speakers { get; init; } = Array.Empty<StrDeezerHouseholdSpeaker>();
+
+    /// <summary>L'enceinte interrogée garde une connexion que Deezer ne refuse pas, et une autre en a besoin.</summary>
+    public bool CanCopy { get; init; }
+
+    public static StrDeezerHousehold Parse(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return new StrDeezerHousehold();
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            var root = document.RootElement;
+
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                return new StrDeezerHousehold();
+            }
+
+            var speakers = new List<StrDeezerHouseholdSpeaker>();
+
+            if (root.TryGetProperty("speakers", out var list) && list.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var item in list.EnumerateArray())
+                {
+                    if (item.ValueKind != JsonValueKind.Object)
+                    {
+                        continue;
+                    }
+
+                    speakers.Add(new StrDeezerHouseholdSpeaker
+                    {
+                        Id = StreamingJson.Text(item, "id"),
+                        Name = StreamingJson.Text(item, "name"),
+                        Self = StreamingJson.Flag(item, "self"),
+                        State = StreamingJson.Text(item, "state").ToLowerInvariant(),
+                        Why = StreamingJson.Text(item, "why").ToLowerInvariant(),
+                        Kept = StreamingJson.Flag(item, "kept"),
+                        From = StreamingJson.Text(item, "from").ToLowerInvariant(),
+                        FromName = StreamingJson.Text(item, "fromName"),
+                        Account = StreamingJson.Text(item, "account").ToLowerInvariant(),
+                        CanCopy = StreamingJson.Flag(item, "canCopy"),
+                        CanUseOlder = StreamingJson.Flag(item, "canUseOlder"),
+                    });
+                }
+            }
+
+            return new StrDeezerHousehold
+            {
+                Speakers = speakers,
+                CanCopy = StreamingJson.Flag(root, "canCopy"),
+            };
+        }
+        catch (JsonException)
+        {
+            return new StrDeezerHousehold();
+        }
+    }
+}
+
+/// <summary>Une cible de POST /api/deezer/copy et ce qu'elle est devenue.</summary>
+public sealed record StrDeezerCopyOutcome(string Id, string Name, string Outcome)
+{
+    public const string Accepted = "accepted";
+
+    /// <summary>« refused:raison », « not-needed:état » : la partie avant les deux-points.</summary>
+    public string Kind => Outcome.Split(':', 2)[0];
+
+    /// <summary>La partie après les deux-points, vide sans elle.</summary>
+    public string Detail => Outcome.Contains(':') ? Outcome.Split(':', 2)[1] : "";
+}
+
+/// <summary>Réponse de POST /api/deezer/copy.</summary>
+public sealed class StrDeezerCopyResult
+{
+    public IReadOnlyList<StrDeezerCopyOutcome> Results { get; init; } = Array.Empty<StrDeezerCopyOutcome>();
+
+    /// <summary>Nombre d'enceintes qui ont accepté la connexion.</summary>
+    public int Copied { get; init; }
+
+    public static StrDeezerCopyResult Parse(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return new StrDeezerCopyResult();
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            var root = document.RootElement;
+
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                return new StrDeezerCopyResult();
+            }
+
+            var results = new List<StrDeezerCopyOutcome>();
+
+            if (root.TryGetProperty("results", out var list) && list.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var item in list.EnumerateArray().Where(i => i.ValueKind == JsonValueKind.Object))
+                {
+                    results.Add(new StrDeezerCopyOutcome(
+                        StreamingJson.Text(item, "id"),
+                        StreamingJson.Text(item, "name"),
+                        StreamingJson.Text(item, "outcome").ToLowerInvariant()));
+                }
+            }
+
+            var copied = root.TryGetProperty("copied", out var c) && c.ValueKind == JsonValueKind.Number && c.TryGetInt32(out var n)
+                ? n
+                : results.Count(r => r.Outcome == StrDeezerCopyOutcome.Accepted);
+
+            return new StrDeezerCopyResult { Results = results, Copied = copied };
+        }
+        catch (JsonException)
+        {
+            return new StrDeezerCopyResult();
+        }
+    }
+}
+
 internal static class StreamingJson
 {
     public static string Text(JsonElement root, string name)

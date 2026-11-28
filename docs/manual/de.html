@@ -188,6 +188,7 @@ zu wechseln, ohne den Umweg über die Einstellungen.</p>
 Änderungen in Echtzeit, <strong>Abfrage</strong>, dass die App sie in Abständen neu liest. Im
 Abfragemodus erscheint eine Änderung von einer anderen Fernbedienung erst nach ein, zwei
 Sekunden.</p>
+<p>Ein Lautsprecher, der zu einem Stereopaar gehört, zeigt auf seiner Karte den Namen des Paars. Geht die App in den Hintergrund (minimiert oder Bildschirm aus), fragt sie die Lautsprecher nicht mehr ab; zurück im Vordergrund liest sie sofort alles neu.</p>
 <h3 id="gerade-läuft">Gerade läuft</h3>
 <p>Cover, Titel und Quelle des Laufenden. Bei einem Radiosender dessen Logo und Name, bei
 Spotify das Albumcover.</p>
@@ -220,12 +221,10 @@ Standby. Solange er läuft, zeigt der Link die Restzeit; tippe darauf, um die Da
 ausgewählte Lautsprecher ausgehen soll. Der Timer lebt im STR-Agenten des Lautsprechers:
 Er läuft weiter, wenn du die App schließt, ein Neustart des Lautsprechers bricht ihn aber
 ab. Der Link erscheint nur, wenn der Agent den Timer kennt.</p>
+<p>Wenn das Spotify von STR spielt (STR-Agent 1.10.0 oder neuer), kommen zwei Tasten hinzu: <strong>Zufallswiedergabe</strong> schaltet sie für die Playlist ein oder aus, <strong>Wiederholen</strong> wechselt von keiner Wiederholung zur ganzen Playlist, dann zum einzelnen Titel und wieder zu keiner. Eine eingeschaltete Taste ist farbig; für den einzelnen Titel ändert sich das Wiederholen-Symbol.</p>
 <h3 id="lautstärke">Lautstärke</h3>
-<p>Stumm, Angleichen, Minus, Regler, Plus. Der Prozentwert steht rechts. In einer Gruppe schaltet Stumm alle Lautsprecher
-der Gruppe stumm und wieder laut: den Hauptlautsprecher über seine eigene Stummschaltung,
-die anderen, indem ihre Lautstärke auf 0 geht und danach ihr vorheriger Pegel zurückkommt
-(auch wenn die App zwischendurch geschlossen wurde; eine zwischendurch erhöhte Lautstärke
-bleibt). Ein Lautsprecher, der nicht gefolgt ist, wird genannt.</p>
+<p>Stumm, Angleichen, Minus, Regler, Plus. Der Prozentwert steht rechts. In einer Gruppe merkt sich Stumm die Lautstärke jedes Lautsprechers der Gruppe, den Hauptlautsprecher eingeschlossen, und setzt sie dann auf 0; ein zweites Tippen gibt jedem seine vorige Lautstärke zurück (auch wenn die App inzwischen geschlossen war; eine inzwischen erhöhte Lautstärke bleibt). Ein Lautsprecher, der nicht gefolgt ist, wird genannt. Ein einzelner Lautsprecher behält seine eigene Stummschaltung.</p>
+<p>Bei einem Stereopaar heißt der Regler „Lautstärke des Stereopaars“, gefolgt vom Namen des Paars, und regelt beide Lautsprecher zusammen; Zeilen <strong>Pro Lautsprecher</strong> gibt es dann nicht.</p>
 <p>Gehört der Lautsprecher zu einer Gruppe, wird dieser Regler zur <strong>Lautstärke der ganzen
 Gruppe</strong>: Er verschiebt alle Lautsprecher um denselben Betrag und erhält damit das
 Verhältnis, das du eingestellt hast. Küche auf 60, Wohnzimmer auf 30 — die Gruppe um 10
@@ -284,6 +283,7 @@ Telefons lässt sich nicht einstellen: Für eine lautere Nachricht schiebe diese
 <p>Die Nachricht geht an den Lautsprecher, der die Befehle erhält. Auf allen Lautsprechern
 einer Gruppe läuft sie noch nicht: Das ist im STR-Agenten geplant. Beim ersten Mal fragt
 Android nach dem Zugriff auf das Mikrofon. Die Karte erscheint nur mit dem STR-Agenten.</p>
+<p>Mit STR-Agent 1.10.0 oder neuer sagt die Bestätigung eines Textes auch, wie viele Sekunden die Nachricht dauert.</p>
 <h3 id="gruppieren-mit">Gruppieren mit</h3>
 <p>Ein Plättchen je Lautsprecher, außer dem, der die Befehle erhält. Tippe darauf, um den
 Lautsprecher der Gruppe hinzuzufügen; ein Haken und ein grüner Rand erscheinen. Noch
@@ -302,7 +302,7 @@ zusammen.</p>
 auf, wenn es der letzte war. Beim Wiedereinschalten steht er allein da, gibt wieder, was
 er wiederzugeben hat, und kann erneut gruppiert werden.</p>
 <p>Der Link <strong>Aktualisieren</strong> unten liest alles neu: laufender Titel, Cover, Lautstärke,
-Zustand der Gruppe.</p>
+Zustand der Gruppe. Er liest auch die Version des STR-Agenten jedes Lautsprechers neu: Nach einem Update vom Computer aus zeigen die Karten oben die neue Version.</p>
 <p>Spielt der Lautsprecher, den du hinzufügst, etwas anderes oder ist er pausiert, sagt die
 App das vor dem Gruppieren: „Salon spielt Radio Contact. Beim Hinzufügen zur Gruppe endet
 das, und Bel RTL läuft.“ Nichts ändert sich, bis du <strong>Hinzufügen</strong> tippst. Ein Lautsprecher
@@ -325,13 +325,15 @@ einem älteren erscheinen die Schaltflächen nicht.</p>
 <p>Eine Taste, die nur in der zweiten Reihe einen Sender hat, erscheint unter <strong>Einmal</strong>
 leer: Ein einfacher Druck am Lautsprecher startet dann den Sender der zweiten Reihe
 (STR-Agent 1.6.3 und neuer).</p>
+<p><strong>Auf dem Telefon anhören</strong>: In diesem Tab hat jede Kachel mit einem Radiosender, unter <strong>Einmal</strong> wie unter <strong>Zweimal</strong>, einen kleinen Lautsprecher, ebenso jede Zeile von <strong>Lokal</strong> und <strong>★ STR</strong>. Er spielt den Sender auf dem Telefon ab, um ihn vor dem Start auf dem Lautsprecher zu hören, und wird beim Hören zu <strong>■</strong>. Eine Leiste unter den Tasten sagt, was läuft, mit <strong>■ Stopp</strong> und <strong>Auf … abspielen</strong>. Immer nur ein Hören auf einmal; es endet, wenn man die Reihe oder den Tab wechselt. Eine Spotify-Taste oder ein Sender ohne Adresse, die das Telefon abspielen kann, hat keinen Lautsprecher.</p>
 <h3 id="lokale-presets">Lokale Presets</h3>
 <p>Die Schaltfläche <strong>Lokal</strong> rechts zeigt Presets, die auf dem Telefon bleiben, zusätzlich zu
 den Tasten des Lautsprechers und in beliebiger Zahl (höchstens 100). Tippe auf eine Zeile,
 um den Sender auf dem gewählten Lautsprecher zu starten; <strong>✎</strong> benennt ihn um, <strong>✕</strong>
 entfernt ihn nach Bestätigung. Die Zeile des laufenden Senders ist grün.</p>
+<p><strong>✎</strong> bietet auch <strong>Adresse ändern</strong> an, um die Streamadresse eines Senders zu korrigieren: Sie muss mit http oder https beginnen und darf nicht schon die Adresse eines anderen Senders der Liste sein.</p>
 <p>Um die Reihenfolge zu ändern, drücke lange auf einen Sender und ziehe ihn auf einen
-anderen: Er nimmt dessen Platz ein. <strong>Liste ordnen</strong> (unter der Liste, ab zwei Sendern) ersetzt <strong>✎</strong> und <strong>✕</strong> durch <strong>▲</strong>
+anderen: Er nimmt dessen Platz ein. Beim Ziehen zeigt eine blaue Linie, wo er landet. <strong>Liste ordnen</strong> (unter der Liste, ab zwei Sendern) ersetzt <strong>✎</strong> und <strong>✕</strong> durch <strong>▲</strong>
 und <strong>▼</strong>: Jedes Tippen schiebt den Sender um eine Stelle nach oben oder unten. <strong>Fertig</strong>
 beendet das Ordnen. Die Reihenfolge bleibt auf dem Telefon und in der Sicherung.</p>
 <p>Zum Hinzufügen:</p>
@@ -533,6 +535,7 @@ den Deezer-Zustand (<strong>Neu prüfen</strong>, <strong>Trennen</strong> nach 
 ab — eingefügt oder aus der Deezer-App mit <strong>Teilen → SoundReborn Remote</strong> geteilt — und
 legt Laufendes auf eine Taste, Spotify- und Deezer-Playlists eingeschlossen. Deezer
 braucht STR 1.9.0 oder neuer; bei STR ist es noch Beta.</p>
+<p>Mit STR 1.10.0 oder neuer zeigt die Karte <strong>Deezer im Haus</strong> jeden STR-Lautsprecher und seine Deezer-Anmeldung: Sie funktioniert, fehlt, wird von Deezer abgelehnt, oder der Lautsprecher antwortet nicht; und ob er dasselbe Konto wie der Lautsprecher der Seite nutzt. <strong>Hierher kopieren</strong> schickt die Anmeldung, die dieser Lautsprecher aufbewahrt, an einen Lautsprecher desselben Kontos, auf dem Deezer nicht funktioniert; <strong>Auf alle kopieren, die sie brauchen</strong> tut das für alle. Lehnt Deezer die aktuelle Anmeldung ab und bewahrt STR eine ältere desselben Kontos auf, spielt <strong>Ältere Anmeldung verwenden</strong> sie zurück.</p>
 <p><strong>Schlummertaste</strong> (in der Weckerkarte): hake die Taste der Fernbedienung an, die einen
 klingelnden Wecker schlummern lässt — <strong>AUX</strong>, <strong>Daumen hoch</strong> oder <strong>Daumen runter</strong> —,
 dann <strong>Schlummertaste speichern</strong>. Außerhalb eines Weckers tut eine Daumentaste nichts, und
@@ -603,7 +606,7 @@ Seite <a href="https://ko-fi.com/bnoitdev">ko-fi.com/bnoitdev</a> im Browser. Di
 der Ko-fi-Website; dafür wird nichts freigeschaltet, die App bleibt für alle gleich. Diese
 Karte gibt es in der Google-Play-Version nicht.</p>
 <p><strong>Über</strong>: Logo und Version der App, der Entwickler (Name und Kontaktadresse, die sich in
-der Mail-App öffnet), der Dank an das STR-Projekt mit einem Link zu dessen
+der Mail-App öffnet); ein Tippen auf ein Logo zeigt es groß, der Dank an das STR-Projekt mit einem Link zu dessen
 Seite in der gewählten Sprache, und die rechtlichen Hinweise.</p>
 <hr />
 <h2 id="9-gesten">9. Gesten</h2>
@@ -687,6 +690,8 @@ vorher unter Einstellungen → <strong>Sicherung</strong> und importiere dann di
 <li><strong>Spotify: kein Springen im Titel.</strong> Der Fortschrittsbalken lässt sich ablesen, aber
   weder der STR-Agent noch die Bose-Firmware erlauben es, in einem Spotify-Titel vor- oder
   zurückzuspringen. Zurück und Weiter bleiben unter <strong>Steuerung</strong>.</li>
+<li><strong>Zufallswiedergabe und Wiederholen: STR-Agent 1.10.0 oder neuer</strong>, und nur, während das Spotify von STR spielt.</li>
+<li><strong>Deezer im Haus: STR-Agent 1.10.0 oder neuer.</strong></li>
 </ul>
 <hr />
 <h2 id="12-hinweise">12. Hinweise</h2>

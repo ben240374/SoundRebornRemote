@@ -186,6 +186,7 @@ cambiare, senza passare dalle impostazioni.</p>
 invia i suoi cambiamenti in tempo reale, <strong>interrogazione</strong> che l'app li rilegge a
 intervalli. In questo secondo caso, una modifica fatta da un altro telecomando impiega un
 secondo o due a comparire.</p>
+<p>Un diffusore che fa parte di una coppia stereo mostra sulla sua scheda il nome della coppia. Quando l'app passa in secondo piano (ridotta, o schermo spento), smette di interrogare i diffusori; al ritorno rilegge subito tutto.</p>
 <h3 id="ora">Ora</h3>
 <p>La copertina, il titolo e la sorgente di ciò che suona. Per una radio, il suo logo e il
 suo nome; per Spotify, la copertina dell'album.</p>
@@ -217,12 +218,10 @@ cambiare la durata o annullare. In un gruppo, l'app chiede se spegnere tutto il 
 solo il diffusore selezionato. Il timer vive nell'agente STR del diffusore: continua se
 chiudi l'app, ma un riavvio del diffusore lo annulla. Il collegamento compare solo se
 l'agente conosce il timer.</p>
+<p>Mentre suona lo Spotify di STR (agente STR 1.10.0 o successivo), compaiono due pulsanti in più: <strong>riproduzione casuale</strong> la attiva o disattiva per la playlist, <strong>ripeti</strong> passa da nessuna ripetizione all'intera playlist, poi al solo brano, poi di nuovo a nessuna. Un pulsante attivo è colorato; per il solo brano l'icona di ripetizione cambia.</p>
 <h3 id="volume">Volume</h3>
-<p>Muto, livello, meno, cursore, più. La percentuale è indicata a destra. In un gruppo, il muto silenzia tutti i diffusori
-del gruppo e li riattiva tutti: il diffusore principale con il proprio muto, gli altri
-portando il loro volume a 0 e restituendo poi il livello di prima (anche se l'app è stata
-chiusa nel frattempo; un volume alzato nel frattempo resta). Un diffusore che non ha
-seguito viene indicato.</p>
+<p>Muto, livello, meno, cursore, più. La percentuale è indicata a destra. In un gruppo, il muto annota il livello di ogni diffusore del gruppo, quello principale compreso, poi ne porta il volume a 0; un secondo tocco restituisce a ciascuno il livello di prima (anche se l'app è stata chiusa nel frattempo; un volume alzato nel frattempo resta). Un diffusore che non ha seguito viene indicato. Un diffusore da solo mantiene il proprio muto.</p>
+<p>Per una coppia stereo, il cursore si intitola «Volume della coppia stereo», seguito dal nome della coppia, e regola insieme i due diffusori; non ci sono righe <strong>Per diffusore</strong>.</p>
 <p>Quando il diffusore fa parte di un gruppo, questo cursore diventa <strong>il volume di tutto il
 gruppo</strong>: spostarlo sposta ogni diffusore della stessa quantità, e così l'equilibrio che hai
 impostato tra loro resta. Se la cucina è a 60 e il soggiorno a 30, alzare il gruppo di 10 dà
@@ -281,6 +280,7 @@ messaggio più forte, alza questo cursore.</p>
 <p>Il messaggio va al diffusore che riceve i comandi. Non suona ancora su tutti i diffusori di
 un gruppo: è previsto nell'agente STR. La prima volta Android chiede l'accesso al
 microfono. La scheda compare solo con l'agente STR.</p>
+<p>Con l'agente STR 1.10.0 o successivo, la conferma di un testo dice anche quanti secondi dura il messaggio.</p>
 <h3 id="raggruppa-con">Raggruppa con</h3>
 <p>Un pulsante per ogni diffusore, tranne quello a cui vanno i comandi. Tocca un pulsante per
 aggiungere quel diffusore al gruppo; compaiono una spunta e un bordo verde. Toccalo di
@@ -300,7 +300,7 @@ compone.</p>
 membro. Riaccenderlo ti restituisce un diffusore da solo, che suona ciò che suona, e che
 puoi raggruppare di nuovo.</p>
 <p>Il collegamento <strong>Aggiorna</strong> in fondo rilegge tutto: titolo in corso, copertina, volume,
-stato del gruppo.</p>
+stato del gruppo. Rilegge anche la versione dell'agente STR di ogni diffusore: dopo un aggiornamento fatto dal computer, le schede in alto mostrano la nuova versione.</p>
 <p>Se il diffusore che aggiungi suona qualcos'altro, o è in pausa, l'app lo dice prima di
 raggruppare: «Salon sta riproducendo Radio Contact. Aggiungerlo al gruppo interrompe questo
 ascolto per riprodurre Bel RTL.» Non cambia nulla finché non tocchi <strong>Aggiungi</strong>. Un
@@ -323,13 +323,15 @@ agente, o con un agente più vecchio.</p>
 <p>Un tasto che ha una stazione solo sulla seconda fila appare vuoto sotto <strong>Una volta</strong>: una
 sola pressione sul diffusore avvia allora la stazione della seconda fila (agente STR 1.6.3
 e successivi).</p>
+<p><strong>Ascolta sul telefono</strong>: in questa scheda, ogni riquadro che porta una radio, sia in <strong>Una volta</strong> sia in <strong>Due volte</strong>, ha un piccolo altoparlante, come ogni riga di <strong>Locale</strong> e di <strong>★ STR</strong>. Fa suonare la stazione sul telefono, per sentirla prima di avviarla sul diffusore, e diventa <strong>■</strong> durante l'ascolto. Una barra sotto i tasti dice cosa suona, con <strong>■ Ferma</strong> e <strong>Riproduci su …</strong>. Un solo ascolto alla volta; si ferma quando si cambia fila o scheda. Un tasto Spotify, o una stazione senza un indirizzo che il telefono possa riprodurre, non ha l'altoparlante.</p>
 <h3 id="preselezioni-locale">Preselezioni «Locale»</h3>
 <p>Il pulsante <strong>Locale</strong>, a destra, mostra preselezioni salvate nel telefono, oltre ai tasti
 del diffusore e in numero libero (100 al massimo). Tocca una riga per avviare la radio sul
 diffusore scelto; <strong>✎</strong> la rinomina, <strong>✕</strong> la rimuove dopo conferma. La riga della radio in
 riproduzione è verde.</p>
+<p><strong>✎</strong> offre anche <strong>Modifica l'indirizzo</strong>, per correggere l'indirizzo del flusso di una stazione: deve iniziare con http o https e non essere già quello di un'altra stazione dell'elenco.</p>
 <p>Per cambiare l'ordine, tieni premuta una stazione e trascinala su un'altra: ne prende il
-posto. <strong>Riordina l'elenco</strong> (sotto l'elenco, da due stazioni) sostituisce <strong>✎</strong> e <strong>✕</strong> con <strong>▲</strong>
+posto. Durante il trascinamento, una linea blu mostra dove finirà. <strong>Riordina l'elenco</strong> (sotto l'elenco, da due stazioni) sostituisce <strong>✎</strong> e <strong>✕</strong> con <strong>▲</strong>
 e <strong>▼</strong>: ogni tocco sposta la stazione di un posto in su o in giù. <strong>Fatto</strong> chiude il
 riordino. L'ordine resta nel telefono e nel backup.</p>
 <p>Per aggiungerne:</p>
@@ -526,6 +528,7 @@ lo rifiuta), apre Spotify, mostra lo stato di Deezer (<strong>Verifica di nuovo<
 <strong>Disconnetti</strong> dopo conferma), riproduce un link Deezer — incollato, o condiviso dall'app
 Deezer con <strong>Condividi → SoundReborn Remote</strong> — e salva su un tasto ciò che suona, playlist
 Spotify o Deezer comprese. Deezer richiede STR 1.9.0 o successivo; in STR è ancora in beta.</p>
+<p>Con STR 1.10.0 o successivo, la scheda <strong>Deezer in casa</strong> mostra ogni diffusore STR e il suo accesso Deezer: funziona, non c'è, Deezer lo rifiuta, o il diffusore non risponde; e se usa lo stesso account del diffusore della pagina. <strong>Copia qui</strong> invia l'accesso conservato da questo diffusore a un diffusore dello stesso account su cui Deezer non funziona; <strong>Copia su tutti quelli che ne hanno bisogno</strong> lo fa per tutti. Quando Deezer rifiuta l'accesso attuale e STR ne conserva uno precedente dello stesso account, <strong>Usa l'accesso precedente</strong> lo ripristina.</p>
 <p><strong>Tasto posticipa</strong> (nella scheda delle sveglie): spunta il tasto del telecomando che
 posticipa una sveglia che suona — <strong>AUX</strong>, <strong>Pollice su</strong> o <strong>Pollice giù</strong> — poi <strong>Salva il
 tasto posticipa</strong>. Fuori da una sveglia, un tasto pollice non fa nulla e AUX passa come
@@ -596,7 +599,7 @@ Visual Studio non si aggiorna così.</p>
 di Ko-fi; in cambio non si sblocca nulla, l'app resta uguale per tutti. Questa scheda non
 esiste nella versione Google Play.</p>
 <p><strong>Informazioni</strong>: il logo e la versione dell'app, lo sviluppatore (nome e indirizzo di
-contatto, che si apre nella posta), il ringraziamento al progetto STR con un
+contatto, che si apre nella posta); toccando un logo lo si vede in grande, il ringraziamento al progetto STR con un
 collegamento al suo sito, e le note legali.</p>
 <hr />
 <h2 id="9-gesti">9. Gesti</h2>
@@ -678,6 +681,8 @@ Impostazioni → <strong>Backup</strong>, poi importa il file.</p>
 <li><strong>Spotify: niente spostamenti nel brano.</strong> La barra di avanzamento si legge, ma né
   l'agente STR né il firmware Bose permettono di andare avanti o indietro in un brano
   Spotify. Precedente e successivo restano sotto <strong>Comandi</strong>.</li>
+<li><strong>Riproduzione casuale e ripetizione: agente STR 1.10.0 o successivo</strong>, e solo mentre suona lo Spotify di STR.</li>
+<li><strong>Deezer in casa: agente STR 1.10.0 o successivo.</strong></li>
 </ul>
 <hr />
 <h2 id="12-note-legali">12. Note legali</h2>

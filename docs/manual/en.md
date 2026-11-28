@@ -101,6 +101,8 @@ The small dot on the right shows the link: **live** means the speaker pushes its
 in real time, **polling** that the app re-reads them at intervals. While polling, a
 change made from another remote takes a second or two to appear.
 
+A speaker that is part of a stereo pair shows the pair's name on its card. When the app goes to the background (minimised, or screen off), it stops asking the speakers; when it comes back, it reads everything again at once.
+
 ### Now playing
 
 The artwork, title and source of what is playing. For a radio station, its logo and
@@ -141,13 +143,13 @@ speaker. The timer lives in the speaker's STR agent: it keeps running if you clo
 app, but a speaker restart cancels it. The link only appears when the agent knows the
 timer.
 
+While STR's Spotify plays (STR agent 1.10.0 or later), two more buttons appear: **shuffle** turns it on or off for the playlist, **repeat** steps from no repeat to the whole playlist, then to the one song, then back to none. A button that is on is coloured; the repeat icon changes for the one song.
+
 ### Volume
 
-Mute, level, minus, slider, plus. The percentage is shown on the right. In a group, mute silences every speaker of the
-group and brings them all back: the main speaker through its own mute, the others by
-setting their volume to 0 and then giving back their previous level (even if the app was
-closed in between; a volume raised in between is kept). A speaker that did not follow is
-named.
+Mute, level, minus, slider, plus. The percentage is shown on the right. In a group, mute notes the level of every speaker in the group, the main speaker included, then sets their volume to 0; a second tap gives each one its earlier level back (even if the app was closed in between; a volume raised in between is kept). A speaker that did not follow is named. A speaker on its own keeps its own mute.
+
+For a stereo pair, the slider is titled "Volume of the stereo pair" followed by the pair's name, and sets both speakers together; there are no **Per speaker** lines.
 
 When the speaker is part of a group, this slider becomes **the volume of the whole
 group**: moving it shifts every speaker by the same amount, which preserves the balance
@@ -218,6 +220,8 @@ The message goes to the speaker that receives the commands. It does not yet play
 speaker of a group: that is planned in the STR agent. The first time, Android asks for
 access to the microphone. The card only appears with the STR agent.
 
+With STR agent 1.10.0 or later, the confirmation for a text also says how many seconds the message lasts.
+
 ### Group with
 
 One chip per speaker, other than the one the commands go to. Tap a chip to add that
@@ -241,7 +245,7 @@ was the last member. Turning it back on gives you a speaker on its own, playing 
 plays, which you can group again.
 
 The **Refresh** link at the bottom re-reads everything: current title, artwork, volume,
-group state.
+group state. It also re-reads the STR agent version of every speaker: after an update made from the computer, the cards at the top show the new version.
 
 If the speaker you add is playing something else, or is paused, the app says so before
 grouping: "Salon is playing Radio Contact. Adding it to the group stops that to play Bel
@@ -274,6 +278,8 @@ the agent, or with an older one.
 A key that has a station only on its second row shows as empty under **Once**: a single
 press on the speaker then starts the second-row station (STR agent 1.6.3 and later).
 
+**Listen on the phone**: in this tab, every tile that holds a radio, under **Once** as under **Twice**, has a small speaker, like every line of **Local** and **★ STR**. It plays the station on the phone, to hear it before starting it on the speaker, and turns into **■** while it plays. A bar below the keys says what is playing, with **■ Stop** and **Play on …**. One listening at a time; it stops when you change row or tab. A Spotify key, or a station without an address the phone can play, has no speaker.
+
 ### Local presets
 
 The **Local** chip, on the right, shows presets kept on the phone, on top of the speaker's
@@ -281,8 +287,10 @@ keys, as many as you like (100 at most). Tap a line to start the radio on the se
 speaker; **✎** renames it, **✕** removes it after confirmation. The line of the radio that
 is playing is green.
 
+**✎** also offers **Edit the address**, to fix a station's stream address: it must start with http or https, and must not already be another station's address in the list.
+
 To change the order, long-press a station, then drag it onto another one: it takes its
-place. **Reorder the list** (below the list, from two stations) replaces **✎** and **✕** with **▲**
+place. While you drag, a blue line shows where it will land. **Reorder the list** (below the list, from two stations) replaces **✎** and **✕** with **▲**
 and **▼**: each tap moves the station up or down one place. **Done** leaves reordering.
 The order is kept on the phone and in the backup.
 
@@ -517,6 +525,8 @@ confirmation), plays a Deezer link — pasted, or shared from the Deezer app wit
 SoundReborn Remote** — and keeps what's playing on a key, Spotify or Deezer playlists
 included. Deezer needs STR 1.9.0 or later; it is still in beta in STR.
 
+With STR 1.10.0 or later, the **Deezer around the home** card shows every STR speaker and its Deezer login: it works, has none, Deezer refuses it, or the speaker does not answer; and whether it uses the same account as the page's speaker. **Copy here** sends the login this speaker keeps to a speaker on the same account whose Deezer does not work; **Copy to all that need it** does it for all of them. When Deezer refuses the current login and STR keeps an older one for the same account, **Use the older login** puts it back.
+
 **Snooze key** (in the alarms card): tick the remote key that snoozes a ringing alarm —
 **AUX**, **Thumbs up** or **Thumbs down** — then **Save the snooze key**. Outside an alarm,
 a thumbs key does nothing and AUX switches to the AUX input as usual. A thumbs key that
@@ -591,7 +601,7 @@ Ko-fi website; nothing is unlocked in return, the app stays the same for everyon
 card is not in the Google Play version.
 
 **About**: the app's logo and version, the developer (name and contact address, which
-opens in the mail app), credit to the STR project with a link to its site in
+opens in the mail app); tapping a logo shows it in large, credit to the STR project with a link to its site in
 the chosen language, and the legal notices.
 
 ---
@@ -689,6 +699,8 @@ started from Visual Studio to the published version. Export them first in Settin
 - **Spotify: no moving within the track.** The progress bar can be read, but neither the
   STR agent nor the Bose firmware can skip forward or back within a Spotify track.
   Previous and next stay under **Controls**.
+- **Shuffle and repeat: STR agent 1.10.0 or later**, and only while STR's Spotify plays.
+- **Deezer around the home: STR agent 1.10.0 or later.**
 
 ---
 

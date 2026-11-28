@@ -56,9 +56,17 @@ public sealed class NowPlaying
     public bool IsStandby => string.Equals(Source, "STANDBY", StringComparison.OrdinalIgnoreCase);
     public bool IsIdle => IsStandby || string.Equals(Source, "INVALID_SOURCE", StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>
+    /// Les mots « En veille » et « Rien en lecture », dans la langue de l'application :
+    /// celle-ci les pose au démarrage et à chaque changement de langue.
+    /// </summary>
+    public static string StandbyText { get; set; } = "En veille";
+
+    public static string NothingPlayingText { get; set; } = "Rien en lecture";
+
     /// <summary>Titre principal à afficher : piste, sinon nom de station, sinon nom du contenu.</summary>
     public string DisplayTitle =>
-        FirstNonEmpty(Track, StationName, Content?.ItemName, IsStandby ? "En veille" : "Rien en lecture");
+        FirstNonEmpty(Track, StationName, Content?.ItemName, IsStandby ? StandbyText : NothingPlayingText);
 
     /// <summary>Sous-titre : artiste, sinon description, sinon nom de la source.</summary>
     public string DisplaySubtitle =>

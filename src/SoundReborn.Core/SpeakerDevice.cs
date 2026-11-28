@@ -39,6 +39,41 @@ public sealed class SpeakerDevice : IAsyncDisposable
     public AgentInfo? Agent { get; private set; }
 
     /// <summary>
+    /// Relit la version et les fonctions de l'agent : après une mise à jour faite
+    /// depuis l'ordinateur, l'application gardait sinon celle lue à la connexion.
+    /// Vrai quand la version a changé. Un agent muet garde ce qui était connu.
+    /// </summary>
+    public async Task<bool> RefreshAgentAsync(CancellationToken ct = default)
+    {
+        if (Str is null)
+        {
+            return false;
+        }
+
+        try
+        {
+            var before = AgentVersionText;
+            var agent = await Str.GetAgentInfoAsync(ct).ConfigureAwait(false);
+
+            if (agent is null)
+            {
+                return false;
+            }
+
+            Agent = agent;
+            if (!string.IsNullOrWhiteSpace(agent.DisplayVersion))
+            {
+                Endpoint.AgentVersion = agent.DisplayVersion;
+            }
+            return !string.Equals(before, AgentVersionText, StringComparison.Ordinal);
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
     /// La version de l'agent telle qu'on la connaît : celle lue à la connexion,
     /// sinon la dernière enregistrée pour cette enceinte. Vide sans agent.
     /// </summary>
@@ -60,6 +95,9 @@ public sealed class SpeakerDevice : IAsyncDisposable
 
     /// <summary>Vrai quand l'agent sait ajouter le titre Spotify en cours aux Titres likés (agent 1.8.1+).</summary>
     public bool SupportsSpotifyLiked => Str is not null && Agent?.SupportsSpotifyLiked == true;
+
+    /// <summary>Vrai quand l'agent sait la lecture aléatoire et la répétition de son Spotify.</summary>
+    public bool SupportsSpotifyPlayModes => Str is not null && Agent?.SupportsSpotifyPlayModes == true;
 
     /// <summary>Vrai quand l'agent annonce une version qui ne sait pas copier les touches vers une autre enceinte.</summary>
     public bool AgentTooOldForPresetCopy => Str is not null && AgentRequirement.IsBelow(AgentVersionText, AgentRequirement.PresetCopy);

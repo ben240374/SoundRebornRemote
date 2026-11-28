@@ -92,6 +92,8 @@
                                                    LineBreakMode="WordWrap" MaxLines="2" />
                                             <Label Text="{Binding Model}" Style="{StaticResource CaptionLabel}"
                                                    LineBreakMode="WordWrap" MaxLines="2" />
+                                            <Label Text="{Binding PairLabel}" Style="{StaticResource CaptionLabel}"
+                                                   LineBreakMode="WordWrap" MaxLines="2" IsVisible="{Binding InPair}" />
                                             <Label Text="{Binding AgentVersion}" Style="{StaticResource CaptionLabel}"
                                                    IsVisible="{Binding HasAgent}" />
                                         </VerticalStackLayout>
@@ -236,6 +238,49 @@
 
                     </HorizontalStackLayout>
 
+                    <!--
+                        Lecture aléatoire et répétition, pendant que le Spotify de STR joue
+                        (agent qui les annonce). Allumé : cercle bordé de bleu. Répétition :
+                        aucune, la playlist, puis le titre seul (le « 1 »).
+                    -->
+                    <HorizontalStackLayout Spacing="14" HorizontalOptions="Center" IsVisible="{Binding Like.ShowPlayModes}">
+                        <Border Style="{StaticResource IconCircle}" WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22"
+                                SemanticProperties.Description="{DynamicResource L_Shuffle}"
+                                ToolTipProperties.Text="{DynamicResource L_Shuffle}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Like.ToggleShuffleCommand}" />
+                            </Border.GestureRecognizers>
+                            <Path Style="{StaticResource IconPathSmall}"
+                                  Data="M10.59,9.17 L5.41,4 L4,5.41 L9.17,10.58 Z M14.5,4 L16.54,6.04 L4,18.59 L5.41,20 L17.96,7.46 L20,9.5 V4 Z M14.83,13.41 L13.42,14.82 L16.55,17.95 L14.5,20 H20 V14.5 L17.96,16.54 Z" />
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding Like.IsShuffle}" Value="True">
+                                    <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                    <Setter Property="StrokeThickness" Value="2" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                        </Border>
+
+                        <Border Style="{StaticResource IconCircle}" WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22"
+                                SemanticProperties.Description="{DynamicResource L_Repeat}"
+                                ToolTipProperties.Text="{DynamicResource L_Repeat}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Like.StepRepeatCommand}" />
+                            </Border.GestureRecognizers>
+                            <Grid>
+                                <Path Style="{StaticResource IconPathSmall}" IsVisible="{Binding Like.IsRepeatAll}"
+                                      Data="M17,17 H7 V14 L3,18 L7,22 V19 H19 V13 H17 Z M7,7 H17 V10 L21,6 L17,2 V5 H5 V11 H7 Z" />
+                                <Path Style="{StaticResource IconPathSmall}" IsVisible="{Binding Like.IsRepeatOne}"
+                                      Data="M13,15 V9 H12 L10,10 V11 H11.5 V15 Z M17,17 H7 V14 L3,18 L7,22 V19 H19 V13 H17 Z M7,7 H17 V10 L21,6 L17,2 V5 H5 V11 H7 Z" />
+                            </Grid>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding Like.IsRepeatOn}" Value="True">
+                                    <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                    <Setter Property="StrokeThickness" Value="2" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                        </Border>
+                    </HorizontalStackLayout>
+
                     <!-- Marche / arrêt : vert quand l'enceinte joue, gris en veille -->
                     <Border Style="{StaticResource PowerPill}">
                         <Border.GestureRecognizers>
@@ -335,13 +380,17 @@
                     </Grid>
 
                     <!-- En groupe, le curseur ci-dessus règle TOUT le groupe. -->
-                    <VerticalStackLayout Spacing="1" IsVisible="{Binding HasGroupVolume}">
+                    <VerticalStackLayout Spacing="1" IsVisible="{Binding ShowGroupVolumeCaption}">
                         <Label Text="{DynamicResource L_VolumeOfGroup}" Style="{StaticResource CaptionLabel}" />
                         <Label Text="{DynamicResource L_LevelGroupHint}" Style="{StaticResource CaptionLabel}" />
                     </VerticalStackLayout>
 
-                    <!-- ===== Réglage enceinte par enceinte ===== -->
-                    <VerticalStackLayout Spacing="10" IsVisible="{Binding HasGroupVolume}">
+                    <!-- Une paire stéréo : un seul ensemble, sous son nom. -->
+                    <Label Text="{Binding PairVolumeLabel}" Style="{StaticResource CaptionLabel}"
+                           IsVisible="{Binding ShowPairVolumeCaption}" />
+
+                    <!-- ===== Réglage enceinte par enceinte (pas pour une paire stéréo) ===== -->
+                    <VerticalStackLayout Spacing="10" IsVisible="{Binding ShowPerSpeaker}">
 
                         <BoxView HeightRequest="1" Margin="0,4"
                                  Color="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" />

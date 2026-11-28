@@ -8,8 +8,19 @@ using SoundRebornRemote.App.Services;
 namespace SoundRebornRemote.App.ViewModels;
 
 /// <summary>Une présélection « Local » telle qu'affichée dans la liste.</summary>
-public sealed partial class LocalPresetItem : ObservableObject
+public sealed partial class LocalPresetItem : ObservableObject, IPreviewable
 {
+    /// <summary>Cette station joue en ce moment sur le téléphone.</summary>
+    [ObservableProperty]
+    private bool _isPreviewing;
+
+    /// <summary>Le petit haut-parleur de la ligne : une adresse que le téléphone sait ouvrir.</summary>
+    public bool CanPreview => PhonePreview.CanPlay(Url);
+
+    string IPreviewable.PreviewName => Name;
+
+    string? IPreviewable.PreviewUrl => CanPreview ? Url : null;
+
     public required LocalPreset Preset { get; init; }
 
     public string Id => Preset.Id;
@@ -21,6 +32,14 @@ public sealed partial class LocalPresetItem : ObservableObject
 
     /// <summary>L'hôte du flux : de quoi distinguer deux stations du même nom.</summary>
     public string Detail => Uri.TryCreate(Preset.Url, UriKind.Absolute, out var uri) ? uri.Host : Preset.Url;
+
+    /// <summary>Après une correction de l'adresse : la ligne se redessine.</summary>
+    public void NotifyUrlChanged()
+    {
+        OnPropertyChanged(nameof(Url));
+        OnPropertyChanged(nameof(Detail));
+        OnPropertyChanged(nameof(CanPreview));
+    }
 
     [ObservableProperty]
     private ImageSource? _artSource;
@@ -43,6 +62,14 @@ public sealed partial class LocalPresetItem : ObservableObject
     /// <summary>La ligne qu'on fait glisser : estompée le temps du geste.</summary>
     [ObservableProperty]
     private bool _isDragged;
+
+    /// <summary>Pendant un glisser : la station tombera juste au-dessus de cette ligne.</summary>
+    [ObservableProperty]
+    private bool _dropAbove;
+
+    /// <summary>Pendant un glisser : la station tombera juste au-dessous de cette ligne.</summary>
+    [ObservableProperty]
+    private bool _dropBelow;
 }
 
 /// <summary>
@@ -91,6 +118,16 @@ public sealed partial class LocalPresetsViewModel : BaseViewModel
     }
 
     public ObservableCollection<LocalPresetItem> Items { get; } = new();
+
+    /// <summary>« Écouter sur le téléphone », confié à l'onglet Présélections, qui tient le lecteur.</summary>
+    public Func<IPreviewable, Task>? Preview { get; set; }
+
+    /// <summary>Le téléphone sait lire un flux : le petit haut-parleur de chaque ligne est proposé.</summary>
+    public bool CanPreviewOnPhone { get; set; }
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task PreviewAsync(LocalPresetItem? item)
+        => item is not null && Preview is { } preview ? preview(item) : Task.CompletedTask;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsEmpty), nameof(ShowCount), nameof(CanReorder), nameof(ShowReorder))]
@@ -329,6 +366,91 @@ public sealed partial class LocalPresetsViewModel : BaseViewModel
 
     // ================================================================ Renommer, retirer
 
+    /// <summary>« ✎ » : renommer la station, ou corriger son adresse.</summary>
+    [RelayCommand]
+    private async Task EditAsync(LocalPresetItem? item)
+    {
+        if (item is null)
+        {
+            return;
+        }
+
+        var rename = Localization.Get("L_KeyRenameGo");
+        var address = Localization.Get("L_LocalEditUrl");
+
+        var answer = await Shell.Current.DisplayActionSheetAsync(
+            item.Name,
+            Localization.Get("L_Cancel"),
+            null,
+            rename,
+            address).ConfigureAwait(true);
+
+        if (answer == rename)
+        {
+            await RenameAsync(item).ConfigureAwait(true);
+        }
+        else if (answer == address)
+        {
+            await EditUrlAsync(item).ConfigureAwait(true);
+        }
+    }
+
+    /// <summary>
+    /// Corrige l'adresse du flux (une faute de frappe à l'ajout, une station qui a
+    /// changé d'adresse). Mêmes règles qu'à l'ajout : http ou https, et pas une
+    /// adresse déjà prise par une autre station de la liste. Le nom et le logo restent.
+    /// </summary>
+    [RelayCommand]
+    private async Task EditUrlAsync(LocalPresetItem? item)
+    {
+        if (item is null)
+        {
+            return;
+        }
+
+        var current = item.Url;
+
+        var typed = await Shell.Current.DisplayPromptAsync(
+            Localization.Get("L_LocalEditUrlTitle"),
+            Localization.Get("L_LocalUrlMessage"),
+            Localization.Get("L_LocalEditUrlGo"),
+            Localization.Get("L_Cancel"),
+            placeholder: "https://",
+            maxLength: 1000,
+            initialValue: current).ConfigureAwait(true);
+
+        if (string.IsNullOrWhiteSpace(typed))
+        {
+            return;
+        }
+
+        var url = typed.Trim();
+
+        if (string.Equals(url, current, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        if (!LocalPresetList.IsStreamUrl(url))
+        {
+            IsError = true;
+            StatusMessage = Localization.Get("S_LocalBadUrl");
+            return;
+        }
+
+        if (LocalPresetList.Contains(_presets.Where(p => p.Id != item.Id), url))
+        {
+            IsError = true;
+            StatusMessage = Localization.Get("S_LocalUrlTaken");
+            return;
+        }
+
+        item.Preset.Url = url;
+        item.NotifyUrlChanged();
+        Save();
+        ShowInfo(Localization.Get("S_LocalUrlChanged", item.Name));
+    }
+
     [RelayCommand]
     private async Task RenameAsync(LocalPresetItem? item)
     {
@@ -446,6 +568,51 @@ public sealed partial class LocalPresetsViewModel : BaseViewModel
         }
     }
 
+    /// <summary>
+    /// Le doigt passe sur une ligne : un trait montre où la station tombera si on
+    /// la lâche ici — au-dessus de la ligne en remontant, au-dessous en descendant,
+    /// puisqu'elle prend la place de cette ligne.
+    /// </summary>
+    [RelayCommand]
+    private void DragOver(LocalPresetItem? target)
+    {
+        var dragged = _dragged;
+
+        if (dragged is null || target is null)
+        {
+            return;
+        }
+
+        var from = Items.IndexOf(dragged);
+        var to = Items.IndexOf(target);
+        var above = to < from;
+        var below = to > from;
+
+        // Les autres lignes perdent leur trait : un seul repère à la fois.
+        foreach (var item in Items)
+        {
+            if (!ReferenceEquals(item, target))
+            {
+                item.DropAbove = false;
+                item.DropBelow = false;
+            }
+        }
+
+        target.DropAbove = above;
+        target.DropBelow = below;
+    }
+
+    /// <summary>Le doigt quitte une ligne : son trait s'efface.</summary>
+    [RelayCommand]
+    private void DragLeave(LocalPresetItem? target)
+    {
+        if (target is not null)
+        {
+            target.DropAbove = false;
+            target.DropBelow = false;
+        }
+    }
+
     /// <summary>Déposée sur une autre ligne : la station glissée prend sa place.</summary>
     [RelayCommand]
     private void DropOn(LocalPresetItem? target)
@@ -469,6 +636,12 @@ public sealed partial class LocalPresetsViewModel : BaseViewModel
         {
             _dragged.IsDragged = false;
             _dragged = null;
+        }
+
+        foreach (var item in Items)
+        {
+            item.DropAbove = false;
+            item.DropBelow = false;
         }
     }
 

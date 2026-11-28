@@ -185,6 +185,7 @@ pasar por los ajustes.</p>
 <p>El puntito de la derecha indica el enlace: <strong>directo</strong> significa que el altavoz envía sus
 cambios en tiempo real, <strong>sondeo</strong> que la aplicación los vuelve a leer a intervalos. En
 modo sondeo, un cambio hecho desde otro mando tarda uno o dos segundos en aparecer.</p>
+<p>Un altavoz que forma parte de un par estéreo muestra el nombre del par en su tarjeta. Cuando la aplicación pasa a segundo plano (minimizada o con la pantalla apagada), deja de consultar los altavoces; al volver, lo relee todo enseguida.</p>
 <h3 id="en-este-momento">En este momento</h3>
 <p>La carátula, el título y la fuente de lo que suena. Para una emisora, su logotipo y su
 nombre; para Spotify, la portada del álbum.</p>
@@ -216,12 +217,10 @@ duración o cancelar. En un grupo, la aplicación pregunta si debe apagarse todo
 solo el altavoz seleccionado. El temporizador vive en el agente STR del altavoz: sigue
 corriendo si cierras la aplicación, pero un reinicio del altavoz lo cancela. El enlace
 solo aparece si el agente conoce el temporizador.</p>
+<p>Mientras suena el Spotify de STR (agente STR 1.10.0 o posterior), aparecen dos botones más: <strong>aleatorio</strong> lo activa o desactiva para la lista, <strong>repetir</strong> pasa de no repetir a toda la lista, luego a la canción sola y vuelve a no repetir. Un botón activado aparece en color; el icono de repetir cambia para la canción sola.</p>
 <h3 id="volumen">Volumen</h3>
-<p>Silencio, igualar, menos, control deslizante, más. El porcentaje aparece a la derecha. En un grupo, el silencio
-calla todos los altavoces del grupo y los devuelve todos: el altavoz principal con su propio
-silencio, los demás poniendo su volumen a 0 y devolviéndoles después su nivel anterior
-(aunque la aplicación se haya cerrado entretanto; un volumen subido entretanto se
-conserva). Se nombra el que no haya seguido.</p>
+<p>Silencio, igualar, menos, control deslizante, más. El porcentaje aparece a la derecha. En un grupo, el silencio anota el nivel de cada altavoz del grupo, el principal incluido, y luego pone su volumen a 0; una segunda pulsación devuelve a cada uno su nivel anterior (aunque la aplicación se haya cerrado entretanto; un volumen subido entretanto se conserva). Se nombra el que no haya seguido. Un altavoz solo conserva su propio silencio.</p>
+<p>En un par estéreo, el control se titula «Volumen del par estéreo», seguido del nombre del par, y ajusta los dos altavoces juntos; no hay líneas <strong>Por altavoz</strong>.</p>
 <p>Cuando el altavoz forma parte de un grupo, este control pasa a ser <strong>el volumen de todo
 el grupo</strong>: moverlo desplaza todos los altavoces en la misma medida, lo que conserva el
 equilibrio que has ajustado entre ellos. Cocina a 60 y salón a 30 — subir el grupo 10 da
@@ -279,6 +278,7 @@ fuerte, sube este control.</p>
 <p>El mensaje va al altavoz que recibe las órdenes. Todavía no suena en todos los altavoces de
 un grupo: está previsto en el agente STR. La primera vez, Android pide acceso al micrófono.
 La tarjeta solo aparece con el agente STR.</p>
+<p>Con el agente STR 1.10.0 o posterior, la confirmación de un texto también dice cuántos segundos dura el mensaje.</p>
 <h3 id="agrupar-con">Agrupar con</h3>
 <p>Una pastilla por altavoz, salvo el que recibe las órdenes. Tócala para añadir ese
 altavoz al grupo; aparecen una marca y un contorno verde. Tócala de nuevo para sacarlo.</p>
@@ -295,7 +295,7 @@ grupo. Ampliar el grupo se hace desde el maestro, ya que es él quien lo compone
 volver a encenderlo tienes un altavoz solo, reproduciendo lo que le toca, que puedes
 agrupar de nuevo.</p>
 <p>El enlace <strong>Actualizar</strong>, abajo, relee todo: título en curso, carátula, volumen y estado
-del grupo.</p>
+del grupo. También relee la versión del agente STR de cada altavoz: tras una actualización hecha desde el ordenador, las tarjetas de arriba muestran la nueva versión.</p>
 <p>Si el altavoz que añades está reproduciendo otra cosa, o está en pausa, la aplicación lo
 dice antes de agrupar: «Salon está reproduciendo Radio Contact. Añadirlo al grupo detiene
 eso para reproducir Bel RTL». No cambia nada hasta que tocas <strong>Añadir</strong>. Un altavoz en
@@ -319,13 +319,15 @@ agente, o con uno más antiguo.</p>
 <p>Una tecla que solo tiene emisora en su segunda fila aparece vacía en <strong>Una vez</strong>: una
 sola pulsación en el altavoz inicia entonces la emisora de la segunda fila (agente STR
 1.6.3 y posteriores).</p>
+<p><strong>Escuchar en el teléfono</strong>: en esta pestaña, cada mosaico que lleva una radio, tanto en <strong>Una vez</strong> como en <strong>Dos veces</strong>, tiene un pequeño altavoz, igual que cada línea de <strong>Local</strong> y de <strong>★ STR</strong>. Reproduce la emisora en el teléfono, para oírla antes de lanzarla en el altavoz, y se convierte en <strong>■</strong> mientras suena. Una barra bajo las teclas dice lo que suena, con <strong>■ Detener</strong> y <strong>Reproducir en …</strong>. Una sola escucha a la vez; se detiene al cambiar de fila o de pestaña. Una tecla de Spotify, o una emisora sin dirección que el teléfono pueda reproducir, no tiene altavoz.</p>
 <h3 id="presintonías-local">Presintonías «Local»</h3>
 <p>El botón <strong>Local</strong>, a la derecha, muestra presintonías guardadas en el teléfono, además de
 las teclas del altavoz y en número libre (100 como máximo). Pulsa una línea para iniciar
 la radio en el altavoz elegido; <strong>✎</strong> la renombra, <strong>✕</strong> la quita tras confirmar. La línea
 de la radio que suena aparece en verde.</p>
+<p><strong>✎</strong> también ofrece <strong>Cambiar la dirección</strong>, para corregir la dirección del flujo de una emisora: debe empezar por http o https y no ser ya la de otra emisora de la lista.</p>
 <p>Para cambiar el orden, mantén pulsada una emisora y arrástrala sobre otra: ocupa su
-lugar. <strong>Ordenar la lista</strong> (debajo de la lista, a partir de dos emisoras) sustituye <strong>✎</strong> y <strong>✕</strong>
+lugar. Mientras la arrastras, una línea azul muestra dónde caerá. <strong>Ordenar la lista</strong> (debajo de la lista, a partir de dos emisoras) sustituye <strong>✎</strong> y <strong>✕</strong>
 por <strong>▲</strong> y <strong>▼</strong>: cada pulsación sube o baja la emisora un puesto. <strong>Hecho</strong> termina la
 ordenación. El orden se conserva en el teléfono y en la copia.</p>
 <p>Para añadir:</p>
@@ -521,6 +523,7 @@ en el altavoz (y si Spotify la rechaza), abre Spotify, muestra el estado de Deez
 pegado, o compartido desde la app de Deezer con <strong>Compartir → SoundReborn Remote</strong> — y
 guarda lo que suena en una tecla, listas de Spotify o Deezer incluidas. Deezer necesita
 STR 1.9.0 o posterior; en STR aún está en beta.</p>
+<p>Con STR 1.10.0 o posterior, la tarjeta <strong>Deezer en casa</strong> muestra cada altavoz STR y su inicio de sesión de Deezer: funciona, no tiene, Deezer lo rechaza o el altavoz no responde; y si usa la misma cuenta que el altavoz de la página. <strong>Copiar aquí</strong> envía el inicio de sesión que guarda este altavoz a un altavoz de la misma cuenta en el que Deezer no funciona; <strong>Copiar a todos los que lo necesitan</strong> lo hace para todos. Cuando Deezer rechaza el inicio de sesión actual y STR guarda uno anterior de la misma cuenta, <strong>Usar el inicio de sesión anterior</strong> lo restaura.</p>
 <p><strong>Tecla de repetición</strong> (en la tarjeta de alarmas): marca la tecla del mando que repite una
 alarma que suena — <strong>AUX</strong>, <strong>Pulgar arriba</strong> o <strong>Pulgar abajo</strong> — y luego <strong>Guardar la
 tecla de repetición</strong>. Fuera de una alarma, un pulgar no hace nada y AUX cambia como siempre
@@ -589,7 +592,7 @@ Studio no se actualiza así.</p>
 web de Ko-fi; no se desbloquea nada a cambio, la aplicación sigue igual para todos. Esta
 tarjeta no existe en la versión de Google Play.</p>
 <p><strong>Acerca de</strong>: el logotipo y la versión de la aplicación, el desarrollador (nombre y
-dirección de contacto, que se abre en el correo), el crédito al proyecto STR con un
+dirección de contacto, que se abre en el correo); al pulsar un logotipo se ve en grande, el crédito al proyecto STR con un
 enlace a su sitio en el idioma elegido, y los avisos legales.</p>
 <hr />
 <h2 id="9-gestos">9. Gestos</h2>
@@ -672,6 +675,8 @@ de prueba lanzada desde Visual Studio a la versión publicada. Expórtalas antes
 <li><strong>Spotify: no se puede avanzar dentro de la canción.</strong> La barra de progreso se puede
   leer, pero ni el agente STR ni el firmware de Bose permiten avanzar o retroceder dentro de
   una canción de Spotify. Anterior y siguiente siguen en <strong>Controles</strong>.</li>
+<li><strong>Aleatorio y repetir: agente STR 1.10.0 o posterior</strong>, y solo mientras suena el Spotify de STR.</li>
+<li><strong>Deezer en casa: agente STR 1.10.0 o posterior.</strong></li>
 </ul>
 <hr />
 <h2 id="12-avisos">12. Avisos</h2>

@@ -9,8 +9,19 @@ using SoundRebornRemote.App.Services;
 namespace SoundRebornRemote.App.ViewModels;
 
 /// <summary>Un favori STR tel qu'affiché dans la liste.</summary>
-public sealed partial class StrFavoriteItem : ObservableObject
+public sealed partial class StrFavoriteItem : ObservableObject, IPreviewable
 {
+    /// <summary>Ce favori joue en ce moment sur le téléphone.</summary>
+    [ObservableProperty]
+    private bool _isPreviewing;
+
+    /// <summary>Une station Pandora n'a pas d'adresse : rien à écouter sur le téléphone.</summary>
+    public bool CanPreview => PhonePreview.CanPlay(Favorite.PlayableUrl);
+
+    string IPreviewable.PreviewName => Name;
+
+    string? IPreviewable.PreviewUrl => CanPreview ? Favorite.PlayableUrl : null;
+
     public required StrFavorite Favorite { get; init; }
 
     public string Name => Favorite.DisplayName;
@@ -105,6 +116,16 @@ public sealed partial class StrFavoritesViewModel : BaseViewModel
 
     /// <summary>« Garder dans Local » : la liste du téléphone.</summary>
     public Func<RadioStation, bool>? KeepLocal { get; set; }
+
+    /// <summary>« Écouter sur le téléphone », confié à l'onglet Présélections, qui tient le lecteur.</summary>
+    public Func<IPreviewable, Task>? Preview { get; set; }
+
+    /// <summary>Le téléphone sait lire un flux : le petit haut-parleur de chaque ligne est proposé.</summary>
+    public bool CanPreviewOnPhone { get; set; }
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task PreviewAsync(StrFavoriteItem? item)
+        => item is not null && Preview is { } preview ? preview(item) : Task.CompletedTask;
 
     // ================================================================ Lecture
 

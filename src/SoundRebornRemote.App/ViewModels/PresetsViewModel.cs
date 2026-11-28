@@ -40,7 +40,40 @@ public static class PresetKeys
 /// Une des six touches, telle qu'affichée dans la grille. Son emplacement vaut 1 à
 /// 6, ou 7 à 12 quand la grille montre la seconde rangée.
 /// </summary>
-public sealed partial class PresetTile : ObservableObject
+/// <summary>
+/// Ce qui peut s'écouter sur le téléphone : un résultat de recherche, une touche,
+/// une station « Local », un favori STR. Une seule écoute à la fois.
+/// </summary>
+public interface IPreviewable
+{
+    string PreviewName { get; }
+
+    /// <summary>L'adresse du flux, ou null quand il n'y a rien à écouter ici.</summary>
+    string? PreviewUrl { get; }
+
+    bool IsPreviewing { get; set; }
+}
+
+public static class PhonePreview
+{
+    /// <summary>
+    /// Vrai pour une adresse que le téléphone peut ouvrir : http ou https, et pas
+    /// l'enceinte elle-même (le relais de l'agent, 127.0.0.1:8888/stream/n, n'existe
+    /// que sur l'enceinte). Une playlist Spotify ou un dossier n'en a pas.
+    /// </summary>
+    public static bool CanPlay(string? url)
+    {
+        if (!Uri.TryCreate(url?.Trim(), UriKind.Absolute, out var uri) ||
+            (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+        {
+            return false;
+        }
+
+        return !uri.IsLoopback && !string.Equals(uri.Host, "localhost", StringComparison.OrdinalIgnoreCase);
+    }
+}
+
+public sealed partial class PresetTile : ObservableObject, IPreviewable
 {
     [ObservableProperty]
     private int _slot;
@@ -79,6 +112,7 @@ public sealed partial class PresetTile : ObservableObject
     private bool _hasArt;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanPreview))]
     private bool _isEmpty = true;
 
     /// <summary>
@@ -97,11 +131,26 @@ public sealed partial class PresetTile : ObservableObject
     /// reconnaître la touche correspondant à ce qui joue, plus sûrement que le nom.
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanPreview))]
     private string _sourceKey = "";
 
     /// <summary>Type de la touche tel que l'agent le stocke : radio, spotify, queue…</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanPreview))]
     private string _kind = "";
+
+    /// <summary>Cette touche joue en ce moment sur le téléphone.</summary>
+    [ObservableProperty]
+    private bool _isPreviewing;
+
+    /// <summary>Le petit haut-parleur : une touche garnie d'une radio que le téléphone sait ouvrir.</summary>
+    public bool CanPreview => !IsEmpty &&
+                              !string.Equals(Kind, "spotify", StringComparison.OrdinalIgnoreCase) &&
+                              PhonePreview.CanPlay(SourceKey);
+
+    string IPreviewable.PreviewName => Name;
+
+    string? IPreviewable.PreviewUrl => CanPreview ? SourceKey : null;
 
     /// <summary>
     /// Emplacement auquel appartient l'image affichée, 0 sans image. Les six tuiles
@@ -127,8 +176,12 @@ public sealed partial class PresetTile : ObservableObject
 }
 
 /// <summary>Une station de l'annuaire, avec son logo déjà téléchargé.</summary>
-public sealed partial class RadioResult : ObservableObject
+public sealed partial class RadioResult : ObservableObject, IPreviewable
 {
+    string IPreviewable.PreviewName => Name;
+
+    string? IPreviewable.PreviewUrl => Station.PlayableUrl;
+
     public required RadioStation Station { get; init; }
 
     public string Name => Station.Name;
@@ -267,11 +320,17 @@ public sealed partial class PresetsViewModel : BaseViewModel
         _preview.Ended += (_, _) => OnMainThread(OnPreviewEnded);
         _artCache = LoadArtCache();
         Copy = new PresetCopyViewModel(speakers);
-        Local = new LocalPresetsViewModel(speakers, artwork);
+        Local = new LocalPresetsViewModel(speakers, artwork)
+        {
+            Preview = PreviewItemAsync,
+            CanPreviewOnPhone = _preview.IsSupported,
+        };
         Favorites = new StrFavoritesViewModel(speakers, artwork)
         {
             PickKey = PickKeyForFavoriteAsync,
             KeepLocal = KeepFavoriteLocal,
+            Preview = PreviewItemAsync,
+            CanPreviewOnPhone = _preview.IsSupported,
         };
 
         // Le sélecteur « Une fois / Deux fois / Local / ★ STR » suit les deux listes.
@@ -1045,6 +1104,12 @@ public sealed partial class PresetsViewModel : BaseViewModel
 
         try
         {
+            // Les six tuiles servent aux deux rangées : une écoute de touche s'arrête.
+            if (_previewing is PresetTile)
+            {
+                StopPreview();
+            }
+
             IsSecondRow = second;
             RetargetTiles();
 
@@ -1960,14 +2025,24 @@ public sealed partial class PresetsViewModel : BaseViewModel
 
     private const string MobileDataNotedKey = "preview_mobile_noted";
 
-    /// <summary>La station qui joue sur l'appareil, ou null.</summary>
-    private RadioResult? _previewing;
+    /// <summary>Ce qui joue sur l'appareil (station, touche, Local, favori), ou null.</summary>
+    private IPreviewable? _previewing;
+
+    /// <summary>Le téléphone sait lire un flux : les petits haut-parleurs sont proposés.</summary>
+    public bool PreviewSupported => _preview.IsSupported;
 
     private CancellationTokenSource? _previewCts;
 
     /// <summary>Une écoute est en cours (ou démarre) : la barre au-dessus des résultats est visible.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowSearchPreviewBar), nameof(ShowKeyPreviewBar))]
     private bool _isPreviewActive;
+
+    /// <summary>La barre d'écoute près des résultats de recherche, pour une station trouvée.</summary>
+    public bool ShowSearchPreviewBar => IsPreviewActive && _previewing is RadioResult;
+
+    /// <summary>La même barre sous les touches, pour une touche, une station Local ou un favori.</summary>
+    public bool ShowKeyPreviewBar => IsPreviewActive && _previewing is not null and not RadioResult;
 
     /// <summary>« 📱 Sur ce téléphone : Nostalgie ».</summary>
     [ObservableProperty]
@@ -2026,7 +2101,16 @@ public sealed partial class PresetsViewModel : BaseViewModel
     /// — jusqu'à 20 s pour un flux muet. Le nouvel appui coupe la connexion en cours.
     /// </summary>
     [RelayCommand(AllowConcurrentExecutions = true)]
-    private async Task ListenHereAsync(RadioResult? result)
+    private Task ListenHereAsync(RadioResult? result) => PreviewItemAsync(result);
+
+    /// <summary>
+    /// Le petit haut-parleur d'une touche (et, par délégation, d'une station Local
+    /// ou d'un favori STR) : écouter sur le téléphone ; une seconde fois : arrêter.
+    /// </summary>
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task PreviewAsync(IPreviewable? item) => PreviewItemAsync(item);
+
+    private async Task PreviewItemAsync(IPreviewable? result)
     {
         if (result is null)
         {
@@ -2046,28 +2130,40 @@ public sealed partial class PresetsViewModel : BaseViewModel
             return;
         }
 
+        if (result.PreviewUrl is not { Length: > 0 } url)
+        {
+            IsError = true;
+            StatusMessage = Localization.Get("S_PreviewNothing", result.PreviewName);
+            return;
+        }
+
         StopPreview();
 
         var cts = new CancellationTokenSource();
         _previewCts = cts;
         _previewing = result;
         result.IsPreviewing = true;
-        result.PreviewFailed = false;
-        RelabelRow(result);
+
+        if (result is RadioResult row)
+        {
+            row.PreviewFailed = false;
+            RelabelRow(row);
+        }
+
         IsPreviewActive = true;
-        PreviewBarText = Localization.Get("L_PreviewConnecting", result.Name);
+        PreviewBarText = Localization.Get("L_PreviewConnecting", result.PreviewName);
         PreviewBroadcastText = BroadcastLabel();
 
         try
         {
-            await _preview.StartAsync(result.Station.PlayableUrl, cts.Token).ConfigureAwait(true);
+            await _preview.StartAsync(url, cts.Token).ConfigureAwait(true);
 
             if (!ReferenceEquals(_previewing, result))
             {
                 return;
             }
 
-            PreviewBarText = Localization.Get("L_PreviewPlaying", DeviceWords, result.Name);
+            PreviewBarText = Localization.Get("L_PreviewPlaying", DeviceWords, result.PreviewName);
 
             // Hors Wi-Fi, une fois : l'écoute passe par les données mobiles.
             if (_preview.IsOnMobileData && !Preferences.Default.Get(MobileDataNotedKey, false))
@@ -2088,7 +2184,11 @@ public sealed partial class PresetsViewModel : BaseViewModel
             }
 
             StopPreview();
-            result.PreviewFailed = true;
+
+            if (result is RadioResult failedRow)
+            {
+                failedRow.PreviewFailed = true;
+            }
 
             // L'enceinte passe par l'agent STR, qui convertit ce que le téléphone ne
             // lit pas : l'échec ici ne dit rien de l'enceinte.
@@ -2103,7 +2203,26 @@ public sealed partial class PresetsViewModel : BaseViewModel
 
     /// <summary>« Diffuser sur … » depuis la barre : la station écoutée part sur l'enceinte.</summary>
     [RelayCommand]
-    private Task BroadcastPreviewAsync() => _previewing is { } result ? BroadcastAsync(result) : Task.CompletedTask;
+    private Task BroadcastPreviewAsync() => _previewing switch
+    {
+        RadioResult result => BroadcastAsync(result),
+        PresetTile tile => BroadcastTileAsync(tile),
+        LocalPresetItem local => BroadcastWith(Local.PlayCommand, local),
+        StrFavoriteItem favorite => BroadcastWith(Favorites.PlayCommand, favorite),
+        _ => Task.CompletedTask,
+    };
+
+    private async Task BroadcastTileAsync(PresetTile tile)
+    {
+        StopPreview();
+        await RecallCommand.ExecuteAsync(tile).ConfigureAwait(true);
+    }
+
+    private async Task BroadcastWith<T>(IAsyncRelayCommand<T> command, T item)
+    {
+        StopPreview();
+        await command.ExecuteAsync(item).ConfigureAwait(true);
+    }
 
     /// <summary>« 🔊 Diffuser sur Cuisine » : la station part sur l'enceinte, l'écoute locale s'arrête.</summary>
     [RelayCommand]
@@ -2158,7 +2277,11 @@ public sealed partial class PresetsViewModel : BaseViewModel
         if (result is not null)
         {
             result.IsPreviewing = false;
-            RelabelRow(result);
+
+            if (result is RadioResult row)
+            {
+                RelabelRow(row);
+            }
         }
     }
 

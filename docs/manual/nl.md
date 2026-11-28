@@ -104,6 +104,8 @@ meteen doorgeeft, **peiling** dat de app ze met tussenpozen opnieuw uitleest. Bi
 duurt het een seconde of twee voor een wijziging van een andere afstandsbediening
 zichtbaar wordt.
 
+Een speaker die deel uitmaakt van een stereopaar toont de naam van het paar op zijn kaart. Gaat de app naar de achtergrond (geminimaliseerd, of scherm uit), dan vraagt ze de speakers niets meer; bij terugkeer leest ze meteen alles opnieuw.
+
 ### Nu aan het spelen
 
 De hoes, de titel en de bron van wat er speelt. Bij een radiozender diens logo en naam,
@@ -146,13 +148,13 @@ geselecteerde speaker. De timer leeft in de STR-agent van de speaker: hij loopt 
 je de app sluit, maar een herstart van de speaker annuleert hem. De link verschijnt
 alleen als de agent de timer kent.
 
+Terwijl de Spotify van STR speelt (STR-agent 1.10.0 of nieuwer), komen er twee knoppen bij: **willekeurig afspelen** zet het aan of uit voor de afspeellijst, **herhalen** gaat van geen herhaling naar de hele afspeellijst, dan naar het ene nummer en weer naar geen. Een knop die aan staat is gekleurd; voor het ene nummer verandert het herhaalpictogram.
+
 ### Volume
 
-Demping, gelijkzetten, min, schuif, plus. Het percentage staat rechts. In een groep dempt de dempknop alle speakers van
-de groep en zet ze allemaal weer aan: de hoofdspeaker via zijn eigen demping, de andere door
-hun volume op 0 te zetten en daarna hun vorige niveau terug te geven (ook als de app
-tussendoor gesloten werd; een tussendoor verhoogd volume blijft). Een speaker die niet
-volgde, wordt genoemd.
+Demping, gelijkzetten, min, schuif, plus. Het percentage staat rechts. In een groep onthoudt de dempknop het niveau van elke speaker van de groep, de hoofdspeaker inbegrepen, en zet hun volume dan op 0; een tweede tik geeft elke speaker zijn vorige niveau terug (ook als de app intussen gesloten was; een intussen verhoogd volume blijft). Een speaker die niet volgde, wordt genoemd. Een speaker alleen houdt zijn eigen demping.
+
+Bij een stereopaar heet de schuif "Volume van het stereopaar", gevolgd door de naam van het paar, en regelt hij beide speakers samen; er zijn dan geen regels **Per speaker**.
 
 Hoort de speaker bij een groep, dan wordt deze schuif **het volume van de hele groep**:
 hij verschuift alle speakers met dezelfde stap en houdt zo de verhouding aan die je hebt
@@ -225,6 +227,8 @@ Het bericht gaat naar de speaker die de opdrachten krijgt. Het speelt nog niet o
 speakers van een groep: dat is gepland in de STR-agent. De eerste keer vraagt Android
 toegang tot de microfoon. De kaart verschijnt alleen met de STR-agent.
 
+Met STR-agent 1.10.0 of nieuwer zegt de bevestiging van een tekst ook hoeveel seconden het bericht duurt.
+
 ### Groeperen met
 
 Eén chip per speaker, behalve die welke de opdrachten krijgt. Tik erop om die speaker
@@ -247,7 +251,7 @@ laatste was. Zet je hem weer aan, dan staat hij op zichzelf, speelt af wat hij a
 spelen heeft, en kun je hem opnieuw groeperen.
 
 De link **Vernieuwen** onderaan leest alles opnieuw: lopende titel, hoes, volume, staat
-van de groep.
+van de groep. Hij leest ook de versie van de STR-agent van elke speaker opnieuw: na een update vanaf de computer tonen de kaarten bovenaan de nieuwe versie.
 
 Speelt de speaker die je toevoegt iets anders, of staat hij op pauze, dan zegt de app dat
 vóór het groeperen: “Salon speelt Radio Contact. Toevoegen aan de groep stopt dat om Bel RTL
@@ -280,6 +284,8 @@ oudere, verschijnen de knoppen niet.
 Een toets die alleen in de tweede rij een zender heeft, verschijnt leeg onder **Eén keer**:
 één druk op de speaker start dan de zender van de tweede rij (STR-agent 1.6.3 en nieuwer).
 
+**Beluisteren op de telefoon**: in dit tabblad heeft elke tegel met een radiozender, onder **Eén keer** als onder **Twee keer**, een kleine luidspreker, net als elke regel van **Lokaal** en **★ STR**. Hij speelt de zender af op de telefoon, om hem te horen voordat je hem op de speaker start, en wordt **■** tijdens het luisteren. Een balk onder de toetsen zegt wat er speelt, met **■ Stoppen** en **Afspelen op …**. Eén keer luisteren tegelijk; het stopt als je van rij of tabblad wisselt. Een Spotify-toets, of een zender zonder adres dat de telefoon kan afspelen, heeft geen luidspreker.
+
 ### Lokale presets
 
 De knop **Lokaal**, rechts, toont presets die op de telefoon blijven, naast de toetsen van
@@ -287,8 +293,10 @@ de speaker, zoveel je wilt (hoogstens 100). Tik op een regel om de zender op de 
 speaker te starten; **✎** hernoemt hem, **✕** verwijdert hem na bevestiging. De regel van
 de zender die speelt is groen.
 
+**✎** biedt ook **Adres wijzigen**, om het streamadres van een zender te verbeteren: het moet met http of https beginnen en mag niet al het adres van een andere zender in de lijst zijn.
+
 Om de volgorde te wijzigen, houd je een zender lang ingedrukt en sleep je hem op een
-andere: hij neemt diens plaats in. **Lijst ordenen** (onder de lijst, vanaf twee zenders) vervangt **✎** en **✕** door **▲**
+andere: hij neemt diens plaats in. Tijdens het slepen toont een blauwe lijn waar hij terechtkomt. **Lijst ordenen** (onder de lijst, vanaf twee zenders) vervangt **✎** en **✕** door **▲**
 en **▼**: elke tik zet de zender één plaats hoger of lager. **Klaar** stopt het ordenen.
 De volgorde blijft op de telefoon en in de back-up.
 
@@ -532,6 +540,8 @@ gedeeld vanuit de Deezer-app met **Delen → SoundReborn Remote** — en zet wat
 een toets, Spotify- en Deezer-afspeellijsten inbegrepen. Deezer vereist STR 1.9.0 of
 nieuwer; bij STR is het nog bèta.
 
+Met STR 1.10.0 of nieuwer toont de kaart **Deezer in huis** elke STR-speaker en zijn Deezer-aanmelding: die werkt, ontbreekt, wordt door Deezer geweigerd, of de speaker antwoordt niet; en of hij hetzelfde account gebruikt als de speaker van de pagina. **Hierheen kopiëren** stuurt de aanmelding die deze speaker bewaart naar een speaker met hetzelfde account waarop Deezer niet werkt; **Kopiëren naar alle die het nodig hebben** doet dat voor allemaal. Weigert Deezer de huidige aanmelding en bewaart STR een oudere van hetzelfde account, dan zet **Oudere aanmelding gebruiken** die terug.
+
 **Sluimertoets** (in de wekkerkaart): vink de toets van de afstandsbediening aan die een
 afgaande wekker laat sluimeren — **AUX**, **Duim omhoog** of **Duim omlaag** — en dan
 **Sluimertoets opslaan**. Buiten een wekker doet een duimtoets niets en schakelt AUX zoals
@@ -610,7 +620,7 @@ website van Ko-fi; er wordt niets ontgrendeld in ruil, de app blijft voor iedere
 Deze kaart bestaat niet in de Google Play-versie.
 
 **Over**: het logo en de versie van de app, de ontwikkelaar (naam en contactadres, dat in
-de mailapp opent), de vermelding van het STR-project met een link
+de mailapp opent); een tik op een logo toont het groot, de vermelding van het STR-project met een link
 naar zijn site in de gekozen taal, en de juridische vermeldingen.
 
 ---
@@ -711,6 +721,8 @@ van de app** en importeer daarna het bestand.
 - **Spotify: niet verspringen in het nummer.** De voortgangsbalk is af te lezen, maar noch
   de STR-agent noch de Bose-firmware laat toe vooruit of terug te springen in een
   Spotify-nummer. Vorige en volgende blijven onder **Bediening**.
+- **Willekeurig afspelen en herhalen: STR-agent 1.10.0 of nieuwer**, en alleen terwijl de Spotify van STR speelt.
+- **Deezer in huis: STR-agent 1.10.0 of nieuwer.**
 
 ---
 

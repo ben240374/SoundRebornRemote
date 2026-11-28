@@ -298,6 +298,7 @@ public static class SpeakerBackupSteps
         SpeakerException { StatusCode: HttpStatusCode.NotFound } => Localization.Get("S_SpeakerRestoreUnsupported"),
         TaskCanceledException => Localization.Get("S_Timeout"),
         HttpRequestException => Localization.Get("S_Unreachable"),
+        SpeakerException other => BaseViewModel.DescribeError(other),
         _ => ex.Message,
     };
 

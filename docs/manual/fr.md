@@ -108,6 +108,8 @@ ses changements en temps réel, **sondage** que l'application les relit à inter
 régulier. En mode sondage, un changement fait depuis une autre télécommande met une
 seconde ou deux à apparaître.
 
+Une enceinte qui fait partie d'une paire stéréo porte sur sa carte le nom de la paire. Quand l'application passe en arrière-plan (réduite, ou écran éteint), elle cesse d'interroger les enceintes ; à son retour, elle relit tout aussitôt.
+
 ### En ce moment
 
 La pochette, le titre et la source de ce qui joue. Pour une radio, le logo de la station
@@ -149,13 +151,13 @@ ou seulement l'enceinte sélectionnée. La minuterie vit dans l'agent STR de l'e
 elle continue si tu fermes l'application, mais un redémarrage de l'enceinte l'annule. Le
 lien n'apparaît que si l'agent connaît la minuterie.
 
+Quand le Spotify de STR joue (agent STR 1.10.0 ou plus récent), deux boutons s'ajoutent : **lecture aléatoire** l'allume ou l'éteint pour la playlist, **répéter** passe d'aucune répétition à toute la playlist, puis au seul titre, puis revient à aucune. Un bouton allumé est en couleur ; l'icône de répétition change pour le seul titre.
+
 ### Volume
 
-Sourdine, égaliser, moins, curseur, plus. Le pourcentage s'affiche à droite. Dans un groupe, la sourdine coupe toutes les
-enceintes du groupe, et la rend à toutes : l'enceinte principale par sa propre sourdine,
-les autres en mettant leur volume à 0, puis en leur rendant leur niveau d'avant (même si
-l'application a été fermée entre-temps ; un volume remonté entre-temps est gardé). Une
-enceinte qui n'a pas suivi est nommée.
+Sourdine, égaliser, moins, curseur, plus. Le pourcentage s'affiche à droite. Dans un groupe, la sourdine note le niveau de chaque enceinte du groupe, l'enceinte principale comprise, puis met leur volume à 0 ; un second appui rend à chacune son niveau d'avant (même si l'application a été fermée entre-temps ; un volume remonté entre-temps est gardé). Une enceinte qui n'a pas suivi est nommée. Une enceinte seule garde sa propre sourdine.
+
+Pour une paire stéréo, le curseur s'intitule « Volume de la paire stéréo », suivi du nom de la paire, et règle les deux enceintes ensemble ; il n'y a pas de lignes **Par enceinte**.
 
 Quand l'enceinte fait partie d'un groupe, ce curseur devient **le volume de l'ensemble
 du groupe** : le déplacer décale toutes les enceintes du même écart, ce qui préserve
@@ -230,6 +232,8 @@ Le message part vers l'enceinte qui reçoit les commandes. Il ne passe pas encor
 toutes les enceintes d'un groupe : c'est prévu dans l'agent STR. La première fois,
 Android demande l'accès au micro. La carte n'apparaît qu'avec l'agent STR.
 
+Avec l'agent STR 1.10.0 ou plus récent, la confirmation d'un texte lu dit aussi combien de secondes dure le message.
+
 ### Grouper avec
 
 Une pastille par enceinte, hors celle qui reçoit les commandes. Touche une pastille pour
@@ -254,7 +258,7 @@ dernière. En la rallumant, tu retrouves une enceinte seule, qui diffuse ce qu'e
 diffuser, et que tu peux regrouper.
 
 Le lien **Rafraîchir**, en bas, relit tout : titre en cours, pochette, volume, état du
-groupe.
+groupe. Il relit aussi la version de l'agent STR de chaque enceinte : après une mise à jour faite depuis l'ordinateur, les cartes du haut montrent la nouvelle version.
 
 Si l'enceinte que tu ajoutes joue autre chose, ou est en pause, l'application le dit avant
 de grouper : « Le Salon joue Radio Contact. L'ajouter au groupe arrête cette écoute pour
@@ -290,6 +294,8 @@ Une touche qui n'a de station que sur sa seconde rangée apparaît vide en **Une
 une seule pression sur l'enceinte lance alors la station de la seconde rangée (agent
 STR 1.6.3 et suivants).
 
+**Écouter sur le téléphone** : dans cet onglet, chaque tuile qui porte une radio, sur **Une fois** comme sur **Deux fois**, a un petit haut-parleur, comme chaque ligne de **Local** et de **★ STR**. Il fait jouer la station sur le téléphone, pour l'entendre avant de la lancer sur l'enceinte, et devient **■** pendant l'écoute. Une barre sous les touches dit ce qui joue, avec **■ Arrêter** et **Diffuser sur …**. Une seule écoute à la fois ; elle s'arrête quand on change de rangée ou d'onglet. Une touche Spotify, ou une station sans adresse que le téléphone puisse lire, n'a pas de haut-parleur.
+
 ### Présélections « Local »
 
 La pastille **Local**, à droite, montre des présélections gardées dans le téléphone, en
@@ -297,8 +303,10 @@ plus des touches de l'enceinte, et en nombre libre (100 au plus). Touche une lig
 lancer la radio sur l'enceinte sélectionnée ; **✎** la renomme, **✕** la retire après
 confirmation. La ligne de la radio qui joue est en vert.
 
+**✎** propose aussi **Modifier l'adresse**, pour corriger l'adresse du flux d'une station : elle doit commencer par http ou https, et ne pas être déjà celle d'une autre station de la liste.
+
 Pour changer l'ordre, fais un appui long sur une station, puis glisse-la sur une autre :
-elle prend sa place. **Ranger la liste** (sous la liste, dès deux stations) remplace **✎** et **✕** par **▲**
+elle prend sa place. Pendant le geste, un trait bleu montre où elle tombera. **Ranger la liste** (sous la liste, dès deux stations) remplace **✎** et **✕** par **▲**
 et **▼** : chaque appui monte ou descend la station d'un cran. **Terminé** quitte le
 rangement. L'ordre est gardé dans le téléphone et dans la sauvegarde.
 
@@ -546,6 +554,8 @@ Deezer — collé, ou partagé depuis l'application Deezer avec **Partager → S
 Remote** — et garde ce qui joue sur une touche, playlist Spotify ou Deezer comprise. Deezer
 demande STR 1.9.0 ou plus récent ; il est encore en bêta chez STR.
 
+Avec STR 1.10.0 ou plus récent, la carte **Deezer dans la maison** montre chaque enceinte STR et sa connexion Deezer : elle fonctionne, n'en a pas, Deezer la refuse, ou l'enceinte ne répond pas ; et si elle utilise le même compte que l'enceinte de la page. **Copier ici** envoie la connexion que garde cette enceinte à une enceinte du même compte dont Deezer ne fonctionne pas ; **Copier vers toutes celles qui en ont besoin** le fait pour toutes. Quand Deezer refuse la connexion actuelle et que STR en garde une plus ancienne du même compte, **Utiliser l'ancienne connexion** la remet.
+
 **Touche de répétition** (dans la carte des réveils) : coche la touche de la télécommande
 qui répète un réveil qui sonne — **AUX**, **Pouce levé** ou **Pouce baissé** — puis
 **Enregistrer la touche de répétition**. Hors réveil, un pouce ne fait rien et AUX passe
@@ -628,7 +638,7 @@ site de Ko-fi ; rien n'est débloqué en échange, l'application reste la même 
 monde. Cette carte n'existe pas dans la version Google Play.
 
 **À propos** : le logo et la version de l'application, le développeur (son nom et son
-adresse de contact, qui s'ouvre dans la messagerie), le crédit au projet STR avec un
+adresse de contact, qui s'ouvre dans la messagerie) ; un appui sur un logo l'affiche en grand, le crédit au projet STR avec un
 lien vers son site dans la langue choisie, et les mentions légales.
 
 ---
@@ -728,6 +738,8 @@ dans Réglages → **Sauvegarde** avant, puis importe le fichier.
 - **Spotify : pas de déplacement dans le morceau.** La barre d'avancement se lit, mais ni
   l'agent STR ni le firmware Bose ne permettent d'avancer ou de reculer dans un titre
   Spotify. Précédent et suivant restent sous **Commandes**.
+- **Aléatoire et répétition : agent STR 1.10.0 ou plus récent**, et seulement pendant que le Spotify de STR joue.
+- **Deezer dans la maison : agent STR 1.10.0 ou plus récent.**
 
 ---
 

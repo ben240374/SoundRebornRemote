@@ -33,6 +33,13 @@ public sealed partial class SpeakerChoice : ObservableObject
     /// <summary>Vrai quand cette enceinte suit l'enceinte active dans un groupe.</summary>
     [ObservableProperty]
     private bool _isGrouped;
+
+    /// <summary>« Paire stéréo « Salon » » quand l'enceinte est une moitié de la paire en cours, sinon vide.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(InPair))]
+    private string _pairLabel = "";
+
+    public bool InPair => PairLabel.Length > 0;
 }
 
 /// <summary>Le volume d'une enceinte du groupe, réglable individuellement.</summary>
@@ -969,6 +976,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
                 HasAgent = speaker.HasStr,
                 IsActive = isActive,
                 IsGrouped = grouped.Contains(speaker.Host),
+                PairLabel = _pairMembers.Contains(speaker.Host) ? Localization.Get("L_InStereoPair", PairName) : "",
             };
 
             SpeakerChoices.Add(choice);
@@ -1163,7 +1171,57 @@ public sealed partial class PlayerViewModel : BaseViewModel
     /// apparaît en dessous.
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowPerSpeaker), nameof(ShowGroupVolumeCaption), nameof(ShowPairVolumeCaption))]
     private bool _hasGroupVolume;
+
+    /// <summary>
+    /// La zone en cours est une paire stéréo : un seul ensemble, sous le nom de la
+    /// paire (comme STR), sans réglage enceinte par enceinte — les deux moitiés
+    /// d'une paire n'ont qu'un volume.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowPerSpeaker), nameof(ShowGroupVolumeCaption), nameof(ShowPairVolumeCaption))]
+    private bool _isStereoPair;
+
+    /// <summary>Le nom de la paire, ou « Paire stéréo » quand elle n'en porte pas.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PairVolumeLabel))]
+    private string _pairName = "";
+
+    public bool ShowPerSpeaker => HasGroupVolume && !IsStereoPair;
+
+    public bool ShowGroupVolumeCaption => HasGroupVolume && !IsStereoPair;
+
+    public bool ShowPairVolumeCaption => HasGroupVolume && IsStereoPair;
+
+    public string PairVolumeLabel => Localization.Get("L_VolumeOfPair", PairName);
+
+    /// <summary>Paire stéréo ou non, d'après la dernière lecture de la zone ; et les cartes des enceintes.</summary>
+    private void ApplyStereo(bool stereo, string? name, IEnumerable<string> memberIps)
+    {
+        _pairRawName = stereo ? name : null;
+        IsStereoPair = stereo;
+        PairName = stereo
+            ? (string.IsNullOrWhiteSpace(name) ? Localization.Get("L_StereoPairDefault") : name!.Trim())
+            : "";
+
+        var members = stereo
+            ? memberIps.ToHashSet(StringComparer.OrdinalIgnoreCase)
+            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        _pairMembers = members;
+        var label = stereo ? Localization.Get("L_InStereoPair", PairName) : "";
+
+        foreach (var choice in SpeakerChoices)
+        {
+            choice.PairLabel = members.Contains(choice.Host) ? label : "";
+        }
+    }
+
+    private HashSet<string> _pairMembers = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Le nom que la paire porte elle-même, ou null (on affiche alors le nom par défaut, traduit).</summary>
+    private string? _pairRawName;
 
     /// <summary>
     /// Aligne toutes les enceintes du groupe sur le volume d'ensemble affiché.
@@ -1310,9 +1368,12 @@ public sealed partial class PlayerViewModel : BaseViewModel
     /// Sourdine. On demande un état DÉCIDÉ (le contraire de celui affiché), jamais
     /// une bascule : deux appuis, ou deux télécommandes, ne s'annulent plus.
     ///
-    /// En groupe, la sourdine d'une enceinte ne touche qu'elle (le firmware et STR
-    /// la gardent locale) : on coupe donc CHAQUE membre. Le maître par sa sourdine
-    /// propre ; les autres par leur volume (voir <see cref="MuteFollowerAsync"/>).
+    /// En groupe, la sourdine propre d'une enceinte ne suffisait pas : sur le
+    /// terrain, une partie du groupe jouait toujours. La sourdine de groupe passe
+    /// donc par le VOLUME de chaque enceinte, maître compris : son niveau est gardé,
+    /// il passe à 0, et le second appui rend à chacune son niveau d'avant (voir
+    /// <see cref="MuteByVolumeAsync"/>). Le groupe est relu au moment de l'appui
+    /// quand l'écran ne le connaît pas encore.
     /// </summary>
     [RelayCommand]
     private async Task ToggleMuteAsync()
@@ -1327,23 +1388,45 @@ public sealed partial class PlayerViewModel : BaseViewModel
         }
 
         var wanted = !IsMuted;
-        var members = IsGroupActive ? CurrentZoneMembers(device) : new List<StrZoneMemberRef>();
 
         _muteSetAt = DateTime.UtcNow;
         IsMuted = wanted;
 
         try
         {
+            var members = IsGroupActive ? CurrentZoneMembers(device) : new List<StrZoneMemberRef>();
+
             if (members.Count <= 1)
             {
-                IsMuted = await device.SetMuteAsync(wanted).ConfigureAwait(true);
+                // L'écran ne connaît pas (encore) de groupe : on le relit, pour ne
+                // pas couper une seule enceinte d'un groupe qui joue.
+                members = await ReadZoneMembersAsync(device).ConfigureAwait(true);
+            }
+
+            if (members.Count <= 1)
+            {
+                // Une enceinte seule : sa sourdine propre. Mais une sourdine de groupe
+                // restée sur elle (groupe défait entre-temps) se lève par son volume.
+                if (!wanted && HasGroupMuteLevel(device.Host))
+                {
+                    await MuteByVolumeAsync(device, device.Host, false, DefaultRestoreLevel).ConfigureAwait(true);
+                    IsMuted = (await device.GetVolumeAsync().ConfigureAwait(true)).IsMuted;
+                }
+                else
+                {
+                    IsMuted = await device.SetMuteAsync(wanted).ConfigureAwait(true);
+                }
+
                 _muteSetAt = DateTime.UtcNow;
                 ShowInfo(null);
                 return;
             }
 
-            var results = await Task.WhenAll(members.Select(m => MuteMemberAsync(device, m.Ip, wanted))).ConfigureAwait(true);
-            var failed = members.Where((_, i) => !results[i]).Select(m => MemberName(m.Ip)).ToList();
+            // Pour une enceinte sans niveau gardé (application réinstallée), la
+            // moyenne des niveaux gardés des autres : mieux qu'une enceinte muette.
+            var fallback = wanted ? 0 : RestoreFallback(members);
+            var results = await Task.WhenAll(members.Select(m => MuteMemberAsync(device, m.Ip!, wanted, fallback))).ConfigureAwait(true);
+            var failed = members.Where((_, i) => !results[i]).Select(m => MemberName(m.Ip!)).ToList();
 
             _muteSetAt = DateTime.UtcNow;
 
@@ -1370,17 +1453,11 @@ public sealed partial class PlayerViewModel : BaseViewModel
     }
 
     /// <summary>Coupe ou rend le son d'un membre du groupe ; faux s'il n'a pas suivi.</summary>
-    private async Task<bool> MuteMemberAsync(SpeakerDevice device, string ip, bool muted)
+    private async Task<bool> MuteMemberAsync(SpeakerDevice device, string ip, bool muted, int fallback)
     {
         try
         {
-            if (string.Equals(ip, device.Host, StringComparison.OrdinalIgnoreCase))
-            {
-                await device.SetMuteAsync(muted).ConfigureAwait(false);
-                return true;
-            }
-
-            await MuteFollowerAsync(device, ip, muted).ConfigureAwait(false);
+            await MuteByVolumeAsync(device, ip, muted, fallback).ConfigureAwait(false);
             return true;
         }
         catch (Exception)
@@ -1389,43 +1466,38 @@ public sealed partial class PlayerViewModel : BaseViewModel
         }
     }
 
+    /// <summary>Niveau rendu quand rien n'a été gardé nulle part : modeste, jamais fort.</summary>
+    private const int DefaultRestoreLevel = 15;
+
     /// <summary>
-    /// Sourdine d'une enceinte qui SUIT le groupe : son volume va à 0, puis revient.
+    /// Sourdine d'une enceinte par son volume : le niveau est gardé, puis 0 ; à la
+    /// levée, le niveau gardé revient.
     ///
-    /// La sourdine propre d'une suiveuse — touche MUTE ou POST /api/box/mute de son
-    /// agent, qui presse la même touche — ne la faisait pas taire : en groupe, le
-    /// maître seul se coupait. Le volume, lui, appartient à chaque enceinte du
-    /// groupe (c'est celui des curseurs par enceinte) : à 0, elle se tait à coup sûr.
-    ///
-    /// Le niveau d'avant est gardé, même si l'application est fermée entre-temps,
-    /// et rendu à la levée de la sourdine — sauf si quelqu'un a remonté ce volume
-    /// entre-temps : son choix est alors gardé.
+    /// Le niveau gardé survit à la fermeture de l'application. Une enceinte dont
+    /// quelqu'un a remonté le volume entre-temps garde ce choix. Une sourdine propre
+    /// restée sur l'enceinte (télécommande Bose, version précédente) est levée aussi.
+    /// Une enceinte déjà à 0 au moment de couper ne remplace pas son niveau gardé.
     /// </summary>
-    private async Task MuteFollowerAsync(SpeakerDevice device, string ip, bool muted)
+    private async Task MuteByVolumeAsync(SpeakerDevice device, string ip, bool muted, int fallback)
     {
-        var bose = new BoseApiClient(ip, Speakers.Http);
+        var self = string.Equals(ip, device.Host, StringComparison.OrdinalIgnoreCase);
+        var bose = self ? device.Bose : new BoseApiClient(ip, Speakers.Http);
+        var agent = self ? device.Str : AgentOf(ip);
         var state = await bose.GetVolumeAsync().ConfigureAwait(false);
 
         if (muted)
         {
-            // Déjà à 0 (coupée par un appui précédent, ou baissée à fond) : le niveau
-            // gardé, s'il y en a un, reste le bon.
             if (state.Target > 0)
             {
                 RememberFollowerLevel(ip, state.Target);
             }
 
-            await SetFollowerVolumeAsync(device, bose, ip, 0).ConfigureAwait(false);
+            await SetSpeakerLevelAsync(agent, bose, 0).ConfigureAwait(false);
             return;
         }
 
-        // Une sourdine propre laissée sur la suiveuse (version précédente de
-        // l'application, télécommande Bose) est levée aussi, par l'état décidé.
         if (state.IsMuted)
         {
-            var endpoint = Speakers.KnownSpeakers.FirstOrDefault(e => string.Equals(e.Host, ip, StringComparison.OrdinalIgnoreCase));
-            var agent = endpoint?.StrPort is int port ? new StrApiClient(ip, port, Speakers.Http) : null;
-
             await MuteControl.SetAsync(agent, bose, false).ConfigureAwait(false);
         }
 
@@ -1436,36 +1508,124 @@ public sealed partial class PlayerViewModel : BaseViewModel
             return;
         }
 
-        // Sans niveau gardé (application réinstallée), celui du maître : mieux
-        // qu'une enceinte qui reste muette sans raison visible.
-        var level = saved ?? (await device.GetVolumeAsync().ConfigureAwait(false)).Target;
+        var level = saved ?? fallback;
 
         if (level > 0)
         {
-            await SetFollowerVolumeAsync(device, bose, ip, level).ConfigureAwait(false);
+            await SetSpeakerLevelAsync(agent, bose, level).ConfigureAwait(false);
         }
     }
 
-    /// <summary>
-    /// Volume d'une suiveuse : par l'agent du maître, qui règle les membres de sa
-    /// zone (comme les curseurs par enceinte), sinon directement sur l'enceinte.
-    /// </summary>
-    private static async Task SetFollowerVolumeAsync(SpeakerDevice device, BoseApiClient bose, string ip, int level)
+    /// <summary>L'agent STR d'une enceinte connue, ou null.</summary>
+    private StrApiClient? AgentOf(string ip)
     {
-        if (device.Str is not null)
+        var endpoint = Speakers.KnownSpeakers.FirstOrDefault(e => string.Equals(e.Host, ip, StringComparison.OrdinalIgnoreCase));
+        return endpoint?.StrPort is int port ? new StrApiClient(ip, port, Speakers.Http) : null;
+    }
+
+    /// <summary>
+    /// Le volume d'une enceinte, par son propre agent (PUT /api/box/volume) quand
+    /// elle en a un : STR ne le répercute pas sur le reste du groupe, contrairement
+    /// à une écriture directe sur le port Bose, qu'un groupe permanent peut suivre.
+    /// Sinon, directement sur l'enceinte.
+    /// </summary>
+    private static async Task SetSpeakerLevelAsync(StrApiClient? agent, BoseApiClient bose, int level)
+    {
+        if (agent is not null)
         {
             try
             {
-                await device.Str.SetZoneVolumeAsync(level, ip).ConfigureAwait(false);
+                await agent.SetVolumeAsync(level).ConfigureAwait(false);
                 return;
             }
             catch (Exception)
             {
-                // Agent qui refuse ou ne connaît pas ce membre : en direct, ci-dessous.
+                // Agent qui refuse : en direct, ci-dessous.
             }
         }
 
         await bose.SetVolumeAsync(level).ConfigureAwait(false);
+    }
+
+    /// <summary>La moyenne des niveaux gardés des membres, ou le niveau par défaut.</summary>
+    private int RestoreFallback(IEnumerable<StrZoneMemberRef> members)
+    {
+        lock (_followerLevelsLock)
+        {
+            var known = members
+                .Select(m => m.Ip is { } ip && FollowerLevels().TryGetValue(ip, out var level) ? level : 0)
+                .Where(level => level > 0)
+                .ToList();
+
+            return known.Count == 0 ? DefaultRestoreLevel : (int)Math.Round(known.Average());
+        }
+    }
+
+    /// <summary>Une sourdine de groupe est en cours sur cette enceinte (son niveau est gardé).</summary>
+    private bool HasGroupMuteLevel(string? ip)
+    {
+        if (string.IsNullOrWhiteSpace(ip))
+        {
+            return false;
+        }
+
+        lock (_followerLevelsLock)
+        {
+            return FollowerLevels().ContainsKey(ip);
+        }
+    }
+
+    /// <summary>
+    /// L'icône de sourdine : la sourdine propre de l'enceinte, ou une sourdine de
+    /// groupe en cours (volume à 0 et niveau gardé).
+    /// </summary>
+    private bool MutedState(VolumeState state)
+        => state.IsMuted || (state.Target == 0 && HasGroupMuteLevel(Device?.Host));
+
+    /// <summary>
+    /// Les membres du groupe, relus maintenant : l'agent du maître, sinon le
+    /// firmware, sinon le relevé des enceintes connues. Vide hors groupe.
+    /// </summary>
+    private async Task<List<StrZoneMemberRef>> ReadZoneMembersAsync(SpeakerDevice device)
+    {
+        try
+        {
+            if (device.Str is not null)
+            {
+                var state = await device.Str.GetZoneVolumeAsync().ConfigureAwait(true);
+
+                if (state is { Grouped: true })
+                {
+                    return state.Members
+                        .Where(m => !string.IsNullOrWhiteSpace(m.Ip))
+                        .Select(m => new StrZoneMemberRef { Ip = m.Ip, DeviceId = m.DeviceId })
+                        .ToList();
+                }
+            }
+
+            var zone = await device.GetZoneAsync().ConfigureAwait(true);
+
+            if (zone.Members.Count > 1)
+            {
+                return zone.Members
+                    .Where(m => !string.IsNullOrWhiteSpace(m.IpAddress))
+                    .Select(m => new StrZoneMemberRef { Ip = m.IpAddress, DeviceId = m.DeviceId })
+                    .ToList();
+            }
+
+            var snapshot = await _zones.LocateAsync(device.Host, Speakers.KnownSpeakers).ConfigureAwait(true);
+
+            if (snapshot.Grouped)
+            {
+                return snapshot.MemberIps.Select(ip => new StrZoneMemberRef { Ip = ip }).ToList();
+            }
+        }
+        catch (Exception)
+        {
+            // Lecture ratée : on s'en tient à l'enceinte seule.
+        }
+
+        return new List<StrZoneMemberRef>();
     }
 
     private const string FollowerLevelsKey = "group_mute_levels";
@@ -1898,12 +2058,24 @@ public sealed partial class PlayerViewModel : BaseViewModel
         // On oublie l'identité de la pochette affichée pour forcer sa relecture.
         _artKey = "";
 
+        // La version de l'agent de l'enceinte pilotée est relue : mise à jour depuis
+        // l'ordinateur, elle restait l'ancienne dans la zone « Enceinte ».
+        if (Device is { } device && await device.RefreshAgentAsync().ConfigureAwait(true))
+        {
+            Speakers.SaveKnownSpeakers();
+            ReloadSpeakerList();
+        }
+
         if (_presetsViewModel.RefreshCommand.CanExecute(null))
         {
             await _presetsViewModel.RefreshCommand.ExecuteAsync(null).ConfigureAwait(true);
         }
 
         await RefreshAsync().ConfigureAwait(true);
+
+        // Puis celle de toutes les enceintes connues, en tâche de fond : les cartes
+        // se mettent à jour quand une version a changé.
+        _ = FillAgentVersionsAsync();
 
         if (!IsError)
         {
@@ -1988,6 +2160,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
         {
             IsGroupActive = false;
             HasGroupVolume = false;
+            ApplyStereo(false, null, Array.Empty<string>());
             GroupMembers.Clear();
             _zoneMaster = null;
             GroupMasterName = "";
@@ -2017,6 +2190,8 @@ public sealed partial class PlayerViewModel : BaseViewModel
                     var members = state.Members
                         .Where(m => !string.IsNullOrWhiteSpace(m.Ip))
                         .ToList();
+
+                    ApplyStereo(state.Grouped && state.Stereo, state.StereoName, members.Select(m => m.Ip!));
 
                     foreach (var member in members)
                     {
@@ -2078,6 +2253,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
                 var zone = await device.GetZoneAsync().ConfigureAwait(true);
                 IsGroupActive = zone.Members.Count > 1;
                 HasGroupVolume = false;
+                ApplyStereo(false, null, Array.Empty<string>());
                 GroupMembers.Clear();
 
                 foreach (var member in zone.Members)
@@ -2102,6 +2278,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
             IsGroupActive = false;
             HasGroupVolume = false;
+            ApplyStereo(false, null, Array.Empty<string>());
             GroupMembers.Clear();
         }
 
@@ -2227,7 +2404,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
         {
             var state = await device.GetVolumeAsync().ConfigureAwait(true);
 
-            IsMuted = state.IsMuted;
+            IsMuted = MutedState(state);
 
             // On force la valeur sans tenir compte du dernier geste : ce geste
             // portait sur le volume du groupe, qui n'existe plus.
@@ -2509,8 +2686,13 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
     public void OnAppearing()
     {
+        _pageVisible = true;
         _pollTimer ??= CreatePollTimer();
-        _pollTimer.Start();
+
+        if (!_inBackground)
+        {
+            _pollTimer.Start();
+        }
 
         ReloadSpeakerList();
         _ = RefreshAsync();
@@ -2528,7 +2710,73 @@ public sealed partial class PlayerViewModel : BaseViewModel
         _ = FillAgentVersionsAsync();
     }
 
-    public void OnDisappearing() => _pollTimer?.Stop();
+    public void OnDisappearing()
+    {
+        _pageVisible = false;
+        _pollTimer?.Stop();
+    }
+
+    // ---------------------------------------------------------------- Arrière-plan
+
+    private bool _pageVisible;
+    private bool _inBackground;
+    private Task _backgroundStop = Task.CompletedTask;
+    private SpeakerDevice? _quietDevice;
+
+    /// <summary>
+    /// L'application passe à l'arrière-plan (réduite, écran éteint) : plus aucune
+    /// question à l'enceinte — ni relecture régulière, ni avancement du morceau, ni
+    /// lien de notifications. Sans cela, l'enceinte ne pouvait pas passer en veille
+    /// profonde tant que l'application restait ouverte (corrigé de même par STR 1.9.2).
+    /// Un enregistrement en cours n'est pas concerné : il a son propre service.
+    /// </summary>
+    public void EnterBackground()
+    {
+        if (_inBackground)
+        {
+            return;
+        }
+
+        _inBackground = true;
+        _pollTimer?.Stop();
+        _progressTimer?.Stop();
+
+        _quietDevice = Device;
+        _backgroundStop = _quietDevice?.Notifications.StopAsync() ?? Task.CompletedTask;
+    }
+
+    /// <summary>Retour au premier plan : le lien de notifications repart et l'écran se relit.</summary>
+    public async Task LeaveBackgroundAsync()
+    {
+        if (!_inBackground)
+        {
+            return;
+        }
+
+        _inBackground = false;
+
+        try
+        {
+            // Un arrêt encore en cours bloquerait le redémarrage du lien.
+            await _backgroundStop.ConfigureAwait(true);
+        }
+        catch (Exception)
+        {
+            // Lien déjà tombé : on repart quand même.
+        }
+
+        _quietDevice?.Notifications.Start();
+        _quietDevice = null;
+
+        if (_pageVisible)
+        {
+            _pollTimer?.Start();
+            await RefreshAsync().ConfigureAwait(true);
+        }
+    }
+
+    /// <summary>Vrai pendant que l'application est à l'arrière-plan.</summary>
+    public bool IsInBackground => _inBackground;
 
     /// <summary>
     /// Le compte rendu d'un raccourci de l'icône (« Tout mettre en veille »,
@@ -2719,6 +2967,14 @@ public sealed partial class PlayerViewModel : BaseViewModel
     private void ApplyLanguage()
     {
         SetLive(IsLive);
+
+        // Le nom par défaut de la paire et les libellés qui la nomment suivent la langue.
+        if (IsStereoPair)
+        {
+            ApplyStereo(true, _pairRawName, _pairMembers.ToList());
+        }
+
+        OnPropertyChanged(nameof(PairVolumeLabel));
         OnPropertyChanged(nameof(PowerLabel));
         OnPropertyChanged(nameof(GroupedWithLabel));
         UpdateSleepLabel();
@@ -2828,7 +3084,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
                 _progressTimer = timer;
             }
 
-            if (!_progressTimer.IsRunning)
+            if (!_progressTimer.IsRunning && !_inBackground)
             {
                 _progressTimer.Start();
             }
@@ -3220,7 +3476,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
     {
         if (DateTime.UtcNow - _muteSetAt >= MuteEcho)
         {
-            IsMuted = state.IsMuted;
+            IsMuted = MutedState(state);
         }
 
         // En groupe, le curseur du haut affiche la moyenne du groupe : le volume

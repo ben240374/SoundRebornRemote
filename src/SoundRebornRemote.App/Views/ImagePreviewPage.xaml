@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Un logo en grand, ouvert d'un appui dans « À propos ». Page modale : un appui
+    n'importe où, ou le bouton retour d'Android, la referme.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SoundRebornRemote.App.Views.ImagePreviewPage"
+             BackgroundColor="#101418"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto,Auto,*" Padding="24" RowSpacing="18">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Tapped="OnClose" />
+        </Grid.GestureRecognizers>
+
+        <Image x:Name="Picture" Grid.Row="1" WidthRequest="300" HeightRequest="300"
+               Aspect="AspectFit" HorizontalOptions="Center" />
+
+        <Label x:Name="Caption" Grid.Row="2" FontSize="18" FontAttributes="Bold"
+               TextColor="#E8EEF5" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+
+        <Label Grid.Row="3" Text="{DynamicResource L_TapToClose}" FontSize="13" TextColor="#8A96A8"
+               HorizontalOptions="Center" VerticalOptions="End" />
+    </Grid>
+</ContentPage>

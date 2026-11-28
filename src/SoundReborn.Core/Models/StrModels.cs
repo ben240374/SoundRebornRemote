@@ -32,6 +32,17 @@ public sealed class AgentInfo
         _ => false,
     };
 
+    /// <summary>« true » sur un agent qui sait la lecture aléatoire et la répétition de Spotify (POST /api/spotify/playmode).</summary>
+    [JsonPropertyName("spotifyPlayModes")] public JsonElement SpotifyPlayModes { get; set; }
+
+    [JsonIgnore]
+    public bool SupportsSpotifyPlayModes => SpotifyPlayModes.ValueKind switch
+    {
+        JsonValueKind.True => true,
+        JsonValueKind.String => string.Equals(SpotifyPlayModes.GetString(), "true", StringComparison.OrdinalIgnoreCase),
+        _ => false,
+    };
+
     /// <summary>Vrai quand les touches 7 à 12 existent sur cet agent.</summary>
     [JsonIgnore]
     public bool HasSecondPresetRow
@@ -228,6 +239,10 @@ public sealed class StrZoneVolume
 {
     [JsonPropertyName("grouped")] public bool Grouped { get; set; }
     [JsonPropertyName("stereo")] public bool Stereo { get; set; }
+
+    /// <summary>Le nom de la paire stéréo, que les deux enceintes gardent (agent récent).</summary>
+    [JsonPropertyName("stereoName")] public string? StereoName { get; set; }
+
     [JsonPropertyName("average")] public int Average { get; set; }
     [JsonPropertyName("members")] public List<StrZoneMemberVolume> Members { get; set; } = new();
 }

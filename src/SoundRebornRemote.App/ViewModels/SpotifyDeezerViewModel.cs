@@ -130,6 +130,39 @@ public sealed partial class SpotifyDeezerViewModel : BaseViewModel
     [ObservableProperty]
     private bool _deezerMessageIsError;
 
+    // ---------------------------------------------------------------- Deezer dans la maison (agent 1.10.0)
+
+    /// <summary>Chaque enceinte STR de la maison et sa connexion Deezer, celle-ci d'abord.</summary>
+    public System.Collections.ObjectModel.ObservableCollection<DeezerHouseholdRow> Household { get; } = new();
+
+    /// <summary>L'agent sait dire où en est Deezer dans la maison : la section est montrée.</summary>
+    [ObservableProperty]
+    private bool _householdSupported;
+
+    [ObservableProperty]
+    private bool _isHouseholdLoading;
+
+    /// <summary>Seule l'enceinte interrogée répond : aucune autre enceinte STR trouvée.</summary>
+    [ObservableProperty]
+    private bool _householdAlone;
+
+    /// <summary>Au moins deux enceintes peuvent recevoir la connexion : « Copier vers toutes ».</summary>
+    [ObservableProperty]
+    private bool _canCopyToAll;
+
+    /// <summary>Deezer refuse la connexion actuelle et une ancienne du même compte est gardée.</summary>
+    [ObservableProperty]
+    private bool _canUseOlderLogin;
+
+    [ObservableProperty]
+    private string _householdMessage = "";
+
+    [ObservableProperty]
+    private bool _householdMessageIsError;
+
+    /// <summary>Une lecture de la maison dépassée par une autre est jetée.</summary>
+    private int _householdVersion;
+
     // ---------------------------------------------------------------- Lien Deezer
 
     [ObservableProperty]
@@ -242,6 +275,7 @@ public sealed partial class SpotifyDeezerViewModel : BaseViewModel
             ClearDeezer();
             DeezerSupported = false;
             DeezerUnsupported = false;
+            ClearHousehold();
             return;
         }
 
@@ -260,6 +294,17 @@ public sealed partial class SpotifyDeezerViewModel : BaseViewModel
 
             ApplySpotify(spotify.Result);
             ApplyDeezerRead(deezer.Result);
+
+            // La maison se lit à part : l'agent interroge chaque enceinte, ce qui peut
+            // prendre plus longtemps que le reste de la page.
+            if (deezer.Result is not null)
+            {
+                _ = LoadHouseholdAsync(agent);
+            }
+            else
+            {
+                ClearHousehold();
+            }
         }
         finally
         {
@@ -493,6 +538,11 @@ public sealed partial class SpotifyDeezerViewModel : BaseViewModel
         {
             IsDeezerBusy = false;
         }
+
+        if (HouseholdSupported && ReferenceEquals(agent, Device?.Str))
+        {
+            _ = LoadHouseholdAsync(agent);
+        }
     }
 
     /// <summary>
@@ -543,7 +593,252 @@ public sealed partial class SpotifyDeezerViewModel : BaseViewModel
         if (ReferenceEquals(agent, Device?.Str))
         {
             ApplyDeezerRead(await ReadDeezerAsync(agent).ConfigureAwait(true));
+
+            if (HouseholdSupported)
+            {
+                _ = LoadHouseholdAsync(agent);
+            }
         }
+    }
+
+    // ---------------------------------------------------------------- Deezer dans la maison
+
+    private void ClearHousehold()
+    {
+        _householdVersion++;
+        Household.Clear();
+        HouseholdSupported = false;
+        IsHouseholdLoading = false;
+        HouseholdAlone = false;
+        CanCopyToAll = false;
+        CanUseOlderLogin = false;
+        HouseholdMessage = "";
+    }
+
+    /// <summary>
+    /// Lit GET /api/deezer/household. Un agent plus ancien répond 404 : la section
+    /// reste cachée. Une autre erreur est dite dans la section.
+    /// </summary>
+    private async Task LoadHouseholdAsync(StrApiClient agent)
+    {
+        var version = ++_householdVersion;
+        IsHouseholdLoading = true;
+
+        try
+        {
+            var household = await agent.GetDeezerHouseholdAsync().ConfigureAwait(true);
+
+            if (version != _householdVersion || !ReferenceEquals(agent, Device?.Str))
+            {
+                return;
+            }
+
+            HouseholdSupported = true;
+            ApplyHousehold(household);
+        }
+        catch (Exception ex)
+        {
+            if (version != _householdVersion || !ReferenceEquals(agent, Device?.Str))
+            {
+                return;
+            }
+
+            if (ex is SpeakerException { StatusCode: System.Net.HttpStatusCode.NotFound })
+            {
+                ClearHousehold();
+                return;
+            }
+
+            HouseholdSupported = true;
+            Household.Clear();
+            HouseholdAlone = false;
+            CanCopyToAll = false;
+            CanUseOlderLogin = false;
+            HouseholdMessageIsError = true;
+            HouseholdMessage = Localization.Get("S_DeezerHouseholdFailed", AgentMessage(ex));
+        }
+        finally
+        {
+            if (version == _householdVersion)
+            {
+                IsHouseholdLoading = false;
+            }
+        }
+    }
+
+    private void ApplyHousehold(StrDeezerHousehold household)
+    {
+        Household.Clear();
+
+        var selfName = household.Speakers.FirstOrDefault(s => s.Self)?.Name ?? SpeakerName;
+
+        foreach (var speaker in household.Speakers)
+        {
+            Household.Add(new DeezerHouseholdRow(speaker, selfName, CopyToAsync));
+        }
+
+        HouseholdAlone = household.Speakers.All(s => s.Self);
+        CanCopyToAll = household.Speakers.Count(s => !s.Self && s.CanCopy) >= 2;
+        CanUseOlderLogin = household.Speakers.Any(s => s.Self && s.CanUseOlder);
+    }
+
+    private Task CopyToAsync(DeezerHouseholdRow row) => CopyAsync(row.Id);
+
+    /// <summary>« Copier vers toutes » : chaque enceinte du même compte dont Deezer ne fonctionne pas.</summary>
+    [RelayCommand]
+    private Task CopyDeezerToAllAsync() => CopyAsync(null);
+
+    /// <summary>Envoie la connexion gardée par cette enceinte à une autre (ou à toutes), puis relit la maison.</summary>
+    private async Task CopyAsync(string? target)
+    {
+        var agent = Device?.Str;
+
+        if (agent is null || IsDeezerBusy)
+        {
+            return;
+        }
+
+        IsDeezerBusy = true;
+        HouseholdMessage = "";
+
+        try
+        {
+            var result = await agent.CopyDeezerLoginAsync(target).ConfigureAwait(true);
+
+            if (!ReferenceEquals(agent, Device?.Str))
+            {
+                return;
+            }
+
+            HouseholdMessageIsError = result.Copied == 0;
+            HouseholdMessage = result.Results.Count == 0
+                ? Localization.Get("S_DeezerCopyNone")
+                : string.Join("\n", result.Results.Select(DescribeCopy));
+        }
+        catch (Exception ex)
+        {
+            HouseholdMessageIsError = true;
+            HouseholdMessage = DescribeDeezerRefusal(ex);
+        }
+        finally
+        {
+            IsDeezerBusy = false;
+        }
+
+        if (ReferenceEquals(agent, Device?.Str))
+        {
+            _ = LoadHouseholdAsync(agent);
+        }
+    }
+
+    /// <summary>
+    /// « Utiliser l'ancienne connexion » : Deezer refuse la connexion actuelle, l'agent
+    /// remet la précédente du même compte et la rend à l'enceinte.
+    /// </summary>
+    [RelayCommand]
+    private async Task UseOlderDeezerLoginAsync()
+    {
+        var agent = Device?.Str;
+
+        if (agent is null || IsDeezerBusy)
+        {
+            return;
+        }
+
+        IsDeezerBusy = true;
+        DeezerMessage = "";
+
+        try
+        {
+            var state = await agent.UseOlderDeezerLoginAsync().ConfigureAwait(true);
+
+            if (!ReferenceEquals(agent, Device?.Str))
+            {
+                return;
+            }
+
+            ApplyDeezerRead(state);
+            DeezerMessageIsError = false;
+            DeezerMessage = Localization.Get("S_DeezerOlderDone");
+            ScheduleFollowUps(agent);
+        }
+        catch (Exception ex)
+        {
+            DeezerMessageIsError = true;
+            DeezerMessage = DescribeDeezerRefusal(ex);
+        }
+        finally
+        {
+            IsDeezerBusy = false;
+        }
+
+        if (ReferenceEquals(agent, Device?.Str))
+        {
+            _ = LoadHouseholdAsync(agent);
+        }
+    }
+
+    /// <summary>Ce qu'est devenue une cible de la copie, en clair.</summary>
+    public static string DescribeCopy(StrDeezerCopyOutcome outcome)
+    {
+        var name = outcome.Name.Length > 0 ? outcome.Name : outcome.Id;
+
+        return outcome.Kind switch
+        {
+            StrDeezerCopyOutcome.Accepted => Localization.Get("S_DeezerCopyAccepted", name),
+            "refused" => Localization.Get("S_DeezerCopyRefused", name, outcome.Detail.Length > 0 ? outcome.Detail : "?"),
+            "not-needed" => Localization.Get("S_DeezerCopyNotNeeded", name),
+            "hash-mismatch" => Localization.Get("S_DeezerCopyOtherAccount", name),
+            "unreachable" => Localization.Get("S_DeezerCopyUnreachable", name),
+            "old-agent" => Localization.Get("S_DeezerCopyOldAgent", name),
+            _ => Localization.Get("S_DeezerCopyOther", name, outcome.Outcome),
+        };
+    }
+
+    /// <summary>Les refus de la copie et de l'ancienne connexion que l'on sait nommer ; sinon la phrase de l'agent.</summary>
+    private static string DescribeDeezerRefusal(Exception ex) => DeezerRefusalCode(ex) switch
+    {
+        "no-kept-login" => Localization.Get("S_DeezerCopyNoLogin"),
+        "own-login-rejected" => Localization.Get("S_DeezerCopyOwnRejected"),
+        "busy" => Localization.Get("S_DeezerCopyBusy"),
+        "unknown-target" => Localization.Get("S_DeezerCopyUnknownTarget"),
+        "not-refused" => Localization.Get("S_DeezerOlderNotRefused"),
+        "no-older-login" => Localization.Get("S_DeezerOlderNone"),
+        _ => AgentMessage(ex),
+    };
+
+    /// <summary>Le code d'un refus : « code » du corps, sinon « error » quand c'est un seul mot.</summary>
+    internal static string? DeezerRefusalCode(Exception ex)
+    {
+        if (StrRefusal.From(ex) is { } refusal)
+        {
+            return refusal.Code;
+        }
+
+        if (ex is not SpeakerException { ResponseBody: { } body } || string.IsNullOrWhiteSpace(body))
+        {
+            return null;
+        }
+
+        try
+        {
+            using var document = System.Text.Json.JsonDocument.Parse(body);
+
+            if (document.RootElement.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                document.RootElement.TryGetProperty("error", out var error) &&
+                error.ValueKind == System.Text.Json.JsonValueKind.String)
+            {
+                var text = (error.GetString() ?? "").Trim().ToLowerInvariant();
+                return System.Text.RegularExpressions.Regex.IsMatch(text, "^[a-z-]+$") ? text : null;
+            }
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            var text = body.Trim().ToLowerInvariant();
+            return System.Text.RegularExpressions.Regex.IsMatch(text, "^[a-z-]+$") ? text : null;
+        }
+
+        return null;
     }
 
     private void ScheduleFollowUps(StrApiClient agent)
@@ -743,5 +1038,86 @@ public sealed partial class SpotifyDeezerViewModel : BaseViewModel
         {
             IsKeepBusy = false;
         }
+    }
+}
+
+/// <summary>Une enceinte de la maison et sa connexion Deezer, comme la zone Deezer de STR.</summary>
+public sealed class DeezerHouseholdRow
+{
+    private readonly Func<DeezerHouseholdRow, Task> _copy;
+
+    public DeezerHouseholdRow(StrDeezerHouseholdSpeaker speaker, string selfName, Func<DeezerHouseholdRow, Task> copy)
+    {
+        _copy = copy;
+        Id = speaker.Id;
+        IsSelf = speaker.Self;
+        CanCopy = !speaker.Self && speaker.CanCopy;
+
+        var name = speaker.Name.Length > 0 ? speaker.Name : speaker.Id;
+        Name = speaker.Self ? Localization.Get("L_DeezerHhThisSpeaker", name) : name;
+        StateText = DescribeState(speaker);
+        Detail = DescribeDetail(speaker, selfName);
+        CopyCommand = new AsyncRelayCommand(() => _copy(this));
+    }
+
+    public string Id { get; }
+
+    public string Name { get; }
+
+    public bool IsSelf { get; }
+
+    public string StateText { get; }
+
+    /// <summary>Compte et origine de la connexion ; vide quand il n'y a rien à dire.</summary>
+    public string Detail { get; }
+
+    public bool HasDetail => Detail.Length > 0;
+
+    /// <summary>« Copier ici » : même compte, et Deezer ne fonctionne pas sur cette enceinte.</summary>
+    public bool CanCopy { get; }
+
+    public IAsyncRelayCommand CopyCommand { get; }
+
+    public static string DescribeState(StrDeezerHouseholdSpeaker speaker) => speaker.State switch
+    {
+        StrDeezerHouseholdSpeaker.Works => Localization.Get("L_DeezerHhWorks"),
+        StrDeezerHouseholdSpeaker.Connecting => Localization.Get("L_DeezerHhConnecting"),
+        StrDeezerHouseholdSpeaker.NoLogin => Localization.Get("L_DeezerHhNoLogin"),
+        StrDeezerHouseholdSpeaker.Refused => Localization.Get("L_DeezerHhRefused"),
+        StrDeezerHouseholdSpeaker.NotSetUp => Localization.Get("L_DeezerHhNotSetUp"),
+        _ => speaker.Why switch
+        {
+            "unreachable" => Localization.Get("L_DeezerHhUnreachable"),
+            "old-agent" => Localization.Get("L_DeezerHhOldAgent"),
+            _ => Localization.Get("L_DeezerHhUnknown"),
+        },
+    };
+
+    public static string DescribeDetail(StrDeezerHouseholdSpeaker speaker, string selfName)
+    {
+        var parts = new List<string>();
+
+        if (!speaker.Self)
+        {
+            if (speaker.Account == "same")
+            {
+                parts.Add(Localization.Get("L_DeezerHhSameAccount", selfName));
+            }
+            else if (speaker.Account == "other")
+            {
+                parts.Add(Localization.Get("L_DeezerHhOtherAccount"));
+            }
+        }
+
+        if (speaker.From == "peer" && speaker.FromName.Length > 0)
+        {
+            parts.Add(Localization.Get("L_DeezerHhFromPeer", speaker.FromName));
+        }
+        else if (speaker.From == "restored")
+        {
+            parts.Add(Localization.Get("L_DeezerHhRestored"));
+        }
+
+        return string.Join(" · ", parts);
     }
 }

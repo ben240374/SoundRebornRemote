@@ -43,14 +43,119 @@ public sealed partial class SpotifyLikeViewModel : BaseViewModel
         ShowButtons = device?.SupportsSpotifyLiked == true && IsSpotify(nowPlaying);
         _title = nowPlaying.DisplayTitle;
 
+        var showModes = device?.SupportsSpotifyPlayModes == true && IsSpotify(nowPlaying);
+        var modesAppear = showModes && !ShowPlayModes;
+        ShowPlayModes = showModes;
+
         // Le compte rendu vaut pour un titre : au suivant, il s'efface.
         var key = string.Join('|', nowPlaying.Track, nowPlaying.StationName, nowPlaying.Content?.ItemName);
+        var newTrack = !string.Equals(key, _trackKey, StringComparison.Ordinal);
 
-        if (!string.Equals(key, _trackKey, StringComparison.Ordinal))
+        if (newTrack)
         {
             _trackKey = key;
             Note = "";
             NoteIsError = false;
+        }
+
+        // L'état d'aléatoire et de répétition : relu quand les boutons apparaissent et
+        // à chaque titre (une autre application a pu le changer), pas à chaque lecture.
+        if (showModes && (modesAppear || newTrack))
+        {
+            _ = ReadPlayModeAsync();
+        }
+    }
+
+    // ================================================================ Aléatoire, répétition
+
+    /// <summary>Les boutons 🔀 et 🔁 : le Spotify de STR joue, et l'agent sait les régler.</summary>
+    [ObservableProperty]
+    private bool _showPlayModes;
+
+    [ObservableProperty]
+    private bool _isShuffle;
+
+    /// <summary>off, context (la playlist) ou track (le titre).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsRepeatOn), nameof(IsRepeatOne), nameof(IsRepeatAll))]
+    private string _repeatMode = StrPlayMode.RepeatOff;
+
+    public bool IsRepeatOn => RepeatMode != StrPlayMode.RepeatOff;
+
+    public bool IsRepeatOne => RepeatMode == StrPlayMode.RepeatTrack;
+
+    public bool IsRepeatAll => RepeatMode != StrPlayMode.RepeatTrack;
+
+    [RelayCommand]
+    private Task ToggleShuffleAsync() => StepPlayModeAsync("shuffle");
+
+    /// <summary>Aucune répétition → la playlist → le titre → aucune.</summary>
+    [RelayCommand]
+    private Task StepRepeatAsync() => StepPlayModeAsync("repeat");
+
+    private async Task ReadPlayModeAsync()
+    {
+        if (Device?.Str is not { } str)
+        {
+            return;
+        }
+
+        try
+        {
+            Apply(await str.GetSpotifyPlayModeAsync().ConfigureAwait(true));
+        }
+        catch (Exception)
+        {
+            // Moteur muet : les boutons gardent ce qu'ils montraient.
+        }
+    }
+
+    private async Task StepPlayModeAsync(string action)
+    {
+        if (IsBusy || Device?.Str is not { } str || !ShowPlayModes)
+        {
+            return;
+        }
+
+        IsBusy = true;
+
+        try
+        {
+            Apply(await str.StepSpotifyPlayModeAsync(action).ConfigureAwait(true));
+            Note = "";
+            NoteIsError = false;
+        }
+        catch (SpeakerException ex)
+        {
+            NoteIsError = true;
+            Note = StrLikedResult.ReasonOf(ex) switch
+            {
+                "not-playing" => Localization.Get("S_PlayModeNotPlaying"),
+                "no-engine" => Localization.Get("S_LikedNoEngine"),
+                _ => Localization.Get("S_PlayModeFailed"),
+            };
+        }
+        catch (Exception)
+        {
+            NoteIsError = true;
+            Note = Localization.Get("S_LikedUnreachable");
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private void Apply(StrPlayMode mode)
+    {
+        if (mode.Shuffle is bool shuffle)
+        {
+            IsShuffle = shuffle;
+        }
+
+        if (mode.Repeat is { } repeat)
+        {
+            RepeatMode = repeat;
         }
     }
 

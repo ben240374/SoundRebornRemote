@@ -24,7 +24,7 @@
         <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}" Spacing="0">
             <BindableLayout.ItemTemplate>
                 <DataTemplate x:DataType="vm:StrFavoriteItem">
-                    <Grid Padding="2,8" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                    <Grid Padding="2,8" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="6">
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer
                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=PlayCommand}"
@@ -61,8 +61,27 @@
                                    LineBreakMode="TailTruncation" MaxLines="1" />
                         </VerticalStackLayout>
 
+                        <!-- Écouter sur le téléphone ; pendant l'écoute, ■ pour arrêter. -->
+                        <Border Grid.Column="2" WidthRequest="30" HeightRequest="28" Padding="0" BackgroundColor="Transparent"
+                                StrokeThickness="0" VerticalOptions="Center"
+                                IsVisible="{Binding CanPreview}"
+                                SemanticProperties.Description="{DynamicResource L_PreviewOnPhone}"
+                                ToolTipProperties.Text="{DynamicResource L_PreviewOnPhone}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=PreviewCommand}" CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid>
+                                <Path Style="{StaticResource IconPathSmall}" WidthRequest="16" HeightRequest="16"
+                                      IsVisible="{Binding IsPreviewing, Converter={StaticResource InvertedBool}}"
+                                      Data="M3,9 H7 L12,5 V19 L7,15 H3 Z M14.5,8.2 A4.6,4.6 0 0 1 14.5,15.8 L14.5,13.7 A2.6,2.6 0 0 0 14.5,10.3 Z M15.5,4.6 A8,8 0 0 1 15.5,19.4 L15.5,17.3 A6,6 0 0 0 15.5,6.7 Z" />
+                                <Path WidthRequest="14" HeightRequest="14" Aspect="Uniform" Fill="{StaticResource AccentBrush}"
+                                      HorizontalOptions="Center" VerticalOptions="Center"
+                                      IsVisible="{Binding IsPreviewing}" Data="M7,7 H17 V17 H7 Z" />
+                            </Grid>
+                        </Border>
+
                         <!-- Un bouton et non un geste : l'appui ne lance pas la station par la même occasion. -->
-                        <Button Grid.Column="2" Text="⋯" Style="{StaticResource TileIconButton}" VerticalOptions="Center"
+                        <Button Grid.Column="3" Text="⋯" Style="{StaticResource TileIconButton}" VerticalOptions="Center"
                                 SemanticProperties.Description="{DynamicResource L_MoreActions}"
                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=MoreCommand}"
                                 CommandParameter="{Binding .}" />

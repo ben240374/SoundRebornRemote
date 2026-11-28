@@ -44,6 +44,27 @@ public partial class SettingsPage : ContentPage
         };
     }
 
+    /// <summary>Le logo de l'application en grand.</summary>
+    private async void OnShowAppLogo(object? sender, TappedEventArgs e)
+        => await ShowPictureAsync("brand_emblem_large.png", "SoundReborn Remote");
+
+    /// <summary>Le badge du développeur en grand.</summary>
+    private async void OnShowDeveloperBadge(object? sender, TappedEventArgs e)
+        => await ShowPictureAsync("developer_badge_large.png", SettingsViewModel.DeveloperNameText);
+
+    private async Task ShowPictureAsync(string file, string caption)
+    {
+        // Appelée depuis un « async void » : une exception ici fermerait l'application.
+        try
+        {
+            await ImagePreviewPage.ShowAsync(Navigation, file, caption);
+        }
+        catch (Exception)
+        {
+            // Navigation occupée : l'appui suivant réessaiera.
+        }
+    }
+
     /// <summary>Ouvre la page « Spotify &amp; Deezer » (une seule fois, même après un double appui).</summary>
     private async void OnOpenStreaming(object? sender, EventArgs e)
     {

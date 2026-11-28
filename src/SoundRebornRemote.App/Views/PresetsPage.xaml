@@ -177,16 +177,34 @@
                                             non des gestes : ils prennent l'appui pour eux, la
                                             touche n'est pas lancée par la même occasion.
                                         -->
-                                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Padding="8,0,0,0">
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto" Padding="8,0,0,0">
                                             <Label Grid.Column="0" Text="{Binding Header}" Style="{StaticResource CaptionLabel}"
                                                    FontSize="11" VerticalOptions="Center"
                                                    LineBreakMode="TailTruncation" MaxLines="1" />
-                                            <Button Grid.Column="1" Text="✎" Style="{StaticResource TileIconButton}"
+                                            <!-- Écouter sur le téléphone ; pendant l'écoute, ■ pour arrêter. -->
+                                            <Border Grid.Column="1" WidthRequest="30" HeightRequest="28" Padding="0" BackgroundColor="Transparent"
+                                                    StrokeThickness="0" VerticalOptions="Center"
+                                                    IsVisible="{Binding CanPreview}"
+                                                    SemanticProperties.Description="{DynamicResource L_PreviewOnPhone}"
+                                                    ToolTipProperties.Text="{DynamicResource L_PreviewOnPhone}">
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=PreviewCommand}" CommandParameter="{Binding .}" />
+                                                </Border.GestureRecognizers>
+                                                <Grid>
+                                                    <Path Style="{StaticResource IconPathSmall}" WidthRequest="16" HeightRequest="16"
+                                                          IsVisible="{Binding IsPreviewing, Converter={StaticResource InvertedBool}}"
+                                                          Data="M3,9 H7 L12,5 V19 L7,15 H3 Z M14.5,8.2 A4.6,4.6 0 0 1 14.5,15.8 L14.5,13.7 A2.6,2.6 0 0 0 14.5,10.3 Z M15.5,4.6 A8,8 0 0 1 15.5,19.4 L15.5,17.3 A6,6 0 0 0 15.5,6.7 Z" />
+                                                    <Path WidthRequest="14" HeightRequest="14" Aspect="Uniform" Fill="{StaticResource AccentBrush}"
+                                                          HorizontalOptions="Center" VerticalOptions="Center"
+                                                          IsVisible="{Binding IsPreviewing}" Data="M7,7 H17 V17 H7 Z" />
+                                                </Grid>
+                                            </Border>
+                                            <Button Grid.Column="2" Text="✎" Style="{StaticResource TileIconButton}"
                                                     IsVisible="{Binding CanEdit}"
                                                     SemanticProperties.Description="{DynamicResource L_KeyRenameGo}"
                                                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=RenameKeyCommand}"
                                                     CommandParameter="{Binding .}" />
-                                            <Button Grid.Column="2" Text="✕" Style="{StaticResource TileIconButton}"
+                                            <Button Grid.Column="3" Text="✕" Style="{StaticResource TileIconButton}"
                                                     TextColor="{StaticResource Danger}"
                                                     IsVisible="{Binding CanEdit}"
                                                     SemanticProperties.Description="{DynamicResource L_KeyClearGo}"
@@ -232,6 +250,19 @@
                     <Grid IsVisible="{Binding Favorites.IsShown}">
                         <views:StrFavoritesView BindingContext="{Binding Favorites}" />
                     </Grid>
+
+                    <!-- Écoute sur l'appareil d'une touche, d'une station Local ou d'un favori. -->
+                    <Border Style="{StaticResource TileCard}" Padding="10,8" IsVisible="{Binding ShowKeyPreviewBar}"
+                            Stroke="{StaticResource AccentBrush}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding PreviewBarText}" FontSize="14" LineBreakMode="WordWrap" />
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <Button Grid.Column="0" Text="{DynamicResource L_PreviewStop}" Command="{Binding StopListeningCommand}" />
+                                <Button Grid.Column="1" Text="{Binding PreviewBroadcastText}" LineBreakMode="WordWrap"
+                                        Style="{StaticResource AccentButton}" Command="{Binding BroadcastPreviewCommand}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
 
                 </VerticalStackLayout>
             </Border>
@@ -356,7 +387,7 @@
                            TextColor="{StaticResource Warning}" IsVisible="{Binding IsRelaxed}" />
 
                     <!-- Écoute en cours sur l'appareil : ce qui joue, où, et comment l'arrêter. -->
-                    <Border Style="{StaticResource TileCard}" Padding="10,8" IsVisible="{Binding IsPreviewActive}"
+                    <Border Style="{StaticResource TileCard}" Padding="10,8" IsVisible="{Binding ShowSearchPreviewBar}"
                             Stroke="{StaticResource AccentBrush}">
                         <VerticalStackLayout Spacing="6">
                             <Label Text="{Binding PreviewBarText}" FontSize="14" LineBreakMode="WordWrap" />

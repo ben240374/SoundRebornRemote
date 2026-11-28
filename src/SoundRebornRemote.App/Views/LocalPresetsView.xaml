@@ -25,7 +25,7 @@
                         Appui court : la station joue. Appui long puis glisser sur une
                         autre ligne : la station prend sa place dans la liste.
                     -->
-                    <Grid Padding="2,8" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                    <Grid Padding="2,8" ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="6">
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer
                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LocalPresetsViewModel}}, Path=PlayCommand}"
@@ -35,6 +35,10 @@
                                 DragStartingCommandParameter="{Binding .}"
                                 DropCompletedCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:LocalPresetsViewModel}}, Path=EndDragCommand}" />
                             <DropGestureRecognizer AllowDrop="True"
+                                DragOverCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:LocalPresetsViewModel}}, Path=DragOverCommand}"
+                                DragOverCommandParameter="{Binding .}"
+                                DragLeaveCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:LocalPresetsViewModel}}, Path=DragLeaveCommand}"
+                                DragLeaveCommandParameter="{Binding .}"
                                 DropCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:LocalPresetsViewModel}}, Path=DropOnCommand}"
                                 DropCommandParameter="{Binding .}" />
                         </Grid.GestureRecognizers>
@@ -43,6 +47,18 @@
                                 <Setter Property="Opacity" Value="0.4" />
                             </DataTrigger>
                         </Grid.Triggers>
+
+                        <!--
+                            Repère d'insertion pendant un glisser : un trait de couleur
+                            au bord haut ou bas de la ligne visée. Marges négatives : il
+                            se pose dans l'espace entre deux lignes.
+                        -->
+                        <BoxView Grid.ColumnSpan="5" HeightRequest="4" CornerRadius="2" VerticalOptions="Start"
+                                 Margin="0,-8,0,0" Color="{StaticResource Accent}" InputTransparent="True"
+                                 IsVisible="{Binding DropAbove}" />
+                        <BoxView Grid.ColumnSpan="5" HeightRequest="4" CornerRadius="2" VerticalOptions="End"
+                                 Margin="0,0,0,-8" Color="{StaticResource Accent}" InputTransparent="True"
+                                 IsVisible="{Binding DropBelow}" />
 
                         <Border Grid.Column="0" Style="{StaticResource TileCard}"
                                 WidthRequest="46" HeightRequest="46">
@@ -74,12 +90,31 @@
                                    LineBreakMode="TailTruncation" MaxLines="1" />
                         </VerticalStackLayout>
 
+                        <!-- Écouter sur le téléphone ; pendant l'écoute, ■ pour arrêter. -->
+                        <Border Grid.Column="2" WidthRequest="30" HeightRequest="28" Padding="0" BackgroundColor="Transparent"
+                                StrokeThickness="0" VerticalOptions="Center"
+                                IsVisible="{Binding CanPreview}"
+                                SemanticProperties.Description="{DynamicResource L_PreviewOnPhone}"
+                                ToolTipProperties.Text="{DynamicResource L_PreviewOnPhone}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LocalPresetsViewModel}}, Path=PreviewCommand}" CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid>
+                                <Path Style="{StaticResource IconPathSmall}" WidthRequest="16" HeightRequest="16"
+                                      IsVisible="{Binding IsPreviewing, Converter={StaticResource InvertedBool}}"
+                                      Data="M3,9 H7 L12,5 V19 L7,15 H3 Z M14.5,8.2 A4.6,4.6 0 0 1 14.5,15.8 L14.5,13.7 A2.6,2.6 0 0 0 14.5,10.3 Z M15.5,4.6 A8,8 0 0 1 15.5,19.4 L15.5,17.3 A6,6 0 0 0 15.5,6.7 Z" />
+                                <Path WidthRequest="14" HeightRequest="14" Aspect="Uniform" Fill="{StaticResource AccentBrush}"
+                                      HorizontalOptions="Center" VerticalOptions="Center"
+                                      IsVisible="{Binding IsPreviewing}" Data="M7,7 H17 V17 H7 Z" />
+                            </Grid>
+                        </Border>
+
                         <!-- Des boutons et non des gestes : l'appui ne lance pas la station par la même occasion. -->
-                        <Grid Grid.Column="2" Grid.ColumnSpan="2" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Center"
+                        <Grid Grid.Column="3" Grid.ColumnSpan="2" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Center"
                               IsVisible="{Binding Source={RelativeSource AncestorType={x:Type vm:LocalPresetsViewModel}}, Path=IsReordering, Converter={StaticResource InvertedBool}}">
                             <Button Grid.Column="0" Text="✎" Style="{StaticResource TileIconButton}"
-                                    SemanticProperties.Description="{DynamicResource L_KeyRenameGo}"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LocalPresetsViewModel}}, Path=RenameCommand}"
+                                    SemanticProperties.Description="{DynamicResource L_LocalEditGo}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LocalPresetsViewModel}}, Path=EditCommand}"
                                     CommandParameter="{Binding .}" />
                             <Button Grid.Column="1" Text="✕" Style="{StaticResource TileIconButton}"
                                     TextColor="{StaticResource Danger}"
@@ -93,7 +128,7 @@
                             en fin de liste) est effacée mais garde sa place, pour que
                             les flèches restent alignées d'une ligne à l'autre.
                         -->
-                        <Grid Grid.Column="2" Grid.ColumnSpan="2" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Center"
+                        <Grid Grid.Column="3" Grid.ColumnSpan="2" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Center"
                               IsVisible="{Binding Source={RelativeSource AncestorType={x:Type vm:LocalPresetsViewModel}}, Path=IsReordering}">
                             <Button Grid.Column="0" Text="▲" FontSize="15" Style="{StaticResource TileIconButton}"
                                     IsEnabled="{Binding IsFirst, Converter={StaticResource InvertedBool}}"

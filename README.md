@@ -20,15 +20,17 @@ no service in between.
 - The six presets with their station logos and key names, and the second row of six (a key pressed twice), with the number of keys it holds.
 - Keep what is playing on a key; sleep timer for the speaker or the whole group.
 - *Group with*: one tap adds a speaker to the group or removes it, with the progress shown in place; asks first when the speaker you add is playing something else.
-- Like or dislike the Spotify song that is playing (STR agent 1.8.1 or later).
+- Like or dislike the Spotify song that is playing (STR agent 1.8.1 or later); shuffle and repeat while STR's Spotify plays (STR agent 1.10.0 or later).
+- Mute in a group: every speaker, the main one included, goes to volume 0 and gets its own level back on the second tap. A stereo pair shows under its own name.
 - Voice message: hold the round button to talk and release it to send, or type a text the speaker reads with Google's voice (up to ten texts kept), at an announcement volume of your choice; the speaker plays it, then goes back to what it was playing.
 
 **Presets tab**
 - Internet station search (radio-browser.info), as in the STR desktop app: name, country, language, genre chips (two of them chosen for the country), sort (popularity, plays, trend, name, bitrate), minimum bitrate, working stations only, streams the speaker can play, pasted stream address, "Show more", and a link to add a missing station to the directory.
 - Listen to a station on the phone or tablet before playing it on the speaker: an open result line offers "📱 ▶ Listen on this phone" and "🔊 Play on <speaker>", which cannot be mistaken for one another.
+- A small speaker on the keys (*Once*, *Twice*), on *Local* and *★ STR* plays the station on the phone first.
 - Assign a station to any of the twelve keys.
 - Rename or clear a key.
-- *Local* presets kept on the phone, as many as you like, in the order you choose (drag and drop, or arrows): the radio that is playing, a station from the search or a pasted address; started on any STR speaker.
+- *Local* presets kept on the phone, as many as you like, in the order you choose (drag and drop, or arrows): the radio that is playing, a station from the search or a pasted address, whose name and address can be changed; started on any STR speaker.
 - Copy all the keys to another STR speaker, or to all of them (STR agent 1.6.5 or later).
 - STR favourites (*★ STR* button next to *Local*, also in the Play tab), the starred stations of the STR desktop app, shared by every STR speaker: play one, put it on a key or in *Local*, add a station from the search or what is playing, remove one (recent STR agent).
 
@@ -46,6 +48,7 @@ no service in between.
 - Alarms of each speaker: time on the phone's clock dial, days (with Mon → Fri, Weekend and Every day shortcuts), key, volume, automatic switch-off, snooze. Changes made in other STR apps are kept.
 - Snooze key: choose which remote key (AUX, thumbs up, thumbs down) snoozes a ringing alarm; actions set elsewhere on other keys are kept.
 - Start volume: the level the speaker takes when it is switched on.
+- Spotify & Deezer page: the Spotify account on the speaker, Deezer state (check again, disconnect), play a Deezer link, keep what plays on a key; with STR 1.10.0 or later, the Deezer login of every speaker around the home, copied to another speaker on request, and the older login put back when Deezer refuses the new one.
 - One backup file: the local presets, kept texts and app settings (language, theme, update check, message volume, known speakers), plus the selected speaker's keys 1 to 12, alarms, start and maximum volumes, snooze key and display settings; restored after one confirmation, on the same speaker or onto another one.
 - Update from GitHub: at most once a day the app looks for a newer release (can be turned off); *Install* downloads the APK, checks its size and SHA-256 fingerprint against GitHub, then opens Android's installer. Not in the Google Play build.
 - Speaker discovery (mDNS, then a network sweep) or manual address; flags speakers without the STR agent or with an agent older than 1.8.0, and those whose agent is older than the latest STR release on GitHub (read at most once a day).
@@ -108,6 +111,8 @@ attached to the latest release: [English](https://github.com/ben240374/SoundRebo
 | Song of an internet radio | Play tab | `GET :8888/api/stream/title` — `title` split at the first " - " into artist and song, read again every 5 s |
 | Voice message (recorded clip or text read aloud) | Play tab | `POST :8888/api/announce` — `url` of an AAC clip (with silent lead-in) the phone serves over HTTP for the time the agent fetches it, or `text` and `lang` (Google voice); optional `volume` |
 | *Local* presets kept on the phone | Play and Presets tabs | stored in the app's preferences; started with `POST :8888/api/play` |
+| Shuffle and repeat of STR's Spotify | Play tab | `GET/POST :8888/api/spotify/playmode` — shown when `/api/agent/version` reports `spotifyPlayModes` and STR's Spotify plays |
+| Deezer around the home, copying a login, older login | Spotify & Deezer page | `GET :8888/api/deezer/household`, `POST :8888/api/deezer/copy`, `POST :8888/api/deezer/use-older` (agent 1.10.0) |
 | Asking before grouping a speaker that plays something else | Play tab | its `GET :8090/now_playing`, compared by source and stream address |
 | Sleep timer | Play tab | `GET/POST/DELETE :8888/api/box/sleep` |
 | Alarms of the selected speaker (time, days, key, volume, switch-off, snooze) | Settings tab | `GET/PUT :8888/api/alarms` with `rev`; on `409` the user's change is applied again to the current document |
@@ -386,15 +391,17 @@ aucun service intermédiaire.
 - Les six présélections avec le logo des stations et le nom des touches, et la seconde rangée de six (touche pressée deux fois), avec le nombre de touches qu'elle porte.
 - Garder ce qui joue sur une touche ; minuterie de sommeil pour l'enceinte ou tout le groupe.
 - *Grouper avec* : un appui ajoute une enceinte au groupe ou l'en retire, avec l'avancement affiché sur place ; demande d'abord quand l'enceinte ajoutée joue autre chose.
-- « J'aime » ou « Je n'aime pas » sur le titre Spotify en cours (agent STR 1.8.1 ou plus récent).
+- « J'aime » ou « Je n'aime pas » sur le titre Spotify en cours (agent STR 1.8.1 ou plus récent) ; lecture aléatoire et répétition pendant que le Spotify de STR joue (agent STR 1.10.0 ou plus récent).
+- Sourdine en groupe : chaque enceinte, la principale comprise, passe à un volume de 0 et retrouve son propre niveau au second appui. Une paire stéréo s'affiche sous son nom.
 - Message vocal : maintenir le bouton rond pour parler et le relâcher pour envoyer, ou un texte que l'enceinte lit avec la voix de Google (dix textes gardés au plus), au volume d'annonce choisi ; l'enceinte le joue, puis reprend ce qu'elle jouait.
 
 **Onglet Présélections**
 - Recherche de stations internet (radio-browser.info), comme dans l'application PC de STR : nom, pays, langue, pastilles de genres (dont deux choisies pour le pays), tri (popularité, écoutes, tendance, nom, débit), débit minimal, stations en service uniquement, flux que l'enceinte sait lire, adresse de flux collée, « Voir plus », et un lien pour ajouter à l'annuaire une station qui manque.
 - Écoute d'une station sur le téléphone ou la tablette avant de la diffuser sur l'enceinte : une ligne de résultat ouverte propose « 📱 ▶ Écouter sur ce téléphone » et « 🔊 Diffuser sur <enceinte> », impossibles à confondre.
+- Un petit haut-parleur sur les touches (*Une fois*, *Deux fois*), sur *Local* et *★ STR* fait d'abord jouer la station sur le téléphone.
 - Affectation d'une station à l'une des douze touches.
 - Renommer ou effacer une touche.
-- Présélections *Local* gardées dans le téléphone, en nombre libre et dans l'ordre choisi (glisser-déposer ou flèches) : la radio qui joue, une station de la recherche ou une adresse collée ; lancées sur n'importe quelle enceinte STR.
+- Présélections *Local* gardées dans le téléphone, en nombre libre et dans l'ordre choisi (glisser-déposer ou flèches) : la radio qui joue, une station de la recherche ou une adresse collée, dont le nom et l'adresse se modifient ; lancées sur n'importe quelle enceinte STR.
 - Copie de toutes les touches vers une autre enceinte STR, ou vers toutes (agent STR 1.6.5 ou plus récent).
 - Favoris STR (bouton *★ STR* à côté de *Local*, aussi dans l'onglet Lecture), les stations étoilées de l'application STR sur ordinateur, partagés par toutes les enceintes STR : en lancer un, le mettre sur une touche ou dans *Local*, ajouter une station de la recherche ou ce qui joue, en retirer un (agent STR récent).
 
@@ -412,6 +419,7 @@ aucun service intermédiaire.
 - Réveils de chaque enceinte : heure sur le cadran du téléphone, jours (raccourcis Lun → Ven, Week-end, Tous les jours), touche, volume, arrêt automatique, répétition. Les modifications faites dans les autres applications STR sont conservées.
 - Touche de répétition : la touche de la télécommande (AUX, pouce levé, pouce baissé) qui répète un réveil qui sonne ; les actions réglées ailleurs sur les autres touches sont gardées.
 - Volume de départ : le niveau que prend l'enceinte quand on l'allume.
+- Page Spotify & Deezer : le compte Spotify présent sur l'enceinte, l'état de Deezer (vérifier à nouveau, déconnecter), un lien Deezer à faire jouer, garder ce qui joue sur une touche ; avec STR 1.10.0 ou plus récent, la connexion Deezer de chaque enceinte de la maison, copiée vers une autre enceinte à la demande, et l'ancienne connexion remise quand Deezer refuse la nouvelle.
 - Une seule sauvegarde : les présélections *Local*, les textes gardés et les réglages de l'application (langue, thème, vérification des mises à jour, volume des messages, enceintes connues), plus, pour l'enceinte sélectionnée, les touches 1 à 12, les réveils, les volumes de départ et maximum, la touche de répétition et les réglages de l'écran ; restaurée après une seule confirmation, sur la même enceinte ou sur une autre.
 - Mise à jour depuis GitHub : au plus une fois par jour, l'application cherche une version plus récente (désactivable) ; *Installer* télécharge l'APK, vérifie sa taille et son empreinte SHA-256 auprès de GitHub, puis ouvre l'installateur d'Android. Absent de la version Google Play.
 - Découverte des enceintes (mDNS, puis balayage du réseau) ou adresse manuelle ; signale les enceintes sans agent STR ou avec un agent antérieur à 1.8.0, et celles dont l'agent est plus ancien que la dernière version de STR sur GitHub (lue au plus une fois par jour).
@@ -475,6 +483,8 @@ jointes à la dernière release : [Français](https://github.com/ben240374/Sound
 | Morceau d'une radio internet | onglet Lecture | `GET :8888/api/stream/title` — `title` coupé au premier « - » en artiste et morceau, relu toutes les 5 s |
 | Message vocal (clip enregistré ou texte lu) | onglet Lecture | `POST :8888/api/announce` — `url` d'un clip AAC (précédé de silence) que le téléphone sert en HTTP le temps que l'agent le télécharge, ou `text` et `lang` (voix de Google) ; `volume` facultatif |
 | Présélections *Local* gardées dans le téléphone | onglets Lecture et Présélections | rangées dans les préférences de l'application ; lancées par `POST :8888/api/play` |
+| Lecture aléatoire et répétition du Spotify de STR | onglet Lecture | `GET/POST :8888/api/spotify/playmode` — proposées quand `/api/agent/version` annonce `spotifyPlayModes` et que le Spotify de STR joue |
+| Deezer dans la maison, copie d'une connexion, ancienne connexion | page Spotify & Deezer | `GET :8888/api/deezer/household`, `POST :8888/api/deezer/copy`, `POST :8888/api/deezer/use-older` (agent 1.10.0) |
 | Question avant de grouper une enceinte qui joue autre chose | onglet Lecture | son `GET :8090/now_playing`, comparé par source et adresse du flux |
 | Minuterie de sommeil | onglet Lecture | `GET/POST/DELETE :8888/api/box/sleep` |
 | Réveils de l'enceinte sélectionnée (heure, jours, touche, volume, arrêt, répétition) | onglet Réglages | `GET/PUT :8888/api/alarms` avec `rev` ; sur un `409`, la modification de l'utilisateur est refaite sur le document actuel |

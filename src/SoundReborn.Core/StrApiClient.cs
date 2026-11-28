@@ -891,6 +891,18 @@ public sealed class StrApiClient
         return StrLikedResult.Parse(text);
     }
 
+    /// <summary>GET /api/spotify/playmode — lecture aléatoire et répétition du moteur Spotify de STR.</summary>
+    public async Task<StrPlayMode> GetSpotifyPlayModeAsync(CancellationToken ct = default)
+        => StrPlayMode.Parse(await GetStringAsync("/api/spotify/playmode", ct).ConfigureAwait(false));
+
+    /// <summary>
+    /// POST /api/spotify/playmode — « shuffle » bascule la lecture aléatoire, « repeat »
+    /// passe à la répétition suivante (aucune, la playlist, le titre). Rend l'état
+    /// après l'appui ; un refus (409, 502) remonte en <see cref="SpeakerException"/>.
+    /// </summary>
+    public async Task<StrPlayMode> StepSpotifyPlayModeAsync(string action, CancellationToken ct = default)
+        => StrPlayMode.Parse(await PostJsonReadAsync("/api/spotify/playmode", new { action }, ct).ConfigureAwait(false));
+
     // ---------------------------------------------------------------- Son coupé
 
     /// <summary>
@@ -958,6 +970,37 @@ public sealed class StrApiClient
     /// </summary>
     public async Task<StrDeezerState> RecheckDeezerAsync(CancellationToken ct = default)
         => StrDeezerState.Parse(await PostJsonReadAsync("/api/deezer/recheck", new { }, ct, DeezerTimeout).ConfigureAwait(false));
+
+    /// <summary>
+    /// GET /api/deezer/household (agent 1.10.0) : Deezer sur chaque enceinte de la
+    /// maison. L'agent interroge les autres enceintes en parallèle. Un agent plus
+    /// ancien répond 404, qui remonte en <see cref="SpeakerException"/>.
+    /// </summary>
+    public async Task<StrDeezerHousehold> GetDeezerHouseholdAsync(CancellationToken ct = default)
+        => StrDeezerHousehold.Parse(await GetStringAsync("/api/deezer/household", ct, DeezerTimeout).ConfigureAwait(false));
+
+    /// <summary>
+    /// POST /api/deezer/copy : l'agent envoie sa connexion Deezer gardée à l'enceinte
+    /// <paramref name="target"/> (l'« id » d'une ligne de la maison), ou à toutes celles
+    /// qui en ont besoin quand <paramref name="target"/> est null. Un refus (409
+    /// no-kept-login, own-login-rejected, busy ; 404 unknown-target) remonte en
+    /// <see cref="SpeakerException"/>.
+    /// </summary>
+    public async Task<StrDeezerCopyResult> CopyDeezerLoginAsync(string? target, CancellationToken ct = default)
+    {
+        object body = target is null ? new { all = true } : new { target };
+
+        return StrDeezerCopyResult.Parse(await PostJsonReadAsync("/api/deezer/copy", body, ct, DeezerTimeout).ConfigureAwait(false));
+    }
+
+    /// <summary>
+    /// POST /api/deezer/use-older : tant que Deezer refuse la connexion actuelle,
+    /// l'agent remet la plus récente des anciennes que Deezer n'a pas refusée, puis
+    /// la rend à l'enceinte. Répond comme <see cref="GetDeezerStateAsync"/>. Un refus
+    /// (409 not-refused, no-older-login) remonte en <see cref="SpeakerException"/>.
+    /// </summary>
+    public async Task<StrDeezerState> UseOlderDeezerLoginAsync(CancellationToken ct = default)
+        => StrDeezerState.Parse(await PostJsonReadAsync("/api/deezer/use-older", new { }, ct, DeezerTimeout).ConfigureAwait(false));
 
     /// <summary>
     /// DELETE /api/deezer/account : l'enceinte oublie son compte Deezer, et l'agent
@@ -1142,8 +1185,13 @@ public sealed class StrApiClient
     /// Google (fr, en, de, nl, es, it…). Un refus remonte en
     /// <see cref="SpeakerException"/>.
     /// </summary>
-    public Task AnnounceAsync(string? text, string? lang, string? url, int? volume = null, CancellationToken ct = default)
-        => PostJsonAsync(
+    /// <returns>
+    /// La durée du message en millisecondes quand l'agent la donne (STR 1.10.0 et
+    /// suivants, clip MP3 ou voix de Google), sinon null.
+    /// </returns>
+    public async Task<int?> AnnounceAsync(string? text, string? lang, string? url, int? volume = null, CancellationToken ct = default)
+    {
+        var answer = await PostJsonReadAsync(
             "/api/announce",
             new StrAnnounceRequest
             {
@@ -1153,7 +1201,24 @@ public sealed class StrApiClient
                 Volume = volume is { } v ? Math.Clamp(v, 1, 100) : null,
             },
             ct,
-            AnnounceTimeout);
+            AnnounceTimeout).ConfigureAwait(false);
+
+        try
+        {
+            using var document = JsonDocument.Parse(string.IsNullOrWhiteSpace(answer) ? "{}" : answer);
+
+            return document.RootElement.ValueKind == JsonValueKind.Object &&
+                   document.RootElement.TryGetProperty("durationMs", out var duration) &&
+                   duration.ValueKind == JsonValueKind.Number &&
+                   duration.TryGetInt32(out var ms) && ms > 0
+                ? ms
+                : null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
 
     // ---------------------------------------------------------------- Copie des touches
 
@@ -1269,6 +1334,6 @@ public sealed class StrApiClient
 
         throw new SpeakerException(
             $"{path} a répondu {(int)response.StatusCode}{hint}.", body,
-            statusCode: response.StatusCode);
+            statusCode: response.StatusCode, path: path);
     }
 }

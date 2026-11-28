@@ -455,9 +455,13 @@ public sealed partial class VoiceMessageViewModel : BaseViewModel
         try
         {
             var lang = Localization.CultureOf(Localization.Current).TwoLetterISOLanguageName;
-            await agent.AnnounceAsync(text, lang, null, Volume).ConfigureAwait(true);
+            var durationMs = await agent.AnnounceAsync(text, lang, null, Volume).ConfigureAwait(true);
             ForgetRetry();
-            ShowInfo(Localization.Get("S_VoiceSpoken", SpeakerName()));
+
+            // Avec un agent récent, on dit aussi combien de temps le message va durer.
+            ShowInfo(durationMs is int ms
+                ? Localization.Get("S_VoiceSpokenFor", SpeakerName(), Math.Max(1, (int)Math.Round(ms / 1000.0)))
+                : Localization.Get("S_VoiceSpoken", SpeakerName()));
         }
         catch (Exception ex)
         {
