@@ -29,19 +29,21 @@ public abstract partial class BaseViewModel : ObservableObject
 
     protected void ShowError(Exception ex)
     {
+        IsError = true;
+        StatusMessage = ErrorText(ex);
+    }
+
+    /// <summary>Le texte d'une erreur, tel que <see cref="ShowError"/> l'affiche.</summary>
+    protected static string ErrorText(Exception ex)
         // Un refus de l'agent qui porte un code connu se dit en clair, dans la
         // langue de l'utilisateur. Tout le reste suit le chemin habituel.
-        var message = DescribeRefusal(ex) ?? ex switch
+        => DescribeRefusal(ex) ?? ex switch
         {
             SpeakerException ste => Describe(ste),
             TaskCanceledException => Localization.Get("S_Timeout"),
             HttpRequestException => Localization.Get("S_Unreachable"),
             _ => ex.Message,
         };
-
-        IsError = true;
-        StatusMessage = message;
-    }
 
     /// <summary>
     /// Une erreur de la bibliothèque commune, dans la langue de l'application : la

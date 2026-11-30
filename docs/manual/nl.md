@@ -505,19 +505,17 @@ Het blok **Groepsvolume** verschijnt alleen wanneer er een groep bestaat.
 
 ![Bekende speakers](../images/07-reglages-enceintes.jpg)
 
+De rubrieken **Taal** (met het thema), **Startvolume**, **Display van de speaker**, **Wekkers**, **Spotify & Deezer** en **Back-up** zijn ingeklapt: tik op de titel of op de pijl rechts om ze te openen of in te klappen. De app onthoudt welke je open laat.
+
 **Gekozen speaker**: naam, adres en model. Dit is de speaker die jij hebt gekozen — niet
 per se degene die de opdrachten krijgt. Volgt hij een groep, dan zegt een amberkleurige
 regel waar de opdrachten werkelijk heen gaan, en waarom.
 
-**Wekkers**: die van de gekozen speaker — een wekker laat alleen de speaker afgaan waarop
-hij is opgeslagen, ook in een groep. Elke wekker speelt een toets (1 tot 6, of 1 tot 6
-twee keer ingedrukt) op het gekozen uur en de gekozen dagen (de snelkoppelingen **Ma → Vr**, **Weekend** en **Elke dag** vinken de dagen in één keer aan; elk vakje blijft apart aan te passen). Je stelt ook het volume in
-(of houdt dat van de speaker), het automatisch uitschakelen en de sluimerduur. De kaart
-toont de volgende wekker zoals de speaker hem plant, en waarschuwt als zijn klok nog niet
-goed staat. Is de tijdzone van de speaker leeg (UTC), dan wordt die van de telefoon met
-de volgende wekker opgeslagen. Elders gewijzigde wekkers — STR-telefoonpagina,
-desktopapp — worden niet overschreven: de app slaat alleen op wat jij hebt gewijzigd.
-Vereist de STR-agent. Het uur stel je in op de klok van de telefoon. Het prullenbakje van een regel verwijdert de wekker, na bevestiging.
+**Taal**: Nederlands, Frans, Engels, Duits, Spaans, Italiaans. De wijziging geldt meteen, zonder
+herstart, en wordt onthouden.
+
+**Thema**: Systeem, Licht of Donker. "Systeem" volgt de weergave-instelling van de
+telefoon, inclusief de automatische omschakeling 's avonds.
 
 **Startvolume**: het niveau dat de speaker krijgt wanneer hij wordt aangezet en begint te
 spelen. Vink het vakje aan, kies het niveau en tik op **Startvolume opslaan**. Een volume
@@ -532,7 +530,23 @@ speaker kan, verschijnen; een speaker zonder display toont geen kaart. Elk vakje
 opgeslagen zodra je het aantikt. **Hallo zeggen** toont een paar seconden HELLO en de naam
 van de speaker op zijn display: handig om te weten welke speaker welke is.
 
-**Batterij** (SoundTouch Portable, STR-agent 1.10.2 of nieuwer): de lading van de gekozen speaker, het vakje **Pieptoon bij een bijna lege batterij** (de speaker piept bij 20 % en bij 10 %, alleen als hij aan staat), opgeslagen zodra je het aantikt, en **Pieptoon proberen**, dat de waarschuwing toont en meteen piept.
+**Wekkers**: die van de gekozen speaker — een wekker laat alleen de speaker afgaan waarop
+hij is opgeslagen, ook in een groep. Elke wekker speelt een toets (1 tot 6, of 1 tot 6
+twee keer ingedrukt) op het gekozen uur en de gekozen dagen (de snelkoppelingen **Ma → Vr**, **Weekend** en **Elke dag** vinken de dagen in één keer aan; elk vakje blijft apart aan te passen). Je stelt ook het volume in
+(of houdt dat van de speaker), het automatisch uitschakelen en de sluimerduur. De kaart
+toont de volgende wekker zoals de speaker hem plant, en waarschuwt als zijn klok nog niet
+goed staat. Is de tijdzone van de speaker leeg (UTC), dan wordt die van de telefoon met
+de volgende wekker opgeslagen. Elders gewijzigde wekkers — STR-telefoonpagina,
+desktopapp — worden niet overschreven: de app slaat alleen op wat jij hebt gewijzigd.
+Vereist de STR-agent. Het uur stel je in op de klok van de telefoon. Het prullenbakje van een regel verwijdert de wekker, na bevestiging.
+
+**Sluimertoets** (in de wekkerkaart): vink de toets van de afstandsbediening aan die een
+afgaande wekker laat sluimeren — **AUX**, **Duim omhoog** of **Duim omlaag** — en dan
+**Sluimertoets opslaan**. Buiten een wekker doet een duimtoets niets en schakelt AUX zoals
+gewoonlijk naar de AUX-ingang. Een duimtoets die al een andere actie heeft (slaaptimer,
+bas…) zegt dat; aanvinken vervangt die, en de app zegt het vooraf. Alleen de vakjes die je
+verandert worden geschreven: een actie die elders op een andere toets is gezet, blijft.
+Een toets met een opgeslagen groep weigert de speaker, met de reden.
 
 **Spotify & Deezer**: **Openen** toont een pagina voor de speaker die de opdrachten
 ontvangt. In de app hoef je niet in te loggen: het Spotify-account komt op de speaker als
@@ -546,19 +560,7 @@ nieuwer; bij STR is het nog bèta.
 
 Met STR 1.10.0 of nieuwer toont de kaart **Deezer in huis** elke STR-speaker en zijn Deezer-aanmelding: die werkt, ontbreekt, wordt door Deezer geweigerd, of de speaker antwoordt niet; en of hij hetzelfde account gebruikt als de speaker van de pagina. **Hierheen kopiëren** stuurt de aanmelding die deze speaker bewaart naar een speaker met hetzelfde account waarop Deezer niet werkt; **Kopiëren naar alle die het nodig hebben** doet dat voor allemaal. Weigert Deezer de huidige aanmelding en bewaart STR een oudere van hetzelfde account, dan zet **Oudere aanmelding gebruiken** die terug.
 
-**Sluimertoets** (in de wekkerkaart): vink de toets van de afstandsbediening aan die een
-afgaande wekker laat sluimeren — **AUX**, **Duim omhoog** of **Duim omlaag** — en dan
-**Sluimertoets opslaan**. Buiten een wekker doet een duimtoets niets en schakelt AUX zoals
-gewoonlijk naar de AUX-ingang. Een duimtoets die al een andere actie heeft (slaaptimer,
-bas…) zegt dat; aanvinken vervangt die, en de app zegt het vooraf. Alleen de vakjes die je
-verandert worden geschreven: een actie die elders op een andere toets is gezet, blijft.
-Een toets met een opgeslagen groep weigert de speaker, met de reden.
-
-**Taal**: Nederlands, Frans, Engels, Duits, Spaans, Italiaans. De wijziging geldt meteen, zonder
-herstart, en wordt onthouden.
-
-**Thema**: Systeem, Licht of Donker. "Systeem" volgt de weergave-instelling van de
-telefoon, inclusief de automatische omschakeling 's avonds.
+**Batterij** (SoundTouch Portable, STR-agent 1.10.2 of nieuwer): de lading van de gekozen speaker, het vakje **Pieptoon bij een bijna lege batterij** (de speaker piept bij 20 % en bij 10 %, alleen als hij aan staat), opgeslagen zodra je het aantikt, en **Pieptoon proberen**, dat de waarschuwing toont en meteen piept.
 
 **Zoeken**: de netwerkscan en het handmatig invoeren van een IP-adres. Het zoeken vraagt
 eerst mDNS en doorzoekt het subnet alleen als dat niets oplevert. De scan blijft beperkt
@@ -625,7 +627,7 @@ Deze kaart bestaat niet in de Google Play-versie.
 
 **Over**: het logo en de versie van de app, de ontwikkelaar (naam en contactadres, dat in
 de mailapp opent); een tik op een logo toont het groot, de vermelding van het STR-project met een link
-naar zijn site in de gekozen taal, en de juridische vermeldingen.
+naar zijn site in de gekozen taal, en de juridische vermeldingen. De tekst over het STR-project klapt open met een tik op de titel.
 
 ---
 

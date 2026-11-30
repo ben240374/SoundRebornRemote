@@ -493,18 +493,17 @@ app also asks first: a permanent group the agent keeps aside behind it would be 
 
 ![Known speakers](../images/07-reglages-enceintes.jpg)
 
+The **Language** (with the theme), **Start volume**, **Speaker display**, **Alarms**, **Spotify & Deezer** and **Backup** sections are folded: tap their title or the arrow on the right to open or fold them. The app remembers the ones you leave open.
+
 **Selected speaker**: name, address and model. This is the speaker you picked — not
 necessarily the one receiving the commands. When it is following a group, a line in
 amber says where the commands actually go, and why.
 
-**Alarms**: those of the selected speaker — an alarm rings only the speaker it is saved
-on, even in a group. Each alarm plays a key (1 to 6, or 1 to 6 pressed twice) at the time
-and on the days you choose (the **Mon → Fri**, **Weekend** and **Every day** shortcuts tick the days in one go; each box can still be changed). You also set its volume (or keep the speaker's), the
-automatic switch-off and the snooze length. The card shows the next alarm as the speaker
-plans it, and warns when its clock is not set yet. If the speaker's time zone is empty
-(UTC), the phone's is saved with the next alarm. Alarms changed elsewhere — the STR phone
-page, the desktop app — are not overwritten: the app saves only what you changed. Needs
-the STR agent. The time is set on the phone's clock dial. The bin on a line deletes the alarm, after confirmation.
+**Language**: English, French, German, Dutch, Spanish, Italian. The change is immediate, with no
+restart, and is remembered.
+
+**Theme**: System, Light or Dark. "System" follows the phone's display setting,
+including its automatic switch in the evening.
 
 **Start volume**: the level the speaker takes when it is switched on and starts playing.
 Tick the box, pick the level, then **Save the start volume**. A volume set while
@@ -518,7 +517,22 @@ start-up**. Only the rows the speaker can do appear, and a speaker without a dis
 no card. Each box is saved as soon as you tap it. **Say hello** shows HELLO and the
 speaker's name on its display for a few seconds: handy to tell which speaker is which.
 
-**Battery** (SoundTouch Portable, STR agent 1.10.2 or later): the selected speaker's charge, the **Beep when the battery is low** box (the speaker beeps at 20 % and again at 10 %, only while on), saved as soon as you tap it, and **Try the beep**, which shows the warning and beeps at once.
+**Alarms**: those of the selected speaker — an alarm rings only the speaker it is saved
+on, even in a group. Each alarm plays a key (1 to 6, or 1 to 6 pressed twice) at the time
+and on the days you choose (the **Mon → Fri**, **Weekend** and **Every day** shortcuts tick the days in one go; each box can still be changed). You also set its volume (or keep the speaker's), the
+automatic switch-off and the snooze length. The card shows the next alarm as the speaker
+plans it, and warns when its clock is not set yet. If the speaker's time zone is empty
+(UTC), the phone's is saved with the next alarm. Alarms changed elsewhere — the STR phone
+page, the desktop app — are not overwritten: the app saves only what you changed. Needs
+the STR agent. The time is set on the phone's clock dial. The bin on a line deletes the alarm, after confirmation.
+
+**Snooze key** (in the alarms card): tick the remote key that snoozes a ringing alarm —
+**AUX**, **Thumbs up** or **Thumbs down** — then **Save the snooze key**. Outside an alarm,
+a thumbs key does nothing and AUX switches to the AUX input as usual. A thumbs key that
+already carries another action (sleep timer, bass…) says so; ticking it replaces that
+action, and the app says so first. Only the boxes you change are written: an action set
+elsewhere on another key stays. A key that carries a saved group is refused by the
+speaker, which says why.
 
 **Spotify & Deezer**: **Open** shows a page for the speaker that receives the commands.
 There is no sign-in in the app: the Spotify account reaches the speaker when you pick it in
@@ -531,19 +545,7 @@ included. Deezer needs STR 1.9.0 or later; it is still in beta in STR.
 
 With STR 1.10.0 or later, the **Deezer around the home** card shows every STR speaker and its Deezer login: it works, has none, Deezer refuses it, or the speaker does not answer; and whether it uses the same account as the page's speaker. **Copy here** sends the login this speaker keeps to a speaker on the same account whose Deezer does not work; **Copy to all that need it** does it for all of them. When Deezer refuses the current login and STR keeps an older one for the same account, **Use the older login** puts it back.
 
-**Snooze key** (in the alarms card): tick the remote key that snoozes a ringing alarm —
-**AUX**, **Thumbs up** or **Thumbs down** — then **Save the snooze key**. Outside an alarm,
-a thumbs key does nothing and AUX switches to the AUX input as usual. A thumbs key that
-already carries another action (sleep timer, bass…) says so; ticking it replaces that
-action, and the app says so first. Only the boxes you change are written: an action set
-elsewhere on another key stays. A key that carries a saved group is refused by the
-speaker, which says why.
-
-**Language**: English, French, German, Dutch, Spanish, Italian. The change is immediate, with no
-restart, and is remembered.
-
-**Theme**: System, Light or Dark. "System" follows the phone's display setting,
-including its automatic switch in the evening.
+**Battery** (SoundTouch Portable, STR agent 1.10.2 or later): the selected speaker's charge, the **Beep when the battery is low** box (the speaker beeps at 20 % and again at 10 %, only while on), saved as soon as you tap it, and **Try the beep**, which shows the warning and beeps at once.
 
 **Search**: the network scan, and manual entry by IP address. Discovery asks mDNS first
 and only sweeps the subnet if that finds nothing. The sweep is restricted to private
@@ -606,7 +608,7 @@ card is not in the Google Play version.
 
 **About**: the app's logo and version, the developer (name and contact address, which
 opens in the mail app); tapping a logo shows it in large, credit to the STR project with a link to its site in
-the chosen language, and the legal notices.
+the chosen language, and the legal notices. The text about the STR project unfolds when you tap its title.
 
 ---
 

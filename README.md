@@ -46,6 +46,7 @@ no service in between.
 - Safeguards: asks before replacing a saved permanent group; a stereo pair is never asked to lead a group.
 
 **Settings tab**
+- The selected speaker first, then language and theme, then its start volume, display and alarms; the longer sections (language and theme, start volume, display, alarms, Spotify & Deezer, backup) fold away behind an arrow, and the app remembers which ones you leave open.
 - Alarms of each speaker: time on the phone's clock dial, days (with Mon → Fri, Weekend and Every day shortcuts), key, volume, automatic switch-off, snooze. Changes made in other STR apps are kept.
 - Snooze key: choose which remote key (AUX, thumbs up, thumbs down) snoozes a ringing alarm; actions set elsewhere on other keys are kept.
 - Start volume: the level the speaker takes when it is switched on.
@@ -420,6 +421,7 @@ aucun service intermédiaire.
 - Garde-fous : confirmation avant de remplacer un groupe permanent enregistré ; une paire stéréo n'est jamais appelée à diriger un groupe.
 
 **Onglet Réglages**
+- L'enceinte sélectionnée d'abord, puis la langue et le thème, puis son volume de départ, son écran et ses réveils ; les rubriques longues (langue et thème, volume de départ, écran, réveils, Spotify & Deezer, sauvegarde) se replient derrière une flèche, et l'application retient celles qu'on laisse ouvertes.
 - Réveils de chaque enceinte : heure sur le cadran du téléphone, jours (raccourcis Lun → Ven, Week-end, Tous les jours), touche, volume, arrêt automatique, répétition. Les modifications faites dans les autres applications STR sont conservées.
 - Touche de répétition : la touche de la télécommande (AUX, pouce levé, pouce baissé) qui répète un réveil qui sonne ; les actions réglées ailleurs sur les autres touches sont gardées.
 - Volume de départ : le niveau que prend l'enceinte quand on l'allume.

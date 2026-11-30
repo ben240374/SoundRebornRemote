@@ -506,19 +506,17 @@ detrás de él sería sustituido.
 
 ![Altavoces conocidos](../images/07-reglages-enceintes.jpg)
 
+Las secciones **Idioma** (con el tema), **Volumen de inicio**, **Pantalla del altavoz**, **Alarmas**, **Spotify y Deezer** y **Copia de seguridad** están plegadas: toca su título o la flecha de la derecha para abrirlas o plegarlas. La aplicación recuerda las que dejas abiertas.
+
 **Altavoz seleccionado**: nombre, dirección y modelo. Es el altavoz que has elegido — no
 necesariamente el que recibe las órdenes. Cuando sigue a un grupo, una línea ámbar
 indica adónde van realmente las órdenes, y por qué.
 
-**Alarmas**: las del altavoz seleccionado — una alarma solo hace sonar el altavoz en el
-que está guardada, incluso en un grupo. Cada alarma reproduce una tecla (1 a 6, o 1 a 6
-pulsada dos veces) a la hora y los días elegidos (los atajos **Lun → Vie**, **Fin de semana** y **Todos los días** marcan los días de una vez; cada casilla sigue siendo modificable). También se ajusta su volumen (o se
-mantiene el del altavoz), el apagado automático y la duración de la repetición. La
-tarjeta muestra la próxima alarma tal como la prevé el altavoz, y avisa si su reloj aún
-no está en hora. Si la zona horaria del altavoz está vacía (UTC), se guarda la del
-teléfono con la siguiente alarma. Las alarmas cambiadas en otro lugar — página de
-teléfono de STR, aplicación de escritorio — no se sobrescriben: la aplicación solo guarda
-lo que usted cambió. Requiere el agente STR. La hora se ajusta en el reloj del teléfono. La papelera de una línea elimina la alarma, tras confirmación.
+**Idioma**: español, francés, inglés, alemán, neerlandés, italiano. El cambio es inmediato, sin
+reiniciar, y queda memorizado.
+
+**Tema**: Sistema, Claro u Oscuro. «Sistema» sigue el ajuste de pantalla del teléfono,
+incluido su cambio automático al anochecer.
 
 **Volumen de inicio**: el nivel que toma el altavoz al encenderlo y empezar a sonar.
 Marque la casilla, elija el nivel y pulse **Guardar el volumen de inicio**. Un volumen
@@ -533,7 +531,23 @@ hacer, y un altavoz sin pantalla no muestra la tarjeta. Cada casilla se guarda e
 la tocas. **Saludar** muestra HELLO y el nombre del altavoz en su pantalla durante unos
 segundos: práctico para saber cuál es cuál.
 
-**Batería** (SoundTouch Portable, agente STR 1.10.2 o posterior): la carga del altavoz elegido, la casilla **Pitido cuando la batería está baja** (el altavoz pita al 20 % y al 10 %, solo encendido), guardada en cuanto la tocas, y **Probar el pitido**, que muestra el aviso y pita enseguida.
+**Alarmas**: las del altavoz seleccionado — una alarma solo hace sonar el altavoz en el
+que está guardada, incluso en un grupo. Cada alarma reproduce una tecla (1 a 6, o 1 a 6
+pulsada dos veces) a la hora y los días elegidos (los atajos **Lun → Vie**, **Fin de semana** y **Todos los días** marcan los días de una vez; cada casilla sigue siendo modificable). También se ajusta su volumen (o se
+mantiene el del altavoz), el apagado automático y la duración de la repetición. La
+tarjeta muestra la próxima alarma tal como la prevé el altavoz, y avisa si su reloj aún
+no está en hora. Si la zona horaria del altavoz está vacía (UTC), se guarda la del
+teléfono con la siguiente alarma. Las alarmas cambiadas en otro lugar — página de
+teléfono de STR, aplicación de escritorio — no se sobrescriben: la aplicación solo guarda
+lo que usted cambió. Requiere el agente STR. La hora se ajusta en el reloj del teléfono. La papelera de una línea elimina la alarma, tras confirmación.
+
+**Tecla de repetición** (en la tarjeta de alarmas): marca la tecla del mando que repite una
+alarma que suena — **AUX**, **Pulgar arriba** o **Pulgar abajo** — y luego **Guardar la
+tecla de repetición**. Fuera de una alarma, un pulgar no hace nada y AUX cambia como siempre
+a la entrada AUX. Un pulgar que ya lleva otra acción (temporizador, graves…) lo indica;
+marcarlo la sustituye, y la aplicación lo dice antes. Solo se escriben las casillas que
+cambias: una acción puesta en otro sitio sobre otra tecla se queda. Una tecla que lleva un
+grupo guardado la rechaza el altavoz, que dice por qué.
 
 **Spotify y Deezer**: **Abrir** muestra una página para el altavoz que recibe las
 órdenes. En la aplicación no hay que iniciar sesión: la cuenta de Spotify llega al altavoz
@@ -547,19 +561,7 @@ STR 1.9.0 o posterior; en STR aún está en beta.
 
 Con STR 1.10.0 o posterior, la tarjeta **Deezer en casa** muestra cada altavoz STR y su inicio de sesión de Deezer: funciona, no tiene, Deezer lo rechaza o el altavoz no responde; y si usa la misma cuenta que el altavoz de la página. **Copiar aquí** envía el inicio de sesión que guarda este altavoz a un altavoz de la misma cuenta en el que Deezer no funciona; **Copiar a todos los que lo necesitan** lo hace para todos. Cuando Deezer rechaza el inicio de sesión actual y STR guarda uno anterior de la misma cuenta, **Usar el inicio de sesión anterior** lo restaura.
 
-**Tecla de repetición** (en la tarjeta de alarmas): marca la tecla del mando que repite una
-alarma que suena — **AUX**, **Pulgar arriba** o **Pulgar abajo** — y luego **Guardar la
-tecla de repetición**. Fuera de una alarma, un pulgar no hace nada y AUX cambia como siempre
-a la entrada AUX. Un pulgar que ya lleva otra acción (temporizador, graves…) lo indica;
-marcarlo la sustituye, y la aplicación lo dice antes. Solo se escriben las casillas que
-cambias: una acción puesta en otro sitio sobre otra tecla se queda. Una tecla que lleva un
-grupo guardado la rechaza el altavoz, que dice por qué.
-
-**Idioma**: español, francés, inglés, alemán, neerlandés, italiano. El cambio es inmediato, sin
-reiniciar, y queda memorizado.
-
-**Tema**: Sistema, Claro u Oscuro. «Sistema» sigue el ajuste de pantalla del teléfono,
-incluido su cambio automático al anochecer.
+**Batería** (SoundTouch Portable, agente STR 1.10.2 o posterior): la carga del altavoz elegido, la casilla **Pitido cuando la batería está baja** (el altavoz pita al 20 % y al 10 %, solo encendido), guardada en cuanto la tocas, y **Probar el pitido**, que muestra el aviso y pita enseguida.
 
 **Búsqueda**: el rastreo de la red y la introducción manual de una dirección IP. El
 descubrimiento pregunta primero por mDNS y solo recorre la subred si no encuentra nada.
@@ -628,7 +630,7 @@ tarjeta no existe en la versión de Google Play.
 
 **Acerca de**: el logotipo y la versión de la aplicación, el desarrollador (nombre y
 dirección de contacto, que se abre en el correo); al pulsar un logotipo se ve en grande, el crédito al proyecto STR con un
-enlace a su sitio en el idioma elegido, y los avisos legales.
+enlace a su sitio en el idioma elegido, y los avisos legales. El texto sobre el proyecto STR se despliega al tocar su título.
 
 ---
 

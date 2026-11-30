@@ -511,20 +511,17 @@ di esso verrebbe sostituito.
 
 ![Diffusori conosciuti](../images/07-reglages-enceintes.jpg)
 
+Le sezioni **Lingua** (con il tema), **Volume di avvio**, **Display del diffusore**, **Sveglie**, **Spotify e Deezer** e **Backup** sono chiuse: tocca il titolo o la freccia a destra per aprirle o chiuderle. L'app ricorda quelle che lasci aperte.
+
 **Diffusore selezionato**: nome, indirizzo e modello. È il diffusore che hai scelto — non
 per forza quello che riceve i comandi. Quando segue un gruppo, una riga in ambra dice dove
 vanno davvero i comandi, e perché.
 
-**Sveglie**: quelle del diffusore selezionato — una sveglia suona solo sul diffusore su cui
-è salvata, anche in un gruppo. Ogni sveglia riproduce un tasto (da 1 a 6, o da 1 a 6 premuto
-due volte) all'ora e nei giorni che scegli (le scorciatoie **Lun → Ven**, **Weekend** e **Tutti i giorni** spuntano i giorni in un colpo; ogni casella resta modificabile). Imposti anche il suo volume (o mantieni quello
-del diffusore), lo spegnimento automatico e la durata del posticipo. La scheda mostra la
-prossima sveglia come la prevede il diffusore, e avvisa quando il suo orologio non è ancora
-impostato. Se il fuso orario del diffusore è vuoto (UTC), quello del telefono viene salvato
-con la prossima sveglia. Le sveglie modificate altrove — la pagina STR del telefono, l'app
-per computer — non vengono sovrascritte: l'app salva solo ciò che hai cambiato. Richiede
-l'agente STR. L'ora si imposta sul quadrante dell'orologio del telefono. Il cestino su una
-riga elimina la sveglia, dopo conferma.
+**Lingua**: italiano, francese, inglese, tedesco, olandese, spagnolo. La modifica è
+immediata, senza riavvio, e viene ricordata.
+
+**Tema**: Sistema, Chiaro o Scuro. «Sistema» segue l'impostazione di visualizzazione del
+telefono, compreso il passaggio automatico della sera.
 
 **Volume di avvio**: il livello che il diffusore assume quando viene acceso e inizia a
 suonare. Spunta la casella, scegli il livello, poi **Salva il volume di avvio**. Un volume
@@ -539,7 +536,24 @@ diffusore senza display non mostra la scheda. Ogni casella si salva appena la to
 **Saluta** mostra HELLO e il nome del diffusore sul suo display per qualche secondo: utile
 per capire quale diffusore è quale.
 
-**Batteria** (SoundTouch Portable, agente STR 1.10.2 o successivo): la carica del diffusore scelto, la casella **Segnale acustico quando la batteria è scarica** (il diffusore emette un segnale al 20 % e al 10 %, solo da acceso), salvata appena la tocchi, e **Prova il segnale**, che mostra l'avviso ed emette subito il segnale.
+**Sveglie**: quelle del diffusore selezionato — una sveglia suona solo sul diffusore su cui
+è salvata, anche in un gruppo. Ogni sveglia riproduce un tasto (da 1 a 6, o da 1 a 6 premuto
+due volte) all'ora e nei giorni che scegli (le scorciatoie **Lun → Ven**, **Weekend** e **Tutti i giorni** spuntano i giorni in un colpo; ogni casella resta modificabile). Imposti anche il suo volume (o mantieni quello
+del diffusore), lo spegnimento automatico e la durata del posticipo. La scheda mostra la
+prossima sveglia come la prevede il diffusore, e avvisa quando il suo orologio non è ancora
+impostato. Se il fuso orario del diffusore è vuoto (UTC), quello del telefono viene salvato
+con la prossima sveglia. Le sveglie modificate altrove — la pagina STR del telefono, l'app
+per computer — non vengono sovrascritte: l'app salva solo ciò che hai cambiato. Richiede
+l'agente STR. L'ora si imposta sul quadrante dell'orologio del telefono. Il cestino su una
+riga elimina la sveglia, dopo conferma.
+
+**Tasto posticipa** (nella scheda delle sveglie): spunta il tasto del telecomando che
+posticipa una sveglia che suona — **AUX**, **Pollice su** o **Pollice giù** — poi **Salva il
+tasto posticipa**. Fuori da una sveglia, un tasto pollice non fa nulla e AUX passa come
+sempre all'ingresso AUX. Un tasto pollice che ha già un'altra azione (timer, bassi…) lo
+indica; spuntarlo la sostituisce, e l'app lo dice prima. Vengono scritte solo le caselle
+che cambi: un'azione impostata altrove su un altro tasto resta. Un tasto con un gruppo
+salvato viene rifiutato dal diffusore, che dice perché.
 
 **Spotify e Deezer**: **Apri** mostra una pagina per il diffusore che riceve i comandi.
 Nell'app non serve accedere: l'account Spotify arriva sul diffusore quando lo scegli in
@@ -552,19 +566,7 @@ Spotify o Deezer comprese. Deezer richiede STR 1.9.0 o successivo; in STR è anc
 
 Con STR 1.10.0 o successivo, la scheda **Deezer in casa** mostra ogni diffusore STR e il suo accesso Deezer: funziona, non c'è, Deezer lo rifiuta, o il diffusore non risponde; e se usa lo stesso account del diffusore della pagina. **Copia qui** invia l'accesso conservato da questo diffusore a un diffusore dello stesso account su cui Deezer non funziona; **Copia su tutti quelli che ne hanno bisogno** lo fa per tutti. Quando Deezer rifiuta l'accesso attuale e STR ne conserva uno precedente dello stesso account, **Usa l'accesso precedente** lo ripristina.
 
-**Tasto posticipa** (nella scheda delle sveglie): spunta il tasto del telecomando che
-posticipa una sveglia che suona — **AUX**, **Pollice su** o **Pollice giù** — poi **Salva il
-tasto posticipa**. Fuori da una sveglia, un tasto pollice non fa nulla e AUX passa come
-sempre all'ingresso AUX. Un tasto pollice che ha già un'altra azione (timer, bassi…) lo
-indica; spuntarlo la sostituisce, e l'app lo dice prima. Vengono scritte solo le caselle
-che cambi: un'azione impostata altrove su un altro tasto resta. Un tasto con un gruppo
-salvato viene rifiutato dal diffusore, che dice perché.
-
-**Lingua**: italiano, francese, inglese, tedesco, olandese, spagnolo. La modifica è
-immediata, senza riavvio, e viene ricordata.
-
-**Tema**: Sistema, Chiaro o Scuro. «Sistema» segue l'impostazione di visualizzazione del
-telefono, compreso il passaggio automatico della sera.
+**Batteria** (SoundTouch Portable, agente STR 1.10.2 o successivo): la carica del diffusore scelto, la casella **Segnale acustico quando la batteria è scarica** (il diffusore emette un segnale al 20 % e al 10 %, solo da acceso), salvata appena la tocchi, e **Prova il segnale**, che mostra l'avviso ed emette subito il segnale.
 
 **Ricerca**: la ricerca nella rete, e l'inserimento manuale per indirizzo IP. La scoperta
 interroga prima mDNS e scandisce la sottorete solo se non trova nulla. La scansione è
@@ -635,7 +637,7 @@ esiste nella versione Google Play.
 
 **Informazioni**: il logo e la versione dell'app, lo sviluppatore (nome e indirizzo di
 contatto, che si apre nella posta); toccando un logo lo si vede in grande, il ringraziamento al progetto STR con un
-collegamento al suo sito, e le note legali.
+collegamento al suo sito, e le note legali. Il testo sul progetto STR si apre toccando il suo titolo.
 
 ---
 

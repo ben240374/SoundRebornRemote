@@ -254,7 +254,7 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
     public bool ShowSupport => SupportAvailable;
 
-    /// <summary>« V1.10.1 », sous le nom de l'application dans « À propos ».</summary>
+    /// <summary>« V1.10.2 », sous le nom de l'application dans « À propos ».</summary>
     public string VersionNumber
     {
         get

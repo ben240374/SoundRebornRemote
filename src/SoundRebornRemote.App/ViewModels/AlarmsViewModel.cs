@@ -212,6 +212,16 @@ public sealed partial class AlarmsViewModel : BaseViewModel
 
     public string StartVolumeLabel => Level(StartVolumeLevel).ToString(CultureInfo.InvariantCulture);
 
+    /// <summary>
+    /// Le message de l'enregistrement du volume de départ, affiché dans sa propre
+    /// carte : celle des réveils peut être repliée.
+    /// </summary>
+    [ObservableProperty]
+    private string? _startVolumeMessage;
+
+    [ObservableProperty]
+    private bool _startVolumeIsError;
+
     // ---------------------------------------------------------------- Touche de répétition
 
     /// <summary>L'agent connaît les actions de touches (GET /api/keyactions a répondu).</summary>
@@ -273,11 +283,14 @@ public sealed partial class AlarmsViewModel : BaseViewModel
 
         if (!string.Equals(_host, target?.Host, StringComparison.OrdinalIgnoreCase))
         {
-            // Autre enceinte : ce qui était en cours d'édition ne la concerne pas.
+            // Autre enceinte : ce qui était en cours d'édition ne la concerne pas,
+            // ni le message du volume de départ de la précédente.
             CloseEditor();
             _document = null;
             _agent = null;
             ApplyKeyActions(null);
+            StartVolumeMessage = null;
+            StartVolumeIsError = false;
         }
 
         _host = target?.Host;
@@ -434,6 +447,8 @@ public sealed partial class AlarmsViewModel : BaseViewModel
 
         StatusMessage = null;
         IsError = false;
+        StartVolumeMessage = null;
+        StartVolumeIsError = false;
     }
 
     private StrApiClient? AgentFor(SpeakerEndpoint? target)
@@ -1099,13 +1114,15 @@ public sealed partial class AlarmsViewModel : BaseViewModel
         try
         {
             await agent.SetStartVolumeAsync(level).ConfigureAwait(true);
-            ShowInfo(level == 0
+            StartVolumeIsError = false;
+            StartVolumeMessage = level == 0
                 ? Localization.Get("S_StartVolumeOff")
-                : Localization.Get("S_StartVolumeSet", level));
+                : Localization.Get("S_StartVolumeSet", level);
         }
         catch (Exception ex)
         {
-            ShowError(ex);
+            StartVolumeIsError = true;
+            StartVolumeMessage = ErrorText(ex);
         }
         finally
         {

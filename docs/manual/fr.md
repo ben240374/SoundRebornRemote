@@ -518,19 +518,17 @@ garderait de côté derrière lui serait remplacé.
 
 ![Enceintes connues](../images/07-reglages-enceintes.jpg)
 
+Les rubriques **Langue** (avec le thème), **Volume de départ**, **Écran de l'enceinte**, **Réveils**, **Spotify & Deezer** et **Sauvegarde** sont repliées : un appui sur leur titre ou sur la flèche à droite les ouvre ou les replie. L'application retient celles que tu laisses ouvertes.
+
 **Enceinte sélectionnée** : nom, adresse et modèle. C'est l'enceinte que tu as choisie —
 pas forcément celle qui reçoit les commandes. Quand elle suit un groupe, une ligne ambre
 dit où partent réellement les commandes, et pourquoi.
 
-**Réveils** : ceux de l'enceinte sélectionnée — un réveil ne fait sonner que l'enceinte
-sur laquelle il est enregistré, même dans un groupe. Chaque réveil joue une touche (1 à 6,
-ou 1 à 6 pressée deux fois), à l'heure et les jours choisis (les raccourcis **Lun → Ven**, **Week-end** et **Tous les jours** cochent les jours d'un coup ; chaque case reste modifiable). On règle aussi son volume
-(ou on laisse celui de l'enceinte), l'arrêt automatique et la durée de répétition. La
-carte affiche le prochain réveil tel que l'enceinte le prévoit, et prévient si son
-horloge n'est pas encore à l'heure. Si le fuseau horaire de l'enceinte est vide (UTC),
-celui du téléphone est enregistré avec le réveil suivant. Les réveils modifiés ailleurs —
-page téléphone STR, application de bureau — ne sont pas écrasés : l'application
-n'enregistre que ce que tu as changé. Agent STR requis. L'heure se règle sur le cadran du téléphone. La corbeille d'une ligne supprime le réveil, après confirmation.
+**Langue** : français, anglais, allemand, néerlandais, espagnol, italien. Le changement est
+immédiat, sans redémarrage, et il est mémorisé.
+
+**Thème** : Système, Clair ou Foncé. « Système » suit le réglage d'affichage du
+téléphone, y compris sa bascule automatique le soir.
 
 **Volume de départ** : le niveau que prend l'enceinte quand on l'allume et qu'elle se met
 à jouer. Coche la case, choisis le niveau, puis **Enregistrer le volume de départ**. Un
@@ -546,7 +544,24 @@ Chaque case s'enregistre dès qu'on la touche. **Dire bonjour** affiche HELLO et
 l'enceinte sur son écran pendant quelques secondes : pratique pour savoir laquelle est
 laquelle.
 
-**Batterie** (SoundTouch Portable, agent STR 1.10.2 ou plus récent) : la charge de l'enceinte sélectionnée, la case **Bip quand la batterie est faible** (l'enceinte bipe à 20 % puis à 10 %, seulement allumée), enregistrée dès qu'on la touche, et **Essayer le bip**, qui montre l'avertissement et fait le bip tout de suite.
+**Réveils** : ceux de l'enceinte sélectionnée — un réveil ne fait sonner que l'enceinte
+sur laquelle il est enregistré, même dans un groupe. Chaque réveil joue une touche (1 à 6,
+ou 1 à 6 pressée deux fois), à l'heure et les jours choisis (les raccourcis **Lun → Ven**, **Week-end** et **Tous les jours** cochent les jours d'un coup ; chaque case reste modifiable). On règle aussi son volume
+(ou on laisse celui de l'enceinte), l'arrêt automatique et la durée de répétition. La
+carte affiche le prochain réveil tel que l'enceinte le prévoit, et prévient si son
+horloge n'est pas encore à l'heure. Si le fuseau horaire de l'enceinte est vide (UTC),
+celui du téléphone est enregistré avec le réveil suivant. Les réveils modifiés ailleurs —
+page téléphone STR, application de bureau — ne sont pas écrasés : l'application
+n'enregistre que ce que tu as changé. Agent STR requis. L'heure se règle sur le cadran du téléphone. La corbeille d'une ligne supprime le réveil, après confirmation.
+
+**Touche de répétition** (dans la carte des réveils) : coche la touche de la télécommande
+qui répète un réveil qui sonne — **AUX**, **Pouce levé** ou **Pouce baissé** — puis
+**Enregistrer la touche de répétition**. Hors réveil, un pouce ne fait rien et AUX passe
+sur l'entrée AUX comme d'habitude. Un pouce qui porte déjà une autre action (minuterie de
+sommeil, graves…) l'indique ; la cocher la remplace, et l'application le dit avant.
+Seules les cases que tu changes sont écrites : une action réglée ailleurs sur une autre
+touche reste. Une touche qui porte un groupe enregistré est refusée par l'enceinte, qui
+dit pourquoi.
 
 **Spotify & Deezer** : **Ouvrir** affiche une page pour l'enceinte qui reçoit les
 commandes. Il n'y a pas de connexion à faire dans l'application : le compte Spotify arrive
@@ -560,20 +575,7 @@ demande STR 1.9.0 ou plus récent ; il est encore en bêta chez STR.
 
 Avec STR 1.10.0 ou plus récent, la carte **Deezer dans la maison** montre chaque enceinte STR et sa connexion Deezer : elle fonctionne, n'en a pas, Deezer la refuse, ou l'enceinte ne répond pas ; et si elle utilise le même compte que l'enceinte de la page. **Copier ici** envoie la connexion que garde cette enceinte à une enceinte du même compte dont Deezer ne fonctionne pas ; **Copier vers toutes celles qui en ont besoin** le fait pour toutes. Quand Deezer refuse la connexion actuelle et que STR en garde une plus ancienne du même compte, **Utiliser l'ancienne connexion** la remet.
 
-**Touche de répétition** (dans la carte des réveils) : coche la touche de la télécommande
-qui répète un réveil qui sonne — **AUX**, **Pouce levé** ou **Pouce baissé** — puis
-**Enregistrer la touche de répétition**. Hors réveil, un pouce ne fait rien et AUX passe
-sur l'entrée AUX comme d'habitude. Un pouce qui porte déjà une autre action (minuterie de
-sommeil, graves…) l'indique ; la cocher la remplace, et l'application le dit avant.
-Seules les cases que tu changes sont écrites : une action réglée ailleurs sur une autre
-touche reste. Une touche qui porte un groupe enregistré est refusée par l'enceinte, qui
-dit pourquoi.
-
-**Langue** : français, anglais, allemand, néerlandais, espagnol, italien. Le changement est
-immédiat, sans redémarrage, et il est mémorisé.
-
-**Thème** : Système, Clair ou Foncé. « Système » suit le réglage d'affichage du
-téléphone, y compris sa bascule automatique le soir.
+**Batterie** (SoundTouch Portable, agent STR 1.10.2 ou plus récent) : la charge de l'enceinte sélectionnée, la case **Bip quand la batterie est faible** (l'enceinte bipe à 20 % puis à 10 %, seulement allumée), enregistrée dès qu'on la touche, et **Essayer le bip**, qui montre l'avertissement et fait le bip tout de suite.
 
 **Recherche** : le balayage du réseau, et la saisie manuelle d'une adresse IP. La
 découverte interroge d'abord le mDNS et ne balaie le sous-réseau que si elle ne trouve
@@ -643,7 +645,7 @@ monde. Cette carte n'existe pas dans la version Google Play.
 
 **À propos** : le logo et la version de l'application, le développeur (son nom et son
 adresse de contact, qui s'ouvre dans la messagerie) ; un appui sur un logo l'affiche en grand, le crédit au projet STR avec un
-lien vers son site dans la langue choisie, et les mentions légales.
+lien vers son site dans la langue choisie, et les mentions légales. Le texte sur le projet STR se déplie d'un appui sur son titre.
 
 ---
 

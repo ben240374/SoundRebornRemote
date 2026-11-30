@@ -67,6 +67,13 @@
                 Value="{AppThemeBinding Light={StaticResource TextMutedLight}, Dark={StaticResource TextMutedDark}}" />
     </Style>
 
+    <!-- Un intertitre en couleur d'accent, dans une carte (« STR — SoundTouch Reborn » dans À propos). -->
+    <Style x:Key="AccentHeadingLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource Accent}" />
+    </Style>
+
     <Style x:Key="ValueLabel" TargetType="Label">
         <Setter Property="FontSize" Value="16" />
         <Setter Property="FontAttributes" Value="Bold" />

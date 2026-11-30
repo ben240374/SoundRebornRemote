@@ -517,19 +517,17 @@ dahinter zurückhält, würde ersetzt.
 
 ![Bekannte Lautsprecher](../images/07-reglages-enceintes.jpg)
 
+Die Abschnitte **Sprache** (mit dem Thema), **Startlautstärke**, **Lautsprecher-Display**, **Wecker**, **Spotify & Deezer** und **Sicherung** sind eingeklappt: Ein Tippen auf den Titel oder den Pfeil rechts klappt sie auf oder zu. Die App merkt sich, welche offen bleiben.
+
 **Ausgewählter Lautsprecher**: Name, Adresse und Modell. Das ist der Lautsprecher, den
 du gewählt hast — nicht zwingend der, der die Befehle erhält. Folgt er einer Gruppe,
 sagt eine bernsteinfarbene Zeile, wohin die Befehle tatsächlich gehen und warum.
 
-**Wecker**: die des ausgewählten Lautsprechers — ein Wecker klingelt nur auf dem
-Lautsprecher, auf dem er gespeichert ist, auch in einer Gruppe. Jeder Wecker spielt eine
-Taste (1 bis 6, oder 1 bis 6 zweimal gedrückt) zur gewählten Zeit an den gewählten Tagen (die Kurzwahlen **Mo → Fr**, **Wochenende** und **Täglich** setzen die Tage auf einmal; jedes Kästchen bleibt einzeln änderbar).
-Dazu stellst du seine Lautstärke ein (oder behältst die des Lautsprechers), das
-automatische Ausschalten und die Schlummerdauer. Die Karte zeigt den nächsten Wecker so,
-wie ihn der Lautsprecher plant, und warnt, wenn seine Uhr noch nicht gestellt ist. Ist die
-Zeitzone des Lautsprechers leer (UTC), wird die des Telefons mit dem nächsten Wecker
-gespeichert. Anderswo geänderte Wecker — STR-Telefonseite, Desktop-App — werden nicht
-überschrieben: Die App speichert nur, was du geändert hast. Erfordert den STR-Agenten. Die Uhrzeit wird auf dem Ziffernblatt des Telefons eingestellt. Der Papierkorb einer Zeile löscht den Wecker nach Bestätigung.
+**Sprache**: Deutsch, Französisch, Englisch, Niederländisch, Spanisch, Italienisch. Die Umstellung
+gilt sofort, ohne Neustart, und wird gemerkt.
+
+**Thema**: System, Hell oder Dunkel. „System" folgt der Anzeigeeinstellung des Telefons,
+einschließlich der automatischen Umschaltung am Abend.
 
 **Startlautstärke**: die Lautstärke, die der Lautsprecher beim Einschalten annimmt, sobald
 er spielt. Häkchen setzen, Lautstärke wählen, dann **Startlautstärke speichern**. Eine
@@ -545,7 +543,24 @@ Jedes Kästchen wird gespeichert, sobald du es antippst. **Hallo sagen** zeigt H
 Namen des Lautsprechers für ein paar Sekunden auf seinem Display: praktisch, um die
 Lautsprecher auseinanderzuhalten.
 
-**Akku** (SoundTouch Portable, STR-Agent 1.10.2 oder neuer): der Ladestand des gewählten Lautsprechers, das Kästchen **Signalton bei schwachem Akku** (der Lautsprecher piept bei 20 % und bei 10 %, nur eingeschaltet), gespeichert, sobald du es antippst, und **Signalton testen**, das die Warnung zeigt und sofort piept.
+**Wecker**: die des ausgewählten Lautsprechers — ein Wecker klingelt nur auf dem
+Lautsprecher, auf dem er gespeichert ist, auch in einer Gruppe. Jeder Wecker spielt eine
+Taste (1 bis 6, oder 1 bis 6 zweimal gedrückt) zur gewählten Zeit an den gewählten Tagen (die Kurzwahlen **Mo → Fr**, **Wochenende** und **Täglich** setzen die Tage auf einmal; jedes Kästchen bleibt einzeln änderbar).
+Dazu stellst du seine Lautstärke ein (oder behältst die des Lautsprechers), das
+automatische Ausschalten und die Schlummerdauer. Die Karte zeigt den nächsten Wecker so,
+wie ihn der Lautsprecher plant, und warnt, wenn seine Uhr noch nicht gestellt ist. Ist die
+Zeitzone des Lautsprechers leer (UTC), wird die des Telefons mit dem nächsten Wecker
+gespeichert. Anderswo geänderte Wecker — STR-Telefonseite, Desktop-App — werden nicht
+überschrieben: Die App speichert nur, was du geändert hast. Erfordert den STR-Agenten. Die Uhrzeit wird auf dem Ziffernblatt des Telefons eingestellt. Der Papierkorb einer Zeile löscht den Wecker nach Bestätigung.
+
+**Schlummertaste** (in der Weckerkarte): hake die Taste der Fernbedienung an, die einen
+klingelnden Wecker schlummern lässt — **AUX**, **Daumen hoch** oder **Daumen runter** —,
+dann **Schlummertaste speichern**. Außerhalb eines Weckers tut eine Daumentaste nichts, und
+AUX schaltet wie gewohnt auf den AUX-Eingang. Eine Daumentaste mit einer anderen Aktion
+(Einschlaftimer, Bass…) zeigt diese an; das Anhaken ersetzt sie, und die App sagt es
+vorher. Nur geänderte Kästchen werden geschrieben: eine anderswo gesetzte Aktion auf einer
+anderen Taste bleibt. Eine Taste mit gespeicherter Gruppe lehnt der Lautsprecher ab und
+nennt den Grund.
 
 **Spotify & Deezer**: **Öffnen** zeigt eine Seite für den Lautsprecher, der die Befehle
 erhält. In der App gibt es keine Anmeldung: Das Spotify-Konto kommt auf den Lautsprecher,
@@ -559,20 +574,7 @@ braucht STR 1.9.0 oder neuer; bei STR ist es noch Beta.
 
 Mit STR 1.10.0 oder neuer zeigt die Karte **Deezer im Haus** jeden STR-Lautsprecher und seine Deezer-Anmeldung: Sie funktioniert, fehlt, wird von Deezer abgelehnt, oder der Lautsprecher antwortet nicht; und ob er dasselbe Konto wie der Lautsprecher der Seite nutzt. **Hierher kopieren** schickt die Anmeldung, die dieser Lautsprecher aufbewahrt, an einen Lautsprecher desselben Kontos, auf dem Deezer nicht funktioniert; **Auf alle kopieren, die sie brauchen** tut das für alle. Lehnt Deezer die aktuelle Anmeldung ab und bewahrt STR eine ältere desselben Kontos auf, spielt **Ältere Anmeldung verwenden** sie zurück.
 
-**Schlummertaste** (in der Weckerkarte): hake die Taste der Fernbedienung an, die einen
-klingelnden Wecker schlummern lässt — **AUX**, **Daumen hoch** oder **Daumen runter** —,
-dann **Schlummertaste speichern**. Außerhalb eines Weckers tut eine Daumentaste nichts, und
-AUX schaltet wie gewohnt auf den AUX-Eingang. Eine Daumentaste mit einer anderen Aktion
-(Einschlaftimer, Bass…) zeigt diese an; das Anhaken ersetzt sie, und die App sagt es
-vorher. Nur geänderte Kästchen werden geschrieben: eine anderswo gesetzte Aktion auf einer
-anderen Taste bleibt. Eine Taste mit gespeicherter Gruppe lehnt der Lautsprecher ab und
-nennt den Grund.
-
-**Sprache**: Deutsch, Französisch, Englisch, Niederländisch, Spanisch, Italienisch. Die Umstellung
-gilt sofort, ohne Neustart, und wird gemerkt.
-
-**Thema**: System, Hell oder Dunkel. „System" folgt der Anzeigeeinstellung des Telefons,
-einschließlich der automatischen Umschaltung am Abend.
+**Akku** (SoundTouch Portable, STR-Agent 1.10.2 oder neuer): der Ladestand des gewählten Lautsprechers, das Kästchen **Signalton bei schwachem Akku** (der Lautsprecher piept bei 20 % und bei 10 %, nur eingeschaltet), gespeichert, sobald du es antippst, und **Signalton testen**, das die Warnung zeigt und sofort piept.
 
 **Suche**: der Netzwerk-Scan und die manuelle Eingabe einer IP-Adresse. Die Suche fragt
 zuerst mDNS und durchsucht das Subnetz nur, wenn dabei nichts gefunden wird. Der
@@ -642,7 +644,7 @@ Karte gibt es in der Google-Play-Version nicht.
 
 **Über**: Logo und Version der App, der Entwickler (Name und Kontaktadresse, die sich in
 der Mail-App öffnet); ein Tippen auf ein Logo zeigt es groß, der Dank an das STR-Projekt mit einem Link zu dessen
-Seite in der gewählten Sprache, und die rechtlichen Hinweise.
+Seite in der gewählten Sprache, und die rechtlichen Hinweise. Der Text zum STR-Projekt klappt mit einem Tippen auf seinen Titel auf.
 
 ---
 

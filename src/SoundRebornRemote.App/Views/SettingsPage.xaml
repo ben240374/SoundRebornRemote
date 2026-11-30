@@ -16,6 +16,14 @@
     <ScrollView>
         <VerticalStackLayout Padding="16,12,16,24" Spacing="14">
 
+            <!--
+                Rubriques repliables (CollapsibleSection) : un appui sur le titre ou sur la
+                flèche ouvre ou replie, et l'état est retenu. Les cartes qui peuvent manquer
+                (volume de départ, écran, batterie) portent leur IsVisible sur un conteneur
+                extérieur : posé sur la carte dans un ContentView, Android en gardait la place.
+            -->
+
+            <!-- Enceinte sélectionnée : tout en haut. -->
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="4">
                     <Label Text="{DynamicResource L_ActiveSpeaker}" Style="{StaticResource SectionLabel}" />
@@ -28,23 +36,183 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- Langue et thème -->
+            <Border Style="{StaticResource Card}">
+                <views:CollapsibleSection Title="{DynamicResource L_Language}" Key="language">
+                    <VerticalStackLayout Spacing="10">
+                        <!-- Le Picker travaille sur des chaînes et un index : rien à
+                             résoudre pour le compilateur de liaisons. -->
+                        <Picker ItemsSource="{Binding LanguageNames}"
+                                SelectedIndex="{Binding SelectedLanguageIndex, Mode=TwoWay}" />
+
+                        <Label Text="{DynamicResource L_LanguageNote}" Style="{StaticResource CaptionLabel}" />
+
+                        <!-- Le thème reste avec la langue, dans la même rubrique. -->
+                        <Label Text="{DynamicResource L_Theme}" Style="{StaticResource SectionLabel}" Margin="0,6,0,0" />
+
+                        <Picker ItemsSource="{Binding ThemeNames}"
+                                SelectedIndex="{Binding SelectedThemeIndex, Mode=TwoWay}" />
+
+                        <Label Text="{DynamicResource L_ThemeNote}" Style="{StaticResource CaptionLabel}" />
+                    </VerticalStackLayout>
+                </views:CollapsibleSection>
+            </Border>
+
             <!--
-                Réveils et volume de départ de l'enceinte DÉSIGNÉE. Le ContentView reçoit
-                son BindingContext avec le type de la page ; le type des réveils ne vaut
-                qu'à l'intérieur, sur le bloc enfant.
+                Volume de départ de l'enceinte DÉSIGNÉE : le niveau qu'elle prend quand on
+                l'allume. Il appartient à la vue-modèle des réveils (même lecture de l'agent).
+            -->
+            <ContentView IsVisible="{Binding Alarms.StartVolumeAvailable}">
+                <ContentView BindingContext="{Binding Alarms}">
+                    <Border x:DataType="vm:AlarmsViewModel" Style="{StaticResource Card}">
+                        <views:CollapsibleSection Title="{DynamicResource L_StartVolumeTitle}" Key="start-volume">
+                            <VerticalStackLayout Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding StartVolumeOn, Mode=TwoWay}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{DynamicResource L_StartVolumeUse}" Style="{StaticResource SubtitleLabel}"
+                                           VerticalOptions="Center" LineBreakMode="WordWrap" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding StartVolumeOn}">
+                                    <Slider Grid.Column="0" Minimum="0" Maximum="100" Value="{Binding StartVolumeLevel, Mode=TwoWay}"
+                                            VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{Binding StartVolumeLabel}" WidthRequest="36"
+                                           HorizontalTextAlignment="End" VerticalOptions="Center" />
+                                </Grid>
+
+                                <Label Text="{DynamicResource L_StartVolumeNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+
+                                <Button Text="{DynamicResource L_StartVolumeSave}" Command="{Binding SaveStartVolumeCommand}"
+                                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBool}}" />
+
+                                <Label Text="{Binding StartVolumeMessage}"
+                                       TextColor="{Binding StartVolumeIsError, Converter={StaticResource ErrorColor}}"
+                                       FontSize="13" LineBreakMode="WordWrap"
+                                       IsVisible="{Binding StartVolumeMessage, Converter={StaticResource StringNotEmpty}}" />
+                            </VerticalStackLayout>
+                        </views:CollapsibleSection>
+                    </Border>
+                </ContentView>
+            </ContentView>
+
+            <!--
+                Écran de l'enceinte DÉSIGNÉE : les réglages « Son et affichage » de
+                l'application de bureau de STR. La carte n'apparaît que si l'enceinte a un
+                écran sur lequel STR dessine (ST20, ST30, Portable) ; chaque ligne, que si
+                l'enceinte sait la faire. Une case s'enregistre dès qu'on la touche.
+            -->
+            <ContentView IsVisible="{Binding Display.IsAvailable}">
+                <ContentView BindingContext="{Binding Display}">
+                    <Border x:DataType="vm:DisplaySettingsViewModel" Style="{StaticResource Card}">
+                        <views:CollapsibleSection Title="{DynamicResource L_DisplayTitle}" Key="display">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{DynamicResource L_DisplayNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding TrackVisible}">
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding TrackEnabled, Mode=TwoWay}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{DynamicResource L_DisplayTrack}" Style="{StaticResource SubtitleLabel}"
+                                           VerticalOptions="Center" LineBreakMode="WordWrap" />
+                                </Grid>
+
+                                <!-- Artiste, titre ou les deux : une pastille par choix, la choisie encadrée. -->
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="40,0,0,4" IsVisible="{Binding ModeRowVisible}">
+                                    <Border Grid.Column="0" Style="{StaticResource Chip}" Padding="8,6">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding SetModeCommand}" CommandParameter="artist" />
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{DynamicResource L_DisplayArtist}" FontSize="13" HorizontalOptions="Center" />
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding ModeArtist}" Value="True">
+                                                <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                                <Setter Property="StrokeThickness" Value="2" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                    </Border>
+                                    <Border Grid.Column="1" Style="{StaticResource Chip}" Padding="8,6">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding SetModeCommand}" CommandParameter="title" />
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{DynamicResource L_DisplayTitleOnly}" FontSize="13" HorizontalOptions="Center" />
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding ModeTitle}" Value="True">
+                                                <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                                <Setter Property="StrokeThickness" Value="2" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                    </Border>
+                                    <Border Grid.Column="2" Style="{StaticResource Chip}" Padding="8,6">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding SetModeCommand}" CommandParameter="both" />
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{DynamicResource L_DisplayBoth}" FontSize="13" HorizontalOptions="Center" />
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding ModeBoth}" Value="True">
+                                                <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                                <Setter Property="StrokeThickness" Value="2" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                    </Border>
+                                </Grid>
+
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding ClockVisible}">
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding ClockEnabled, Mode=TwoWay}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{DynamicResource L_DisplayClock}" Style="{StaticResource SubtitleLabel}"
+                                           VerticalOptions="Center" LineBreakMode="WordWrap" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding MessagesVisible}">
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding MessagesEnabled, Mode=TwoWay}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{DynamicResource L_DisplayMessages}" Style="{StaticResource SubtitleLabel}"
+                                           VerticalOptions="Center" LineBreakMode="WordWrap" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding NoticesVisible}">
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding NoticesEnabled, Mode=TwoWay}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{DynamicResource L_DisplayNotices}" Style="{StaticResource SubtitleLabel}"
+                                           VerticalOptions="Center" LineBreakMode="WordWrap" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding SplashVisible}">
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding SplashEnabled, Mode=TwoWay}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{DynamicResource L_DisplaySplash}" Style="{StaticResource SubtitleLabel}"
+                                           VerticalOptions="Center" LineBreakMode="WordWrap" />
+                                </Grid>
+
+                                <Label Text="{Binding StatusMessage}"
+                                       TextColor="{Binding IsError, Converter={StaticResource ErrorColor}}"
+                                       FontSize="13" LineBreakMode="WordWrap"
+                                       IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}" />
+
+                                <BoxView HeightRequest="1" Margin="0,4"
+                                         Color="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" />
+
+                                <!-- « Trouver cette enceinte » : HELLO et son nom sur l'écran, quelques secondes. -->
+                                <Label Text="{DynamicResource L_IdentifyNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                                <Button Text="{DynamicResource L_IdentifyButton}" Command="{Binding IdentifyCommand}"
+                                        IsEnabled="{Binding IsIdentifying, Converter={StaticResource InvertedBool}}" />
+                                <Label Text="{Binding IdentifyMessage}"
+                                       TextColor="{Binding IdentifyIsError, Converter={StaticResource ErrorColor}}"
+                                       FontSize="13" LineBreakMode="WordWrap"
+                                       IsVisible="{Binding IdentifyMessage, Converter={StaticResource StringNotEmpty}}" />
+                            </VerticalStackLayout>
+                        </views:CollapsibleSection>
+                    </Border>
+                </ContentView>
+            </ContentView>
+
+            <!--
+                Réveils de l'enceinte DÉSIGNÉE. Le ContentView reçoit son BindingContext avec
+                le type de la page ; le type des réveils ne vaut qu'à l'intérieur, sur la carte.
             -->
             <ContentView BindingContext="{Binding Alarms}">
-                <VerticalStackLayout x:DataType="vm:AlarmsViewModel" Spacing="14">
+                <Border x:DataType="vm:AlarmsViewModel" Style="{StaticResource Card}">
+                    <views:CollapsibleSection Title="{DynamicResource L_AlarmsTitle}" Key="alarms">
+                        <views:CollapsibleSection.Accessory>
+                            <Button Text="{DynamicResource L_Refresh}" Style="{StaticResource QuietButton}"
+                                    Command="{Binding RefreshCommand}" />
+                        </views:CollapsibleSection.Accessory>
 
-                    <Border Style="{StaticResource Card}">
                         <VerticalStackLayout Spacing="8">
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                <Label Grid.Column="0" Text="{DynamicResource L_AlarmsTitle}" Style="{StaticResource SectionLabel}"
-                                       VerticalOptions="Center" />
-                                <Button Grid.Column="1" Text="{DynamicResource L_Refresh}" Style="{StaticResource QuietButton}"
-                                        Command="{Binding RefreshCommand}" />
-                            </Grid>
-
                             <Label Text="{Binding SpeakerLabel}" Style="{StaticResource SubtitleLabel}" />
 
                             <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
@@ -236,171 +404,7 @@
                                    FontSize="13" LineBreakMode="WordWrap"
                                    IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}" />
                         </VerticalStackLayout>
-                    </Border>
-
-                    <!-- Volume de départ : le niveau que prend l'enceinte quand on l'allume. -->
-                    <Border Style="{StaticResource Card}" IsVisible="{Binding StartVolumeAvailable}">
-                        <VerticalStackLayout Spacing="8">
-                            <Label Text="{DynamicResource L_StartVolumeTitle}" Style="{StaticResource SectionLabel}" />
-
-                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                                <CheckBox Grid.Column="0" IsChecked="{Binding StartVolumeOn, Mode=TwoWay}" VerticalOptions="Center" />
-                                <Label Grid.Column="1" Text="{DynamicResource L_StartVolumeUse}" Style="{StaticResource SubtitleLabel}"
-                                       VerticalOptions="Center" LineBreakMode="WordWrap" />
-                            </Grid>
-
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding StartVolumeOn}">
-                                <Slider Grid.Column="0" Minimum="0" Maximum="100" Value="{Binding StartVolumeLevel, Mode=TwoWay}"
-                                        VerticalOptions="Center" />
-                                <Label Grid.Column="1" Text="{Binding StartVolumeLabel}" WidthRequest="36"
-                                       HorizontalTextAlignment="End" VerticalOptions="Center" />
-                            </Grid>
-
-                            <Label Text="{DynamicResource L_StartVolumeNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
-
-                            <Button Text="{DynamicResource L_StartVolumeSave}" Command="{Binding SaveStartVolumeCommand}"
-                                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBool}}" />
-                        </VerticalStackLayout>
-                    </Border>
-                </VerticalStackLayout>
-            </ContentView>
-
-            <!--
-                Écran de l'enceinte DÉSIGNÉE : les réglages « Son et affichage » de
-                l'application de bureau de STR. La carte n'apparaît que si l'enceinte a un
-                écran sur lequel STR dessine (ST20, ST30, Portable) ; chaque ligne, que si
-                l'enceinte sait la faire. Une case s'enregistre dès qu'on la touche.
-            -->
-            <ContentView BindingContext="{Binding Display}">
-                <Border x:DataType="vm:DisplaySettingsViewModel" Style="{StaticResource Card}" IsVisible="{Binding IsAvailable}">
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="{DynamicResource L_DisplayTitle}" Style="{StaticResource SectionLabel}" />
-                        <Label Text="{DynamicResource L_DisplayNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
-
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding TrackVisible}">
-                            <CheckBox Grid.Column="0" IsChecked="{Binding TrackEnabled, Mode=TwoWay}" VerticalOptions="Center" />
-                            <Label Grid.Column="1" Text="{DynamicResource L_DisplayTrack}" Style="{StaticResource SubtitleLabel}"
-                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
-                        </Grid>
-
-                        <!-- Artiste, titre ou les deux : une pastille par choix, la choisie encadrée. -->
-                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="40,0,0,4" IsVisible="{Binding ModeRowVisible}">
-                            <Border Grid.Column="0" Style="{StaticResource Chip}" Padding="8,6">
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding SetModeCommand}" CommandParameter="artist" />
-                                </Border.GestureRecognizers>
-                                <Label Text="{DynamicResource L_DisplayArtist}" FontSize="13" HorizontalOptions="Center" />
-                                <Border.Triggers>
-                                    <DataTrigger TargetType="Border" Binding="{Binding ModeArtist}" Value="True">
-                                        <Setter Property="Stroke" Value="{StaticResource Accent}" />
-                                        <Setter Property="StrokeThickness" Value="2" />
-                                    </DataTrigger>
-                                </Border.Triggers>
-                            </Border>
-                            <Border Grid.Column="1" Style="{StaticResource Chip}" Padding="8,6">
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding SetModeCommand}" CommandParameter="title" />
-                                </Border.GestureRecognizers>
-                                <Label Text="{DynamicResource L_DisplayTitleOnly}" FontSize="13" HorizontalOptions="Center" />
-                                <Border.Triggers>
-                                    <DataTrigger TargetType="Border" Binding="{Binding ModeTitle}" Value="True">
-                                        <Setter Property="Stroke" Value="{StaticResource Accent}" />
-                                        <Setter Property="StrokeThickness" Value="2" />
-                                    </DataTrigger>
-                                </Border.Triggers>
-                            </Border>
-                            <Border Grid.Column="2" Style="{StaticResource Chip}" Padding="8,6">
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding SetModeCommand}" CommandParameter="both" />
-                                </Border.GestureRecognizers>
-                                <Label Text="{DynamicResource L_DisplayBoth}" FontSize="13" HorizontalOptions="Center" />
-                                <Border.Triggers>
-                                    <DataTrigger TargetType="Border" Binding="{Binding ModeBoth}" Value="True">
-                                        <Setter Property="Stroke" Value="{StaticResource Accent}" />
-                                        <Setter Property="StrokeThickness" Value="2" />
-                                    </DataTrigger>
-                                </Border.Triggers>
-                            </Border>
-                        </Grid>
-
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding ClockVisible}">
-                            <CheckBox Grid.Column="0" IsChecked="{Binding ClockEnabled, Mode=TwoWay}" VerticalOptions="Center" />
-                            <Label Grid.Column="1" Text="{DynamicResource L_DisplayClock}" Style="{StaticResource SubtitleLabel}"
-                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
-                        </Grid>
-
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding MessagesVisible}">
-                            <CheckBox Grid.Column="0" IsChecked="{Binding MessagesEnabled, Mode=TwoWay}" VerticalOptions="Center" />
-                            <Label Grid.Column="1" Text="{DynamicResource L_DisplayMessages}" Style="{StaticResource SubtitleLabel}"
-                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
-                        </Grid>
-
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding NoticesVisible}">
-                            <CheckBox Grid.Column="0" IsChecked="{Binding NoticesEnabled, Mode=TwoWay}" VerticalOptions="Center" />
-                            <Label Grid.Column="1" Text="{DynamicResource L_DisplayNotices}" Style="{StaticResource SubtitleLabel}"
-                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
-                        </Grid>
-
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding SplashVisible}">
-                            <CheckBox Grid.Column="0" IsChecked="{Binding SplashEnabled, Mode=TwoWay}" VerticalOptions="Center" />
-                            <Label Grid.Column="1" Text="{DynamicResource L_DisplaySplash}" Style="{StaticResource SubtitleLabel}"
-                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
-                        </Grid>
-
-                        <Label Text="{Binding StatusMessage}"
-                               TextColor="{Binding IsError, Converter={StaticResource ErrorColor}}"
-                               FontSize="13" LineBreakMode="WordWrap"
-                               IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}" />
-
-                        <BoxView HeightRequest="1" Margin="0,4"
-                                 Color="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" />
-
-                        <!-- « Trouver cette enceinte » : HELLO et son nom sur l'écran, quelques secondes. -->
-                        <Label Text="{DynamicResource L_IdentifyNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
-                        <Button Text="{DynamicResource L_IdentifyButton}" Command="{Binding IdentifyCommand}"
-                                IsEnabled="{Binding IsIdentifying, Converter={StaticResource InvertedBool}}" />
-                        <Label Text="{Binding IdentifyMessage}"
-                               TextColor="{Binding IdentifyIsError, Converter={StaticResource ErrorColor}}"
-                               FontSize="13" LineBreakMode="WordWrap"
-                               IsVisible="{Binding IdentifyMessage, Converter={StaticResource StringNotEmpty}}" />
-                    </VerticalStackLayout>
-                </Border>
-            </ContentView>
-
-            <!--
-                Batterie de l'enceinte DÉSIGNÉE : seulement sur une SoundTouch Portable,
-                avec l'agent STR 1.10.2 ou plus récent. La case s'enregistre dès qu'on la touche.
-            -->
-            <ContentView BindingContext="{Binding Battery}">
-                <Border x:DataType="vm:BatterySettingsViewModel" Style="{StaticResource Card}" IsVisible="{Binding IsAvailable}">
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="{DynamicResource L_BatteryTitle}" Style="{StaticResource SectionLabel}" />
-
-                        <Label Text="{Binding LevelText}" Style="{StaticResource SubtitleLabel}" LineBreakMode="WordWrap">
-                            <Label.Triggers>
-                                <DataTrigger TargetType="Label" Binding="{Binding IsLow}" Value="True">
-                                    <Setter Property="TextColor" Value="{StaticResource Danger}" />
-                                    <Setter Property="FontAttributes" Value="Bold" />
-                                </DataTrigger>
-                            </Label.Triggers>
-                        </Label>
-
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                            <CheckBox Grid.Column="0" IsChecked="{Binding WarnTone, Mode=TwoWay}" VerticalOptions="Center" />
-                            <Label Grid.Column="1" Text="{DynamicResource L_BatteryTone}" Style="{StaticResource SubtitleLabel}"
-                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
-                        </Grid>
-
-                        <Label Text="{DynamicResource L_BatteryToneNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
-
-                        <Button Text="{DynamicResource L_BatteryTest}" Command="{Binding TestCommand}"
-                                IsEnabled="{Binding IsTesting, Converter={StaticResource InvertedBool}}" />
-
-                        <Label Text="{Binding StatusMessage}"
-                               TextColor="{Binding IsError, Converter={StaticResource ErrorColor}}"
-                               FontSize="13" LineBreakMode="WordWrap"
-                               IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}" />
-                    </VerticalStackLayout>
+                    </views:CollapsibleSection>
                 </Border>
             </ContentView>
 
@@ -409,33 +413,52 @@
                 l'application de bureau de STR.
             -->
             <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="{DynamicResource L_StreamingTitle}" Style="{StaticResource SectionLabel}" />
-                    <Label Text="{DynamicResource L_StreamingCardNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
-                    <Button Text="{DynamicResource L_StreamingOpen}" Style="{StaticResource AccentButton}" Clicked="OnOpenStreaming" />
-                </VerticalStackLayout>
+                <views:CollapsibleSection Title="{DynamicResource L_StreamingTitle}" Key="streaming">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{DynamicResource L_StreamingCardNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                        <Button Text="{DynamicResource L_StreamingOpen}" Style="{StaticResource AccentButton}" Clicked="OnOpenStreaming" />
+                    </VerticalStackLayout>
+                </views:CollapsibleSection>
             </Border>
 
-            <!-- Apparence -->
-            <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="10">
-                    <Label Text="{DynamicResource L_Language}" Style="{StaticResource SectionLabel}" />
+            <!--
+                Batterie de l'enceinte DÉSIGNÉE : seulement sur une SoundTouch Portable,
+                avec l'agent STR 1.10.2 ou plus récent. La case s'enregistre dès qu'on la touche.
+            -->
+            <ContentView IsVisible="{Binding Battery.IsAvailable}">
+                <ContentView BindingContext="{Binding Battery}">
+                    <Border x:DataType="vm:BatterySettingsViewModel" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{DynamicResource L_BatteryTitle}" Style="{StaticResource SectionLabel}" TextTransform="Uppercase" />
 
-                    <!-- Le Picker travaille sur des chaînes et un index : rien à
-                         résoudre pour le compilateur de liaisons. -->
-                    <Picker ItemsSource="{Binding LanguageNames}"
-                            SelectedIndex="{Binding SelectedLanguageIndex, Mode=TwoWay}" />
+                            <Label Text="{Binding LevelText}" Style="{StaticResource SubtitleLabel}" LineBreakMode="WordWrap">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsLow}" Value="True">
+                                        <Setter Property="TextColor" Value="{StaticResource Danger}" />
+                                        <Setter Property="FontAttributes" Value="Bold" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
 
-                    <Label Text="{DynamicResource L_LanguageNote}" Style="{StaticResource CaptionLabel}" />
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <CheckBox Grid.Column="0" IsChecked="{Binding WarnTone, Mode=TwoWay}" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{DynamicResource L_BatteryTone}" Style="{StaticResource SubtitleLabel}"
+                                       VerticalOptions="Center" LineBreakMode="WordWrap" />
+                            </Grid>
 
-                    <Label Text="{DynamicResource L_Theme}" Style="{StaticResource SectionLabel}" Margin="0,6,0,0" />
+                            <Label Text="{DynamicResource L_BatteryToneNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
 
-                    <Picker ItemsSource="{Binding ThemeNames}"
-                            SelectedIndex="{Binding SelectedThemeIndex, Mode=TwoWay}" />
+                            <Button Text="{DynamicResource L_BatteryTest}" Command="{Binding TestCommand}"
+                                    IsEnabled="{Binding IsTesting, Converter={StaticResource InvertedBool}}" />
 
-                    <Label Text="{DynamicResource L_ThemeNote}" Style="{StaticResource CaptionLabel}" />
-                </VerticalStackLayout>
-            </Border>
+                            <Label Text="{Binding StatusMessage}"
+                                   TextColor="{Binding IsError, Converter={StaticResource ErrorColor}}"
+                                   FontSize="13" LineBreakMode="WordWrap"
+                                   IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </ContentView>
+            </ContentView>
 
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="10">
@@ -461,8 +484,12 @@
                 <VerticalStackLayout Spacing="10">
                     <Label Text="{DynamicResource L_KnownSpeakers}" Style="{StaticResource SectionLabel}" />
 
-                    <CollectionView ItemsSource="{Binding KnownSpeakers}" HeightRequest="260">
-                        <CollectionView.ItemTemplate>
+                    <!--
+                        Une simple pile, pas une liste défilante de hauteur fixe : avec
+                        deux ou trois enceintes, la hauteur réservée laissait un grand blanc.
+                    -->
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding KnownSpeakers}">
+                        <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="models:SpeakerEndpoint">
                                 <Grid Padding="0,10" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
                                     <VerticalStackLayout Grid.Column="0" Spacing="1" VerticalOptions="Center">
@@ -491,12 +518,12 @@
                                             CommandParameter="{Binding .}" />
                                 </Grid>
                             </DataTemplate>
-                        </CollectionView.ItemTemplate>
+                        </BindableLayout.ItemTemplate>
 
-                        <CollectionView.EmptyView>
+                        <BindableLayout.EmptyView>
                             <Label Text="{DynamicResource L_NoKnownSpeakers}" Style="{StaticResource CaptionLabel}" />
-                        </CollectionView.EmptyView>
-                    </CollectionView>
+                        </BindableLayout.EmptyView>
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
 
@@ -588,26 +615,27 @@
             -->
             <ContentView x:Name="BackupCard" x:DataType="vm:BackupViewModel">
                 <Border Style="{StaticResource Card}">
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="{DynamicResource L_BackupTitle}" Style="{StaticResource SectionLabel}" />
-                        <Label Text="{Binding TargetText}" FontAttributes="Bold" FontSize="14" LineBreakMode="WordWrap" />
-                        <Label Text="{DynamicResource L_BackupHint}" Style="{StaticResource SubtitleLabel}" LineBreakMode="WordWrap" />
+                    <views:CollapsibleSection Title="{DynamicResource L_BackupTitle}" Key="backup">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding TargetText}" FontAttributes="Bold" FontSize="14" LineBreakMode="WordWrap" />
+                            <Label Text="{DynamicResource L_BackupHint}" Style="{StaticResource SubtitleLabel}" LineBreakMode="WordWrap" />
 
-                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
-                            <Button Grid.Column="0" Text="{DynamicResource L_SpeakerBackupSave}" Command="{Binding ExportCommand}"
-                                    LineBreakMode="WordWrap" />
-                            <Button Grid.Column="1" Text="{DynamicResource L_SpeakerBackupRestore}" Command="{Binding RestoreCommand}"
-                                    LineBreakMode="WordWrap" />
-                        </Grid>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                <Button Grid.Column="0" Text="{DynamicResource L_SpeakerBackupSave}" Command="{Binding ExportCommand}"
+                                        LineBreakMode="WordWrap" />
+                                <Button Grid.Column="1" Text="{DynamicResource L_SpeakerBackupRestore}" Command="{Binding RestoreCommand}"
+                                        LineBreakMode="WordWrap" />
+                            </Grid>
 
-                        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
-                                           HorizontalOptions="Start" HeightRequest="24" />
+                            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                                               HorizontalOptions="Start" HeightRequest="24" />
 
-                        <Label Text="{Binding StatusMessage}"
-                               TextColor="{Binding IsError, Converter={StaticResource ErrorColor}}"
-                               FontSize="13" LineBreakMode="WordWrap"
-                               IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}" />
-                    </VerticalStackLayout>
+                            <Label Text="{Binding StatusMessage}"
+                                   TextColor="{Binding IsError, Converter={StaticResource ErrorColor}}"
+                                   FontSize="13" LineBreakMode="WordWrap"
+                                   IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}" />
+                        </VerticalStackLayout>
+                    </views:CollapsibleSection>
                 </Border>
             </ContentView>
 
@@ -750,10 +778,11 @@
                     <BoxView HeightRequest="1" Margin="0,4"
                              Color="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" />
 
-                    <Label Text="{DynamicResource L_ThanksTitle}" FontAttributes="Bold" FontSize="15"
-                           TextColor="{StaticResource Accent}" />
-
-                    <Label Text="{DynamicResource L_ThanksBody}" Style="{StaticResource SubtitleLabel}" />
+                    <!-- Le texte de remerciement se replie sous son titre ; la licence et les liens restent visibles. -->
+                    <views:CollapsibleSection Title="{DynamicResource L_ThanksTitle}" Key="about-str"
+                                              TitleStyleKey="AccentHeadingLabel" TitleTransform="None">
+                        <Label Text="{DynamicResource L_ThanksBody}" Style="{StaticResource SubtitleLabel}" />
+                    </views:CollapsibleSection>
 
                     <Label Text="{DynamicResource L_ThanksLicense}" Style="{StaticResource CaptionLabel}" />
 
