@@ -94,8 +94,29 @@
                                                    LineBreakMode="WordWrap" MaxLines="2" />
                                             <Label Text="{Binding PairLabel}" Style="{StaticResource CaptionLabel}"
                                                    LineBreakMode="WordWrap" MaxLines="2" IsVisible="{Binding InPair}" />
-                                            <Label Text="{Binding AgentVersion}" Style="{StaticResource CaptionLabel}"
-                                                   IsVisible="{Binding HasAgent}" />
+                                            <!-- La version, puis en rouge foncé « 1.10.2 dispo » (ou
+                                                 « trop ancien ») pour qu'on le voie tout de suite. -->
+                                            <Label Style="{StaticResource CaptionLabel}" IsVisible="{Binding HasAgent}"
+                                                   LineBreakMode="WordWrap" MaxLines="2"
+                                                   SemanticProperties.Description="{Binding AgentVersion}">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="{Binding VersionText}" />
+                                                        <Span Text="{Binding VersionNote}" FontAttributes="Bold"
+                                                              TextColor="{AppThemeBinding Light={StaticResource UpdateRedLight}, Dark={StaticResource UpdateRedDark}}" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                            <!-- SoundTouch Portable : sa charge, en rouge quand elle est faible. -->
+                                            <Label Text="{Binding BatteryText}" Style="{StaticResource CaptionLabel}"
+                                                   LineBreakMode="WordWrap" MaxLines="2" IsVisible="{Binding HasBattery}">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding BatteryLow}" Value="True">
+                                                        <Setter Property="TextColor" Value="{StaticResource Danger}" />
+                                                        <Setter Property="FontAttributes" Value="Bold" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
                                         </VerticalStackLayout>
                                     </Grid>
 

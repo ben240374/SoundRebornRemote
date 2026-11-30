@@ -27,6 +27,11 @@ project.
 Station search queries [radio-browser.info](https://www.radio-browser.info), an open
 database maintained by volunteers.
 
+## Libraries
+
+Listening to a station on the phone uses AndroidX Media3 (ExoPlayer), by Google,
+under the Apache License 2.0 — <https://github.com/androidx/media>.
+
 ## Tools
 
 The code was written with Claude (Anthropic).
@@ -61,6 +66,11 @@ STR.
 
 La recherche de stations interroge [radio-browser.info](https://www.radio-browser.info),
 base ouverte tenue par des bénévoles.
+
+## Bibliothèques
+
+L'écoute d'une station sur le téléphone utilise AndroidX Media3 (ExoPlayer), de Google,
+sous licence Apache 2.0 — <https://github.com/androidx/media>.
 
 ## Outils
 

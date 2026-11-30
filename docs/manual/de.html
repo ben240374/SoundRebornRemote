@@ -164,6 +164,7 @@ Kontakte noch auf Standort noch auf Speicher zu.</p>
 <p>Die App startet in der Sprache des Telefons, sofern sie sie kennt — Französisch,
 Englisch, Deutsch, Niederländisch, Spanisch, Italienisch — sonst auf Englisch. Ändern lässt sich das
 jederzeit.</p>
+<p>Beim Start zeigt eine kurze Eröffnungsseite das Logo, den Namen der App und „By BNoIT“ und macht dann den Tabs Platz; ein Tippen überspringt sie.</p>
 <p>Beim ersten Start ist kein Lautsprecher bekannt. Gehe zu <strong>Einstellungen</strong> und dann auf
 <strong>Lokales Netzwerk durchsuchen</strong>.</p>
 <p><img alt="Einstellungen" src="../images/06-reglages.jpg" /></p>
@@ -188,7 +189,7 @@ zu wechseln, ohne den Umweg über die Einstellungen.</p>
 Änderungen in Echtzeit, <strong>Abfrage</strong>, dass die App sie in Abständen neu liest. Im
 Abfragemodus erscheint eine Änderung von einer anderen Fernbedienung erst nach ein, zwei
 Sekunden.</p>
-<p>Ein Lautsprecher, der zu einem Stereopaar gehört, zeigt auf seiner Karte den Namen des Paars. Geht die App in den Hintergrund (minimiert oder Bildschirm aus), fragt sie die Lautsprecher nicht mehr ab; zurück im Vordergrund liest sie sofort alles neu.</p>
+<p>Ein Lautsprecher, der zu einem Stereopaar gehört, zeigt auf seiner Karte den Namen des Paars. Geht die App in den Hintergrund (minimiert oder Bildschirm aus), fragt sie die Lautsprecher nicht mehr ab; zurück im Vordergrund liest sie sofort alles neu. Gibt es eine neuere Version des STR-Agenten, erscheint sie in Dunkelrot neben der Version („1.10.2 verfügbar“). Eine SoundTouch Portable zeigt außerdem ihren Ladestand („🔋 62 %“, „lädt“, „am Netz“ oder die Restzeit), in Rot bei 20 % oder weniger im Akkubetrieb (STR-Agent 1.10.2 oder neuer).</p>
 <h3 id="gerade-läuft">Gerade läuft</h3>
 <p>Cover, Titel und Quelle des Laufenden. Bei einem Radiosender dessen Logo und Name, bei
 Spotify das Albumcover.</p>
@@ -325,7 +326,7 @@ einem älteren erscheinen die Schaltflächen nicht.</p>
 <p>Eine Taste, die nur in der zweiten Reihe einen Sender hat, erscheint unter <strong>Einmal</strong>
 leer: Ein einfacher Druck am Lautsprecher startet dann den Sender der zweiten Reihe
 (STR-Agent 1.6.3 und neuer).</p>
-<p><strong>Auf dem Telefon anhören</strong>: In diesem Tab hat jede Kachel mit einem Radiosender, unter <strong>Einmal</strong> wie unter <strong>Zweimal</strong>, einen kleinen Lautsprecher, ebenso jede Zeile von <strong>Lokal</strong> und <strong>★ STR</strong>. Er spielt den Sender auf dem Telefon ab, um ihn vor dem Start auf dem Lautsprecher zu hören, und wird beim Hören zu <strong>■</strong>. Eine Leiste unter den Tasten sagt, was läuft, mit <strong>■ Stopp</strong> und <strong>Auf … abspielen</strong>. Immer nur ein Hören auf einmal; es endet, wenn man die Reihe oder den Tab wechselt. Eine Spotify-Taste oder ein Sender ohne Adresse, die das Telefon abspielen kann, hat keinen Lautsprecher.</p>
+<p><strong>Auf dem Telefon anhören</strong>: In diesem Tab hat jede Kachel mit einem Radiosender, unter <strong>Einmal</strong> wie unter <strong>Zweimal</strong>, einen kleinen Lautsprecher, ebenso jede Zeile von <strong>Lokal</strong> und <strong>★ STR</strong>. Er spielt den Sender auf dem Telefon ab, um ihn vor dem Start auf dem Lautsprecher zu hören, und wird beim Hören zu <strong>■</strong>. Eine Leiste unter den Tasten sagt, was läuft, mit <strong>■ Stopp</strong> und <strong>Auf … abspielen</strong>. Immer nur ein Hören auf einmal; es endet, wenn man die Reihe oder den Tab wechselt. Eine Spotify-Taste oder ein Sender ohne Adresse, die das Telefon abspielen kann, hat keinen Lautsprecher. Scheitert der Player des Telefons, versucht es die App selbst erneut, bis zu dreimal; ab dem zweiten Versuch öffnet sie den Stream selbst und gibt ihn spielbereit an den Player weiter (hilfreich bei manchen AAC-Sendern). Spielt der Sender dann immer noch nicht, erscheint die Meldung in dieser Leiste, klein darunter die Ursache; sie verschwindet, sobald ein Hören beginnt.</p>
 <h3 id="lokale-presets">Lokale Presets</h3>
 <p>Die Schaltfläche <strong>Lokal</strong> rechts zeigt Presets, die auf dem Telefon bleiben, zusätzlich zu
 den Tasten des Lautsprechers und in beliebiger Zahl (höchstens 100). Tippe auf eine Zeile,
@@ -526,6 +527,7 @@ die der Lautsprecher kann, erscheinen; ein Lautsprecher ohne Display zeigt keine
 Jedes Kästchen wird gespeichert, sobald du es antippst. <strong>Hallo sagen</strong> zeigt HELLO und den
 Namen des Lautsprechers für ein paar Sekunden auf seinem Display: praktisch, um die
 Lautsprecher auseinanderzuhalten.</p>
+<p><strong>Akku</strong> (SoundTouch Portable, STR-Agent 1.10.2 oder neuer): der Ladestand des gewählten Lautsprechers, das Kästchen <strong>Signalton bei schwachem Akku</strong> (der Lautsprecher piept bei 20 % und bei 10 %, nur eingeschaltet), gespeichert, sobald du es antippst, und <strong>Signalton testen</strong>, das die Warnung zeigt und sofort piept.</p>
 <p><strong>Spotify &amp; Deezer</strong>: <strong>Öffnen</strong> zeigt eine Seite für den Lautsprecher, der die Befehle
 erhält. In der App gibt es keine Anmeldung: Das Spotify-Konto kommt auf den Lautsprecher,
 wenn du ihn in Spotify auswählst (der Eintrag mit „(STR)“ am Ende), und eine neue
@@ -692,6 +694,7 @@ vorher unter Einstellungen → <strong>Sicherung</strong> und importiere dann di
   zurückzuspringen. Zurück und Weiter bleiben unter <strong>Steuerung</strong>.</li>
 <li><strong>Zufallswiedergabe und Wiederholen: STR-Agent 1.10.0 oder neuer</strong>, und nur, während das Spotify von STR spielt.</li>
 <li><strong>Deezer im Haus: STR-Agent 1.10.0 oder neuer.</strong></li>
+<li><strong>Akku der Portable: STR-Agent 1.10.2 oder neuer.</strong></li>
 </ul>
 <hr />
 <h2 id="12-hinweise">12. Hinweise</h2>

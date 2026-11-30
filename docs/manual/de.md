@@ -71,6 +71,8 @@ Die App startet in der Sprache des Telefons, sofern sie sie kennt — Französis
 Englisch, Deutsch, Niederländisch, Spanisch, Italienisch — sonst auf Englisch. Ändern lässt sich das
 jederzeit.
 
+Beim Start zeigt eine kurze Eröffnungsseite das Logo, den Namen der App und „By BNoIT“ und macht dann den Tabs Platz; ein Tippen überspringt sie.
+
 Beim ersten Start ist kein Lautsprecher bekannt. Gehe zu **Einstellungen** und dann auf
 **Lokales Netzwerk durchsuchen**.
 
@@ -107,7 +109,7 @@ Der kleine Punkt rechts zeigt die Verbindung: **direkt** heißt, der Lautspreche
 Abfragemodus erscheint eine Änderung von einer anderen Fernbedienung erst nach ein, zwei
 Sekunden.
 
-Ein Lautsprecher, der zu einem Stereopaar gehört, zeigt auf seiner Karte den Namen des Paars. Geht die App in den Hintergrund (minimiert oder Bildschirm aus), fragt sie die Lautsprecher nicht mehr ab; zurück im Vordergrund liest sie sofort alles neu.
+Ein Lautsprecher, der zu einem Stereopaar gehört, zeigt auf seiner Karte den Namen des Paars. Geht die App in den Hintergrund (minimiert oder Bildschirm aus), fragt sie die Lautsprecher nicht mehr ab; zurück im Vordergrund liest sie sofort alles neu. Gibt es eine neuere Version des STR-Agenten, erscheint sie in Dunkelrot neben der Version („1.10.2 verfügbar“). Eine SoundTouch Portable zeigt außerdem ihren Ladestand („🔋 62 %“, „lädt“, „am Netz“ oder die Restzeit), in Rot bei 20 % oder weniger im Akkubetrieb (STR-Agent 1.10.2 oder neuer).
 
 ### Gerade läuft
 
@@ -293,7 +295,7 @@ Eine Taste, die nur in der zweiten Reihe einen Sender hat, erscheint unter **Ein
 leer: Ein einfacher Druck am Lautsprecher startet dann den Sender der zweiten Reihe
 (STR-Agent 1.6.3 und neuer).
 
-**Auf dem Telefon anhören**: In diesem Tab hat jede Kachel mit einem Radiosender, unter **Einmal** wie unter **Zweimal**, einen kleinen Lautsprecher, ebenso jede Zeile von **Lokal** und **★ STR**. Er spielt den Sender auf dem Telefon ab, um ihn vor dem Start auf dem Lautsprecher zu hören, und wird beim Hören zu **■**. Eine Leiste unter den Tasten sagt, was läuft, mit **■ Stopp** und **Auf … abspielen**. Immer nur ein Hören auf einmal; es endet, wenn man die Reihe oder den Tab wechselt. Eine Spotify-Taste oder ein Sender ohne Adresse, die das Telefon abspielen kann, hat keinen Lautsprecher.
+**Auf dem Telefon anhören**: In diesem Tab hat jede Kachel mit einem Radiosender, unter **Einmal** wie unter **Zweimal**, einen kleinen Lautsprecher, ebenso jede Zeile von **Lokal** und **★ STR**. Er spielt den Sender auf dem Telefon ab, um ihn vor dem Start auf dem Lautsprecher zu hören, und wird beim Hören zu **■**. Eine Leiste unter den Tasten sagt, was läuft, mit **■ Stopp** und **Auf … abspielen**. Immer nur ein Hören auf einmal; es endet, wenn man die Reihe oder den Tab wechselt. Eine Spotify-Taste oder ein Sender ohne Adresse, die das Telefon abspielen kann, hat keinen Lautsprecher. Scheitert der Player des Telefons, versucht es die App selbst erneut, bis zu dreimal; ab dem zweiten Versuch öffnet sie den Stream selbst und gibt ihn spielbereit an den Player weiter (hilfreich bei manchen AAC-Sendern). Spielt der Sender dann immer noch nicht, erscheint die Meldung in dieser Leiste, klein darunter die Ursache; sie verschwindet, sobald ein Hören beginnt.
 
 ### Lokale Presets
 
@@ -543,6 +545,8 @@ Jedes Kästchen wird gespeichert, sobald du es antippst. **Hallo sagen** zeigt H
 Namen des Lautsprechers für ein paar Sekunden auf seinem Display: praktisch, um die
 Lautsprecher auseinanderzuhalten.
 
+**Akku** (SoundTouch Portable, STR-Agent 1.10.2 oder neuer): der Ladestand des gewählten Lautsprechers, das Kästchen **Signalton bei schwachem Akku** (der Lautsprecher piept bei 20 % und bei 10 %, nur eingeschaltet), gespeichert, sobald du es antippst, und **Signalton testen**, das die Warnung zeigt und sofort piept.
+
 **Spotify & Deezer**: **Öffnen** zeigt eine Seite für den Lautsprecher, der die Befehle
 erhält. In der App gibt es keine Anmeldung: Das Spotify-Konto kommt auf den Lautsprecher,
 wenn du ihn in Spotify auswählst (der Eintrag mit „(STR)“ am Ende), und eine neue
@@ -742,6 +746,7 @@ vorher unter Einstellungen → **Sicherung** und importiere dann die Datei.
   zurückzuspringen. Zurück und Weiter bleiben unter **Steuerung**.
 - **Zufallswiedergabe und Wiederholen: STR-Agent 1.10.0 oder neuer**, und nur, während das Spotify von STR spielt.
 - **Deezer im Haus: STR-Agent 1.10.0 oder neuer.**
+- **Akku der Portable: STR-Agent 1.10.2 oder neuer.**
 
 ---
 

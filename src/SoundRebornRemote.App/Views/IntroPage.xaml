@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Page d'ouverture, juste après l'écran de démarrage d'Android : même fond sombre
+    et même logo au centre, puis le nom de l'application et la signature du
+    développeur apparaissent en fondu. Elle laisse ensuite la place aux onglets
+    (App.CreateWindow). Un appui la passe. Mêmes couleurs dans les deux thèmes,
+    comme l'icône.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SoundRebornRemote.App.Views.IntroPage"
+             BackgroundColor="#101418"
+             Shell.NavBarIsVisible="False">
+
+    <Grid x:Name="Root" RowDefinitions="*,Auto">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Tapped="OnSkip" />
+        </Grid.GestureRecognizers>
+
+        <!-- Un halo bleu très doux derrière le logo. -->
+        <Ellipse Grid.Row="0" x:Name="Halo" WidthRequest="320" HeightRequest="320"
+                 HorizontalOptions="Center" VerticalOptions="Center" Opacity="0">
+            <Ellipse.Fill>
+                <RadialGradientBrush Center="0.5,0.5" Radius="0.5">
+                    <GradientStop Color="#332F7FF0" Offset="0.0" />
+                    <GradientStop Color="#00101418" Offset="1.0" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <VerticalStackLayout Grid.Row="0" HorizontalOptions="Center" VerticalOptions="Center" Spacing="0">
+            <Image x:Name="Emblem" Source="brand_emblem_large.png" WidthRequest="150" HeightRequest="150"
+                   HorizontalOptions="Center" Aspect="AspectFit" />
+
+            <VerticalStackLayout x:Name="NameBlock" Spacing="0" Margin="0,22,0,0" Opacity="0" TranslationY="12"
+                                 HorizontalOptions="Center">
+                <Label Text="SoundReborn" FontSize="36" FontAttributes="Bold" TextColor="#F3F6F9"
+                       HorizontalOptions="Center" />
+                <Label Text="REMOTE" FontSize="14" FontAttributes="Bold" CharacterSpacing="6" TextColor="#5B9BF5"
+                       HorizontalOptions="Center" Margin="6,-2,0,0" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <!-- La signature : le badge du développeur et « By BNoIT », dans une pastille. -->
+        <Border Grid.Row="1" x:Name="Signature" Opacity="0" TranslationY="8"
+                HorizontalOptions="Center" Margin="0,0,0,48" Padding="6,6,18,6"
+                StrokeThickness="1" Stroke="#2A3440" BackgroundColor="#161C22"
+                StrokeShape="RoundRectangle 26">
+            <HorizontalStackLayout Spacing="10">
+                <Image Source="developer_badge.png" WidthRequest="40" HeightRequest="40"
+                       Aspect="AspectFit" VerticalOptions="Center" />
+                <Label VerticalOptions="Center" FontSize="15" TextColor="#9DAAB8">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="By " />
+                            <Span Text="BNoIT" FontAttributes="Bold" TextColor="#F3F6F9" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </HorizontalStackLayout>
+        </Border>
+    </Grid>
+
+</ContentPage>

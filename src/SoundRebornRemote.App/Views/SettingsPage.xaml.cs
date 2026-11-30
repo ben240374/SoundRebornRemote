@@ -36,6 +36,7 @@ public partial class SettingsPage : ContentPage
             {
                 await _viewModel.Alarms.LoadAsync();
                 await _viewModel.Display.LoadAsync();
+                await _viewModel.Battery.LoadAsync();
             }
             catch (Exception)
             {
@@ -107,6 +108,16 @@ public partial class SettingsPage : ContentPage
             catch (Exception)
             {
                 // La carte de l'écran garde ce qu'elle affichait.
+            }
+
+            // La batterie d'une Portable : sa charge a pu changer.
+            try
+            {
+                await _viewModel.Battery.LoadAsync();
+            }
+            catch (Exception)
+            {
+                // La carte de la batterie garde ce qu'elle affichait.
             }
 
             return;

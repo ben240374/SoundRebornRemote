@@ -1108,6 +1108,27 @@ public sealed class StrApiClient
         return new StrKeptPlaying(KeptKind.Playing, kept.Name ?? "", kept.Unchanged);
     }
 
+    // ---------------------------------------------------------------- Batterie (SoundTouch Portable)
+
+    /// <summary>Délai de lecture de la batterie : elle se lit à côté du reste, sans le retarder.</summary>
+    public static TimeSpan BatteryTimeout { get; set; } = TimeSpan.FromSeconds(5);
+
+    /// <summary>
+    /// GET /api/box/battery (agent 1.10.2) : la charge d'une SoundTouch Portable.
+    /// Une autre enceinte répond « supported: false » ; un agent plus ancien, 404,
+    /// qui remonte en <see cref="SpeakerException"/>.
+    /// </summary>
+    public async Task<StrBattery> GetBatteryAsync(CancellationToken ct = default)
+        => StrBattery.Parse(await GetStringAsync("/api/box/battery", ct, BatteryTimeout).ConfigureAwait(false));
+
+    /// <summary>PUT /api/box/battery {"warnTone"} : le bip de batterie faible (à 20 % et 10 %).</summary>
+    public Task SetBatteryWarnToneAsync(bool on, CancellationToken ct = default)
+        => PutJsonAsync("/api/box/battery", new { warnTone = on }, ct);
+
+    /// <summary>PUT /api/box/battery {"test":true} : l'avertissement et le bip, tout de suite.</summary>
+    public Task TestBatteryWarningAsync(CancellationToken ct = default)
+        => PutJsonAsync("/api/box/battery", new { test = true }, ct);
+
     // ---------------------------------------------------------------- Écran de l'enceinte
 
     /// <summary>

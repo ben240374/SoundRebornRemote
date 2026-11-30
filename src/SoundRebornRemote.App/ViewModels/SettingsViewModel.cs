@@ -28,6 +28,7 @@ public sealed partial class SettingsViewModel : BaseViewModel
         _zones = zones;
         Alarms = new AlarmsViewModel(speakers);
         Display = new DisplaySettingsViewModel(speakers);
+        Battery = new BatterySettingsViewModel(speakers);
 
         foreach (var speaker in Speakers.KnownSpeakers)
         {
@@ -90,6 +91,9 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
         // L'écran aussi : chaque enceinte a ses propres réglages.
         _ = Display.LoadAsync();
+
+        // La batterie, sur une SoundTouch Portable.
+        _ = Battery.LoadAsync();
     }
 
     /// <summary>Réveils et volume de départ de l'enceinte désignée.</summary>
@@ -97,6 +101,9 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
     /// <summary>Réglages de l'écran de l'enceinte désignée.</summary>
     public DisplaySettingsViewModel Display { get; }
+
+    /// <summary>Batterie de l'enceinte désignée (SoundTouch Portable).</summary>
+    public BatterySettingsViewModel Battery { get; }
 
     /// <summary>Vrai quand les commandes partent vers le maître du groupe, pas vers la sélection.</summary>
     [ObservableProperty]
@@ -247,7 +254,7 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
     public bool ShowSupport => SupportAvailable;
 
-    /// <summary>« V1.10.0 », sous le nom de l'application dans « À propos ».</summary>
+    /// <summary>« V1.10.1 », sous le nom de l'application dans « À propos ».</summary>
     public string VersionNumber
     {
         get

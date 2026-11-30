@@ -1104,10 +1104,15 @@ public sealed partial class PresetsViewModel : BaseViewModel
 
         try
         {
-            // Les six tuiles servent aux deux rangées : une écoute de touche s'arrête.
+            // Les six tuiles servent aux deux rangées : une écoute de touche s'arrête,
+            // et le message d'une touche qui n'a pas joué ne vaut plus pour l'autre rangée.
             if (_previewing is PresetTile)
             {
                 StopPreview();
+            }
+            else if (HasPreviewNote && !_noteForSearch)
+            {
+                ClearPreviewNote();
             }
 
             IsSecondRow = second;
@@ -2039,10 +2044,31 @@ public sealed partial class PresetsViewModel : BaseViewModel
     private bool _isPreviewActive;
 
     /// <summary>La barre d'écoute près des résultats de recherche, pour une station trouvée.</summary>
-    public bool ShowSearchPreviewBar => IsPreviewActive && _previewing is RadioResult;
+    public bool ShowSearchPreviewBar => (IsPreviewActive && _previewing is RadioResult) || (HasPreviewNote && _noteForSearch);
 
     /// <summary>La même barre sous les touches, pour une touche, une station Local ou un favori.</summary>
-    public bool ShowKeyPreviewBar => IsPreviewActive && _previewing is not null and not RadioResult;
+    public bool ShowKeyPreviewBar => (IsPreviewActive && _previewing is not null and not RadioResult) || (HasPreviewNote && !_noteForSearch);
+
+    /// <summary>
+    /// « Cette station ne joue pas sur ce téléphone… » : dit dans la barre d'écoute,
+    /// là où l'on vient de toucher, et non en bas de la page. Effacé dès qu'une
+    /// autre écoute démarre ou que l'écoute est arrêtée.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasPreviewNote), nameof(ShowSearchPreviewBar), nameof(ShowKeyPreviewBar))]
+    private string _previewNote = "";
+
+    /// <summary>Le code d'erreur du lecteur d'Android, en petit sous le message ; vide sans code.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasPreviewNoteDetail))]
+    private string _previewNoteDetail = "";
+
+    public bool HasPreviewNote => PreviewNote.Length > 0;
+
+    public bool HasPreviewNoteDetail => PreviewNoteDetail.Length > 0;
+
+    /// <summary>Le message vient d'une station de la recherche : il va dans la barre de la recherche.</summary>
+    private bool _noteForSearch;
 
     /// <summary>« 📱 Sur ce téléphone : Nostalgie ».</summary>
     [ObservableProperty]
@@ -2117,6 +2143,9 @@ public sealed partial class PresetsViewModel : BaseViewModel
             return;
         }
 
+        // Le message d'un essai précédent ne vaut plus pour ce nouvel appui.
+        ClearPreviewNote();
+
         if (ReferenceEquals(_previewing, result))
         {
             StopPreview();
@@ -2176,7 +2205,7 @@ public sealed partial class PresetsViewModel : BaseViewModel
         {
             // Arrêtée ou remplacée pendant le démarrage.
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             if (!ReferenceEquals(_previewing, result))
             {
@@ -2191,10 +2220,55 @@ public sealed partial class PresetsViewModel : BaseViewModel
             }
 
             // L'enceinte passe par l'agent STR, qui convertit ce que le téléphone ne
-            // lit pas : l'échec ici ne dit rien de l'enceinte.
-            IsError = true;
-            StatusMessage = Localization.Get("S_PreviewFailed", DeviceWords);
+            // lit pas : l'échec ici ne dit rien de l'enceinte. Le message va dans la
+            // barre d'écoute, sous la touche ou la station qu'on vient de toucher.
+            ShowPreviewNote(Localization.Get("S_PreviewFailed", DeviceWords), PlayerCode(ex), result is RadioResult);
         }
+    }
+
+    /// <summary>
+    /// Ce qui a fait échouer le dernier essai, en petit sous le message : le code
+    /// du lecteur (« ExoPlayer ERROR_CODE_IO_… (2001) »), « aucun son reçu à temps »,
+    /// ou le type et le texte de l'erreur.
+    /// </summary>
+    private static string PlayerCode(Exception ex)
+    {
+        if (ex.Message.StartsWith("MediaPlayer ", StringComparison.Ordinal) ||
+            ex.Message.StartsWith("ExoPlayer ", StringComparison.Ordinal))
+        {
+            return ex.Message;
+        }
+
+        if (ex is OperationCanceledException or TimeoutException)
+        {
+            return Localization.Get("L_PreviewNoSoundInTime");
+        }
+
+        var text = (ex.Message ?? "").Split('\n')[0].Trim();
+
+        if (text.Length > 120)
+        {
+            text = text[..120] + "…";
+        }
+
+        return text.Length > 0 ? $"{ex.GetType().Name}: {text}" : ex.GetType().Name;
+    }
+
+    private void ShowPreviewNote(string text, string detail, bool forSearch)
+    {
+        _noteForSearch = forSearch;
+        PreviewNoteDetail = detail;
+        PreviewNote = text;
+
+        // Même texte qu'avant mais pour l'autre barre : la notification ne part pas d'elle-même.
+        OnPropertyChanged(nameof(ShowSearchPreviewBar));
+        OnPropertyChanged(nameof(ShowKeyPreviewBar));
+    }
+
+    private void ClearPreviewNote()
+    {
+        PreviewNote = "";
+        PreviewNoteDetail = "";
     }
 
     /// <summary>Le bouton ■ de la barre.</summary>
@@ -2268,6 +2342,7 @@ public sealed partial class PresetsViewModel : BaseViewModel
         _previewCts?.Cancel();
         _previewCts = null;
         _preview.Stop();
+        ClearPreviewNote();
 
         var result = _previewing;
         _previewing = null;

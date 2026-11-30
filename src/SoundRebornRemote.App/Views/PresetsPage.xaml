@@ -255,12 +255,18 @@
                     <Border Style="{StaticResource TileCard}" Padding="10,8" IsVisible="{Binding ShowKeyPreviewBar}"
                             Stroke="{StaticResource AccentBrush}">
                         <VerticalStackLayout Spacing="6">
-                            <Label Text="{Binding PreviewBarText}" FontSize="14" LineBreakMode="WordWrap" />
-                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <Label Text="{Binding PreviewBarText}" FontSize="14" LineBreakMode="WordWrap"
+                                   IsVisible="{Binding IsPreviewActive}" />
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding IsPreviewActive}">
                                 <Button Grid.Column="0" Text="{DynamicResource L_PreviewStop}" Command="{Binding StopListeningCommand}" />
                                 <Button Grid.Column="1" Text="{Binding PreviewBroadcastText}" LineBreakMode="WordWrap"
                                         Style="{StaticResource AccentButton}" Command="{Binding BroadcastPreviewCommand}" />
                             </Grid>
+                            <!-- L'écoute n'a pas pu démarrer : dit ici, là où l'on vient de toucher. -->
+                            <Label Text="{Binding PreviewNote}" FontSize="13" LineBreakMode="WordWrap"
+                                   TextColor="{StaticResource Danger}" IsVisible="{Binding HasPreviewNote}" />
+                            <Label Text="{Binding PreviewNoteDetail}" Style="{StaticResource CaptionLabel}"
+                                   IsVisible="{Binding HasPreviewNoteDetail}" />
                         </VerticalStackLayout>
                     </Border>
 
@@ -390,12 +396,18 @@
                     <Border Style="{StaticResource TileCard}" Padding="10,8" IsVisible="{Binding ShowSearchPreviewBar}"
                             Stroke="{StaticResource AccentBrush}">
                         <VerticalStackLayout Spacing="6">
-                            <Label Text="{Binding PreviewBarText}" FontSize="14" LineBreakMode="WordWrap" />
-                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <Label Text="{Binding PreviewBarText}" FontSize="14" LineBreakMode="WordWrap"
+                                   IsVisible="{Binding IsPreviewActive}" />
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding IsPreviewActive}">
                                 <Button Grid.Column="0" Text="{DynamicResource L_PreviewStop}" Command="{Binding StopListeningCommand}" />
                                 <Button Grid.Column="1" Text="{Binding PreviewBroadcastText}" LineBreakMode="WordWrap"
                                         Style="{StaticResource AccentButton}" Command="{Binding BroadcastPreviewCommand}" />
                             </Grid>
+                            <!-- L'écoute n'a pas pu démarrer : dit ici, là où l'on vient de toucher. -->
+                            <Label Text="{Binding PreviewNote}" FontSize="13" LineBreakMode="WordWrap"
+                                   TextColor="{StaticResource Danger}" IsVisible="{Binding HasPreviewNote}" />
+                            <Label Text="{Binding PreviewNoteDetail}" Style="{StaticResource CaptionLabel}"
+                                   IsVisible="{Binding HasPreviewNoteDetail}" />
                         </VerticalStackLayout>
                     </Border>
 

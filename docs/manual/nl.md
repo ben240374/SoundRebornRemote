@@ -68,6 +68,8 @@ locatie noch opslag aan.
 De app start in de taal van de telefoon als ze die kent — Frans, Engels, Duits,
 Nederlands, Spaans, Italiaans — en anders in het Engels. Je kunt dit altijd wijzigen.
 
+Bij het starten toont een korte openingspagina het logo, de naam van de app en "By BNoIT", en maakt daarna plaats voor de tabbladen; een tik slaat haar over.
+
 Bij de eerste start is er nog geen speaker bekend. Ga naar **Instellingen** en dan
 **Lokaal netwerk scannen**.
 
@@ -104,7 +106,7 @@ meteen doorgeeft, **peiling** dat de app ze met tussenpozen opnieuw uitleest. Bi
 duurt het een seconde of twee voor een wijziging van een andere afstandsbediening
 zichtbaar wordt.
 
-Een speaker die deel uitmaakt van een stereopaar toont de naam van het paar op zijn kaart. Gaat de app naar de achtergrond (geminimaliseerd, of scherm uit), dan vraagt ze de speakers niets meer; bij terugkeer leest ze meteen alles opnieuw.
+Een speaker die deel uitmaakt van een stereopaar toont de naam van het paar op zijn kaart. Gaat de app naar de achtergrond (geminimaliseerd, of scherm uit), dan vraagt ze de speakers niets meer; bij terugkeer leest ze meteen alles opnieuw. Bestaat er een nieuwere versie van de STR-agent, dan staat die in donkerrood naast de versie ("1.10.2 beschikbaar"). Een SoundTouch Portable toont ook zijn lading ("🔋 62 %", "laadt op", "op netstroom" of de resterende tijd), in rood bij 20 % of minder op batterij (STR-agent 1.10.2 of nieuwer).
 
 ### Nu aan het spelen
 
@@ -284,7 +286,7 @@ oudere, verschijnen de knoppen niet.
 Een toets die alleen in de tweede rij een zender heeft, verschijnt leeg onder **Eén keer**:
 één druk op de speaker start dan de zender van de tweede rij (STR-agent 1.6.3 en nieuwer).
 
-**Beluisteren op de telefoon**: in dit tabblad heeft elke tegel met een radiozender, onder **Eén keer** als onder **Twee keer**, een kleine luidspreker, net als elke regel van **Lokaal** en **★ STR**. Hij speelt de zender af op de telefoon, om hem te horen voordat je hem op de speaker start, en wordt **■** tijdens het luisteren. Een balk onder de toetsen zegt wat er speelt, met **■ Stoppen** en **Afspelen op …**. Eén keer luisteren tegelijk; het stopt als je van rij of tabblad wisselt. Een Spotify-toets, of een zender zonder adres dat de telefoon kan afspelen, heeft geen luidspreker.
+**Beluisteren op de telefoon**: in dit tabblad heeft elke tegel met een radiozender, onder **Eén keer** als onder **Twee keer**, een kleine luidspreker, net als elke regel van **Lokaal** en **★ STR**. Hij speelt de zender af op de telefoon, om hem te horen voordat je hem op de speaker start, en wordt **■** tijdens het luisteren. Een balk onder de toetsen zegt wat er speelt, met **■ Stoppen** en **Afspelen op …**. Eén keer luisteren tegelijk; het stopt als je van rij of tabblad wisselt. Een Spotify-toets, of een zender zonder adres dat de telefoon kan afspelen, heeft geen luidspreker. Mislukt de speler van de telefoon, dan probeert de app het zelf opnieuw, tot drie keer; vanaf de tweede poging opent ze de stream zelf en geeft ze hem speelklaar aan de speler (handig voor sommige AAC-zenders). Speelt de zender dan nog niet, dan verschijnt het bericht in die balk, met klein de oorzaak; het verdwijnt zodra het luisteren start.
 
 ### Lokale presets
 
@@ -530,6 +532,8 @@ speaker kan, verschijnen; een speaker zonder display toont geen kaart. Elk vakje
 opgeslagen zodra je het aantikt. **Hallo zeggen** toont een paar seconden HELLO en de naam
 van de speaker op zijn display: handig om te weten welke speaker welke is.
 
+**Batterij** (SoundTouch Portable, STR-agent 1.10.2 of nieuwer): de lading van de gekozen speaker, het vakje **Pieptoon bij een bijna lege batterij** (de speaker piept bij 20 % en bij 10 %, alleen als hij aan staat), opgeslagen zodra je het aantikt, en **Pieptoon proberen**, dat de waarschuwing toont en meteen piept.
+
 **Spotify & Deezer**: **Openen** toont een pagina voor de speaker die de opdrachten
 ontvangt. In de app hoef je niet in te loggen: het Spotify-account komt op de speaker als
 je hem in Spotify kiest (de ingang die eindigt op „(STR)”), en een nieuwe Deezer-aanmelding
@@ -723,6 +727,7 @@ van de app** en importeer daarna het bestand.
   Spotify-nummer. Vorige en volgende blijven onder **Bediening**.
 - **Willekeurig afspelen en herhalen: STR-agent 1.10.0 of nieuwer**, en alleen terwijl de Spotify van STR speelt.
 - **Deezer in huis: STR-agent 1.10.0 of nieuwer.**
+- **Batterij van de Portable: STR-agent 1.10.2 of nieuwer.**
 
 ---
 

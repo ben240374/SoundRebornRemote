@@ -23,6 +23,17 @@ public sealed partial class SpeakerChoice : ObservableObject
     [ObservableProperty]
     private string _agentVersion = "";
 
+    /// <summary>La version seule, « v1.10.0 », affichée sur la carte.</summary>
+    [ObservableProperty]
+    private string _versionText = "";
+
+    /// <summary>
+    /// « · 1.10.2 dispo » ou « · trop ancien », affiché en rouge foncé à la suite de
+    /// la version pour attirer l'œil ; vide quand l'agent est à jour.
+    /// </summary>
+    [ObservableProperty]
+    private string _versionNote = "";
+
     [ObservableProperty]
     private bool _hasAgent;
 
@@ -40,6 +51,17 @@ public sealed partial class SpeakerChoice : ObservableObject
     private string _pairLabel = "";
 
     public bool InPair => PairLabel.Length > 0;
+
+    /// <summary>« 🔋 62 % · ≈ 3 h 10 » pour une SoundTouch Portable, sinon vide.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasBattery))]
+    private string _batteryText = "";
+
+    /// <summary>Sur batterie, à 20 % ou moins : la ligne passe en rouge.</summary>
+    [ObservableProperty]
+    private bool _batteryLow;
+
+    public bool HasBattery => BatteryText.Length > 0;
 }
 
 /// <summary>Le volume d'une enceinte du groupe, réglable individuellement.</summary>
@@ -973,6 +995,8 @@ public sealed partial class PlayerViewModel : BaseViewModel
                 Endpoint = speaker,
                 Model = speaker.Type,
                 AgentVersion = AgentLabel(speaker.AgentVersion),
+                VersionText = speaker.AgentVersion,
+                VersionNote = AgentNote(speaker.AgentVersion) is { } note ? " · " + note : "",
                 HasAgent = speaker.HasStr,
                 IsActive = isActive,
                 IsGrouped = grouped.Contains(speaker.Host),
@@ -989,6 +1013,139 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
         HasSeveralSpeakers = SpeakerChoices.Count > 1;
         SpeakerListEmpty = SpeakerChoices.Count == 0;
+        ApplyBatteries();
+    }
+
+    // ================================================================ Batterie (SoundTouch Portable)
+
+    /// <summary>Intervalle entre deux lectures de la batterie : elle change lentement.</summary>
+    public static TimeSpan BatteryInterval { get; set; } = TimeSpan.FromMinutes(2);
+
+    /// <summary>Dernière charge lue, par adresse d'enceinte.</summary>
+    private readonly Dictionary<string, StrBattery> _batteries = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Enceintes sans batterie (tout sauf la Portable) ou à l'agent trop ancien : on
+    /// ne les interroge plus qu'à un « Rafraîchir ».
+    /// </summary>
+    private readonly HashSet<string> _noBattery = new(StringComparer.OrdinalIgnoreCase);
+
+    private DateTime _batteriesReadAt = DateTime.MinValue;
+    private bool _readingBatteries;
+
+    /// <summary>
+    /// Lit la batterie des enceintes qui ont l'agent STR (GET /api/box/battery,
+    /// agent 1.10.2). Sans <paramref name="force"/>, au plus une fois par
+    /// <see cref="BatteryInterval"/>, et seulement pour celles qui en ont une.
+    /// </summary>
+    private async Task RefreshBatteriesAsync(bool force)
+    {
+        if (_readingBatteries || (!force && DateTime.UtcNow - _batteriesReadAt < BatteryInterval))
+        {
+            return;
+        }
+
+        _readingBatteries = true;
+        _batteriesReadAt = DateTime.UtcNow;
+
+        try
+        {
+            var targets = Speakers.KnownSpeakers
+                .Where(e => e.StrPort is int && (force || !_noBattery.Contains(e.Host)))
+                .GroupBy(e => e.Host, StringComparer.OrdinalIgnoreCase)
+                .Select(g => g.First())
+                .ToList();
+
+            var reads = targets.Select(ReadBatteryAsync).ToList();
+            var results = await Task.WhenAll(reads).ConfigureAwait(true);
+
+            foreach (var (host, battery, absent) in results)
+            {
+                if (absent)
+                {
+                    _noBattery.Add(host);
+                    _batteries.Remove(host);
+                }
+                else if (battery is null)
+                {
+                    // Pas de réponse (enceinte éteinte, réseau) : une charge ancienne
+                    // tromperait, on n'affiche plus rien jusqu'à la prochaine lecture.
+                    _batteries.Remove(host);
+                }
+                else
+                {
+                    _noBattery.Remove(host);
+                    _batteries[host] = battery;
+                }
+            }
+
+            ApplyBatteries();
+        }
+        finally
+        {
+            _readingBatteries = false;
+        }
+    }
+
+    /// <summary>La batterie d'une enceinte ; « absent » : pas de batterie, ou agent qui ne la connaît pas.</summary>
+    private async Task<(string Host, StrBattery? Battery, bool Absent)> ReadBatteryAsync(SpeakerEndpoint endpoint)
+    {
+        try
+        {
+            var agent = new StrApiClient(endpoint.Host, endpoint.StrPort!.Value, Speakers.Http);
+            var battery = await agent.GetBatteryAsync().ConfigureAwait(false);
+
+            return battery.Supported ? (endpoint.Host, battery, false) : (endpoint.Host, null, true);
+        }
+        catch (SpeakerException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            return (endpoint.Host, null, true);
+        }
+        catch (Exception)
+        {
+            return (endpoint.Host, null, false);
+        }
+    }
+
+    /// <summary>Pose la charge connue sur chaque carte d'enceinte.</summary>
+    private void ApplyBatteries()
+    {
+        foreach (var choice in SpeakerChoices)
+        {
+            if (_batteries.TryGetValue(choice.Host, out var battery) && battery.Known)
+            {
+                choice.BatteryText = DescribeBattery(battery);
+                choice.BatteryLow = battery.IsLow;
+            }
+            else
+            {
+                choice.BatteryText = "";
+                choice.BatteryLow = false;
+            }
+        }
+    }
+
+    /// <summary>« 🔋 62 % », puis « en charge », « sur secteur » ou le temps restant.</summary>
+    public static string DescribeBattery(StrBattery battery)
+    {
+        var text = Localization.Get("L_BatteryLevel", battery.Percent);
+
+        if (battery.Charging)
+        {
+            return text + " · " + Localization.Get("L_BatteryCharging");
+        }
+
+        if (!battery.OnBattery)
+        {
+            return text + " · " + Localization.Get("L_BatteryMains");
+        }
+
+        if (battery.MinutesLeft is int minutes)
+        {
+            return text + " · " + Localization.Get("L_BatteryLeft", minutes / 60, (minutes % 60).ToString("00"));
+        }
+
+        return text;
     }
 
     // ================================================================ État affiché
@@ -1284,16 +1441,23 @@ public sealed partial class PlayerViewModel : BaseViewModel
             _memberDebouncers[ip] = debouncer;
         }
 
+        // L'agent reconnaît ses membres à l'adresse qu'il a donnée lui-même
+        // (127.0.0.1 pour l'enceinte interrogée).
+        var wire = _agentMemberIps.TryGetValue(ip, out var agentIp) ? agentIp : ip;
+
         debouncer.Debounce(async ct =>
         {
             var device = Device;
 
             if (device?.Str is not null)
             {
-                await device.Str.SetZoneVolumeAsync(target, ip, ct).ConfigureAwait(false);
+                await device.Str.SetZoneVolumeAsync(target, wire, ct).ConfigureAwait(false);
             }
         });
     }
+
+    /// <summary>Adresse réseau d'un membre → adresse sous laquelle l'agent le connaît (127.0.0.1 pour lui-même).</summary>
+    private readonly Dictionary<string, string> _agentMemberIps = new(StringComparer.OrdinalIgnoreCase);
 
     // ================================================================ Graves
 
@@ -1425,8 +1589,21 @@ public sealed partial class PlayerViewModel : BaseViewModel
             // Pour une enceinte sans niveau gardé (application réinstallée), la
             // moyenne des niveaux gardés des autres : mieux qu'une enceinte muette.
             var fallback = wanted ? 0 : RestoreFallback(members);
+
+            // L'écran suit tout de suite : en coupant, chaque enceinte affiche 0
+            // dès l'appui, sans attendre la relecture du groupe.
+            if (wanted)
+            {
+                ShowMemberLevels(members.Select(m => (m.Ip!, (int?)0)));
+            }
+
             var results = await Task.WhenAll(members.Select(m => MuteMemberAsync(device, m.Ip!, wanted, fallback))).ConfigureAwait(true);
-            var failed = members.Where((_, i) => !results[i]).Select(m => MemberName(m.Ip!)).ToList();
+            var failed = members.Where((_, i) => !results[i].Ok).Select(m => MemberName(m.Ip!)).ToList();
+
+            // En rendant le son : le niveau rendu à chacune ; en coupant, ce qui
+            // n'a pas suivi sera corrigé par la relecture du groupe.
+            ShowMemberLevels(members.Select((m, i) => (m.Ip!, results[i].Level)));
+            ScheduleZoneRefresh();
 
             _muteSetAt = DateTime.UtcNow;
 
@@ -1452,17 +1629,50 @@ public sealed partial class PlayerViewModel : BaseViewModel
         }
     }
 
-    /// <summary>Coupe ou rend le son d'un membre du groupe ; faux s'il n'a pas suivi.</summary>
-    private async Task<bool> MuteMemberAsync(SpeakerDevice device, string ip, bool muted, int fallback)
+    /// <summary>
+    /// Coupe ou rend le son d'un membre du groupe. Ok faux s'il n'a pas suivi ;
+    /// Level : le volume qu'il a maintenant, quand on le sait.
+    /// </summary>
+    private async Task<(bool Ok, int? Level)> MuteMemberAsync(SpeakerDevice device, string ip, bool muted, int fallback)
     {
         try
         {
-            await MuteByVolumeAsync(device, ip, muted, fallback).ConfigureAwait(false);
-            return true;
+            var level = await MuteByVolumeAsync(device, ip, muted, fallback).ConfigureAwait(false);
+            return (true, level);
         }
         catch (Exception)
         {
-            return false;
+            return (false, null);
+        }
+    }
+
+    /// <summary>
+    /// Pose les niveaux connus sur les lignes « Par enceinte » et le curseur du
+    /// groupe, sans rien renvoyer aux enceintes.
+    /// </summary>
+    private void ShowMemberLevels(IEnumerable<(string Ip, int? Level)> levels)
+    {
+        var changed = false;
+
+        foreach (var (ip, level) in levels)
+        {
+            if (level is not int value)
+            {
+                continue;
+            }
+
+            var row = GroupMembers.FirstOrDefault(r => string.Equals(r.Ip, ip, StringComparison.OrdinalIgnoreCase));
+
+            if (row is not null)
+            {
+                row.SetQuietly(Math.Clamp(value, 0, 100));
+                changed = true;
+            }
+        }
+
+        if (changed)
+        {
+            RecomputeGroupAverage();
         }
     }
 
@@ -1478,7 +1688,8 @@ public sealed partial class PlayerViewModel : BaseViewModel
     /// restée sur l'enceinte (télécommande Bose, version précédente) est levée aussi.
     /// Une enceinte déjà à 0 au moment de couper ne remplace pas son niveau gardé.
     /// </summary>
-    private async Task MuteByVolumeAsync(SpeakerDevice device, string ip, bool muted, int fallback)
+    /// <returns>Le volume de l'enceinte après l'opération.</returns>
+    private async Task<int> MuteByVolumeAsync(SpeakerDevice device, string ip, bool muted, int fallback)
     {
         var self = string.Equals(ip, device.Host, StringComparison.OrdinalIgnoreCase);
         var bose = self ? device.Bose : new BoseApiClient(ip, Speakers.Http);
@@ -1493,7 +1704,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
             }
 
             await SetSpeakerLevelAsync(agent, bose, 0).ConfigureAwait(false);
-            return;
+            return 0;
         }
 
         if (state.IsMuted)
@@ -1505,7 +1716,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
         if (state.Target > 0)
         {
-            return;
+            return state.Target;
         }
 
         var level = saved ?? fallback;
@@ -1514,6 +1725,8 @@ public sealed partial class PlayerViewModel : BaseViewModel
         {
             await SetSpeakerLevelAsync(agent, bose, level).ConfigureAwait(false);
         }
+
+        return Math.Max(level, 0);
     }
 
     /// <summary>L'agent STR d'une enceinte connue, ou null.</summary>
@@ -1596,9 +1809,11 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
                 if (state is { Grouped: true })
                 {
+                    // L'agent se désigne par 127.0.0.1 : le téléphone, lui, joint
+                    // l'enceinte par son adresse sur le réseau.
                     return state.Members
                         .Where(m => !string.IsNullOrWhiteSpace(m.Ip))
-                        .Select(m => new StrZoneMemberRef { Ip = m.Ip, DeviceId = m.DeviceId })
+                        .Select(m => new StrZoneMemberRef { Ip = m.AddressFrom(device.Host), DeviceId = m.DeviceId })
                         .ToList();
                 }
             }
@@ -2077,6 +2292,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
         // se mettent à jour quand une version a changé.
         _ = FillAgentVersionsAsync();
 
+        // La batterie aussi, toutes les enceintes, même celles qui n'en avaient pas.
+        _ = RefreshBatteriesAsync(true);
+
         if (!IsError)
         {
             ShowInfo(Localization.Get("S_Refreshed"));
@@ -2191,11 +2409,21 @@ public sealed partial class PlayerViewModel : BaseViewModel
                         .Where(m => !string.IsNullOrWhiteSpace(m.Ip))
                         .ToList();
 
-                    ApplyStereo(state.Grouped && state.Stereo, state.StereoName, members.Select(m => m.Ip!));
+                    // L'agent se désigne lui-même par 127.0.0.1 (isSelf) : partout dans
+                    // l'application, on garde l'adresse réseau de l'enceinte, et on ne
+                    // rend la forme de l'agent qu'à l'agent (SendMemberVolume).
+                    _agentMemberIps.Clear();
 
                     foreach (var member in members)
                     {
-                        memberIps.Add(member.Ip!);
+                        _agentMemberIps[member.AddressFrom(device.Host)!] = member.Ip!;
+                    }
+
+                    ApplyStereo(state.Grouped && state.Stereo, state.StereoName, members.Select(m => m.AddressFrom(device.Host)!));
+
+                    foreach (var member in members)
+                    {
+                        memberIps.Add(member.AddressFrom(device.Host)!);
                     }
 
                     // Si la composition n'a pas bougé, on se contente de remettre les
@@ -2203,7 +2431,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
                     // que l'utilisateur est peut-être en train de faire glisser.
                     var sameMembers = GroupMembers.Count == members.Count &&
                         GroupMembers.Zip(members).All(pair =>
-                            string.Equals(pair.First.Ip, pair.Second.Ip, StringComparison.OrdinalIgnoreCase));
+                            string.Equals(pair.First.Ip, pair.Second.AddressFrom(device.Host), StringComparison.OrdinalIgnoreCase));
 
                     if (sameMembers)
                     {
@@ -2221,7 +2449,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
                         {
                             var row = new MemberVolume
                             {
-                                Ip = member.Ip!,
+                                Ip = member.AddressFrom(device.Host)!,
                                 Name = member.DisplayName,
                                 IsMaster = member.IsMaster,
                                 DeviceId = member.DeviceId ?? "",
@@ -2708,6 +2936,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
         // Les enceintes ajoutées avant que la lecture de version n'existe n'ont
         // rien d'enregistré : on complète en tâche de fond.
         _ = FillAgentVersionsAsync();
+
+        // La batterie d'une SoundTouch Portable, sur sa carte.
+        _ = RefreshBatteriesAsync(false);
     }
 
     public void OnDisappearing()
@@ -2807,15 +3038,19 @@ public sealed partial class PlayerViewModel : BaseViewModel
     /// que la dernière version publiée (lue par les Réglages), « v1.8.3 · 1.9.1 dispo ».
     /// </summary>
     private static string AgentLabel(string version)
+        => AgentNote(version) is { } note ? $"{version} · {note}" : version;
+
+    /// <summary>« trop ancien » ou « 1.10.2 dispo » ; null quand l'agent est à jour.</summary>
+    private static string? AgentNote(string version)
     {
         if (AgentRequirement.IsTooOld(version))
         {
-            return $"{version} · {Localization.Get("L_AgentTooOldShort")}";
+            return Localization.Get("L_AgentTooOldShort");
         }
 
         return AgentUpdateViewModel.NewerThan(version) is { } newer
-            ? $"{version} · {Localization.Get("L_AgentNewShort", newer.Label)}"
-            : version;
+            ? Localization.Get("L_AgentNewShort", newer.Label)
+            : null;
     }
 
     private async Task FillAgentVersionsAsync()
@@ -2853,6 +3088,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
             // La minuterie de sommeil n'est annoncée par personne : décompte local,
             // et relecture de loin en loin.
             TickSleep();
+
+            // La batterie d'une Portable : de loin en loin (BatteryInterval).
+            _ = RefreshBatteriesAsync(false);
 
             // Le WebSocket est la source normale ; ce rafraîchissement ne sert
             // que lorsqu'il est tombé, pour ne pas matraquer le firmware.
@@ -2976,6 +3214,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
         OnPropertyChanged(nameof(PairVolumeLabel));
         OnPropertyChanged(nameof(PowerLabel));
+        ApplyBatteries();
         OnPropertyChanged(nameof(GroupedWithLabel));
         UpdateSleepLabel();
         _artKey = "";

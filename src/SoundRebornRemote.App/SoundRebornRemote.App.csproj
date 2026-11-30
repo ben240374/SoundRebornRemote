@@ -18,8 +18,8 @@
          code de version Android, qui doit rester un entier croissant. L'identifiant
          de paquet a changé avec le nom : Android voit une nouvelle application, donc
          le code de version repart à 1. -->
-    <ApplicationDisplayVersion>1.10.0</ApplicationDisplayVersion>
-    <ApplicationVersion>35</ApplicationVersion>
+    <ApplicationDisplayVersion>1.10.1</ApplicationDisplayVersion>
+    <ApplicationVersion>36</ApplicationVersion>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
   </PropertyGroup>
@@ -69,6 +69,17 @@
     <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.20" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+  </ItemGroup>
+
+  <!--
+      Écoute d'une station sur le téléphone : Media3 (ExoPlayer), le lecteur de Google.
+      Le lecteur intégré d'Android (MediaPlayer) refusait des flux AAC que l'enceinte
+      joue sans peine. Même version que le MediaElement du MAUI Community Toolkit ;
+      ExoPlayer et Common doivent rester à la même version.
+  -->
+  <ItemGroup Condition="$(TargetFramework.Contains('-android'))">
+    <PackageReference Include="Xamarin.AndroidX.Media3.ExoPlayer" Version="1.8.0" />
+    <PackageReference Include="Xamarin.AndroidX.Media3.Common" Version="1.8.0" />
   </ItemGroup>
 
   <ItemGroup>

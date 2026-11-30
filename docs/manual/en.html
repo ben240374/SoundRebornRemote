@@ -161,6 +161,7 @@ nor location, nor storage.</p>
 <h2 id="3-first-run">3. First run</h2>
 <p>The app starts in the phone's language when it knows it — French, English, German,
 Dutch, Spanish, Italian — and in English otherwise. You can change this at any time.</p>
+<p>At start-up, a short opening page shows the logo, the app's name and "By BNoIT", then gives way to the tabs; a tap skips it.</p>
 <p>On first launch no speaker is known. Go to <strong>Settings</strong>, then <strong>Scan the local network</strong>.</p>
 <p><img alt="Settings" src="../images/06-reglages.jpg" /></p>
 <p>The search works in two stages. It first asks devices to announce themselves (mDNS),
@@ -182,7 +183,7 @@ through the settings.</p>
 <p>The small dot on the right shows the link: <strong>live</strong> means the speaker pushes its changes
 in real time, <strong>polling</strong> that the app re-reads them at intervals. While polling, a
 change made from another remote takes a second or two to appear.</p>
-<p>A speaker that is part of a stereo pair shows the pair's name on its card. When the app goes to the background (minimised, or screen off), it stops asking the speakers; when it comes back, it reads everything again at once.</p>
+<p>A speaker that is part of a stereo pair shows the pair's name on its card. When the app goes to the background (minimised, or screen off), it stops asking the speakers; when it comes back, it reads everything again at once. When a newer STR agent version exists, it shows in dark red next to the version ("1.10.2 available"). A SoundTouch Portable also shows its charge ("🔋 62 %", "charging", "on mains" or the time left), in red at 20 % or less on battery (STR agent 1.10.2 or later).</p>
 <h3 id="now-playing">Now playing</h3>
 <p>The artwork, title and source of what is playing. For a radio station, its logo and
 name; for Spotify, the album cover.</p>
@@ -310,7 +311,7 @@ chips choose the row shown; the tiles keep their key number, ① to ⑥.</p>
 the agent, or with an older one.</p>
 <p>A key that has a station only on its second row shows as empty under <strong>Once</strong>: a single
 press on the speaker then starts the second-row station (STR agent 1.6.3 and later).</p>
-<p><strong>Listen on the phone</strong>: in this tab, every tile that holds a radio, under <strong>Once</strong> as under <strong>Twice</strong>, has a small speaker, like every line of <strong>Local</strong> and <strong>★ STR</strong>. It plays the station on the phone, to hear it before starting it on the speaker, and turns into <strong>■</strong> while it plays. A bar below the keys says what is playing, with <strong>■ Stop</strong> and <strong>Play on …</strong>. One listening at a time; it stops when you change row or tab. A Spotify key, or a station without an address the phone can play, has no speaker.</p>
+<p><strong>Listen on the phone</strong>: in this tab, every tile that holds a radio, under <strong>Once</strong> as under <strong>Twice</strong>, has a small speaker, like every line of <strong>Local</strong> and <strong>★ STR</strong>. It plays the station on the phone, to hear it before starting it on the speaker, and turns into <strong>■</strong> while it plays. A bar below the keys says what is playing, with <strong>■ Stop</strong> and <strong>Play on …</strong>. One listening at a time; it stops when you change row or tab. A Spotify key, or a station without an address the phone can play, has no speaker. If the phone's player fails, the app tries again by itself, up to three times; from the second try, it opens the stream itself and hands it to the player ready to play (useful for some AAC stations). If the station still does not play, the message shows in that bar, with the cause in small print; it goes away as soon as a listening starts.</p>
 <h3 id="local-presets">Local presets</h3>
 <p>The <strong>Local</strong> chip, on the right, shows presets kept on the phone, on top of the speaker's
 keys, as many as you like (100 at most). Tap a line to start the radio on the selected
@@ -499,6 +500,7 @@ Portable), the same settings as in the STR desktop app: <strong>Current track</s
 start-up</strong>. Only the rows the speaker can do appear, and a speaker without a display shows
 no card. Each box is saved as soon as you tap it. <strong>Say hello</strong> shows HELLO and the
 speaker's name on its display for a few seconds: handy to tell which speaker is which.</p>
+<p><strong>Battery</strong> (SoundTouch Portable, STR agent 1.10.2 or later): the selected speaker's charge, the <strong>Beep when the battery is low</strong> box (the speaker beeps at 20 % and again at 10 %, only while on), saved as soon as you tap it, and <strong>Try the beep</strong>, which shows the warning and beeps at once.</p>
 <p><strong>Spotify &amp; Deezer</strong>: <strong>Open</strong> shows a page for the speaker that receives the commands.
 There is no sign-in in the app: the Spotify account reaches the speaker when you pick it in
 Spotify (the entry ending in "(STR)"), and a new Deezer sign-in is not possible without the
@@ -651,6 +653,7 @@ started from Visual Studio to the published version. Export them first in Settin
   Previous and next stay under <strong>Controls</strong>.</li>
 <li><strong>Shuffle and repeat: STR agent 1.10.0 or later</strong>, and only while STR's Spotify plays.</li>
 <li><strong>Deezer around the home: STR agent 1.10.0 or later.</strong></li>
+<li><strong>Portable battery: STR agent 1.10.2 or later.</strong></li>
 </ul>
 <hr />
 <h2 id="12-notices">12. Notices</h2>

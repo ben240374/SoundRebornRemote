@@ -70,6 +70,8 @@ L'app si apre nella lingua del telefono se la conosce — francese, inglese, ted
 olandese, spagnolo, italiano — e in inglese altrimenti. Puoi cambiarla in qualsiasi
 momento.
 
+All'avvio, una breve pagina di apertura mostra il logo, il nome dell'app e «By BNoIT», poi lascia il posto alle schede; un tocco la salta.
+
 Al primo avvio non è conosciuto nessun diffusore. Vai in **Impostazioni**, poi **Cerca
 nella rete locale**.
 
@@ -105,7 +107,7 @@ invia i suoi cambiamenti in tempo reale, **interrogazione** che l'app li rilegge
 intervalli. In questo secondo caso, una modifica fatta da un altro telecomando impiega un
 secondo o due a comparire.
 
-Un diffusore che fa parte di una coppia stereo mostra sulla sua scheda il nome della coppia. Quando l'app passa in secondo piano (ridotta, o schermo spento), smette di interrogare i diffusori; al ritorno rilegge subito tutto.
+Un diffusore che fa parte di una coppia stereo mostra sulla sua scheda il nome della coppia. Quando l'app passa in secondo piano (ridotta, o schermo spento), smette di interrogare i diffusori; al ritorno rilegge subito tutto. Quando esiste una versione più recente dell'agente STR, compare in rosso scuro accanto alla versione («1.10.2 disponibile»). Un SoundTouch Portable mostra anche la sua carica («🔋 62 %», «in carica», «alla rete» o il tempo restante), in rosso al 20 % o meno a batteria (agente STR 1.10.2 o successivo).
 
 ### Ora
 
@@ -291,7 +293,7 @@ Un tasto che ha una stazione solo sulla seconda fila appare vuoto sotto **Una vo
 sola pressione sul diffusore avvia allora la stazione della seconda fila (agente STR 1.6.3
 e successivi).
 
-**Ascolta sul telefono**: in questa scheda, ogni riquadro che porta una radio, sia in **Una volta** sia in **Due volte**, ha un piccolo altoparlante, come ogni riga di **Locale** e di **★ STR**. Fa suonare la stazione sul telefono, per sentirla prima di avviarla sul diffusore, e diventa **■** durante l'ascolto. Una barra sotto i tasti dice cosa suona, con **■ Ferma** e **Riproduci su …**. Un solo ascolto alla volta; si ferma quando si cambia fila o scheda. Un tasto Spotify, o una stazione senza un indirizzo che il telefono possa riprodurre, non ha l'altoparlante.
+**Ascolta sul telefono**: in questa scheda, ogni riquadro che porta una radio, sia in **Una volta** sia in **Due volte**, ha un piccolo altoparlante, come ogni riga di **Locale** e di **★ STR**. Fa suonare la stazione sul telefono, per sentirla prima di avviarla sul diffusore, e diventa **■** durante l'ascolto. Una barra sotto i tasti dice cosa suona, con **■ Ferma** e **Riproduci su …**. Un solo ascolto alla volta; si ferma quando si cambia fila o scheda. Un tasto Spotify, o una stazione senza un indirizzo che il telefono possa riprodurre, non ha l'altoparlante. Se il lettore del telefono non riesce, l'app riprova da sola, fino a tre volte; dal secondo tentativo apre lei stessa il flusso e lo passa al lettore pronto da suonare (utile per alcune stazioni in AAC). Se la stazione continua a non suonare, il messaggio compare in quella barra, con in piccolo la causa; scompare appena un ascolto parte.
 
 ### Preselezioni «Locale»
 
@@ -537,6 +539,8 @@ diffusore senza display non mostra la scheda. Ogni casella si salva appena la to
 **Saluta** mostra HELLO e il nome del diffusore sul suo display per qualche secondo: utile
 per capire quale diffusore è quale.
 
+**Batteria** (SoundTouch Portable, agente STR 1.10.2 o successivo): la carica del diffusore scelto, la casella **Segnale acustico quando la batteria è scarica** (il diffusore emette un segnale al 20 % e al 10 %, solo da acceso), salvata appena la tocchi, e **Prova il segnale**, che mostra l'avviso ed emette subito il segnale.
+
 **Spotify e Deezer**: **Apri** mostra una pagina per il diffusore che riceve i comandi.
 Nell'app non serve accedere: l'account Spotify arriva sul diffusore quando lo scegli in
 Spotify (la voce che termina con «(STR)»), e un nuovo accesso a Deezer non è possibile
@@ -733,6 +737,7 @@ Impostazioni → **Backup**, poi importa il file.
   Spotify. Precedente e successivo restano sotto **Comandi**.
 - **Riproduzione casuale e ripetizione: agente STR 1.10.0 o successivo**, e solo mentre suona lo Spotify di STR.
 - **Deezer in casa: agente STR 1.10.0 o successivo.**
+- **Batteria del Portable: agente STR 1.10.2 o successivo.**
 
 ---
 

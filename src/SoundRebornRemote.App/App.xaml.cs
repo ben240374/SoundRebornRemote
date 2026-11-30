@@ -22,7 +22,12 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        var window = new Window(new AppShell()) { Title = "SoundReborn Remote" };
+        // Les onglets se construisent tout de suite (même coût qu'avant), mais la page
+        // d'ouverture s'affiche d'abord : le logo, le nom, « By BNoIT ». Elle cède la
+        // place aux onglets quand son animation est finie, ou sur un appui.
+        var shell = new AppShell();
+        var window = new Window { Title = "SoundReborn Remote" };
+        window.Page = new Views.IntroPage(() => MainThread.BeginInvokeOnMainThread(() => window.Page = shell));
 
         // Application à l'arrière-plan : l'écoute d'une station sur l'appareil s'arrête,
         // et l'enceinte n'est plus interrogée (elle peut passer en veille profonde).

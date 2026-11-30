@@ -162,6 +162,7 @@ contactos, ni a la ubicación, ni al almacenamiento.</p>
 <h2 id="3-primer-arranque">3. Primer arranque</h2>
 <p>La aplicación se abre en el idioma del teléfono si lo conoce — francés, inglés, alemán,
 neerlandés, español, italiano — y en inglés en caso contrario. Podrás cambiarlo cuando quieras.</p>
+<p>Al iniciar, una breve página de apertura muestra el logotipo, el nombre de la aplicación y «By BNoIT», y luego deja paso a las pestañas; una pulsación la salta.</p>
 <p>En el primer arranque no hay ningún altavoz conocido. Ve a <strong>Ajustes</strong> y luego a
 <strong>Escanear la red local</strong>.</p>
 <p><img alt="Ajustes" src="../images/06-reglages.jpg" /></p>
@@ -185,7 +186,7 @@ pasar por los ajustes.</p>
 <p>El puntito de la derecha indica el enlace: <strong>directo</strong> significa que el altavoz envía sus
 cambios en tiempo real, <strong>sondeo</strong> que la aplicación los vuelve a leer a intervalos. En
 modo sondeo, un cambio hecho desde otro mando tarda uno o dos segundos en aparecer.</p>
-<p>Un altavoz que forma parte de un par estéreo muestra el nombre del par en su tarjeta. Cuando la aplicación pasa a segundo plano (minimizada o con la pantalla apagada), deja de consultar los altavoces; al volver, lo relee todo enseguida.</p>
+<p>Un altavoz que forma parte de un par estéreo muestra el nombre del par en su tarjeta. Cuando la aplicación pasa a segundo plano (minimizada o con la pantalla apagada), deja de consultar los altavoces; al volver, lo relee todo enseguida. Cuando existe una versión más reciente del agente STR, aparece en rojo oscuro junto a la versión («1.10.2 disponible»). Un SoundTouch Portable muestra además su carga («🔋 62 %», «cargando», «conectado a la red» o el tiempo restante), en rojo al 20 % o menos con batería (agente STR 1.10.2 o posterior).</p>
 <h3 id="en-este-momento">En este momento</h3>
 <p>La carátula, el título y la fuente de lo que suena. Para una emisora, su logotipo y su
 nombre; para Spotify, la portada del álbum.</p>
@@ -319,7 +320,7 @@ agente, o con uno más antiguo.</p>
 <p>Una tecla que solo tiene emisora en su segunda fila aparece vacía en <strong>Una vez</strong>: una
 sola pulsación en el altavoz inicia entonces la emisora de la segunda fila (agente STR
 1.6.3 y posteriores).</p>
-<p><strong>Escuchar en el teléfono</strong>: en esta pestaña, cada mosaico que lleva una radio, tanto en <strong>Una vez</strong> como en <strong>Dos veces</strong>, tiene un pequeño altavoz, igual que cada línea de <strong>Local</strong> y de <strong>★ STR</strong>. Reproduce la emisora en el teléfono, para oírla antes de lanzarla en el altavoz, y se convierte en <strong>■</strong> mientras suena. Una barra bajo las teclas dice lo que suena, con <strong>■ Detener</strong> y <strong>Reproducir en …</strong>. Una sola escucha a la vez; se detiene al cambiar de fila o de pestaña. Una tecla de Spotify, o una emisora sin dirección que el teléfono pueda reproducir, no tiene altavoz.</p>
+<p><strong>Escuchar en el teléfono</strong>: en esta pestaña, cada mosaico que lleva una radio, tanto en <strong>Una vez</strong> como en <strong>Dos veces</strong>, tiene un pequeño altavoz, igual que cada línea de <strong>Local</strong> y de <strong>★ STR</strong>. Reproduce la emisora en el teléfono, para oírla antes de lanzarla en el altavoz, y se convierte en <strong>■</strong> mientras suena. Una barra bajo las teclas dice lo que suena, con <strong>■ Detener</strong> y <strong>Reproducir en …</strong>. Una sola escucha a la vez; se detiene al cambiar de fila o de pestaña. Una tecla de Spotify, o una emisora sin dirección que el teléfono pueda reproducir, no tiene altavoz. Si el reproductor del teléfono falla, la aplicación lo vuelve a intentar sola, hasta tres veces; a partir del segundo intento, abre ella misma el flujo y se lo pasa al reproductor listo para sonar (útil para algunas emisoras en AAC). Si la emisora sigue sin sonar, el mensaje aparece en esa barra, con la causa en pequeño; desaparece en cuanto empieza una escucha.</p>
 <h3 id="presintonías-local">Presintonías «Local»</h3>
 <p>El botón <strong>Local</strong>, a la derecha, muestra presintonías guardadas en el teléfono, además de
 las teclas del altavoz y en número libre (100 como máximo). Pulsa una línea para iniciar
@@ -514,6 +515,7 @@ tecla vacía)</strong> y <strong>Logo de STR al arrancar</strong>. Solo aparecen
 hacer, y un altavoz sin pantalla no muestra la tarjeta. Cada casilla se guarda en cuanto
 la tocas. <strong>Saludar</strong> muestra HELLO y el nombre del altavoz en su pantalla durante unos
 segundos: práctico para saber cuál es cuál.</p>
+<p><strong>Batería</strong> (SoundTouch Portable, agente STR 1.10.2 o posterior): la carga del altavoz elegido, la casilla <strong>Pitido cuando la batería está baja</strong> (el altavoz pita al 20 % y al 10 %, solo encendido), guardada en cuanto la tocas, y <strong>Probar el pitido</strong>, que muestra el aviso y pita enseguida.</p>
 <p><strong>Spotify y Deezer</strong>: <strong>Abrir</strong> muestra una página para el altavoz que recibe las
 órdenes. En la aplicación no hay que iniciar sesión: la cuenta de Spotify llega al altavoz
 cuando lo eliges en Spotify (la entrada que termina en «(STR)»), y no es posible iniciar
@@ -677,6 +679,7 @@ de prueba lanzada desde Visual Studio a la versión publicada. Expórtalas antes
   una canción de Spotify. Anterior y siguiente siguen en <strong>Controles</strong>.</li>
 <li><strong>Aleatorio y repetir: agente STR 1.10.0 o posterior</strong>, y solo mientras suena el Spotify de STR.</li>
 <li><strong>Deezer en casa: agente STR 1.10.0 o posterior.</strong></li>
+<li><strong>Batería del Portable: agente STR 1.10.2 o posterior.</strong></li>
 </ul>
 <hr />
 <h2 id="12-avisos">12. Avisos</h2>

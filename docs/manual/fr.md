@@ -72,6 +72,8 @@ L'application s'ouvre dans la langue du téléphone si elle la connaît — fran
 anglais, allemand, néerlandais, espagnol, italien — et en anglais sinon. Tu pourras en changer à
 tout moment.
 
+Au lancement, une courte page d'ouverture montre le logo, le nom de l'application et « By BNoIT », puis laisse la place aux onglets ; un appui la passe.
+
 Au premier lancement, aucune enceinte n'est connue. Va dans **Réglages**, puis
 **Balayer le réseau local**.
 
@@ -108,7 +110,7 @@ ses changements en temps réel, **sondage** que l'application les relit à inter
 régulier. En mode sondage, un changement fait depuis une autre télécommande met une
 seconde ou deux à apparaître.
 
-Une enceinte qui fait partie d'une paire stéréo porte sur sa carte le nom de la paire. Quand l'application passe en arrière-plan (réduite, ou écran éteint), elle cesse d'interroger les enceintes ; à son retour, elle relit tout aussitôt.
+Une enceinte qui fait partie d'une paire stéréo porte sur sa carte le nom de la paire. Quand l'application passe en arrière-plan (réduite, ou écran éteint), elle cesse d'interroger les enceintes ; à son retour, elle relit tout aussitôt. Quand une version plus récente de l'agent STR existe, elle s'affiche en rouge foncé à côté de la version (« 1.10.2 dispo »). Une SoundTouch Portable montre aussi sa charge (« 🔋 62 % », « en charge », « sur secteur » ou le temps restant), en rouge à 20 % ou moins sur batterie (agent STR 1.10.2 ou plus récent).
 
 ### En ce moment
 
@@ -294,7 +296,7 @@ Une touche qui n'a de station que sur sa seconde rangée apparaît vide en **Une
 une seule pression sur l'enceinte lance alors la station de la seconde rangée (agent
 STR 1.6.3 et suivants).
 
-**Écouter sur le téléphone** : dans cet onglet, chaque tuile qui porte une radio, sur **Une fois** comme sur **Deux fois**, a un petit haut-parleur, comme chaque ligne de **Local** et de **★ STR**. Il fait jouer la station sur le téléphone, pour l'entendre avant de la lancer sur l'enceinte, et devient **■** pendant l'écoute. Une barre sous les touches dit ce qui joue, avec **■ Arrêter** et **Diffuser sur …**. Une seule écoute à la fois ; elle s'arrête quand on change de rangée ou d'onglet. Une touche Spotify, ou une station sans adresse que le téléphone puisse lire, n'a pas de haut-parleur.
+**Écouter sur le téléphone** : dans cet onglet, chaque tuile qui porte une radio, sur **Une fois** comme sur **Deux fois**, a un petit haut-parleur, comme chaque ligne de **Local** et de **★ STR**. Il fait jouer la station sur le téléphone, pour l'entendre avant de la lancer sur l'enceinte, et devient **■** pendant l'écoute. Une barre sous les touches dit ce qui joue, avec **■ Arrêter** et **Diffuser sur …**. Une seule écoute à la fois ; elle s'arrête quand on change de rangée ou d'onglet. Une touche Spotify, ou une station sans adresse que le téléphone puisse lire, n'a pas de haut-parleur. Si le lecteur du téléphone échoue, l'application réessaie seule, jusqu'à trois fois ; à partir du deuxième essai, elle ouvre elle-même le flux et le passe au lecteur déjà prêt (utile pour certaines stations en AAC). Si la station ne joue toujours pas, le message s'affiche dans cette barre, avec la cause en petit ; il disparaît dès qu'une écoute démarre.
 
 ### Présélections « Local »
 
@@ -544,6 +546,8 @@ Chaque case s'enregistre dès qu'on la touche. **Dire bonjour** affiche HELLO et
 l'enceinte sur son écran pendant quelques secondes : pratique pour savoir laquelle est
 laquelle.
 
+**Batterie** (SoundTouch Portable, agent STR 1.10.2 ou plus récent) : la charge de l'enceinte sélectionnée, la case **Bip quand la batterie est faible** (l'enceinte bipe à 20 % puis à 10 %, seulement allumée), enregistrée dès qu'on la touche, et **Essayer le bip**, qui montre l'avertissement et fait le bip tout de suite.
+
 **Spotify & Deezer** : **Ouvrir** affiche une page pour l'enceinte qui reçoit les
 commandes. Il n'y a pas de connexion à faire dans l'application : le compte Spotify arrive
 sur l'enceinte quand on la choisit dans Spotify (l'entrée qui se termine par « (STR) »), et
@@ -740,6 +744,7 @@ dans Réglages → **Sauvegarde** avant, puis importe le fichier.
   Spotify. Précédent et suivant restent sous **Commandes**.
 - **Aléatoire et répétition : agent STR 1.10.0 ou plus récent**, et seulement pendant que le Spotify de STR joue.
 - **Deezer dans la maison : agent STR 1.10.0 ou plus récent.**
+- **Batterie de la Portable : agent STR 1.10.2 ou plus récent.**
 
 ---
 

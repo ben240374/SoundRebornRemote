@@ -35,6 +35,10 @@
     <Color x:Key="Success">#2FA36B</Color>
     <Color x:Key="Warning">#D79A2B</Color>
     <Color x:Key="Danger">#D24B4B</Color>
+    <!-- Nouvelle version de l'agent STR sur la carte d'une enceinte : rouge foncé
+         sur fond clair, un rouge un peu plus vif sur fond sombre pour rester lisible. -->
+    <Color x:Key="UpdateRedLight">#9B1C1C</Color>
+    <Color x:Key="UpdateRedDark">#E25555</Color>
 
     <!-- Les formes (Ellipse, Rectangle) attendent un Brush, pas une Color. -->
     <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource Accent}" />

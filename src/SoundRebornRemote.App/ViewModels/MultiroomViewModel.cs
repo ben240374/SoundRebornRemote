@@ -216,7 +216,8 @@ public sealed partial class MultiroomViewModel : BaseViewModel
             if (master is not null && state.Grouped)
             {
                 MasterName = master.DisplayName;
-                IsMasterSpeaker = string.Equals(master.Ip, device.Host, StringComparison.OrdinalIgnoreCase);
+                // L'agent se désigne lui-même par 127.0.0.1 (isSelf).
+                IsMasterSpeaker = string.Equals(master.AddressFrom(device.Host), device.Host, StringComparison.OrdinalIgnoreCase);
             }
             else if (!IsGrouped)
             {

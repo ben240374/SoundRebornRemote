@@ -232,6 +232,20 @@ public sealed class StrZoneMemberVolume
 
     [JsonIgnore] public bool IsReachable => Volume >= 0;
     [JsonIgnore] public string DisplayName => string.IsNullOrWhiteSpace(Name) ? (Ip ?? "?") : Name!;
+
+    /// <summary>
+    /// L'adresse à laquelle le téléphone joint ce membre. L'agent se désigne lui-même
+    /// par son adresse de bouclage (« 127.0.0.1 », isSelf) : depuis le téléphone,
+    /// c'est l'adresse de l'enceinte interrogée, <paramref name="agentHost"/>.
+    /// L'adresse telle quelle (<see cref="Ip"/>) reste celle à renvoyer à l'agent
+    /// (POST /api/box/zone/volume {"ip"}).
+    /// </summary>
+    public string? AddressFrom(string agentHost)
+        => IsSelf || IsLoopback(Ip) ? agentHost : Ip;
+
+    /// <summary>127.0.0.1, ::1 ou localhost : l'adresse par laquelle l'agent se désigne lui-même.</summary>
+    public static bool IsLoopback(string? ip)
+        => (ip ?? "").Trim().ToLowerInvariant() is "127.0.0.1" or "::1" or "[::1]" or "localhost";
 }
 
 /// <summary>Réponse de GET /api/box/zone/volume.</summary>

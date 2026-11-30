@@ -68,6 +68,8 @@ nor location, nor storage.
 The app starts in the phone's language when it knows it — French, English, German,
 Dutch, Spanish, Italian — and in English otherwise. You can change this at any time.
 
+At start-up, a short opening page shows the logo, the app's name and "By BNoIT", then gives way to the tabs; a tap skips it.
+
 On first launch no speaker is known. Go to **Settings**, then **Scan the local network**.
 
 ![Settings](../images/06-reglages.jpg)
@@ -101,7 +103,7 @@ The small dot on the right shows the link: **live** means the speaker pushes its
 in real time, **polling** that the app re-reads them at intervals. While polling, a
 change made from another remote takes a second or two to appear.
 
-A speaker that is part of a stereo pair shows the pair's name on its card. When the app goes to the background (minimised, or screen off), it stops asking the speakers; when it comes back, it reads everything again at once.
+A speaker that is part of a stereo pair shows the pair's name on its card. When the app goes to the background (minimised, or screen off), it stops asking the speakers; when it comes back, it reads everything again at once. When a newer STR agent version exists, it shows in dark red next to the version ("1.10.2 available"). A SoundTouch Portable also shows its charge ("🔋 62 %", "charging", "on mains" or the time left), in red at 20 % or less on battery (STR agent 1.10.2 or later).
 
 ### Now playing
 
@@ -278,7 +280,7 @@ the agent, or with an older one.
 A key that has a station only on its second row shows as empty under **Once**: a single
 press on the speaker then starts the second-row station (STR agent 1.6.3 and later).
 
-**Listen on the phone**: in this tab, every tile that holds a radio, under **Once** as under **Twice**, has a small speaker, like every line of **Local** and **★ STR**. It plays the station on the phone, to hear it before starting it on the speaker, and turns into **■** while it plays. A bar below the keys says what is playing, with **■ Stop** and **Play on …**. One listening at a time; it stops when you change row or tab. A Spotify key, or a station without an address the phone can play, has no speaker.
+**Listen on the phone**: in this tab, every tile that holds a radio, under **Once** as under **Twice**, has a small speaker, like every line of **Local** and **★ STR**. It plays the station on the phone, to hear it before starting it on the speaker, and turns into **■** while it plays. A bar below the keys says what is playing, with **■ Stop** and **Play on …**. One listening at a time; it stops when you change row or tab. A Spotify key, or a station without an address the phone can play, has no speaker. If the phone's player fails, the app tries again by itself, up to three times; from the second try, it opens the stream itself and hands it to the player ready to play (useful for some AAC stations). If the station still does not play, the message shows in that bar, with the cause in small print; it goes away as soon as a listening starts.
 
 ### Local presets
 
@@ -516,6 +518,8 @@ start-up**. Only the rows the speaker can do appear, and a speaker without a dis
 no card. Each box is saved as soon as you tap it. **Say hello** shows HELLO and the
 speaker's name on its display for a few seconds: handy to tell which speaker is which.
 
+**Battery** (SoundTouch Portable, STR agent 1.10.2 or later): the selected speaker's charge, the **Beep when the battery is low** box (the speaker beeps at 20 % and again at 10 %, only while on), saved as soon as you tap it, and **Try the beep**, which shows the warning and beeps at once.
+
 **Spotify & Deezer**: **Open** shows a page for the speaker that receives the commands.
 There is no sign-in in the app: the Spotify account reaches the speaker when you pick it in
 Spotify (the entry ending in "(STR)"), and a new Deezer sign-in is not possible without the
@@ -701,6 +705,7 @@ started from Visual Studio to the published version. Export them first in Settin
   Previous and next stay under **Controls**.
 - **Shuffle and repeat: STR agent 1.10.0 or later**, and only while STR's Spotify plays.
 - **Deezer around the home: STR agent 1.10.0 or later.**
+- **Portable battery: STR agent 1.10.2 or later.**
 
 ---
 

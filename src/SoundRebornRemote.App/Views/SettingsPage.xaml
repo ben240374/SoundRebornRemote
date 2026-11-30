@@ -368,6 +368,43 @@
             </ContentView>
 
             <!--
+                Batterie de l'enceinte DÉSIGNÉE : seulement sur une SoundTouch Portable,
+                avec l'agent STR 1.10.2 ou plus récent. La case s'enregistre dès qu'on la touche.
+            -->
+            <ContentView BindingContext="{Binding Battery}">
+                <Border x:DataType="vm:BatterySettingsViewModel" Style="{StaticResource Card}" IsVisible="{Binding IsAvailable}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{DynamicResource L_BatteryTitle}" Style="{StaticResource SectionLabel}" />
+
+                        <Label Text="{Binding LevelText}" Style="{StaticResource SubtitleLabel}" LineBreakMode="WordWrap">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsLow}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Danger}" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <CheckBox Grid.Column="0" IsChecked="{Binding WarnTone, Mode=TwoWay}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{DynamicResource L_BatteryTone}" Style="{StaticResource SubtitleLabel}"
+                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
+                        </Grid>
+
+                        <Label Text="{DynamicResource L_BatteryToneNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+
+                        <Button Text="{DynamicResource L_BatteryTest}" Command="{Binding TestCommand}"
+                                IsEnabled="{Binding IsTesting, Converter={StaticResource InvertedBool}}" />
+
+                        <Label Text="{Binding StatusMessage}"
+                               TextColor="{Binding IsError, Converter={StaticResource ErrorColor}}"
+                               FontSize="13" LineBreakMode="WordWrap"
+                               IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}" />
+                    </VerticalStackLayout>
+                </Border>
+            </ContentView>
+
+            <!--
                 Spotify et Deezer : une page à part, comme la vue « Spotify & Deezer » de
                 l'application de bureau de STR.
             -->

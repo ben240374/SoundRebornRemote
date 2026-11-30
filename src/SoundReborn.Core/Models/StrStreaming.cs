@@ -724,6 +724,91 @@ public sealed class StrDeezerCopyResult
     }
 }
 
+/// <summary>
+/// Réponse de GET /api/box/battery (agent 1.10.2) : la charge d'une SoundTouch
+/// Portable. Toute autre enceinte répond « supported: false ».
+/// </summary>
+public sealed class StrBattery
+{
+    public const string OnBatteryState = "battery";
+    public const string ChargingState = "charging";
+    public const string MainsState = "mains";
+
+    /// <summary>Seuil de batterie faible : le premier bip de l'enceinte.</summary>
+    public const int LowPercent = 20;
+
+    /// <summary>L'enceinte a une batterie (SoundTouch Portable).</summary>
+    public bool Supported { get; init; }
+
+    /// <summary>La charge est connue (sinon, rien à afficher).</summary>
+    public bool Known { get; init; }
+
+    public int Percent { get; init; }
+
+    /// <summary>battery, charging ou mains.</summary>
+    public string State { get; init; } = "";
+
+    public bool OnBattery { get; init; }
+
+    public bool Charging { get; init; }
+
+    public bool Full { get; init; }
+
+    /// <summary>Le bip de batterie faible est activé.</summary>
+    public bool WarnTone { get; init; }
+
+    /// <summary>Minutes restantes, quand la batterie donne une estimation.</summary>
+    public int? MinutesLeft { get; init; }
+
+    /// <summary>Sur batterie et à 20 % ou moins : à signaler.</summary>
+    public bool IsLow => Supported && Known && OnBattery && !Charging && Percent <= LowPercent;
+
+    public static StrBattery Parse(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return new StrBattery();
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            var root = document.RootElement;
+
+            if (root.ValueKind != JsonValueKind.Object || !StreamingJson.Flag(root, "supported"))
+            {
+                return new StrBattery();
+            }
+
+            int? Number(string name)
+                => root.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number &&
+                   value.TryGetDouble(out var number)
+                    ? (int)Math.Round(number)
+                    : null;
+
+            var percent = Number("percent");
+            var state = StreamingJson.Text(root, "state").ToLowerInvariant();
+
+            return new StrBattery
+            {
+                Supported = true,
+                Known = StreamingJson.Flag(root, "known") && percent is not null,
+                Percent = Math.Clamp(percent ?? 0, 0, 100),
+                State = state,
+                OnBattery = StreamingJson.Flag(root, "onBattery") || state == OnBatteryState,
+                Charging = StreamingJson.Flag(root, "charging") || state == ChargingState,
+                Full = StreamingJson.Flag(root, "full"),
+                WarnTone = StreamingJson.Flag(root, "warnTone"),
+                MinutesLeft = Number("minutesLeft") is int left && left > 0 ? left : null,
+            };
+        }
+        catch (JsonException)
+        {
+            return new StrBattery();
+        }
+    }
+}
+
 internal static class StreamingJson
 {
     public static string Text(JsonElement root, string name)
