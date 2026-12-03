@@ -205,7 +205,7 @@ deinem Telefon. Ein Lautsprecher mit Display zeigt „LIKED“ oder „REMOVED�
 <p>Während einer Spotify-Taste (ein Preset, das eine Spotify-Playlist spielt) kennt der
 Lautsprecher nur den Namen der Playlist. Mit dem STR-Agenten 1.8.2 oder neuer zeigt die App
 stattdessen den Titel, den Interpreten und das Cover, mit „Spotify · Playlist“ als Quelle;
-der Titel wird etwa alle fünf Sekunden neu gelesen.</p>
+der Titel wird etwa alle fünf Sekunden neu gelesen. Mit STR 1.11.0 oder neuer zeigt auch eine Playlist oder ein Album, das in der Spotify-App gestartet wurde, seinen Namen statt „Spotify“.</p>
 <p>Bei einem Internetradio zeigt die App außerdem den Titel, den der Sender ansagt, so wie
 das Display des Lautsprechers: den Titel groß, den Interpreten darunter und „Sender ·
 Internetradio“ als Quelle. Ein Sender, der nichts schickt oder nur seinen eigenen Namen,
@@ -221,7 +221,7 @@ Standby. Solange er läuft, zeigt der Link die Restzeit; tippe darauf, um die Da
 ändern oder abzubrechen. In einer Gruppe fragt die App, ob die ganze Gruppe oder nur der
 ausgewählte Lautsprecher ausgehen soll. Der Timer lebt im STR-Agenten des Lautsprechers:
 Er läuft weiter, wenn du die App schließt, ein Neustart des Lautsprechers bricht ihn aber
-ab. Der Link erscheint nur, wenn der Agent den Timer kennt.</p>
+ab. Der Link erscheint nur, wenn der Agent den Timer kennt. Mit dem STR-Agenten 1.11.1 oder neuer wird die Musik in den letzten zwei Minuten langsam leiser, statt abrupt zu enden.</p>
 <p>Wenn das Spotify von STR spielt (STR-Agent 1.10.0 oder neuer), kommen zwei Tasten hinzu: <strong>Zufallswiedergabe</strong> schaltet sie für die Playlist ein oder aus, <strong>Wiederholen</strong> wechselt von keiner Wiederholung zur ganzen Playlist, dann zum einzelnen Titel und wieder zu keiner. Eine eingeschaltete Taste ist farbig; für den einzelnen Titel ändert sich das Wiederholen-Symbol.</p>
 <h3 id="lautstärke">Lautstärke</h3>
 <p>Stumm, Angleichen, Minus, Regler, Plus. Der Prozentwert steht rechts. In einer Gruppe merkt sich Stumm die Lautstärke jedes Lautsprechers der Gruppe, den Hauptlautsprecher eingeschlossen, und setzt sie dann auf 0; ein zweites Tippen gibt jedem seine vorige Lautstärke zurück (auch wenn die App inzwischen geschlossen war; eine inzwischen erhöhte Lautstärke bleibt). Ein Lautsprecher, der nicht gefolgt ist, wird genannt. Ein einzelner Lautsprecher behält seine eigene Stummschaltung.</p>
@@ -503,7 +503,7 @@ dahinter zurückhält, würde ersetzt.</p>
 <hr />
 <h2 id="8-der-reiter-einstellungen">8. Der Reiter Einstellungen</h2>
 <p><img alt="Bekannte Lautsprecher" src="../images/07-reglages-enceintes.jpg" /></p>
-<p>Die Abschnitte <strong>Sprache</strong> (mit dem Thema), <strong>Startlautstärke</strong>, <strong>Lautsprecher-Display</strong>, <strong>Wecker</strong>, <strong>Spotify &amp; Deezer</strong> und <strong>Sicherung</strong> sind eingeklappt: Ein Tippen auf den Titel oder den Pfeil rechts klappt sie auf oder zu. Die App merkt sich, welche offen bleiben.</p>
+<p>Die Abschnitte <strong>Sprache</strong> (mit dem Thema), <strong>Startlautstärke</strong>, <strong>Lautsprecher-Display</strong>, <strong>Wecker</strong>, <strong>Spotify &amp; Deezer</strong> und <strong>Sicherung</strong> sind eingeklappt: Ein Tippen auf den Titel oder den Pfeil rechts klappt sie auf oder zu. Bei jedem Start der App sind alle wieder eingeklappt.</p>
 <p><strong>Ausgewählter Lautsprecher</strong>: Name, Adresse und Modell. Das ist der Lautsprecher, den
 du gewählt hast — nicht zwingend der, der die Befehle erhält. Folgt er einer Gruppe,
 sagt eine bernsteinfarbene Zeile, wohin die Befehle tatsächlich gehen und warum.</p>
@@ -513,7 +513,7 @@ gilt sofort, ohne Neustart, und wird gemerkt.</p>
 einschließlich der automatischen Umschaltung am Abend.</p>
 <p><strong>Startlautstärke</strong>: die Lautstärke, die der Lautsprecher beim Einschalten annimmt, sobald
 er spielt. Häkchen setzen, Lautstärke wählen, dann <strong>Startlautstärke speichern</strong>. Eine
-während des Hörens eingestellte Lautstärke wird nie geändert.</p>
+während des Hörens eingestellte Lautstärke wird nie geändert. Seit STR 1.11.0 merkt sich der Lautsprecher außerdem für jeden Sender, wie weit du die Lautstärke kurz nach dem Start hoch- oder runterdrehst, und startet ihn beim nächsten Mal dort (höchstens 8 Stufen, nie über die Maximallautstärke, nicht in einer Gruppe). Die Startlautstärke hat Vorrang: Wenn eine Wiedergabe den Lautsprecher einschaltet, gilt sie, und ein Wecker behält seine eigene Lautstärke.</p>
 <p><strong>Lautsprecher-Display</strong>: auf einem Lautsprecher, auf dessen Display STR zeichnen kann
 (SoundTouch 20, 30, Portable), dieselben Einstellungen wie in der STR-Desktop-App:
 <strong>Aktueller Titel</strong> (mit <strong>Interpret</strong>, <strong>Titel</strong> oder <strong>Beides</strong>), <strong>Uhrzeit bei
@@ -539,7 +539,7 @@ AUX schaltet wie gewohnt auf den AUX-Eingang. Eine Daumentaste mit einer anderen
 (Einschlaftimer, Bass…) zeigt diese an; das Anhaken ersetzt sie, und die App sagt es
 vorher. Nur geänderte Kästchen werden geschrieben: eine anderswo gesetzte Aktion auf einer
 anderen Taste bleibt. Eine Taste mit gespeicherter Gruppe lehnt der Lautsprecher ab und
-nennt den Grund.</p>
+nennt den Grund. Ein hier angehakter Daumen fügt keine Spotify-Songs mehr zu deinen Lieblingssongs hinzu.</p>
 <p><strong>Spotify &amp; Deezer</strong>: <strong>Öffnen</strong> zeigt eine Seite für den Lautsprecher, der die Befehle
 erhält. In der App gibt es keine Anmeldung: Das Spotify-Konto kommt auf den Lautsprecher,
 wenn du ihn in Spotify auswählst (der Eintrag mit „(STR)“ am Ende), und eine neue
@@ -548,7 +548,7 @@ Spotify-Konto auf dem Lautsprecher ist (und ob Spotify es sperrt), öffnet Spoti
 den Deezer-Zustand (<strong>Neu prüfen</strong>, <strong>Trennen</strong> nach Rückfrage), spielt einen Deezer-Link
 ab — eingefügt oder aus der Deezer-App mit <strong>Teilen → SoundReborn Remote</strong> geteilt — und
 legt Laufendes auf eine Taste, Spotify- und Deezer-Playlists eingeschlossen. Deezer
-braucht STR 1.9.0 oder neuer; bei STR ist es noch Beta.</p>
+braucht STR 1.9.0 oder neuer; bei STR ist es noch Beta. Die Seite nennt auch die Daumentasten der Fernbedienung: Während das Spotify von STR spielt, fügt Daumen hoch den Song zu deinen Lieblingssongs hinzu, Daumen runter entfernt ihn. In der Deezer-Karte öffnet <strong>Bei Deezer abstimmen</strong> die ST-Reborn-Idee in der Deezer-Community, mit den Schritten zum Abstimmen und Kommentieren: Nur Deezer kann neue Anmeldungen wieder ermöglichen.</p>
 <p>Mit STR 1.10.0 oder neuer zeigt die Karte <strong>Deezer im Haus</strong> jeden STR-Lautsprecher und seine Deezer-Anmeldung: Sie funktioniert, fehlt, wird von Deezer abgelehnt, oder der Lautsprecher antwortet nicht; und ob er dasselbe Konto wie der Lautsprecher der Seite nutzt. <strong>Hierher kopieren</strong> schickt die Anmeldung, die dieser Lautsprecher aufbewahrt, an einen Lautsprecher desselben Kontos, auf dem Deezer nicht funktioniert; <strong>Auf alle kopieren, die sie brauchen</strong> tut das für alle. Lehnt Deezer die aktuelle Anmeldung ab und bewahrt STR eine ältere desselben Kontos auf, spielt <strong>Ältere Anmeldung verwenden</strong> sie zurück.</p>
 <p><strong>Akku</strong> (SoundTouch Portable, STR-Agent 1.10.2 oder neuer): der Ladestand des gewählten Lautsprechers, das Kästchen <strong>Signalton bei schwachem Akku</strong> (der Lautsprecher piept bei 20 % und bei 10 %, nur eingeschaltet), gespeichert, sobald du es antippst, und <strong>Signalton testen</strong>, das die Warnung zeigt und sofort piept.</p>
 <p><strong>Suche</strong>: der Netzwerk-Scan und die manuelle Eingabe einer IP-Adresse. Die Suche fragt
@@ -610,7 +610,7 @@ der Ko-fi-Website; dafür wird nichts freigeschaltet, die App bleibt für alle g
 Karte gibt es in der Google-Play-Version nicht.</p>
 <p><strong>Über</strong>: Logo und Version der App, der Entwickler (Name und Kontaktadresse, die sich in
 der Mail-App öffnet); ein Tippen auf ein Logo zeigt es groß, der Dank an das STR-Projekt mit einem Link zu dessen
-Seite in der gewählten Sprache, und die rechtlichen Hinweise. Der Text zum STR-Projekt klappt mit einem Tippen auf seinen Titel auf.</p>
+Seite in der gewählten Sprache, und die rechtlichen Hinweise. Der Text zum STR-Projekt klappt mit einem Tippen auf seinen Titel auf. Rechts neben dem Entwickler öffnet ein QR-Code auf einem anderen Gerät die GitHub-Seite der neuesten Version, um dort die APK herunterzuladen; ein Tippen zeigt ihn groß. In der Google-Play-Version gibt es ihn nicht.</p>
 <hr />
 <h2 id="9-gesten">9. Gesten</h2>
 <p><strong>Waagerechtes Wischen</strong> wechselt zum nächsten oder vorherigen Reiter: Wiedergabe →

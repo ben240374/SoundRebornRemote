@@ -53,6 +53,10 @@ public partial class SettingsPage : ContentPage
     private async void OnShowDeveloperBadge(object? sender, TappedEventArgs e)
         => await ShowPictureAsync("developer_badge_large.png", SettingsViewModel.DeveloperNameText);
 
+    /// <summary>Le QR code de la dernière version en grand, pour le scanner depuis un autre appareil.</summary>
+    private async void OnShowLatestQr(object? sender, TappedEventArgs e)
+        => await ShowPictureAsync("qr_latest_large.png", Localization.Get("L_QrLatestCaption"));
+
     private async Task ShowPictureAsync(string file, string caption)
     {
         // Appelée depuis un « async void » : une exception ici fermerait l'application.

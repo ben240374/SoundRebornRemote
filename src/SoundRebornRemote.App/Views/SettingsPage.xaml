@@ -18,7 +18,7 @@
 
             <!--
                 Rubriques repliables (CollapsibleSection) : un appui sur le titre ou sur la
-                flèche ouvre ou replie, et l'état est retenu. Les cartes qui peuvent manquer
+                flèche ouvre ou replie ; toutes sont repliées au lancement. Les cartes qui peuvent manquer
                 (volume de départ, écran, batterie) portent leur IsVisible sur un conteneur
                 extérieur : posé sur la carte dans un ContentView, Android en gardait la place.
             -->
@@ -38,7 +38,7 @@
 
             <!-- Langue et thème -->
             <Border Style="{StaticResource Card}">
-                <views:CollapsibleSection Title="{DynamicResource L_Language}" Key="language">
+                <views:CollapsibleSection Title="{DynamicResource L_Language}">
                     <VerticalStackLayout Spacing="10">
                         <!-- Le Picker travaille sur des chaînes et un index : rien à
                              résoudre pour le compilateur de liaisons. -->
@@ -65,7 +65,7 @@
             <ContentView IsVisible="{Binding Alarms.StartVolumeAvailable}">
                 <ContentView BindingContext="{Binding Alarms}">
                     <Border x:DataType="vm:AlarmsViewModel" Style="{StaticResource Card}">
-                        <views:CollapsibleSection Title="{DynamicResource L_StartVolumeTitle}" Key="start-volume">
+                        <views:CollapsibleSection Title="{DynamicResource L_StartVolumeTitle}">
                             <VerticalStackLayout Spacing="8">
                                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
                                     <CheckBox Grid.Column="0" IsChecked="{Binding StartVolumeOn, Mode=TwoWay}" VerticalOptions="Center" />
@@ -104,7 +104,7 @@
             <ContentView IsVisible="{Binding Display.IsAvailable}">
                 <ContentView BindingContext="{Binding Display}">
                     <Border x:DataType="vm:DisplaySettingsViewModel" Style="{StaticResource Card}">
-                        <views:CollapsibleSection Title="{DynamicResource L_DisplayTitle}" Key="display">
+                        <views:CollapsibleSection Title="{DynamicResource L_DisplayTitle}">
                             <VerticalStackLayout Spacing="8">
                                 <Label Text="{DynamicResource L_DisplayNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
 
@@ -206,7 +206,7 @@
             -->
             <ContentView BindingContext="{Binding Alarms}">
                 <Border x:DataType="vm:AlarmsViewModel" Style="{StaticResource Card}">
-                    <views:CollapsibleSection Title="{DynamicResource L_AlarmsTitle}" Key="alarms">
+                    <views:CollapsibleSection Title="{DynamicResource L_AlarmsTitle}">
                         <views:CollapsibleSection.Accessory>
                             <Button Text="{DynamicResource L_Refresh}" Style="{StaticResource QuietButton}"
                                     Command="{Binding RefreshCommand}" />
@@ -413,7 +413,7 @@
                 l'application de bureau de STR.
             -->
             <Border Style="{StaticResource Card}">
-                <views:CollapsibleSection Title="{DynamicResource L_StreamingTitle}" Key="streaming">
+                <views:CollapsibleSection Title="{DynamicResource L_StreamingTitle}">
                     <VerticalStackLayout Spacing="8">
                         <Label Text="{DynamicResource L_StreamingCardNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
                         <Button Text="{DynamicResource L_StreamingOpen}" Style="{StaticResource AccentButton}" Clicked="OnOpenStreaming" />
@@ -615,7 +615,7 @@
             -->
             <ContentView x:Name="BackupCard" x:DataType="vm:BackupViewModel">
                 <Border Style="{StaticResource Card}">
-                    <views:CollapsibleSection Title="{DynamicResource L_BackupTitle}" Key="backup">
+                    <views:CollapsibleSection Title="{DynamicResource L_BackupTitle}">
                         <VerticalStackLayout Spacing="8">
                             <Label Text="{Binding TargetText}" FontAttributes="Bold" FontSize="14" LineBreakMode="WordWrap" />
                             <Label Text="{DynamicResource L_BackupHint}" Style="{StaticResource SubtitleLabel}" LineBreakMode="WordWrap" />
@@ -752,8 +752,11 @@
 
                     <Label Text="{DynamicResource L_AppTagline}" Style="{StaticResource CaptionLabel}" />
 
-                    <!-- Le développeur de l'application : son badge, son nom, son adresse de contact. -->
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Margin="0,4,0,0">
+                    <!--
+                        Le développeur de l'application : son badge, son nom, son adresse de
+                        contact ; à droite, le QR code de la dernière version sur GitHub.
+                    -->
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Margin="0,4,0,0">
                         <!-- Un appui : le badge en grand. -->
                         <Image Grid.Column="0" Source="developer_badge.png" WidthRequest="56" HeightRequest="56"
                                Aspect="AspectFit" VerticalOptions="Center">
@@ -773,13 +776,33 @@
                                 </Label.GestureRecognizers>
                             </Label>
                         </VerticalStackLayout>
+
+                        <!--
+                            QR code de la page de la dernière version sur GitHub : un autre
+                            appareil le scanne et télécharge l'APK. L'adresse « releases/latest »
+                            suit toujours la dernière version, le code ne change donc jamais.
+                            Un appui : en grand. Absent de la version Google Play.
+                        -->
+                        <VerticalStackLayout Grid.Column="2" Spacing="2" VerticalOptions="Center"
+                                             IsVisible="{Binding ShowLatestQr}">
+                            <Image Source="qr_latest.png" WidthRequest="64" HeightRequest="64" Aspect="AspectFit"
+                                   HorizontalOptions="Center"
+                                   SemanticProperties.Description="{DynamicResource L_QrLatestCaption}">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnShowLatestQr" />
+                                </Image.GestureRecognizers>
+                            </Image>
+                            <Label Text="{DynamicResource L_QrLatestShort}" FontSize="10" HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   TextColor="{AppThemeBinding Light={StaticResource TextMutedLight}, Dark={StaticResource TextMutedDark}}" />
+                        </VerticalStackLayout>
                     </Grid>
 
                     <BoxView HeightRequest="1" Margin="0,4"
                              Color="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" />
 
                     <!-- Le texte de remerciement se replie sous son titre ; la licence et les liens restent visibles. -->
-                    <views:CollapsibleSection Title="{DynamicResource L_ThanksTitle}" Key="about-str"
+                    <views:CollapsibleSection Title="{DynamicResource L_ThanksTitle}"
                                               TitleStyleKey="AccentHeadingLabel" TitleTransform="None">
                         <Label Text="{DynamicResource L_ThanksBody}" Style="{StaticResource SubtitleLabel}" />
                     </views:CollapsibleSection>

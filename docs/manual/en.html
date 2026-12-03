@@ -198,7 +198,7 @@ in with, which is not necessarily the one on your phone. A speaker with a displa
 "LIKED" or "REMOVED".</p>
 <p>During a Spotify key (a preset that plays a Spotify playlist), the speaker itself only knows
 the playlist name. With STR agent 1.8.2 or later, the app shows the song, the artist and the
-cover instead, with "Spotify · playlist" as the source; the song is read again every five seconds or so.</p>
+cover instead, with "Spotify · playlist" as the source; the song is read again every five seconds or so. With STR 1.11.0 or later, a playlist or album started from the Spotify app shows its name too, instead of "Spotify".</p>
 <p>For an internet radio, the app also shows the song the station announces, as the
 speaker's display does: the title in large type, the artist below, and "station ·
 Internet radio" as the source. A station that sends nothing, or only its own name, keeps
@@ -213,7 +213,7 @@ While it runs, the link shows the time left; tap it to change the duration or ca
 a group, the app asks whether to switch off the whole group or only the selected
 speaker. The timer lives in the speaker's STR agent: it keeps running if you close the
 app, but a speaker restart cancels it. The link only appears when the agent knows the
-timer.</p>
+timer. With STR agent 1.11.1 or later, the music fades out over the last two minutes instead of stopping abruptly.</p>
 <p>While STR's Spotify plays (STR agent 1.10.0 or later), two more buttons appear: <strong>shuffle</strong> turns it on or off for the playlist, <strong>repeat</strong> steps from no repeat to the whole playlist, then to the one song, then back to none. A button that is on is coloured; the repeat icon changes for the one song.</p>
 <h3 id="volume">Volume</h3>
 <p>Mute, level, minus, slider, plus. The percentage is shown on the right. In a group, mute notes the level of every speaker in the group, the main speaker included, then sets their volume to 0; a second tap gives each one its earlier level back (even if the app was closed in between; a volume raised in between is kept). A speaker that did not follow is named. A speaker on its own keeps its own mute.</p>
@@ -479,7 +479,7 @@ app also asks first: a permanent group the agent keeps aside behind it would be 
 <hr />
 <h2 id="8-the-settings-tab">8. The Settings tab</h2>
 <p><img alt="Known speakers" src="../images/07-reglages-enceintes.jpg" /></p>
-<p>The <strong>Language</strong> (with the theme), <strong>Start volume</strong>, <strong>Speaker display</strong>, <strong>Alarms</strong>, <strong>Spotify &amp; Deezer</strong> and <strong>Backup</strong> sections are folded: tap their title or the arrow on the right to open or fold them. The app remembers the ones you leave open.</p>
+<p>The <strong>Language</strong> (with the theme), <strong>Start volume</strong>, <strong>Speaker display</strong>, <strong>Alarms</strong>, <strong>Spotify &amp; Deezer</strong> and <strong>Backup</strong> sections are folded: tap their title or the arrow on the right to open or fold them. All of them are folded again each time the app starts.</p>
 <p><strong>Selected speaker</strong>: name, address and model. This is the speaker you picked — not
 necessarily the one receiving the commands. When it is following a group, a line in
 amber says where the commands actually go, and why.</p>
@@ -489,7 +489,7 @@ restart, and is remembered.</p>
 including its automatic switch in the evening.</p>
 <p><strong>Start volume</strong>: the level the speaker takes when it is switched on and starts playing.
 Tick the box, pick the level, then <strong>Save the start volume</strong>. A volume set while
-listening is never changed.</p>
+listening is never changed. Since STR 1.11.0 the speaker also remembers, for each station, how much you turn the volume up or down right after starting it, and starts it there next time (8 steps at most, never above the maximum volume, not in a group). The start volume comes first: when a play switches the speaker on, the start volume applies, and an alarm keeps its own volume.</p>
 <p><strong>Speaker display</strong>: on a speaker whose display STR can draw on (SoundTouch 20, 30,
 Portable), the same settings as in the STR desktop app: <strong>Current track</strong> (with
 <strong>Artist</strong>, <strong>Title</strong> or <strong>Both</strong>), <strong>Time during playback, on Bluetooth and AUX</strong>,
@@ -511,7 +511,7 @@ a thumbs key does nothing and AUX switches to the AUX input as usual. A thumbs k
 already carries another action (sleep timer, bass…) says so; ticking it replaces that
 action, and the app says so first. Only the boxes you change are written: an action set
 elsewhere on another key stays. A key that carries a saved group is refused by the
-speaker, which says why.</p>
+speaker, which says why. A thumb ticked here no longer adds Spotify songs to your Liked Songs.</p>
 <p><strong>Spotify &amp; Deezer</strong>: <strong>Open</strong> shows a page for the speaker that receives the commands.
 There is no sign-in in the app: the Spotify account reaches the speaker when you pick it in
 Spotify (the entry ending in "(STR)"), and a new Deezer sign-in is not possible without the
@@ -519,7 +519,7 @@ Bose cloud. The page says which Spotify account is on the speaker (and whether S
 refuses it), opens Spotify, shows the Deezer state (<strong>Check again</strong>, <strong>Disconnect</strong>, after a
 confirmation), plays a Deezer link — pasted, or shared from the Deezer app with <strong>Share →
 SoundReborn Remote</strong> — and keeps what's playing on a key, Spotify or Deezer playlists
-included. Deezer needs STR 1.9.0 or later; it is still in beta in STR.</p>
+included. Deezer needs STR 1.9.0 or later; it is still in beta in STR. The page also mentions the remote's thumbs keys: while STR's Spotify plays, thumbs up adds the song to your Liked Songs and thumbs down removes it. In the Deezer card, <strong>Vote at Deezer</strong> opens the ST Reborn idea in the Deezer Community, with the steps to vote and comment: only Deezer can open new sign-ins again.</p>
 <p>With STR 1.10.0 or later, the <strong>Deezer around the home</strong> card shows every STR speaker and its Deezer login: it works, has none, Deezer refuses it, or the speaker does not answer; and whether it uses the same account as the page's speaker. <strong>Copy here</strong> sends the login this speaker keeps to a speaker on the same account whose Deezer does not work; <strong>Copy to all that need it</strong> does it for all of them. When Deezer refuses the current login and STR keeps an older one for the same account, <strong>Use the older login</strong> puts it back.</p>
 <p><strong>Battery</strong> (SoundTouch Portable, STR agent 1.10.2 or later): the selected speaker's charge, the <strong>Beep when the battery is low</strong> box (the speaker beeps at 20 % and again at 10 %, only while on), saved as soon as you tap it, and <strong>Try the beep</strong>, which shows the warning and beeps at once.</p>
 <p><strong>Search</strong>: the network scan, and manual entry by IP address. Discovery asks mDNS first
@@ -574,7 +574,7 @@ Ko-fi website; nothing is unlocked in return, the app stays the same for everyon
 card is not in the Google Play version.</p>
 <p><strong>About</strong>: the app's logo and version, the developer (name and contact address, which
 opens in the mail app); tapping a logo shows it in large, credit to the STR project with a link to its site in
-the chosen language, and the legal notices. The text about the STR project unfolds when you tap its title.</p>
+the chosen language, and the legal notices. The text about the STR project unfolds when you tap its title. To the right of the developer, a QR code opens the latest version's GitHub page on another device, to download the APK there; a tap shows it large. It is not in the Google Play version.</p>
 <hr />
 <h2 id="9-gestures">9. Gestures</h2>
 <p><strong>Swiping horizontally</strong> moves to the next or previous tab: Play → Presets → Sources →

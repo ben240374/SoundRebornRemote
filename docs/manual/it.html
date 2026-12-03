@@ -203,7 +203,7 @@ tuo telefono. Un diffusore con display mostra «LIKED» o «REMOVED».</p>
 <p>Durante un tasto Spotify (una preselezione che riproduce una playlist Spotify), il
 diffusore conosce solo il nome della playlist. Con l'agente STR 1.8.2 o successivo, l'app
 mostra al suo posto il brano, l'artista e la copertina, con «Spotify · playlist» come
-sorgente; il brano viene riletto circa ogni cinque secondi.</p>
+sorgente; il brano viene riletto circa ogni cinque secondi. Con STR 1.11.0 o successivo, anche una playlist o un album avviato dall'app Spotify mostra il suo nome, invece di «Spotify».</p>
 <p>Per una radio internet, l'app mostra anche il brano che la stazione annuncia, come il
 display del diffusore: il titolo in grande, l'artista sotto e «stazione · Radio internet»
 come sorgente. Una stazione che non invia nulla, o solo il proprio nome, mantiene la
@@ -218,7 +218,7 @@ a 120 minuti. Mentre è attivo, il collegamento mostra il tempo rimanente; tocca
 cambiare la durata o annullare. In un gruppo, l'app chiede se spegnere tutto il gruppo o
 solo il diffusore selezionato. Il timer vive nell'agente STR del diffusore: continua se
 chiudi l'app, ma un riavvio del diffusore lo annulla. Il collegamento compare solo se
-l'agente conosce il timer.</p>
+l'agente conosce il timer. Con l'agente STR 1.11.1 o successivo, la musica si abbassa gradualmente negli ultimi due minuti, invece di fermarsi di colpo.</p>
 <p>Mentre suona lo Spotify di STR (agente STR 1.10.0 o successivo), compaiono due pulsanti in più: <strong>riproduzione casuale</strong> la attiva o disattiva per la playlist, <strong>ripeti</strong> passa da nessuna ripetizione all'intera playlist, poi al solo brano, poi di nuovo a nessuna. Un pulsante attivo è colorato; per il solo brano l'icona di ripetizione cambia.</p>
 <h3 id="volume">Volume</h3>
 <p>Muto, livello, meno, cursore, più. La percentuale è indicata a destra. In un gruppo, il muto annota il livello di ogni diffusore del gruppo, quello principale compreso, poi ne porta il volume a 0; un secondo tocco restituisce a ciascuno il livello di prima (anche se l'app è stata chiusa nel frattempo; un volume alzato nel frattempo resta). Un diffusore che non ha seguito viene indicato. Un diffusore da solo mantiene il proprio muto.</p>
@@ -497,7 +497,7 @@ di esso verrebbe sostituito.</p>
 <hr />
 <h2 id="8-la-scheda-impostazioni">8. La scheda Impostazioni</h2>
 <p><img alt="Diffusori conosciuti" src="../images/07-reglages-enceintes.jpg" /></p>
-<p>Le sezioni <strong>Lingua</strong> (con il tema), <strong>Volume di avvio</strong>, <strong>Display del diffusore</strong>, <strong>Sveglie</strong>, <strong>Spotify e Deezer</strong> e <strong>Backup</strong> sono chiuse: tocca il titolo o la freccia a destra per aprirle o chiuderle. L'app ricorda quelle che lasci aperte.</p>
+<p>Le sezioni <strong>Lingua</strong> (con il tema), <strong>Volume di avvio</strong>, <strong>Display del diffusore</strong>, <strong>Sveglie</strong>, <strong>Spotify e Deezer</strong> e <strong>Backup</strong> sono chiuse: tocca il titolo o la freccia a destra per aprirle o chiuderle. A ogni avvio dell'app sono di nuovo tutte chiuse.</p>
 <p><strong>Diffusore selezionato</strong>: nome, indirizzo e modello. È il diffusore che hai scelto — non
 per forza quello che riceve i comandi. Quando segue un gruppo, una riga in ambra dice dove
 vanno davvero i comandi, e perché.</p>
@@ -507,7 +507,7 @@ immediata, senza riavvio, e viene ricordata.</p>
 telefono, compreso il passaggio automatico della sera.</p>
 <p><strong>Volume di avvio</strong>: il livello che il diffusore assume quando viene acceso e inizia a
 suonare. Spunta la casella, scegli il livello, poi <strong>Salva il volume di avvio</strong>. Un volume
-regolato durante l'ascolto non viene mai modificato.</p>
+regolato durante l'ascolto non viene mai modificato. Da STR 1.11.0 il diffusore ricorda anche, per ogni stazione, di quanto alzi o abbassi il volume subito dopo averla avviata, e la riavvia lì la volta successiva (al massimo 8 passi, mai oltre il volume massimo, non in un gruppo). Il volume di avvio ha la precedenza: quando una riproduzione accende il diffusore si applica lui, e una sveglia mantiene il proprio volume.</p>
 <p><strong>Display del diffusore</strong>: su un diffusore sul cui display STR sa disegnare (SoundTouch
 20, 30, Portable), le stesse impostazioni dell'app STR per computer: <strong>Brano in corso</strong>
 (con <strong>Artista</strong>, <strong>Titolo</strong> o <strong>Entrambi</strong>), <strong>Ora durante la riproduzione, in Bluetooth
@@ -532,7 +532,7 @@ tasto posticipa</strong>. Fuori da una sveglia, un tasto pollice non fa nulla e 
 sempre all'ingresso AUX. Un tasto pollice che ha già un'altra azione (timer, bassi…) lo
 indica; spuntarlo la sostituisce, e l'app lo dice prima. Vengono scritte solo le caselle
 che cambi: un'azione impostata altrove su un altro tasto resta. Un tasto con un gruppo
-salvato viene rifiutato dal diffusore, che dice perché.</p>
+salvato viene rifiutato dal diffusore, che dice perché. Un pollice spuntato qui non aggiunge più brani Spotify ai Brani che ti piacciono.</p>
 <p><strong>Spotify e Deezer</strong>: <strong>Apri</strong> mostra una pagina per il diffusore che riceve i comandi.
 Nell'app non serve accedere: l'account Spotify arriva sul diffusore quando lo scegli in
 Spotify (la voce che termina con «(STR)»), e un nuovo accesso a Deezer non è possibile
@@ -540,7 +540,7 @@ senza il cloud Bose. La pagina dice quale account Spotify c'è sul diffusore (e 
 lo rifiuta), apre Spotify, mostra lo stato di Deezer (<strong>Verifica di nuovo</strong>,
 <strong>Disconnetti</strong> dopo conferma), riproduce un link Deezer — incollato, o condiviso dall'app
 Deezer con <strong>Condividi → SoundReborn Remote</strong> — e salva su un tasto ciò che suona, playlist
-Spotify o Deezer comprese. Deezer richiede STR 1.9.0 o successivo; in STR è ancora in beta.</p>
+Spotify o Deezer comprese. Deezer richiede STR 1.9.0 o successivo; in STR è ancora in beta. La pagina ricorda anche i tasti pollice del telecomando: mentre suona lo Spotify di STR, pollice su aggiunge il brano ai Brani che ti piacciono e pollice giù lo toglie. Nella scheda Deezer, <strong>Vota su Deezer</strong> apre l'idea di ST Reborn nella Community di Deezer, con i passi per votare e commentare: solo Deezer può riaprire i nuovi accessi.</p>
 <p>Con STR 1.10.0 o successivo, la scheda <strong>Deezer in casa</strong> mostra ogni diffusore STR e il suo accesso Deezer: funziona, non c'è, Deezer lo rifiuta, o il diffusore non risponde; e se usa lo stesso account del diffusore della pagina. <strong>Copia qui</strong> invia l'accesso conservato da questo diffusore a un diffusore dello stesso account su cui Deezer non funziona; <strong>Copia su tutti quelli che ne hanno bisogno</strong> lo fa per tutti. Quando Deezer rifiuta l'accesso attuale e STR ne conserva uno precedente dello stesso account, <strong>Usa l'accesso precedente</strong> lo ripristina.</p>
 <p><strong>Batteria</strong> (SoundTouch Portable, agente STR 1.10.2 o successivo): la carica del diffusore scelto, la casella <strong>Segnale acustico quando la batteria è scarica</strong> (il diffusore emette un segnale al 20 % e al 10 %, solo da acceso), salvata appena la tocchi, e <strong>Prova il segnale</strong>, che mostra l'avviso ed emette subito il segnale.</p>
 <p><strong>Ricerca</strong>: la ricerca nella rete, e l'inserimento manuale per indirizzo IP. La scoperta
@@ -603,7 +603,7 @@ di Ko-fi; in cambio non si sblocca nulla, l'app resta uguale per tutti. Questa s
 esiste nella versione Google Play.</p>
 <p><strong>Informazioni</strong>: il logo e la versione dell'app, lo sviluppatore (nome e indirizzo di
 contatto, che si apre nella posta); toccando un logo lo si vede in grande, il ringraziamento al progetto STR con un
-collegamento al suo sito, e le note legali. Il testo sul progetto STR si apre toccando il suo titolo.</p>
+collegamento al suo sito, e le note legali. Il testo sul progetto STR si apre toccando il suo titolo. A destra dello sviluppatore, un codice QR apre su un altro dispositivo la pagina GitHub dell'ultima versione, per scaricarvi l'APK; un tocco lo mostra in grande. Non è presente nella versione Google Play.</p>
 <hr />
 <h2 id="9-gesti">9. Gesti</h2>
 <p><strong>Uno scorrimento orizzontale</strong> passa alla scheda successiva o precedente: Riproduzione →

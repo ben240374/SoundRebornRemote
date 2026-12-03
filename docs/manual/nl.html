@@ -202,7 +202,7 @@ op je telefoon. Een speaker met scherm toont “LIKED” of “REMOVED”.</p>
 <p>Tijdens een Spotify-toets (een preset die een Spotify-afspeellijst speelt) kent de speaker
 alleen de naam van de afspeellijst. Met STR-agent 1.8.2 of nieuwer toont de app in plaats
 daarvan het nummer, de artiest en de hoes, met “Spotify · afspeellijst” als bron; het nummer
-wordt ongeveer elke vijf seconden opnieuw gelezen.</p>
+wordt ongeveer elke vijf seconden opnieuw gelezen. Met STR 1.11.0 of nieuwer toont ook een afspeellijst of album dat vanuit de Spotify-app is gestart zijn naam, in plaats van "Spotify".</p>
 <p>Bij een internetradio toont de app ook het nummer dat de zender aankondigt, zoals het
 scherm van de speaker: de titel groot, de artiest eronder, en “zender · Internetradio” als
 bron. Een zender die niets stuurt, of alleen zijn eigen naam, houdt de gewone weergave; een
@@ -218,7 +218,7 @@ hij loopt, toont de link de resterende tijd; tik erop om de duur te wijzigen of 
 annuleren. In een groep vraagt de app of de hele groep moet uitgaan of alleen de
 geselecteerde speaker. De timer leeft in de STR-agent van de speaker: hij loopt door als
 je de app sluit, maar een herstart van de speaker annuleert hem. De link verschijnt
-alleen als de agent de timer kent.</p>
+alleen als de agent de timer kent. Met STR-agent 1.11.1 of nieuwer wordt de muziek in de laatste twee minuten langzaam zachter, in plaats van abrupt te stoppen.</p>
 <p>Terwijl de Spotify van STR speelt (STR-agent 1.10.0 of nieuwer), komen er twee knoppen bij: <strong>willekeurig afspelen</strong> zet het aan of uit voor de afspeellijst, <strong>herhalen</strong> gaat van geen herhaling naar de hele afspeellijst, dan naar het ene nummer en weer naar geen. Een knop die aan staat is gekleurd; voor het ene nummer verandert het herhaalpictogram.</p>
 <h3 id="volume">Volume</h3>
 <p>Demping, gelijkzetten, min, schuif, plus. Het percentage staat rechts. In een groep onthoudt de dempknop het niveau van elke speaker van de groep, de hoofdspeaker inbegrepen, en zet hun volume dan op 0; een tweede tik geeft elke speaker zijn vorige niveau terug (ook als de app intussen gesloten was; een intussen verhoogd volume blijft). Een speaker die niet volgde, wordt genoemd. Een speaker alleen houdt zijn eigen demping.</p>
@@ -490,7 +490,7 @@ apart houdt, zou vervangen worden.</p>
 <hr />
 <h2 id="8-het-tabblad-instellingen">8. Het tabblad Instellingen</h2>
 <p><img alt="Bekende speakers" src="../images/07-reglages-enceintes.jpg" /></p>
-<p>De rubrieken <strong>Taal</strong> (met het thema), <strong>Startvolume</strong>, <strong>Display van de speaker</strong>, <strong>Wekkers</strong>, <strong>Spotify &amp; Deezer</strong> en <strong>Back-up</strong> zijn ingeklapt: tik op de titel of op de pijl rechts om ze te openen of in te klappen. De app onthoudt welke je open laat.</p>
+<p>De rubrieken <strong>Taal</strong> (met het thema), <strong>Startvolume</strong>, <strong>Display van de speaker</strong>, <strong>Wekkers</strong>, <strong>Spotify &amp; Deezer</strong> en <strong>Back-up</strong> zijn ingeklapt: tik op de titel of op de pijl rechts om ze te openen of in te klappen. Bij elke start van de app zijn ze allemaal weer ingeklapt.</p>
 <p><strong>Gekozen speaker</strong>: naam, adres en model. Dit is de speaker die jij hebt gekozen — niet
 per se degene die de opdrachten krijgt. Volgt hij een groep, dan zegt een amberkleurige
 regel waar de opdrachten werkelijk heen gaan, en waarom.</p>
@@ -500,7 +500,7 @@ herstart, en wordt onthouden.</p>
 telefoon, inclusief de automatische omschakeling 's avonds.</p>
 <p><strong>Startvolume</strong>: het niveau dat de speaker krijgt wanneer hij wordt aangezet en begint te
 spelen. Vink het vakje aan, kies het niveau en tik op <strong>Startvolume opslaan</strong>. Een volume
-dat tijdens het luisteren is ingesteld, wordt nooit gewijzigd.</p>
+dat tijdens het luisteren is ingesteld, wordt nooit gewijzigd. Sinds STR 1.11.0 onthoudt de speaker ook per zender hoeveel je het volume vlak na het starten hoger of lager zet, en start hem de volgende keer daar (hoogstens 8 stappen, nooit boven het maximumvolume, niet in een groep). Het startvolume gaat voor: wanneer afspelen de speaker aanzet, geldt het startvolume, en een wekker houdt zijn eigen volume.</p>
 <p><strong>Display van de speaker</strong>: op een speaker waarop STR het display kan tekenen
 (SoundTouch 20, 30, Portable), dezelfde instellingen als in de STR-desktopapp: <strong>Huidig
 nummer</strong> (met <strong>Artiest</strong>, <strong>Titel</strong> of <strong>Beide</strong>), <strong>Tijd tijdens afspelen, bij
@@ -524,7 +524,7 @@ afgaande wekker laat sluimeren — <strong>AUX</strong>, <strong>Duim omhoog</st
 gewoonlijk naar de AUX-ingang. Een duimtoets die al een andere actie heeft (slaaptimer,
 bas…) zegt dat; aanvinken vervangt die, en de app zegt het vooraf. Alleen de vakjes die je
 verandert worden geschreven: een actie die elders op een andere toets is gezet, blijft.
-Een toets met een opgeslagen groep weigert de speaker, met de reden.</p>
+Een toets met een opgeslagen groep weigert de speaker, met de reden. Een duim die hier is aangevinkt, voegt geen Spotify-nummers meer toe aan je Gelikete nummers.</p>
 <p><strong>Spotify &amp; Deezer</strong>: <strong>Openen</strong> toont een pagina voor de speaker die de opdrachten
 ontvangt. In de app hoef je niet in te loggen: het Spotify-account komt op de speaker als
 je hem in Spotify kiest (de ingang die eindigt op „(STR)”), en een nieuwe Deezer-aanmelding
@@ -533,7 +533,7 @@ staat (en of Spotify het weigert), opent Spotify, toont de Deezer-status (<stron
 controleren</strong>, <strong>Loskoppelen</strong> na bevestiging), speelt een Deezer-link af — geplakt, of
 gedeeld vanuit de Deezer-app met <strong>Delen → SoundReborn Remote</strong> — en zet wat nu speelt op
 een toets, Spotify- en Deezer-afspeellijsten inbegrepen. Deezer vereist STR 1.9.0 of
-nieuwer; bij STR is het nog bèta.</p>
+nieuwer; bij STR is het nog bèta. De pagina noemt ook de duimtoetsen van de afstandsbediening: terwijl de Spotify van STR speelt, voegt duim omhoog het nummer toe aan je Gelikete nummers en haalt duim omlaag het eruit. In de Deezer-kaart opent <strong>Stemmen bij Deezer</strong> het ST Reborn-idee in de Deezer Community, met de stappen om te stemmen en te reageren: alleen Deezer kan nieuwe aanmeldingen weer mogelijk maken.</p>
 <p>Met STR 1.10.0 of nieuwer toont de kaart <strong>Deezer in huis</strong> elke STR-speaker en zijn Deezer-aanmelding: die werkt, ontbreekt, wordt door Deezer geweigerd, of de speaker antwoordt niet; en of hij hetzelfde account gebruikt als de speaker van de pagina. <strong>Hierheen kopiëren</strong> stuurt de aanmelding die deze speaker bewaart naar een speaker met hetzelfde account waarop Deezer niet werkt; <strong>Kopiëren naar alle die het nodig hebben</strong> doet dat voor allemaal. Weigert Deezer de huidige aanmelding en bewaart STR een oudere van hetzelfde account, dan zet <strong>Oudere aanmelding gebruiken</strong> die terug.</p>
 <p><strong>Batterij</strong> (SoundTouch Portable, STR-agent 1.10.2 of nieuwer): de lading van de gekozen speaker, het vakje <strong>Pieptoon bij een bijna lege batterij</strong> (de speaker piept bij 20 % en bij 10 %, alleen als hij aan staat), opgeslagen zodra je het aantikt, en <strong>Pieptoon proberen</strong>, dat de waarschuwing toont en meteen piept.</p>
 <p><strong>Zoeken</strong>: de netwerkscan en het handmatig invoeren van een IP-adres. Het zoeken vraagt
@@ -592,7 +592,7 @@ website van Ko-fi; er wordt niets ontgrendeld in ruil, de app blijft voor iedere
 Deze kaart bestaat niet in de Google Play-versie.</p>
 <p><strong>Over</strong>: het logo en de versie van de app, de ontwikkelaar (naam en contactadres, dat in
 de mailapp opent); een tik op een logo toont het groot, de vermelding van het STR-project met een link
-naar zijn site in de gekozen taal, en de juridische vermeldingen. De tekst over het STR-project klapt open met een tik op de titel.</p>
+naar zijn site in de gekozen taal, en de juridische vermeldingen. De tekst over het STR-project klapt open met een tik op de titel. Rechts van de ontwikkelaar opent een QR-code op een ander apparaat de GitHub-pagina van de nieuwste versie, om daar de APK te downloaden; een tik toont hem groot. Hij ontbreekt in de Google Play-versie.</p>
 <hr />
 <h2 id="9-gebaren">9. Gebaren</h2>
 <p><strong>Horizontaal vegen</strong> gaat naar het volgende of vorige tabblad: Afspelen → Presets →

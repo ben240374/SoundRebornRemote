@@ -70,6 +70,8 @@
 
                         <Label Text="{DynamicResource L_SpotifyHowTo}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
                         <Label Text="{DynamicResource L_SpotifyPremiumNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                        <!-- Les touches pouce de la télécommande (agent 1.8.0), signalées par STR 1.11.0. -->
+                        <Label Text="{DynamicResource L_SpotifyThumbsNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
 
                         <Button Text="{DynamicResource L_SpotifyOpen}" Style="{StaticResource AccentButton}"
                                 Command="{Binding OpenSpotifyCommand}" />
@@ -94,6 +96,26 @@
                         </HorizontalStackLayout>
 
                         <Label Text="{DynamicResource L_DeezerNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+
+                        <!--
+                            Le vote pour l'idée ST Reborn dans la communauté Deezer, comme en
+                            tête de la carte Deezer de STR (1.11.0) : seul Deezer peut rouvrir
+                            une nouvelle connexion.
+                        -->
+                        <Border Padding="12,10" StrokeThickness="1" Stroke="{StaticResource Accent}"
+                                StrokeShape="RoundRectangle 10" BackgroundColor="Transparent">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{DynamicResource L_DeezerVoteTitle}" FontAttributes="Bold" FontSize="14"
+                                       TextColor="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource AccentSoft}}" />
+                                <Label Text="{DynamicResource L_DeezerVoteBody}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                                <Label Text="{DynamicResource L_DeezerVoteStep1}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                                <Label Text="{DynamicResource L_DeezerVoteStep2}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                                <Label Text="{DynamicResource L_DeezerVoteStep3}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                                <Label Text="{DynamicResource L_DeezerVoteStep4}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                                <Button Text="{DynamicResource L_DeezerVoteOpen}" Style="{StaticResource AccentButton}" FontSize="13"
+                                        Command="{Binding OpenDeezerVoteCommand}" />
+                            </VerticalStackLayout>
+                        </Border>
 
                         <Label Text="{Binding DeezerState}" Style="{StaticResource SubtitleLabel}" LineBreakMode="WordWrap"
                                IsVisible="{Binding DeezerState, Converter={StaticResource StringNotEmpty}}" />

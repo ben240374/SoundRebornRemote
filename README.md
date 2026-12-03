@@ -16,7 +16,7 @@ no service in between.
 ## Features
 
 **Play tab**
-- Volume, mute, standby and bass; play, pause, next and previous track; what is playing, with its artwork — during a Spotify key, the song, the artist and the cover (STR agent 1.8.2 or later); on an internet radio, the song the station announces.
+- Volume, mute, standby and bass; play, pause, next and previous track; what is playing, with its artwork — during a Spotify key, the song, the artist and the cover (STR agent 1.8.2 or later), and the name of a playlist started from the Spotify app (STR agent 1.11.0 or later); on an internet radio, the song the station announces.
 - The six presets with their station logos and key names, and the second row of six (a key pressed twice), with the number of keys it holds.
 - Keep what is playing on a key; sleep timer for the speaker or the whole group.
 - *Group with*: one tap adds a speaker to the group or removes it, with the progress shown in place; asks first when the speaker you add is playing something else.
@@ -46,14 +46,15 @@ no service in between.
 - Safeguards: asks before replacing a saved permanent group; a stereo pair is never asked to lead a group.
 
 **Settings tab**
-- The selected speaker first, then language and theme, then its start volume, display and alarms; the longer sections (language and theme, start volume, display, alarms, Spotify & Deezer, backup) fold away behind an arrow, and the app remembers which ones you leave open.
+- The selected speaker first, then language and theme, then its start volume, display and alarms; the longer sections (language and theme, start volume, display, alarms, Spotify & Deezer, backup) fold away behind an arrow and are all folded again at every launch.
 - Alarms of each speaker: time on the phone's clock dial, days (with Mon → Fri, Weekend and Every day shortcuts), key, volume, automatic switch-off, snooze. Changes made in other STR apps are kept.
 - Snooze key: choose which remote key (AUX, thumbs up, thumbs down) snoozes a ringing alarm; actions set elsewhere on other keys are kept.
 - Start volume: the level the speaker takes when it is switched on.
 - Battery of a SoundTouch Portable: charge, low-battery beep on or off, and a test of the warning (STR agent 1.10.2 or later).
-- Spotify & Deezer page: the Spotify account on the speaker, Deezer state (check again, disconnect), play a Deezer link, keep what plays on a key; with STR 1.10.0 or later, the Deezer login of every speaker around the home, copied to another speaker on request, and the older login put back when Deezer refuses the new one.
+- Spotify & Deezer page: the Spotify account on the speaker, Deezer state (check again, disconnect), play a Deezer link, keep what plays on a key; with STR 1.10.0 or later, the Deezer login of every speaker around the home, copied to another speaker on request, and the older login put back when Deezer refuses the new one; a reminder of the remote's thumbs keys (Liked Songs), and a link to vote for the ST Reborn idea in the Deezer Community.
 - One backup file: the local presets, kept texts and app settings (language, theme, update check, message volume, known speakers), plus the selected speaker's keys 1 to 12, alarms, start and maximum volumes, snooze key and display settings; restored after one confirmation, on the same speaker or onto another one.
 - Update from GitHub: at most once a day the app looks for a newer release (can be turned off); *Install* downloads the APK, checks its size and SHA-256 fingerprint against GitHub, then opens Android's installer. Not in the Google Play build.
+- In About, a QR code to the latest release on GitHub: another device scans it and downloads the APK. Not in the Google Play build.
 - Speaker discovery (mDNS, then a network sweep) or manual address; flags speakers without the STR agent or with an agent older than 1.8.0, and those whose agent is older than the latest STR release on GitHub (read at most once a day).
 - Interface in English, French, German, Dutch, Spanish and Italian; light or dark theme; diagnostics.
 
@@ -391,7 +392,7 @@ aucun service intermédiaire.
 ## Fonctions
 
 **Onglet Lecture**
-- Volume, sourdine, marche/veille et graves ; lecture, pause, piste suivante et précédente ; ce qui joue, avec sa pochette — pendant une touche Spotify, le morceau, l'artiste et la pochette (agent STR 1.8.2 ou plus récent) ; sur une radio internet, le morceau que la station annonce.
+- Volume, sourdine, marche/veille et graves ; lecture, pause, piste suivante et précédente ; ce qui joue, avec sa pochette — pendant une touche Spotify, le morceau, l'artiste et la pochette (agent STR 1.8.2 ou plus récent), et le nom d'une playlist lancée depuis l'application Spotify (agent STR 1.11.0 ou plus récent) ; sur une radio internet, le morceau que la station annonce.
 - Les six présélections avec le logo des stations et le nom des touches, et la seconde rangée de six (touche pressée deux fois), avec le nombre de touches qu'elle porte.
 - Garder ce qui joue sur une touche ; minuterie de sommeil pour l'enceinte ou tout le groupe.
 - *Grouper avec* : un appui ajoute une enceinte au groupe ou l'en retire, avec l'avancement affiché sur place ; demande d'abord quand l'enceinte ajoutée joue autre chose.
@@ -421,14 +422,15 @@ aucun service intermédiaire.
 - Garde-fous : confirmation avant de remplacer un groupe permanent enregistré ; une paire stéréo n'est jamais appelée à diriger un groupe.
 
 **Onglet Réglages**
-- L'enceinte sélectionnée d'abord, puis la langue et le thème, puis son volume de départ, son écran et ses réveils ; les rubriques longues (langue et thème, volume de départ, écran, réveils, Spotify & Deezer, sauvegarde) se replient derrière une flèche, et l'application retient celles qu'on laisse ouvertes.
+- L'enceinte sélectionnée d'abord, puis la langue et le thème, puis son volume de départ, son écran et ses réveils ; les rubriques longues (langue et thème, volume de départ, écran, réveils, Spotify & Deezer, sauvegarde) se replient derrière une flèche et sont toutes repliées à chaque lancement.
 - Réveils de chaque enceinte : heure sur le cadran du téléphone, jours (raccourcis Lun → Ven, Week-end, Tous les jours), touche, volume, arrêt automatique, répétition. Les modifications faites dans les autres applications STR sont conservées.
 - Touche de répétition : la touche de la télécommande (AUX, pouce levé, pouce baissé) qui répète un réveil qui sonne ; les actions réglées ailleurs sur les autres touches sont gardées.
 - Volume de départ : le niveau que prend l'enceinte quand on l'allume.
 - Batterie d'une SoundTouch Portable : charge, bip de batterie faible activé ou non, et essai de l'avertissement (agent STR 1.10.2 ou plus récent).
-- Page Spotify & Deezer : le compte Spotify présent sur l'enceinte, l'état de Deezer (vérifier à nouveau, déconnecter), un lien Deezer à faire jouer, garder ce qui joue sur une touche ; avec STR 1.10.0 ou plus récent, la connexion Deezer de chaque enceinte de la maison, copiée vers une autre enceinte à la demande, et l'ancienne connexion remise quand Deezer refuse la nouvelle.
+- Page Spotify & Deezer : le compte Spotify présent sur l'enceinte, l'état de Deezer (vérifier à nouveau, déconnecter), un lien Deezer à faire jouer, garder ce qui joue sur une touche ; avec STR 1.10.0 ou plus récent, la connexion Deezer de chaque enceinte de la maison, copiée vers une autre enceinte à la demande, et l'ancienne connexion remise quand Deezer refuse la nouvelle ; un rappel des touches pouce de la télécommande (Titres likés), et un lien pour voter pour l'idée ST Reborn dans la communauté Deezer.
 - Une seule sauvegarde : les présélections *Local*, les textes gardés et les réglages de l'application (langue, thème, vérification des mises à jour, volume des messages, enceintes connues), plus, pour l'enceinte sélectionnée, les touches 1 à 12, les réveils, les volumes de départ et maximum, la touche de répétition et les réglages de l'écran ; restaurée après une seule confirmation, sur la même enceinte ou sur une autre.
 - Mise à jour depuis GitHub : au plus une fois par jour, l'application cherche une version plus récente (désactivable) ; *Installer* télécharge l'APK, vérifie sa taille et son empreinte SHA-256 auprès de GitHub, puis ouvre l'installateur d'Android. Absent de la version Google Play.
+- Dans À propos, un QR code vers la dernière version sur GitHub : un autre appareil le scanne et télécharge l'APK. Absent de la version Google Play.
 - Découverte des enceintes (mDNS, puis balayage du réseau) ou adresse manuelle ; signale les enceintes sans agent STR ou avec un agent antérieur à 1.8.0, et celles dont l'agent est plus ancien que la dernière version de STR sur GitHub (lue au plus une fois par jour).
 - Interface en français, anglais, allemand, néerlandais, espagnol et italien ; thème clair ou foncé ; diagnostic.
 

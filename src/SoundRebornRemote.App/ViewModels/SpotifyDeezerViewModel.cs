@@ -433,6 +433,33 @@ public sealed partial class SpotifyDeezerViewModel : BaseViewModel
         SpotifyMessage = Localization.Get("S_SpotifyNotInstalled");
     }
 
+    // ---------------------------------------------------------------- Deezer : vote
+
+    /// <summary>
+    /// L'idée « ST Reborn » dans la communauté Deezer, celle que la carte Deezer de
+    /// STR (1.11.0) demande de soutenir. Une seule idée, pour que les votes ne se
+    /// dispersent pas.
+    /// </summary>
+    public const string DeezerIdeaUrl =
+        "https://en.deezercommunity.com/ideas/let-subscribers-use-their-own-deezer-account-on-bose-soundtouch-speakers-again-83639";
+
+    /// <summary>Ouvre l'idée dans le navigateur, pour voter et commenter.</summary>
+    [RelayCommand]
+    private async Task OpenDeezerVoteAsync()
+    {
+        DeezerMessage = "";
+
+        try
+        {
+            await Launcher.Default.OpenAsync(new Uri(DeezerIdeaUrl)).ConfigureAwait(true);
+        }
+        catch (Exception ex)
+        {
+            DeezerMessageIsError = true;
+            DeezerMessage = ErrorText(ex);
+        }
+    }
+
     // ---------------------------------------------------------------- Deezer : carte
 
     private void ClearDeezer()

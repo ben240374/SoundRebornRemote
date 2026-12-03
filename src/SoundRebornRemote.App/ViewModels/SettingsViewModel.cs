@@ -254,7 +254,13 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
     public bool ShowSupport => SupportAvailable;
 
-    /// <summary>« V1.10.2 », sous le nom de l'application dans « À propos ».</summary>
+    /// <summary>
+    /// Le QR code de la dernière version sur GitHub (À propos). Absent de la version
+    /// Google Play, comme la mise à jour depuis GitHub.
+    /// </summary>
+    public bool ShowLatestQr => UpdateViewModel.IsAvailable;
+
+    /// <summary>« V1.10.3 », sous le nom de l'application dans « À propos ».</summary>
     public string VersionNumber
     {
         get

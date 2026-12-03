@@ -127,7 +127,7 @@ con pantalla muestra «LIKED» o «REMOVED».
 Durante una tecla de Spotify (una presintonía que reproduce una lista de Spotify), el altavoz
 solo conoce el nombre de la lista. Con el agente STR 1.8.2 o posterior, la aplicación muestra
 en su lugar la canción, el artista y la carátula, con «Spotify · lista» como fuente; la
-canción se vuelve a leer cada cinco segundos aproximadamente.
+canción se vuelve a leer cada cinco segundos aproximadamente. Con STR 1.11.0 o posterior, una lista o un álbum iniciado desde la aplicación Spotify también muestra su nombre, en lugar de «Spotify».
 
 Con una radio por internet, la aplicación muestra también la canción que anuncia la
 emisora, como la pantalla del altavoz: el título en grande, el artista debajo y «emisora ·
@@ -147,7 +147,7 @@ minutos. Mientras corre, el enlace muestra el tiempo restante; tócalo para camb
 duración o cancelar. En un grupo, la aplicación pregunta si debe apagarse todo el grupo o
 solo el altavoz seleccionado. El temporizador vive en el agente STR del altavoz: sigue
 corriendo si cierras la aplicación, pero un reinicio del altavoz lo cancela. El enlace
-solo aparece si el agente conoce el temporizador.
+solo aparece si el agente conoce el temporizador. Con el agente STR 1.11.1 o posterior, la música baja poco a poco durante los dos últimos minutos, en lugar de cortarse de golpe.
 
 Mientras suena el Spotify de STR (agente STR 1.10.0 o posterior), aparecen dos botones más: **aleatorio** lo activa o desactiva para la lista, **repetir** pasa de no repetir a toda la lista, luego a la canción sola y vuelve a no repetir. Un botón activado aparece en color; el icono de repetir cambia para la canción sola.
 
@@ -506,7 +506,7 @@ detrás de él sería sustituido.
 
 ![Altavoces conocidos](../images/07-reglages-enceintes.jpg)
 
-Las secciones **Idioma** (con el tema), **Volumen de inicio**, **Pantalla del altavoz**, **Alarmas**, **Spotify y Deezer** y **Copia de seguridad** están plegadas: toca su título o la flecha de la derecha para abrirlas o plegarlas. La aplicación recuerda las que dejas abiertas.
+Las secciones **Idioma** (con el tema), **Volumen de inicio**, **Pantalla del altavoz**, **Alarmas**, **Spotify y Deezer** y **Copia de seguridad** están plegadas: toca su título o la flecha de la derecha para abrirlas o plegarlas. Todas vuelven a estar plegadas cada vez que se inicia la aplicación.
 
 **Altavoz seleccionado**: nombre, dirección y modelo. Es el altavoz que has elegido — no
 necesariamente el que recibe las órdenes. Cuando sigue a un grupo, una línea ámbar
@@ -520,7 +520,7 @@ incluido su cambio automático al anochecer.
 
 **Volumen de inicio**: el nivel que toma el altavoz al encenderlo y empezar a sonar.
 Marque la casilla, elija el nivel y pulse **Guardar el volumen de inicio**. Un volumen
-ajustado durante la escucha nunca se modifica.
+ajustado durante la escucha nunca se modifica. Desde STR 1.11.0 el altavoz recuerda además, para cada emisora, cuánto subes o bajas el volumen justo después de iniciarla, y la inicia ahí la próxima vez (8 pasos como máximo, nunca por encima del volumen máximo, no en grupo). El volumen de inicio tiene prioridad: cuando una reproducción enciende el altavoz, se aplica él, y una alarma conserva su propio volumen.
 
 **Pantalla del altavoz**: en un altavoz cuya pantalla STR sabe dibujar (SoundTouch 20,
 30, Portable), los mismos ajustes que en la aplicación de escritorio de STR: **Canción
@@ -547,7 +547,7 @@ tecla de repetición**. Fuera de una alarma, un pulgar no hace nada y AUX cambia
 a la entrada AUX. Un pulgar que ya lleva otra acción (temporizador, graves…) lo indica;
 marcarlo la sustituye, y la aplicación lo dice antes. Solo se escriben las casillas que
 cambias: una acción puesta en otro sitio sobre otra tecla se queda. Una tecla que lleva un
-grupo guardado la rechaza el altavoz, que dice por qué.
+grupo guardado la rechaza el altavoz, que dice por qué. Un pulgar marcado aquí ya no añade canciones de Spotify a Tus me gusta.
 
 **Spotify y Deezer**: **Abrir** muestra una página para el altavoz que recibe las
 órdenes. En la aplicación no hay que iniciar sesión: la cuenta de Spotify llega al altavoz
@@ -557,7 +557,7 @@ en el altavoz (y si Spotify la rechaza), abre Spotify, muestra el estado de Deez
 (**Comprobar de nuevo**, **Desconectar** tras confirmar), reproduce un enlace de Deezer —
 pegado, o compartido desde la app de Deezer con **Compartir → SoundReborn Remote** — y
 guarda lo que suena en una tecla, listas de Spotify o Deezer incluidas. Deezer necesita
-STR 1.9.0 o posterior; en STR aún está en beta.
+STR 1.9.0 o posterior; en STR aún está en beta. La página recuerda también las teclas de pulgar del mando: mientras suena el Spotify de STR, pulgar arriba añade la canción a Tus me gusta y pulgar abajo la quita. En la tarjeta de Deezer, **Votar en Deezer** abre la idea de ST Reborn en la Comunidad de Deezer, con los pasos para votar y comentar: solo Deezer puede volver a permitir nuevos inicios de sesión.
 
 Con STR 1.10.0 o posterior, la tarjeta **Deezer en casa** muestra cada altavoz STR y su inicio de sesión de Deezer: funciona, no tiene, Deezer lo rechaza o el altavoz no responde; y si usa la misma cuenta que el altavoz de la página. **Copiar aquí** envía el inicio de sesión que guarda este altavoz a un altavoz de la misma cuenta en el que Deezer no funciona; **Copiar a todos los que lo necesitan** lo hace para todos. Cuando Deezer rechaza el inicio de sesión actual y STR guarda uno anterior de la misma cuenta, **Usar el inicio de sesión anterior** lo restaura.
 
@@ -630,7 +630,7 @@ tarjeta no existe en la versión de Google Play.
 
 **Acerca de**: el logotipo y la versión de la aplicación, el desarrollador (nombre y
 dirección de contacto, que se abre en el correo); al pulsar un logotipo se ve en grande, el crédito al proyecto STR con un
-enlace a su sitio en el idioma elegido, y los avisos legales. El texto sobre el proyecto STR se despliega al tocar su título.
+enlace a su sitio en el idioma elegido, y los avisos legales. El texto sobre el proyecto STR se despliega al tocar su título. A la derecha del desarrollador, un código QR abre en otro dispositivo la página de GitHub de la última versión, para descargar allí el APK; un toque lo muestra en grande. No existe en la versión de Google Play.
 
 ---
 

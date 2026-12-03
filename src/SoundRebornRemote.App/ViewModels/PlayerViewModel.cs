@@ -3180,7 +3180,50 @@ public sealed partial class PlayerViewModel : BaseViewModel
     }
 
     private void OnNowPlayingNotification(object? sender, NowPlaying nowPlaying)
-        => OnMainThread(() => _ = ApplyNowPlayingAsync(nowPlaying));
+        => OnMainThread(() => _ = ApplyNotifiedNowPlayingAsync(nowPlaying));
+
+    /// <summary>Numéro de la dernière notification « en ce moment » reçue.</summary>
+    private int _notificationSeq;
+
+    /// <summary>
+    /// Applique une notification « en ce moment » de l'enceinte. Pour un flux Spotify
+    /// de STR, l'enceinte ne connaît pas le nom de la playlist lancée depuis
+    /// l'application Spotify (elle dit « Spotify ») : l'agent, lui, le donne depuis
+    /// la 1.11.0, mais seulement dans /api/status. On relit donc l'agent avant
+    /// d'afficher. Une notification plus récente arrivée entre-temps l'emporte.
+    /// </summary>
+    private async Task ApplyNotifiedNowPlayingAsync(NowPlaying nowPlaying)
+    {
+        var seq = ++_notificationSeq;
+        var device = Device;
+
+        if (IsSpotifyKey(nowPlaying) && string.IsNullOrWhiteSpace(nowPlaying.StationName) &&
+            device is { Str: not null, AgentTooOld: false })
+        {
+            try
+            {
+                var status = await device.GetNowPlayingAsync().ConfigureAwait(true);
+
+                // L'agent peut encore décrire ce qui jouait juste avant : on ne
+                // le prend que s'il parle aussi du flux Spotify.
+                if (IsSpotifyKey(status))
+                {
+                    nowPlaying = status;
+                }
+            }
+            catch (Exception)
+            {
+                // Agent muet : la notification de l'enceinte s'affiche telle quelle.
+            }
+
+            if (seq != _notificationSeq || !ReferenceEquals(device, Device))
+            {
+                return;
+            }
+        }
+
+        await ApplyNowPlayingAsync(nowPlaying).ConfigureAwait(true);
+    }
 
     private void OnZoneNotification(object? sender, EventArgs e) => OnMainThread(() => _ = LoadZoneAsync());
 
@@ -3591,7 +3634,15 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
         if (_liveSongKind == LiveKind.SpotifyKey && song.HasSong)
         {
+            // « Spotify » n'est pas un nom de playlist : c'est ce que l'enceinte dit
+            // quand elle ne le connaît pas. Pas de « Spotify · Spotify ».
             var playlist = nowPlaying.DisplayTitle;
+
+            if (string.Equals(playlist.Trim(), "Spotify", StringComparison.OrdinalIgnoreCase))
+            {
+                playlist = "";
+            }
+
             Title = song.Track!;
             Subtitle = song.Artist ?? "";
             SourceLabel = string.IsNullOrWhiteSpace(playlist) ? "Spotify" : $"Spotify · {playlist}";

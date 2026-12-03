@@ -5,8 +5,8 @@ namespace SoundRebornRemote.App.Views;
 /// <summary>
 /// Une rubrique repliable des Réglages : le titre, une flèche à droite, et le
 /// contenu en dessous, affiché ou caché d'un appui sur le titre ou la flèche.
-/// L'état (ouvert ou replié) est retenu pour les prochains lancements, rubrique
-/// par rubrique (<see cref="Key"/>). Repliée par défaut : la page reste courte.
+/// Repliée à chaque lancement de l'application : la page reste courte. Rien
+/// n'est retenu d'un lancement à l'autre.
 ///
 /// Le contenu est un enfant direct d'un VerticalStackLayout : caché, il ne prend
 /// aucune place (posé dans un ContentView, Android en gardait la place).
@@ -14,8 +14,6 @@ namespace SoundRebornRemote.App.Views;
 [ContentProperty(nameof(Body))]
 public sealed class CollapsibleSection : ContentView
 {
-    private const string PreferencePrefix = "settings.expanded.";
-
     /// <summary>Flèche vers le bas (repliée) ; tournée d'un demi-tour quand la rubrique est ouverte.</summary>
     private const string ChevronData = "M6,9 L12,15 L18,9";
 
@@ -30,10 +28,6 @@ public sealed class CollapsibleSection : ContentView
     public static readonly BindableProperty TitleTransformProperty = BindableProperty.Create(
         nameof(TitleTransform), typeof(TextTransform), typeof(CollapsibleSection), TextTransform.Uppercase,
         propertyChanged: (bindable, _, value) => ((CollapsibleSection)bindable)._title.TextTransform = (TextTransform)value);
-
-    public static readonly BindableProperty KeyProperty = BindableProperty.Create(
-        nameof(Key), typeof(string), typeof(CollapsibleSection), "",
-        propertyChanged: (bindable, _, _) => ((CollapsibleSection)bindable).RestoreState());
 
     public static readonly BindableProperty IsExpandedProperty = BindableProperty.Create(
         nameof(IsExpanded), typeof(bool), typeof(CollapsibleSection), false,
@@ -55,9 +49,6 @@ public sealed class CollapsibleSection : ContentView
     private readonly Grid _header;
     private readonly Label _title;
     private readonly Microsoft.Maui.Controls.Shapes.Path _chevron;
-
-    /// <summary>Vrai pendant la relecture de l'état retenu : rien à réenregistrer.</summary>
-    private bool _restoring;
 
     public CollapsibleSection()
     {
@@ -155,13 +146,6 @@ public sealed class CollapsibleSection : ContentView
         set => SetValue(TitleTransformProperty, value);
     }
 
-    /// <summary>Nom de la rubrique, pour retenir son état : « language », « alarms »…</summary>
-    public string Key
-    {
-        get => (string)GetValue(KeyProperty);
-        set => SetValue(KeyProperty, value);
-    }
-
     public bool IsExpanded
     {
         get => (bool)GetValue(IsExpandedProperty);
@@ -199,29 +183,6 @@ public sealed class CollapsibleSection : ContentView
         }
     }
 
-    private void RestoreState()
-    {
-        if (string.IsNullOrWhiteSpace(Key))
-        {
-            return;
-        }
-
-        _restoring = true;
-
-        try
-        {
-            IsExpanded = Preferences.Default.Get(PreferencePrefix + Key, false);
-        }
-        catch (Exception)
-        {
-            // Réglages illisibles : la rubrique reste comme elle est.
-        }
-        finally
-        {
-            _restoring = false;
-        }
-    }
-
     private void OnExpandedChanged()
     {
         var expanded = IsExpanded;
@@ -237,20 +198,6 @@ public sealed class CollapsibleSection : ContentView
         }
 
         _chevron.Rotation = expanded ? 180 : 0;
-
-        if (_restoring || string.IsNullOrWhiteSpace(Key))
-        {
-            return;
-        }
-
-        try
-        {
-            Preferences.Default.Set(PreferencePrefix + Key, expanded);
-        }
-        catch (Exception)
-        {
-            // Pas d'enregistrement possible : l'état vaut pour cette fois.
-        }
     }
 
     private void PlaceBody(View? oldBody, View? newBody)

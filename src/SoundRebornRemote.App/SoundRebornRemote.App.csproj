@@ -18,8 +18,8 @@
          code de version Android, qui doit rester un entier croissant. L'identifiant
          de paquet a changé avec le nom : Android voit une nouvelle application, donc
          le code de version repart à 1. -->
-    <ApplicationDisplayVersion>1.10.2</ApplicationDisplayVersion>
-    <ApplicationVersion>37</ApplicationVersion>
+    <ApplicationDisplayVersion>1.10.3</ApplicationDisplayVersion>
+    <ApplicationVersion>38</ApplicationVersion>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
   </PropertyGroup>
@@ -57,6 +57,13 @@
     <MauiImage Update="Resources\Images\developer_badge.png" BaseSize="64,64" />
     <!-- Les mêmes en grand, pour l'agrandissement d'un appui (page ImagePreviewPage). -->
     <MauiImage Update="Resources\Images\developer_badge_large.png" BaseSize="300,300" />
+    <!--
+        QR code de la page de la dernière version sur GitHub (À propos) : l'adresse
+        « releases/latest » ne change jamais, l'image non plus. En petit, et en grand
+        pour l'agrandissement d'un appui.
+    -->
+    <MauiImage Update="Resources\Images\qr_latest.svg" BaseSize="64,64" />
+    <MauiImage Update="Resources\Images\qr_latest_large.svg" BaseSize="300,300" />
 
     <!-- Pas de <MauiXaml Include="..."> ici : le SDK MAUI récupère déjà tous les
          fichiers .xaml du projet. Les déclarer une seconde fois provoque un

@@ -206,7 +206,7 @@ celui de ton téléphone. Une enceinte avec écran affiche « LIKED » ou « REM
 <p>Pendant une touche Spotify (une présélection qui joue une playlist Spotify), l'enceinte ne
 connaît que le nom de la playlist. Avec l'agent STR 1.8.2 ou plus récent, l'application
 affiche à la place le morceau, l'artiste et la pochette, avec « Spotify · playlist » comme
-source ; le morceau est relu toutes les cinq secondes environ.</p>
+source ; le morceau est relu toutes les cinq secondes environ. Avec STR 1.11.0 ou plus récent, une playlist ou un album lancé depuis l'application Spotify affiche aussi son nom, au lieu de « Spotify ».</p>
 <p>Pour une radio internet, l'application affiche aussi le morceau que la station annonce,
 comme l'écran de l'enceinte : le titre en grand, l'artiste dessous, et « station · Radio
 Internet » comme source. Une station qui n'envoie rien, ou seulement son nom, garde
@@ -221,7 +221,7 @@ minutes. Tant qu'elle tourne, le lien affiche le temps restant ; touche-le pour 
 la durée ou annuler. En groupe, l'application demande s'il faut éteindre tout le groupe
 ou seulement l'enceinte sélectionnée. La minuterie vit dans l'agent STR de l'enceinte :
 elle continue si tu fermes l'application, mais un redémarrage de l'enceinte l'annule. Le
-lien n'apparaît que si l'agent connaît la minuterie.</p>
+lien n'apparaît que si l'agent connaît la minuterie. Avec l'agent STR 1.11.1 ou plus récent, le son baisse progressivement pendant les deux dernières minutes, au lieu de s'arrêter net.</p>
 <p>Quand le Spotify de STR joue (agent STR 1.10.0 ou plus récent), deux boutons s'ajoutent : <strong>lecture aléatoire</strong> l'allume ou l'éteint pour la playlist, <strong>répéter</strong> passe d'aucune répétition à toute la playlist, puis au seul titre, puis revient à aucune. Un bouton allumé est en couleur ; l'icône de répétition change pour le seul titre.</p>
 <h3 id="volume">Volume</h3>
 <p>Sourdine, égaliser, moins, curseur, plus. Le pourcentage s'affiche à droite. Dans un groupe, la sourdine note le niveau de chaque enceinte du groupe, l'enceinte principale comprise, puis met leur volume à 0 ; un second appui rend à chacune son niveau d'avant (même si l'application a été fermée entre-temps ; un volume remonté entre-temps est gardé). Une enceinte qui n'a pas suivi est nommée. Une enceinte seule garde sa propre sourdine.</p>
@@ -504,7 +504,7 @@ garderait de côté derrière lui serait remplacé.</p>
 <hr />
 <h2 id="8-longlet-réglages">8. L'onglet Réglages</h2>
 <p><img alt="Enceintes connues" src="../images/07-reglages-enceintes.jpg" /></p>
-<p>Les rubriques <strong>Langue</strong> (avec le thème), <strong>Volume de départ</strong>, <strong>Écran de l'enceinte</strong>, <strong>Réveils</strong>, <strong>Spotify &amp; Deezer</strong> et <strong>Sauvegarde</strong> sont repliées : un appui sur leur titre ou sur la flèche à droite les ouvre ou les replie. L'application retient celles que tu laisses ouvertes.</p>
+<p>Les rubriques <strong>Langue</strong> (avec le thème), <strong>Volume de départ</strong>, <strong>Écran de l'enceinte</strong>, <strong>Réveils</strong>, <strong>Spotify &amp; Deezer</strong> et <strong>Sauvegarde</strong> sont repliées : un appui sur leur titre ou sur la flèche à droite les ouvre ou les replie. Toutes sont repliées à chaque lancement de l'application.</p>
 <p><strong>Enceinte sélectionnée</strong> : nom, adresse et modèle. C'est l'enceinte que tu as choisie —
 pas forcément celle qui reçoit les commandes. Quand elle suit un groupe, une ligne ambre
 dit où partent réellement les commandes, et pourquoi.</p>
@@ -514,7 +514,7 @@ immédiat, sans redémarrage, et il est mémorisé.</p>
 téléphone, y compris sa bascule automatique le soir.</p>
 <p><strong>Volume de départ</strong> : le niveau que prend l'enceinte quand on l'allume et qu'elle se met
 à jouer. Coche la case, choisis le niveau, puis <strong>Enregistrer le volume de départ</strong>. Un
-volume réglé pendant l'écoute n'est jamais modifié.</p>
+volume réglé pendant l'écoute n'est jamais modifié. Depuis STR 1.11.0, l'enceinte retient aussi, pour chaque station, de combien tu montes ou baisses le volume juste après l'avoir lancée, et la redémarre là la fois suivante (au plus 8 crans, jamais au-delà du volume maximum, pas en groupe). Le volume de départ reste prioritaire : quand une lecture allume l'enceinte, c'est lui qui s'applique, et un réveil garde son propre volume.</p>
 <p><strong>Écran de l'enceinte</strong> : sur une enceinte dont STR sait dessiner l'écran (SoundTouch 20,
 30, Portable), les mêmes réglages que dans l'application STR sur ordinateur : <strong>Titre en
 cours</strong> (avec <strong>Artiste</strong>, <strong>Titre</strong> ou <strong>Les deux</strong>), <strong>Heure pendant la lecture, en
@@ -540,7 +540,7 @@ sur l'entrée AUX comme d'habitude. Un pouce qui porte déjà une autre action (
 sommeil, graves…) l'indique ; la cocher la remplace, et l'application le dit avant.
 Seules les cases que tu changes sont écrites : une action réglée ailleurs sur une autre
 touche reste. Une touche qui porte un groupe enregistré est refusée par l'enceinte, qui
-dit pourquoi.</p>
+dit pourquoi. Un pouce coché ici n'ajoute plus les titres Spotify aux Titres likés.</p>
 <p><strong>Spotify &amp; Deezer</strong> : <strong>Ouvrir</strong> affiche une page pour l'enceinte qui reçoit les
 commandes. Il n'y a pas de connexion à faire dans l'application : le compte Spotify arrive
 sur l'enceinte quand on la choisit dans Spotify (l'entrée qui se termine par « (STR) »), et
@@ -549,7 +549,7 @@ compte Spotify est sur l'enceinte (et si Spotify le refuse), ouvre Spotify, mont
 de Deezer (<strong>Vérifier à nouveau</strong>, <strong>Déconnecter</strong>, après confirmation), fait jouer un lien
 Deezer — collé, ou partagé depuis l'application Deezer avec <strong>Partager → SoundReborn
 Remote</strong> — et garde ce qui joue sur une touche, playlist Spotify ou Deezer comprise. Deezer
-demande STR 1.9.0 ou plus récent ; il est encore en bêta chez STR.</p>
+demande STR 1.9.0 ou plus récent ; il est encore en bêta chez STR. La page rappelle aussi les touches pouce de la télécommande : pendant que le Spotify de STR joue, pouce levé ajoute le titre à tes Titres likés, pouce baissé l'en retire. Dans la carte Deezer, <strong>Voter chez Deezer</strong> ouvre l'idée « ST Reborn » de la communauté Deezer, avec les étapes pour voter et commenter : seul Deezer peut rouvrir une nouvelle connexion.</p>
 <p>Avec STR 1.10.0 ou plus récent, la carte <strong>Deezer dans la maison</strong> montre chaque enceinte STR et sa connexion Deezer : elle fonctionne, n'en a pas, Deezer la refuse, ou l'enceinte ne répond pas ; et si elle utilise le même compte que l'enceinte de la page. <strong>Copier ici</strong> envoie la connexion que garde cette enceinte à une enceinte du même compte dont Deezer ne fonctionne pas ; <strong>Copier vers toutes celles qui en ont besoin</strong> le fait pour toutes. Quand Deezer refuse la connexion actuelle et que STR en garde une plus ancienne du même compte, <strong>Utiliser l'ancienne connexion</strong> la remet.</p>
 <p><strong>Batterie</strong> (SoundTouch Portable, agent STR 1.10.2 ou plus récent) : la charge de l'enceinte sélectionnée, la case <strong>Bip quand la batterie est faible</strong> (l'enceinte bipe à 20 % puis à 10 %, seulement allumée), enregistrée dès qu'on la touche, et <strong>Essayer le bip</strong>, qui montre l'avertissement et fait le bip tout de suite.</p>
 <p><strong>Recherche</strong> : le balayage du réseau, et la saisie manuelle d'une adresse IP. La
@@ -611,7 +611,7 @@ site de Ko-fi ; rien n'est débloqué en échange, l'application reste la même 
 monde. Cette carte n'existe pas dans la version Google Play.</p>
 <p><strong>À propos</strong> : le logo et la version de l'application, le développeur (son nom et son
 adresse de contact, qui s'ouvre dans la messagerie) ; un appui sur un logo l'affiche en grand, le crédit au projet STR avec un
-lien vers son site dans la langue choisie, et les mentions légales. Le texte sur le projet STR se déplie d'un appui sur son titre.</p>
+lien vers son site dans la langue choisie, et les mentions légales. Le texte sur le projet STR se déplie d'un appui sur son titre. À droite du développeur, un QR code ouvre sur un autre appareil la page de la dernière version sur GitHub, pour y télécharger l'APK ; un appui l'affiche en grand. Il n'existe pas dans la version Google Play.</p>
 <hr />
 <h2 id="9-gestes">9. Gestes</h2>
 <p><strong>Balayer horizontalement</strong> fait passer d'un onglet au suivant ou au précédent :
