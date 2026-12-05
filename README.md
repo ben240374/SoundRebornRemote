@@ -22,7 +22,7 @@ no service in between.
 - *Group with*: one tap adds a speaker to the group or removes it, with the progress shown in place; asks first when the speaker you add is playing something else.
 - Like or dislike the Spotify song that is playing (STR agent 1.8.1 or later); shuffle and repeat while STR's Spotify plays (STR agent 1.10.0 or later).
 - Mute in a group: every speaker, the main one included, goes to volume 0 and gets its own level back on the second tap. A stereo pair shows under its own name.
-- Speaker cards: a newer STR agent version shows in dark red; a SoundTouch Portable shows its battery charge, in red when low (STR agent 1.10.2 or later).
+- Speaker cards: a dot under the speaker icon shows whether each speaker is on (green) or in standby (grey); a newer STR agent version shows in dark red; a SoundTouch Portable shows its battery charge, in red when low (STR agent 1.10.2 or later).
 - Voice message: hold the round button to talk and release it to send, or type a text the speaker reads with Google's voice (up to ten texts kept), at an announcement volume of your choice; the speaker plays it, then goes back to what it was playing.
 
 **Presets tab**
@@ -38,6 +38,7 @@ no service in between.
 **Sources tab**
 - Bluetooth, AUX and the speaker's own sources; play any stream address.
 - Listening history, replayed the right way: a station, a library track, or a whole album.
+- Music library: the music on your network servers (Synology, FRITZ!Box, Plex…) or on the speaker's USB stick, browsed through the STR agent, with the servers the speaker sees enabled in one tap; a track or a whole folder on the speaker, or a track on the phone itself, with pause, progress and the next track of the folder.
 - Record the internet radio that is playing (up to 5 minutes) on the phone; keep the last 10, play them back with a counter and a slider to move within them, share them (WhatsApp, e-mail…) or delete them, even when no speaker is reachable.
 
 **Groups tab**
@@ -130,6 +131,9 @@ attached to the latest release: [English](https://github.com/ben240374/SoundRebo
 | Playing an arbitrary URL | Sources tab | `POST :8888/api/play` |
 | Recording the internet radio that plays (5 min, last 10 kept, play, share, delete) | Sources tab | stream address from `GET :8888/api/recent`, the STR presets or `now_playing`; the phone opens the station's own stream, never the agent's relay; Android foreground service |
 | Listening history, replayed by kind (station, library track, whole album) | Sources tab | `GET :8888/api/recent`, then `POST :8888/api/play` or `POST :8888/api/queue/replay-card` |
+| Music library: servers, folders, a track or a folder on the speaker | Library page (Sources tab) | `GET/POST :8888/api/box/mediaservers` (servers the speaker sees, enable one), `GET :8888/api/library/servers`, `GET :8888/api/library/browse?udn=&id=&start=`, `POST :8888/api/play` with `mime`, `POST :8888/api/library/play-folder` |
+| Music library on the phone | Library page | the track's own address on the media server, played with Media3 (ExoPlayer) |
+| Speaker on or in standby | Play tab | `GET :8090/now_playing` of each known speaker, about every 30 s |
 | Multi-room groups | Groups tab | `POST :8888/api/box/zone`, falling back to `POST :8090/setZone` |
 | Per-speaker volume in a group | Play and Groups tabs | `GET/POST :8888/api/box/zone/volume` |
 | Speaker discovery | Settings tab | mDNS (`_streborn._tcp`, `_soundtouch._tcp`), falling back to a `/24` sweep on `GET :8090/info` |
@@ -351,7 +355,7 @@ the models and this document are in English.
 ## Possible extensions
 
 - Android widget and lock-screen controls (`MediaSession`).
-- Browsing the DLNA library through the agent's `GET /api/library/browse`.
+- Listening to the music library on the phone with the screen off, with controls on the lock screen.
 - Storing a preset from the phone (`POST :8090/storePreset`).
 - Announcements with playback resume (the agent's `POST :17008/api/announce`).
 
@@ -398,7 +402,7 @@ aucun service intermédiaire.
 - *Grouper avec* : un appui ajoute une enceinte au groupe ou l'en retire, avec l'avancement affiché sur place ; demande d'abord quand l'enceinte ajoutée joue autre chose.
 - « J'aime » ou « Je n'aime pas » sur le titre Spotify en cours (agent STR 1.8.1 ou plus récent) ; lecture aléatoire et répétition pendant que le Spotify de STR joue (agent STR 1.10.0 ou plus récent).
 - Sourdine en groupe : chaque enceinte, la principale comprise, passe à un volume de 0 et retrouve son propre niveau au second appui. Une paire stéréo s'affiche sous son nom.
-- Cartes des enceintes : une version plus récente de l'agent STR s'affiche en rouge foncé ; une SoundTouch Portable montre sa charge, en rouge quand elle est faible (agent STR 1.10.2 ou plus récent).
+- Cartes des enceintes : une pastille sous le haut-parleur dit si chaque enceinte est allumée (verte) ou en veille (grise) ; une version plus récente de l'agent STR s'affiche en rouge foncé ; une SoundTouch Portable montre sa charge, en rouge quand elle est faible (agent STR 1.10.2 ou plus récent).
 - Message vocal : maintenir le bouton rond pour parler et le relâcher pour envoyer, ou un texte que l'enceinte lit avec la voix de Google (dix textes gardés au plus), au volume d'annonce choisi ; l'enceinte le joue, puis reprend ce qu'elle jouait.
 
 **Onglet Présélections**
@@ -414,6 +418,7 @@ aucun service intermédiaire.
 **Onglet Sources**
 - Bluetooth, AUX et les sources de l'enceinte ; lecture de n'importe quelle adresse de flux.
 - Historique d'écoute, relancé comme il faut : une station, une piste de bibliothèque ou un album entier.
+- Bibliothèque musicale : la musique de tes serveurs du réseau (Synology, FRITZ!Box, Plex…) ou de la clé USB de l'enceinte, parcourue par l'agent STR, avec les serveurs que l'enceinte voit activés d'un appui ; une piste ou tout un dossier sur l'enceinte, ou une piste sur le téléphone même, avec pause, avancement et morceau suivant du dossier.
 - Enregistrement sur le téléphone de la radio internet qui joue (5 minutes au plus) ; les 10 derniers enregistrements se réécoutent, avec un compteur et une barre pour s'y déplacer, se partagent (WhatsApp, e-mail…) ou se suppriment, même sans enceinte joignable.
 
 **Onglet Groupes**
@@ -507,6 +512,9 @@ jointes à la dernière release : [Français](https://github.com/ben240374/Sound
 | Lecture d'une URL quelconque | onglet Sources | `POST :8888/api/play` |
 | Enregistrement de la radio internet qui joue (5 min, 10 derniers gardés, écoute, partage, suppression) | onglet Sources | adresse du flux tirée de `GET :8888/api/recent`, des présélections STR ou de `now_playing` ; le téléphone ouvre le flux de la station elle-même, jamais le relais de l'agent ; service Android au premier plan |
 | Historique d'écoute, relancé selon sa nature (station, piste, album entier) | onglet Sources | `GET :8888/api/recent`, puis `POST :8888/api/play` ou `POST :8888/api/queue/replay-card` |
+| Bibliothèque musicale : serveurs, dossiers, une piste ou un dossier sur l'enceinte | page Bibliothèque (onglet Sources) | `GET/POST :8888/api/box/mediaservers` (serveurs vus par l'enceinte, en activer un), `GET :8888/api/library/servers`, `GET :8888/api/library/browse?udn=&id=&start=`, `POST :8888/api/play` avec `mime`, `POST :8888/api/library/play-folder` |
+| Bibliothèque musicale sur le téléphone | page Bibliothèque | l'adresse même du morceau sur le serveur, lue par Media3 (ExoPlayer) |
+| Enceinte allumée ou en veille | onglet Lecture | `GET :8090/now_playing` de chaque enceinte connue, environ toutes les 30 s |
 | Groupes multi-pièces | onglet Groupes | `POST :8888/api/box/zone`, repli sur `POST :8090/setZone` |
 | Volume par enceinte du groupe | onglets Lecture et Groupes | `GET/POST :8888/api/box/zone/volume` |
 | Découverte des enceintes | onglet Réglages | mDNS (`_streborn._tcp`, `_soundtouch._tcp`), repli sur le balayage du `/24` sur `GET :8090/info` |
@@ -740,7 +748,7 @@ noms publics, les modèles et ce document sont en anglais.
 ## Pistes d'extension
 
 - Widget Android et contrôles sur l'écran de verrouillage (`MediaSession`).
-- Parcours de la bibliothèque DLNA via `GET /api/library/browse` de l'agent.
+- Écoute de la bibliothèque sur le téléphone écran éteint, avec les commandes sur l'écran de verrouillage.
 - Enregistrement d'une présélection depuis le téléphone (`POST :8090/storePreset`).
 - Annonces avec reprise de la lecture (`POST :17008/api/announce` de l'agent).
 

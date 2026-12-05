@@ -17,6 +17,12 @@ public sealed class StrRefusal
     public const string LibraryServerOffline = "library-server-offline";
 
     /// <summary>
+    /// L'enceinte ne lit pas les fichiers FLAC ou WAV au-delà de 48 kHz : l'agent
+    /// refuse la piste (422) au lieu de la lui envoyer.
+    /// </summary>
+    public const string LibraryFileHiRes = "library-file-hires";
+
+    /// <summary>
     /// Agent v1.6.3 et suivants : l'enceinte appelée à diriger le groupe est une
     /// moitié de paire stéréo. Une paire peut rejoindre un groupe, pas le diriger.
     /// </summary>

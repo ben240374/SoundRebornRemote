@@ -185,10 +185,7 @@ das vorgesehene Feld ein und tippe auf <strong>Hinzufügen</strong>.</p>
 <p>Oben je eine Karte pro bekanntem Lautsprecher, mit Modell und Version des STR-Agenten.
 Die blau umrandete Karte ist der gesteuerte Lautsprecher; tippe auf eine andere Karte, um
 zu wechseln, ohne den Umweg über die Einstellungen.</p>
-<p>Der kleine Punkt rechts zeigt die Verbindung: <strong>direkt</strong> heißt, der Lautsprecher meldet
-Änderungen in Echtzeit, <strong>Abfrage</strong>, dass die App sie in Abständen neu liest. Im
-Abfragemodus erscheint eine Änderung von einer anderen Fernbedienung erst nach ein, zwei
-Sekunden.</p>
+<p>Unter dem kleinen Lautsprecher-Symbol jeder Karte zeigt ein Punkt den Zustand des Lautsprechers: <strong>grün</strong>, er ist eingeschaltet (spielt, ist pausiert oder wartet auf eine Quelle); <strong>grau</strong>, er ist im Standby; kein Punkt, er antwortet nicht. Jeder Lautsprecher wird etwa alle 30 Sekunden neu gelesen, der gesteuerte sofort. Die Verbindung zum Lautsprecher (direkt oder Abfrage) steht unter Einstellungen, <strong>Diagnose</strong>.</p>
 <p>Ein Lautsprecher, der zu einem Stereopaar gehört, zeigt auf seiner Karte den Namen des Paars. Geht die App in den Hintergrund (minimiert oder Bildschirm aus), fragt sie die Lautsprecher nicht mehr ab; zurück im Vordergrund liest sie sofort alles neu. Gibt es eine neuere Version des STR-Agenten, erscheint sie in Dunkelrot neben der Version („1.10.2 verfügbar“). Eine SoundTouch Portable zeigt außerdem ihren Ladestand („🔋 62 %“, „lädt“, „am Netz“ oder die Restzeit), in Rot bei 20 % oder weniger im Akkubetrieb (STR-Agent 1.10.2 oder neuer).</p>
 <h3 id="gerade-läuft">Gerade läuft</h3>
 <p>Cover, Titel und Quelle des Laufenden. Bei einem Radiosender dessen Logo und Name, bei
@@ -448,6 +445,9 @@ mehr erreichbar ist.</p>
 <p><strong>Einen Stream abspielen</strong> nimmt die Adresse eines direkten Audiostreams entgegen — eine
 <code>.mp3</code> oder eine <code>.m3u8</code> — und startet ihn auf dem Lautsprecher. Nützlich für ein
 Webradio, das im Verzeichnis fehlt. Dafür ist der STR-Agent nötig.</p>
+<p><strong>Musikbibliothek</strong> (STR-Agent nötig) öffnet die Musik deiner Server im Netzwerk — ein Synology-NAS, eine FRITZ!Box, Plex… — und des USB-Sticks im Lautsprecher. Der Agent findet sie und liest ihre Ordner: Die Liste zeigt die auf dem Lautsprecher aktivierten Server. <strong>Server hinzufügen</strong> zeigt die, die der Lautsprecher im Netzwerk sieht: <strong>Aktivieren</strong> macht einen davon zur Musikquelle dieses Lautsprechers, und er lässt sich sofort durchsuchen; die Wiedergabe auf dem Lautsprecher kann beim ersten Mal einige Minuten dauern. Ist kein Server aktiviert, erscheint diese Liste von selbst. Tippe auf einen Server, dann auf einen Ordner; <strong>Nach oben</strong> oder die Zurück-Taste von Android geht eine Ebene zurück, <strong>Mehr anzeigen</strong> liest Ordner mit mehr als 200 Einträgen.</p>
+<p>Bei jedem Titel spielt das <strong>Lautsprecher</strong>-Symbol ihn auf dem Lautsprecher, der <strong>Kopfhörer</strong> auf diesem Handy oder Tablet, direkt vom Server gelesen: Du musst im selben WLAN sein. <strong>Ordner auf dem Lautsprecher abspielen</strong> startet den ganzen Ordner in Titelreihenfolge oder die Alben eines Künstlerordners; <strong>Weiter</strong> springt zum nächsten Titel. Um das Gespielte auf einer Taste zu behalten: Tab Wiedergabe, <strong>Laufendes auf eine Taste legen</strong>.</p>
+<p>Während der Wiedergabe auf dem Gerät zeigt eine Leiste unten auf der Seite den Titel, seinen Fortschritt und die Tasten Zurück, Pause, Weiter und Stopp; am Ende eines Titels folgt der nächste aus dem Ordner. Die Wiedergabe endet, wenn du die Seite verlässt. Der Lautsprecher spielt keine FLAC- oder WAV-Dateien über 48 kHz: Die App sagt es, und sie lassen sich auf dem Gerät hören. Ein ausgeschalteter Server wird gemeldet.</p>
 <p><strong>Aufnehmen</strong> speichert einen Ausschnitt des Internetradios, das der Lautsprecher
 spielt, auf dem Telefon – zum erneuten Anhören oder zum Versenden (WhatsApp, E-Mail…).
 Tippe auf <strong>Aufnehmen</strong>: Die Aufnahme endet, wenn du <strong>Stoppen</strong> tippst, oder von selbst
@@ -671,7 +671,7 @@ vorher unter Einstellungen → <strong>Sicherung</strong> und importiere dann di
 <li><strong>Die App installiert den STR-Agenten nicht.</strong> Das verlangt Systemzugriff auf den
   Lautsprecher und einen Neustart; dafür ist das STR-Werkzeug für PC oder Mac da.</li>
 <li><strong>Spotify wird aus Spotify gesteuert</strong>, über Spotify Connect.</li>
-<li><strong>Kein Durchsuchen einer DLNA-Bibliothek</strong>, bislang.</li>
+<li><strong>Die Wiedergabe der Bibliothek auf dem Gerät</strong> endet, wenn du ihre Seite verlässt: bislang keine Wiedergabe bei ausgeschaltetem Bildschirm und keine Steuerung auf dem Sperrbildschirm.</li>
 <li><strong>Nur Android.</strong> Eine iOS-Fassung gibt es nicht.</li>
 <li><strong>Zweite Reihe, Sleeptimer und „Laufendes auf eine Taste legen“ erfordern einen
   aktuellen STR-Agenten.</strong> Mit einem älteren Agenten erscheinen diese Befehle nicht oder

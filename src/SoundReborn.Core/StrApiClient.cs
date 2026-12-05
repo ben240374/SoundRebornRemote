@@ -1108,6 +1108,135 @@ public sealed class StrApiClient
         return new StrKeptPlaying(KeptKind.Playing, kept.Name ?? "", kept.Unchanged);
     }
 
+    // ---------------------------------------------------------------- Bibliothèque musicale (serveurs du réseau, clé USB)
+
+    /// <summary>
+    /// Délai d'une page de bibliothèque ou d'un dossier lancé : l'agent cherche le
+    /// serveur sur le réseau et lit un NAS parfois lent (il se donne 60 à 70 s).
+    /// </summary>
+    public static TimeSpan LibraryTimeout { get; set; } = TimeSpan.FromSeconds(75);
+
+    /// <summary>
+    /// GET /api/library/servers : les serveurs de musique enregistrés sur
+    /// l'enceinte, puis la clé USB si elle est branchée. Un agent qui ne connaît
+    /// pas la bibliothèque répond 404 (<see cref="SpeakerException"/>).
+    /// </summary>
+    public async Task<IReadOnlyList<StrLibraryServer>> GetLibraryServersAsync(CancellationToken ct = default)
+        => await GetJsonAsync<List<StrLibraryServer>>("/api/library/servers", ct).ConfigureAwait(false)
+           ?? new List<StrLibraryServer>();
+
+    /// <summary>
+    /// GET /api/box/mediaservers : les serveurs de musique que l'enceinte voit sur
+    /// le réseau, chacun marqué activé ou non comme source de musique. Le firmware
+    /// répond depuis son propre cache de découverte, parfois lentement.
+    /// </summary>
+    public async Task<IReadOnlyList<StrMediaServer>> GetBoxMediaServersAsync(CancellationToken ct = default)
+    {
+        var text = await GetStringAsync("/api/box/mediaservers", ct, MediaServerTimeout).ConfigureAwait(false);
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return Array.Empty<StrMediaServer>();
+        }
+
+        return JsonSerializer.Deserialize<StrMediaServerList>(text, JsonOptions)?.Servers ?? new List<StrMediaServer>();
+    }
+
+    /// <summary>
+    /// POST /api/box/mediaservers : active un serveur comme source de musique sur
+    /// l'enceinte. L'agent le retient aussitôt (il apparaît dans la bibliothèque) ;
+    /// l'enceinte, elle, confirme la source en quelques minutes. Vrai quand cette
+    /// confirmation est encore attendue (« pending »).
+    /// </summary>
+    public async Task<bool> EnableBoxMediaServerAsync(string id, string? name, CancellationToken ct = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+
+        var text = await PostJsonReadAsync("/api/box/mediaservers", new { id, name = name ?? "" }, ct, MediaServerTimeout)
+            .ConfigureAwait(false);
+
+        try
+        {
+            using var document = JsonDocument.Parse(string.IsNullOrWhiteSpace(text) ? "{}" : text);
+            return ReadFlag(document.RootElement, "pending") ?? false;
+        }
+        catch (JsonException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>Délai de la liste et de l'activation des serveurs de musique de l'enceinte.</summary>
+    public static TimeSpan MediaServerTimeout { get; set; } = TimeSpan.FromSeconds(25);
+
+    /// <summary>
+    /// GET /api/library/browse : une page    /// <summary>
+    /// GET /api/library/browse : une page (200 éléments au plus) d'un dossier.
+    /// <paramref name="id"/> vide : le haut du serveur. Un serveur éteint répond
+    /// « offline » dans la page, sans erreur HTTP.
+    /// </summary>
+    public async Task<StrLibraryPage> BrowseLibraryAsync(string udn, string? id, int start = 0, CancellationToken ct = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(udn);
+
+        var path = $"/api/library/browse?udn={Uri.EscapeDataString(udn)}&id={Uri.EscapeDataString(id ?? "")}" +
+                   $"&start={Math.Max(0, start).ToString(System.Globalization.CultureInfo.InvariantCulture)}";
+        var text = await GetStringAsync(path, ct, LibraryTimeout).ConfigureAwait(false);
+
+        return string.IsNullOrWhiteSpace(text)
+            ? new StrLibraryPage()
+            : JsonSerializer.Deserialize<StrLibraryPage>(text, JsonOptions) ?? new StrLibraryPage();
+    }
+
+    /// <summary>
+    /// Joue une piste de bibliothèque sur l'enceinte : POST /api/play AVEC « mime »
+    /// et la durée, pour que l'agent passe l'adresse telle quelle à l'enceinte
+    /// (sans « mime », il la prendrait pour une station). Un serveur éteint
+    /// répond 200 avec « offline » : d'où le résultat.
+    /// </summary>
+    public async Task<StrReplayOutcome> PlayLibraryTrackAsync(StrLibraryTrack track, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(track);
+
+        var request = new StrPlayUrlRequest
+        {
+            Url = track.Url,
+            Title = track.DisplayTitle,
+            Icon = string.IsNullOrWhiteSpace(track.Art) ? null : track.Art,
+            Mime = string.IsNullOrWhiteSpace(track.Mime) ? null : track.Mime,
+            DurationSec = track.DurationSec > 0 ? track.DurationSec : null,
+        };
+
+        return ReadReplay(await PostJsonReadAsync("/api/play", request, ct, WakeTimeout).ConfigureAwait(false));
+    }
+
+    /// <summary>
+    /// POST /api/library/play-folder : l'enceinte joue tout un dossier, dans
+    /// l'ordre des pistes, ou les sous-dossiers d'un dossier sans pistes (un
+    /// artiste et ses albums). « Suivant » passe à la piste suivante.
+    /// </summary>
+    public async Task<StrLibraryFolderPlay> PlayLibraryFolderAsync(StrLibraryFolderRequest request, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        var text = await PostJsonReadAsync("/api/library/play-folder", request, ct, LibraryTimeout).ConfigureAwait(false);
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return new StrLibraryFolderPlay { Status = "ok" };
+        }
+
+        try
+        {
+            return JsonSerializer.Deserialize<StrLibraryFolderPlay>(text, JsonOptions) ?? new StrLibraryFolderPlay { Status = "ok" };
+        }
+        catch (JsonException)
+        {
+            // Corps inattendu : la commande a tout de même été acceptée.
+            return new StrLibraryFolderPlay { Status = "ok" };
+        }
+    }
+
     // ---------------------------------------------------------------- Batterie (SoundTouch Portable)
 
     /// <summary>Délai de lecture de la batterie : elle se lit à côté du reste, sans le retarder.</summary>

@@ -62,6 +62,24 @@ public sealed partial class SpeakerChoice : ObservableObject
     private bool _batteryLow;
 
     public bool HasBattery => BatteryText.Length > 0;
+
+    /// <summary>
+    /// L'enceinte est allumée (elle joue, est en pause ou attend une source) :
+    /// pastille verte sous son haut-parleur.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PowerDescription))]
+    private bool _isOn;
+
+    /// <summary>L'enceinte est en veille : pastille grise. Ni l'un ni l'autre : elle ne répond pas.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PowerDescription))]
+    private bool _isStandby;
+
+    /// <summary>« allumée », « en veille », pour la lecture d'écran.</summary>
+    public string PowerDescription => IsOn
+        ? Localization.Get("L_PowerOn")
+        : IsStandby ? Localization.Get("L_PowerStandby") : "";
 }
 
 /// <summary>Le volume d'une enceinte du groupe, réglable individuellement.</summary>
@@ -1014,6 +1032,116 @@ public sealed partial class PlayerViewModel : BaseViewModel
         HasSeveralSpeakers = SpeakerChoices.Count > 1;
         SpeakerListEmpty = SpeakerChoices.Count == 0;
         ApplyBatteries();
+        ApplyPowers();
+    }
+
+    // ================================================================ Allumée ou en veille, par enceinte
+
+    /// <summary>
+    /// Intervalle entre deux lectures de l'état des enceintes : assez court pour
+    /// voir une enceinte allumée ailleurs, assez long pour ne rien charger.
+    /// </summary>
+    public static TimeSpan PowerInterval { get; set; } = TimeSpan.FromSeconds(30);
+
+    /// <summary>Délai d'une lecture d'état : une enceinte débranchée ne doit rien retenir.</summary>
+    public static TimeSpan PowerReadTimeout { get; set; } = TimeSpan.FromSeconds(4);
+
+    /// <summary>Dernier état lu, par adresse : vrai allumée, faux en veille ; absente, elle ne répond pas.</summary>
+    private readonly Dictionary<string, bool> _powers = new(StringComparer.OrdinalIgnoreCase);
+
+    private DateTime _powersReadAt = DateTime.MinValue;
+    private bool _readingPowers;
+
+    /// <summary>
+    /// Lit l'état de chaque enceinte connue (GET /now_playing du firmware, une
+    /// petite réponse) : allumée ou en veille. Sans <paramref name="force"/>, au
+    /// plus une fois par <see cref="PowerInterval"/>.
+    /// </summary>
+    private async Task RefreshPowersAsync(bool force)
+    {
+        if (_readingPowers || (!force && DateTime.UtcNow - _powersReadAt < PowerInterval))
+        {
+            return;
+        }
+
+        _readingPowers = true;
+        _powersReadAt = DateTime.UtcNow;
+
+        try
+        {
+            var hosts = Speakers.KnownSpeakers
+                .Select(e => e.Host)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            var results = await Task.WhenAll(hosts.Select(ReadPowerAsync)).ConfigureAwait(true);
+
+            foreach (var (host, on) in results)
+            {
+                if (on is { } value)
+                {
+                    _powers[host] = value;
+                }
+                else
+                {
+                    _powers.Remove(host);
+                }
+            }
+
+            ApplyPowers();
+        }
+        finally
+        {
+            _readingPowers = false;
+        }
+    }
+
+    /// <summary>L'état d'une enceinte : vrai allumée, faux en veille, null quand elle ne répond pas.</summary>
+    private async Task<(string Host, bool? On)> ReadPowerAsync(string host)
+    {
+        try
+        {
+            using var cts = new CancellationTokenSource(PowerReadTimeout);
+            var playing = await new BoseApiClient(host, Speakers.Http).GetNowPlayingAsync(cts.Token).ConfigureAwait(false);
+            return (host, !playing.IsStandby);
+        }
+        catch (Exception)
+        {
+            return (host, null);
+        }
+    }
+
+    /// <summary>
+    /// L'enceinte qui reçoit les commandes est suivie en direct : son état vient de
+    /// ce qu'elle joue, sans attendre la lecture suivante.
+    /// </summary>
+    private void NotePower(string? host, NowPlaying nowPlaying)
+    {
+        if (string.IsNullOrWhiteSpace(host))
+        {
+            return;
+        }
+
+        _powers[host] = !nowPlaying.IsStandby;
+        ApplyPowers();
+    }
+
+    /// <summary>Pose l'état connu sur chaque carte d'enceinte.</summary>
+    private void ApplyPowers()
+    {
+        foreach (var choice in SpeakerChoices)
+        {
+            if (_powers.TryGetValue(choice.Host, out var on))
+            {
+                choice.IsOn = on;
+                choice.IsStandby = !on;
+            }
+            else
+            {
+                choice.IsOn = false;
+                choice.IsStandby = false;
+            }
+        }
     }
 
     // ================================================================ Batterie (SoundTouch Portable)
@@ -2295,6 +2423,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
         // La batterie aussi, toutes les enceintes, même celles qui n'en avaient pas.
         _ = RefreshBatteriesAsync(true);
 
+        // Et qui est allumée.
+        _ = RefreshPowersAsync(true);
+
         if (!IsError)
         {
             ShowInfo(Localization.Get("S_Refreshed"));
@@ -2933,12 +3064,21 @@ public sealed partial class PlayerViewModel : BaseViewModel
             _presetsViewModel.RefreshCommand.Execute(null);
         }
 
+        // La pastille « ★ STR » de cette page aussi : les favoris n'étaient relus
+        // qu'en ouvrant Présélections. Restés cachés (agent pas encore lu au
+        // démarrage, enceinte changée pendant qu'on était dans Réglages), ils ne
+        // revenaient qu'après un passage par cet onglet.
+        _ = _presetsViewModel.Favorites.LoadAsync();
+
         // Les enceintes ajoutées avant que la lecture de version n'existe n'ont
         // rien d'enregistré : on complète en tâche de fond.
         _ = FillAgentVersionsAsync();
 
         // La batterie d'une SoundTouch Portable, sur sa carte.
         _ = RefreshBatteriesAsync(false);
+
+        // Allumée ou en veille, sur chaque carte.
+        _ = RefreshPowersAsync(true);
     }
 
     public void OnDisappearing()
@@ -3091,6 +3231,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
             // La batterie d'une Portable : de loin en loin (BatteryInterval).
             _ = RefreshBatteriesAsync(false);
+
+            // Allumée ou en veille, chaque enceinte : toutes les 30 s (PowerInterval).
+            _ = RefreshPowersAsync(false);
 
             // Le WebSocket est la source normale ; ce rafraîchissement ne sert
             // que lorsqu'il est tombé, pour ne pas matraquer le firmware.
@@ -3403,6 +3546,13 @@ public sealed partial class PlayerViewModel : BaseViewModel
     {
         _lastNowPlaying = nowPlaying;
         Like.Update(Device, nowPlaying);
+
+        // La pastille « allumée » de l'enceinte pilotée suit ce qu'elle annonce.
+        // NowPlaying.Standby n'est qu'un état par défaut (aucune enceinte), pas une lecture.
+        if (!ReferenceEquals(nowPlaying, NowPlaying.Standby))
+        {
+            NotePower(Device?.Host, nowPlaying);
+        }
 
         ShowRegularTitle(nowPlaying);
         ArtGlyph = GlyphFor(nowPlaying.Source);

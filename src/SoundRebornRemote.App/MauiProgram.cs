@@ -113,12 +113,20 @@ public static class MauiProgram
         builder.Services.AddSingleton<IStreamPreview, NoStreamPreview>();
 #endif
 
+        // Lecture d'un morceau de la bibliothèque musicale sur l'appareil.
+#if ANDROID
+        builder.Services.AddSingleton<ILocalPlayer, AndroidLocalPlayer>();
+#else
+        builder.Services.AddSingleton<ILocalPlayer, NoLocalPlayer>();
+#endif
+
         builder.Services.AddSingleton<PlayerViewModel>();
         builder.Services.AddSingleton<PresetsViewModel>();
         builder.Services.AddSingleton<SourcesViewModel>();
         builder.Services.AddSingleton<MultiroomViewModel>();
         builder.Services.AddSingleton<SettingsViewModel>();
         builder.Services.AddSingleton<SpotifyDeezerViewModel>();
+        builder.Services.AddSingleton<LibraryViewModel>();
 
         builder.Services.AddSingleton<PlayerPage>();
         builder.Services.AddSingleton<PresetsPage>();

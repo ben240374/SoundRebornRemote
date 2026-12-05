@@ -105,10 +105,7 @@ En haut, une carte par enceinte connue, avec son modèle et la version de son ag
 La carte encadrée de bleu est l'enceinte pilotée ; touche une autre carte pour basculer,
 sans passer par les réglages.
 
-Le petit point à droite indique la liaison : **direct** signifie que l'enceinte pousse
-ses changements en temps réel, **sondage** que l'application les relit à intervalle
-régulier. En mode sondage, un changement fait depuis une autre télécommande met une
-seconde ou deux à apparaître.
+Sous le petit haut-parleur de chaque carte, une pastille dit l'état de l'enceinte : **verte**, elle est allumée (elle joue, est en pause ou attend une source) ; **grise**, elle est en veille ; pas de pastille, elle ne répond pas. L'état de chaque enceinte est relu toutes les 30 secondes environ, celui de l'enceinte pilotée tout de suite. La liaison avec l'enceinte (direct ou sondage) se lit dans Réglages, **Diagnostic**.
 
 Une enceinte qui fait partie d'une paire stéréo porte sur sa carte le nom de la paire. Quand l'application passe en arrière-plan (réduite, ou écran éteint), elle cesse d'interroger les enceintes ; à son retour, elle relit tout aussitôt. Quand une version plus récente de l'agent STR existe, elle s'affiche en rouge foncé à côté de la version (« 1.10.2 dispo »). Une SoundTouch Portable montre aussi sa charge (« 🔋 62 % », « en charge », « sur secteur » ou le temps restant), en rouge à 20 % ou moins sur batterie (agent STR 1.10.2 ou plus récent).
 
@@ -445,6 +442,12 @@ du cloud.
 et le lance sur l'enceinte. Utile pour une webradio absente de l'annuaire. Cette
 fonction demande l'agent STR.
 
+**Bibliothèque musicale** (agent STR requis) ouvre la musique de tes serveurs du réseau — un NAS Synology, une FRITZ!Box, Plex… — et de la clé USB branchée sur l'enceinte. C'est l'agent qui les cherche et lit leurs dossiers : la liste montre les serveurs activés sur l'enceinte. **Ajouter un serveur** montre ceux que l'enceinte voit sur le réseau : **Activer** en fait une source de musique de cette enceinte, et il se parcourt aussitôt ; la lecture sur l'enceinte peut demander quelques minutes la première fois. Quand aucun serveur n'est activé, cette liste s'affiche d'elle-même. Touche un serveur, puis un dossier ; **Remonter**, ou le bouton retour d'Android, revient d'un cran, et **Afficher la suite** lit les dossiers de plus de 200 éléments.
+
+Sur chaque morceau, le **haut-parleur** le joue sur l'enceinte, le **casque** l'écoute sur ce téléphone ou cette tablette, lu directement sur le serveur : il faut être sur le même Wi-Fi. **Jouer le dossier sur l'enceinte** lance tout le dossier dans l'ordre des pistes, ou les albums d'un dossier d'artiste ; **Suivant** passe au morceau suivant. Pour garder ce qui joue sur une touche : onglet Lecture, **Garder ce qui joue sur une touche**.
+
+Pendant l'écoute sur l'appareil, une barre en bas de la page montre le morceau, son avancement et les boutons précédent, pause, suivant et arrêt ; à la fin d'un morceau, le suivant du dossier s'enchaîne. L'écoute s'arrête quand tu quittes la page. L'enceinte ne lit pas les fichiers FLAC ou WAV au-delà de 48 kHz : l'application le dit, et ils s'écoutent sur l'appareil. Un serveur éteint est signalé.
+
 **Enregistrer** garde sur le téléphone un extrait de la radio internet que joue
 l'enceinte, pour le réécouter ou l'envoyer (WhatsApp, e-mail…). Touche **Enregistrer** :
 l'enregistrement s'arrête quand tu touches **Arrêter**, ou tout seul après 5 minutes. Il
@@ -723,7 +726,7 @@ dans Réglages → **Sauvegarde** avant, puis importe le fichier.
 - **L'application n'installe pas l'agent STR.** Cela demande un accès système à
   l'enceinte et un redémarrage ; c'est le travail de l'outil STR pour PC ou Mac.
 - **Spotify se pilote depuis Spotify**, par Spotify Connect.
-- **Pas de parcours de bibliothèque DLNA** pour le moment.
+- **L'écoute de la bibliothèque sur l'appareil** s'arrête quand on quitte sa page : pas encore d'écoute écran éteint, ni de commandes sur l'écran de verrouillage.
 - **Android uniquement.** Il n'existe pas de version iOS.
 - **Seconde rangée, minuterie et « garder ce qui joue » demandent un agent STR récent.**
   Sur un agent plus ancien, ces commandes n'apparaissent pas ou sont refusées.

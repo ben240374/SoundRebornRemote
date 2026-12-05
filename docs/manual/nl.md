@@ -101,10 +101,7 @@ Bovenaan één kaart per bekende speaker, met model en versie van de STR-agent. 
 omlijnde kaart is de bediende speaker; tik op een andere kaart om te wisselen, zonder
 langs de instellingen te gaan.
 
-Het puntje rechts toont de verbinding: **live** betekent dat de speaker zijn wijzigingen
-meteen doorgeeft, **peiling** dat de app ze met tussenpozen opnieuw uitleest. Bij peiling
-duurt het een seconde of twee voor een wijziging van een andere afstandsbediening
-zichtbaar wordt.
+Onder het kleine speakerpictogram van elke kaart toont een stip de toestand van de speaker: **groen**, hij staat aan (speelt, is gepauzeerd of wacht op een bron); **grijs**, hij staat in stand-by; geen stip, hij antwoordt niet. Elke speaker wordt ongeveer elke 30 seconden opnieuw gelezen, de bediende meteen. De verbinding met de speaker (live of peiling) staat in Instellingen, **Diagnose**.
 
 Een speaker die deel uitmaakt van een stereopaar toont de naam van het paar op zijn kaart. Gaat de app naar de achtergrond (geminimaliseerd, of scherm uit), dan vraagt ze de speakers niets meer; bij terugkeer leest ze meteen alles opnieuw. Bestaat er een nieuwere versie van de STR-agent, dan staat die in donkerrood naast de versie ("1.10.2 beschikbaar"). Een SoundTouch Portable toont ook zijn lading ("🔋 62 %", "laadt op", "op netstroom" of de resterende tijd), in rood bij 20 % of minder op batterij (STR-agent 1.10.2 of nieuwer).
 
@@ -432,6 +429,12 @@ streamingdienst waarvan het account sinds de cloud-afsluiting onbereikbaar is.
 `.mp3` of een `.m3u8` — en start die op de speaker. Handig voor een webradio die in de
 gids ontbreekt. Hiervoor is de STR-agent nodig.
 
+**Muziekbibliotheek** (STR-agent nodig) opent de muziek op je servers in het netwerk — een Synology-NAS, een FRITZ!Box, Plex… — en op de USB-stick in de speaker. De agent zoekt ze en leest hun mappen: de lijst toont de servers die op de speaker zijn ingeschakeld. **Server toevoegen** toont de servers die de speaker in het netwerk ziet: **Inschakelen** maakt er een muziekbron van deze speaker van, en hij is meteen te doorbladeren; afspelen op de speaker kan de eerste keer enkele minuten duren. Als er geen server is ingeschakeld, verschijnt die lijst vanzelf. Tik op een server en dan op een map; **Omhoog**, of de terugknop van Android, gaat één niveau terug, en **Meer tonen** leest mappen met meer dan 200 items.
+
+Bij elk nummer speelt het **speaker**pictogram het af op de speaker, de **koptelefoon** op deze telefoon of tablet, rechtstreeks van de server gelezen: je moet op hetzelfde wifi zitten. **Map op de speaker afspelen** start de hele map in de volgorde van de nummers, of de albums van een artiestenmap; **Volgende** gaat naar het volgende nummer. Om wat speelt op een toets te bewaren: tabblad Afspelen, **Wat nu speelt op een toets zetten**.
+
+Tijdens het luisteren op het apparaat toont een balk onderaan de pagina het nummer, de voortgang en de knoppen vorige, pauze, volgende en stop; aan het einde van een nummer volgt het volgende uit de map. Het luisteren stopt wanneer je de pagina verlaat. De speaker speelt geen FLAC- of WAV-bestanden boven 48 kHz: de app zegt het, en ze zijn op het apparaat te beluisteren. Een uitgeschakelde server wordt gemeld.
+
 **Opnemen** bewaart een fragment van de internetradio die de speaker afspeelt op je
 telefoon, om het opnieuw te beluisteren of door te sturen (WhatsApp, e-mail…). Tik op
 **Opnemen**: de opname stopt wanneer je op **Stoppen** tikt, of vanzelf na 5 minuten. Ze
@@ -705,7 +708,7 @@ van de app** en importeer daarna het bestand.
 - **De app installeert de STR-agent niet.** Dat vergt systeemtoegang tot de speaker en een
   herstart; dat is het werk van het STR-programma voor pc of Mac.
 - **Spotify wordt vanuit Spotify bediend**, via Spotify Connect.
-- **Geen DLNA-bibliotheek doorbladeren**, vooralsnog.
+- **Het luisteren naar de bibliotheek op het apparaat** stopt wanneer je de pagina verlaat: vooralsnog niet met het scherm uit, en geen bediening op het vergrendelscherm.
 - **Alleen Android.** Er is geen iOS-versie.
 - **De tweede rij, de slaaptimer en ‘wat nu speelt op een toets zetten’ vereisen een
   recente STR-agent.** Met een oudere agent verschijnen deze opdrachten niet of worden ze

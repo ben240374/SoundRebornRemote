@@ -99,9 +99,7 @@ At the top, one card per known speaker, with its model and STR agent version. Th
 outlined in blue is the one being controlled; tap another card to switch, without going
 through the settings.
 
-The small dot on the right shows the link: **live** means the speaker pushes its changes
-in real time, **polling** that the app re-reads them at intervals. While polling, a
-change made from another remote takes a second or two to appear.
+Under the small speaker icon of each card, a dot shows the speaker's state: **green**, it is on (playing, paused or waiting for a source); **grey**, it is in standby; no dot, it does not answer. Each speaker is read again about every 30 seconds, the controlled one at once. The link with the speaker (live or polling) is shown in Settings, **Diagnostics**.
 
 A speaker that is part of a stereo pair shows the pair's name on its card. When the app goes to the background (minimised, or screen off), it stops asking the speakers; when it comes back, it reads everything again at once. When a newer STR agent version exists, it shows in dark red next to the version ("1.10.2 available"). A SoundTouch Portable also shows its charge ("🔋 62 %", "charging", "on mains" or the time left), in red at 20 % or less on battery (STR agent 1.10.2 or later).
 
@@ -425,6 +423,12 @@ streaming service whose account is no longer reachable since the cloud shutdown.
 `.m3u8` — and starts it on the speaker. Useful for a web radio missing from the
 directory. This needs the STR agent.
 
+**Music library** (STR agent needed) opens the music on your network servers — a Synology NAS, a FRITZ!Box, Plex… — and on the USB stick in the speaker. The agent finds them and reads their folders: the list shows the servers enabled on the speaker. **Add a server** shows the ones the speaker sees on the network: **Enable** makes one a music source of this speaker, and it can be browsed at once; playing on the speaker can take a few minutes the first time. When no server is enabled, that list shows by itself. Tap a server, then a folder; **Up**, or Android's back button, goes back one level, and **Show more** reads folders of more than 200 items.
+
+On each track, the **speaker** icon plays it on the speaker, the **headphones** play it on this phone or tablet, read straight from the server: you need to be on the same Wi-Fi. **Play the folder on the speaker** starts the whole folder in track order, or the albums of an artist folder; **Next** goes to the next track. To keep what plays on a key: Now playing tab, **Keep what's playing on a key**.
+
+While listening on the device, a bar at the bottom of the page shows the track, its progress and the previous, pause, next and stop buttons; at the end of a track, the next one in the folder follows. Listening stops when you leave the page. The speaker cannot play FLAC or WAV files above 48 kHz: the app says so, and they can be heard on the device. A server that is off is reported.
+
 **Record** keeps an extract of the internet radio the speaker is playing on your phone,
 to listen to it again or send it (WhatsApp, e-mail…). Tap **Record**: recording stops when
 you tap **Stop**, or on its own after 5 minutes. It goes on with the screen off: a
@@ -684,7 +688,7 @@ started from Visual Studio to the published version. Export them first in Settin
 - **The app does not install the STR agent.** That requires system access to the speaker
   and a reboot; it is the job of the STR tool for PC or Mac.
 - **Spotify is driven from Spotify**, through Spotify Connect.
-- **No DLNA library browsing** at this stage.
+- **Listening to the library on the device** stops when you leave its page: no listening with the screen off, and no lock-screen controls, yet.
 - **Android only.** There is no iOS version.
 - **The second row, the sleep timer and “keep what's playing” need a recent STR agent.**
   On an older agent these commands do not appear or are refused.

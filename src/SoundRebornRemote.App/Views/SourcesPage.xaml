@@ -34,6 +34,19 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!--
+                Bibliothèque musicale : la musique d'un serveur du réseau (Synology,
+                FRITZ!Box, Plex…) ou de la clé USB de l'enceinte, dans une page à part.
+                C'est l'agent STR qui parcourt les serveurs.
+            -->
+            <Border Style="{StaticResource Card}" IsVisible="{Binding HasStrAgent}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{DynamicResource L_LibraryTitle}" Style="{StaticResource SectionLabel}" TextTransform="Uppercase" />
+                    <Label Text="{DynamicResource L_LibraryCardNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                    <Button Text="{DynamicResource L_LibraryOpen}" Style="{StaticResource AccentButton}" Clicked="OnOpenLibrary" />
+                </VerticalStackLayout>
+            </Border>
+
             <!-- Sources déclarées par le firmware -->
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="10">

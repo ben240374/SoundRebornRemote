@@ -100,6 +100,11 @@ public abstract partial class BaseViewModel : ObservableObject
             return LibraryOfflineMessage(refusal.Server);
         }
 
+        if (refusal.Code == StrRefusal.LibraryFileHiRes)
+        {
+            return Localization.Get("S_LibraryHiRes");
+        }
+
         if (refusal.Code == StrRefusal.PairCannotLead)
         {
             return Localization.Get("S_StereoCannotExtend");

@@ -104,10 +104,7 @@ Oben je eine Karte pro bekanntem Lautsprecher, mit Modell und Version des STR-Ag
 Die blau umrandete Karte ist der gesteuerte Lautsprecher; tippe auf eine andere Karte, um
 zu wechseln, ohne den Umweg über die Einstellungen.
 
-Der kleine Punkt rechts zeigt die Verbindung: **direkt** heißt, der Lautsprecher meldet
-Änderungen in Echtzeit, **Abfrage**, dass die App sie in Abständen neu liest. Im
-Abfragemodus erscheint eine Änderung von einer anderen Fernbedienung erst nach ein, zwei
-Sekunden.
+Unter dem kleinen Lautsprecher-Symbol jeder Karte zeigt ein Punkt den Zustand des Lautsprechers: **grün**, er ist eingeschaltet (spielt, ist pausiert oder wartet auf eine Quelle); **grau**, er ist im Standby; kein Punkt, er antwortet nicht. Jeder Lautsprecher wird etwa alle 30 Sekunden neu gelesen, der gesteuerte sofort. Die Verbindung zum Lautsprecher (direkt oder Abfrage) steht unter Einstellungen, **Diagnose**.
 
 Ein Lautsprecher, der zu einem Stereopaar gehört, zeigt auf seiner Karte den Namen des Paars. Geht die App in den Hintergrund (minimiert oder Bildschirm aus), fragt sie die Lautsprecher nicht mehr ab; zurück im Vordergrund liest sie sofort alles neu. Gibt es eine neuere Version des STR-Agenten, erscheint sie in Dunkelrot neben der Version („1.10.2 verfügbar“). Eine SoundTouch Portable zeigt außerdem ihren Ladestand („🔋 62 %“, „lädt“, „am Netz“ oder die Restzeit), in Rot bei 20 % oder weniger im Akkubetrieb (STR-Agent 1.10.2 oder neuer).
 
@@ -443,6 +440,12 @@ mehr erreichbar ist.
 `.mp3` oder eine `.m3u8` — und startet ihn auf dem Lautsprecher. Nützlich für ein
 Webradio, das im Verzeichnis fehlt. Dafür ist der STR-Agent nötig.
 
+**Musikbibliothek** (STR-Agent nötig) öffnet die Musik deiner Server im Netzwerk — ein Synology-NAS, eine FRITZ!Box, Plex… — und des USB-Sticks im Lautsprecher. Der Agent findet sie und liest ihre Ordner: Die Liste zeigt die auf dem Lautsprecher aktivierten Server. **Server hinzufügen** zeigt die, die der Lautsprecher im Netzwerk sieht: **Aktivieren** macht einen davon zur Musikquelle dieses Lautsprechers, und er lässt sich sofort durchsuchen; die Wiedergabe auf dem Lautsprecher kann beim ersten Mal einige Minuten dauern. Ist kein Server aktiviert, erscheint diese Liste von selbst. Tippe auf einen Server, dann auf einen Ordner; **Nach oben** oder die Zurück-Taste von Android geht eine Ebene zurück, **Mehr anzeigen** liest Ordner mit mehr als 200 Einträgen.
+
+Bei jedem Titel spielt das **Lautsprecher**-Symbol ihn auf dem Lautsprecher, der **Kopfhörer** auf diesem Handy oder Tablet, direkt vom Server gelesen: Du musst im selben WLAN sein. **Ordner auf dem Lautsprecher abspielen** startet den ganzen Ordner in Titelreihenfolge oder die Alben eines Künstlerordners; **Weiter** springt zum nächsten Titel. Um das Gespielte auf einer Taste zu behalten: Tab Wiedergabe, **Laufendes auf eine Taste legen**.
+
+Während der Wiedergabe auf dem Gerät zeigt eine Leiste unten auf der Seite den Titel, seinen Fortschritt und die Tasten Zurück, Pause, Weiter und Stopp; am Ende eines Titels folgt der nächste aus dem Ordner. Die Wiedergabe endet, wenn du die Seite verlässt. Der Lautsprecher spielt keine FLAC- oder WAV-Dateien über 48 kHz: Die App sagt es, und sie lassen sich auf dem Gerät hören. Ein ausgeschalteter Server wird gemeldet.
+
 **Aufnehmen** speichert einen Ausschnitt des Internetradios, das der Lautsprecher
 spielt, auf dem Telefon – zum erneuten Anhören oder zum Versenden (WhatsApp, E-Mail…).
 Tippe auf **Aufnehmen**: Die Aufnahme endet, wenn du **Stoppen** tippst, oder von selbst
@@ -724,7 +727,7 @@ vorher unter Einstellungen → **Sicherung** und importiere dann die Datei.
 - **Die App installiert den STR-Agenten nicht.** Das verlangt Systemzugriff auf den
   Lautsprecher und einen Neustart; dafür ist das STR-Werkzeug für PC oder Mac da.
 - **Spotify wird aus Spotify gesteuert**, über Spotify Connect.
-- **Kein Durchsuchen einer DLNA-Bibliothek**, bislang.
+- **Die Wiedergabe der Bibliothek auf dem Gerät** endet, wenn du ihre Seite verlässt: bislang keine Wiedergabe bei ausgeschaltetem Bildschirm und keine Steuerung auf dem Sperrbildschirm.
 - **Nur Android.** Eine iOS-Fassung gibt es nicht.
 - **Zweite Reihe, Sleeptimer und „Laufendes auf eine Taste legen“ erfordern einen
   aktuellen STR-Agenten.** Mit einem älteren Agenten erscheinen diese Befehle nicht oder

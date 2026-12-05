@@ -24,6 +24,31 @@ public partial class PlayerPage : ContentPage
 
         _viewModel = ServiceHelper.Get<PlayerViewModel>();
         BindingContext = _viewModel;
+
+        // La pastille « ★ STR » apparaît ou disparaît dans un groupe de la rangée
+        // des pastilles (FlexLayout). Changée pendant que l'onglet était caché, la
+        // rangée gardait sa largeur d'avant et la pastille restait invisible jusqu'au
+        // changement d'onglet suivant : on fait remesurer la rangée.
+        _viewModel.Favorites.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(StrFavoritesViewModel.IsAvailable) or nameof(StrFavoritesViewModel.ShowCount))
+            {
+                MainThread.BeginInvokeOnMainThread(RemeasureChips);
+            }
+        };
+    }
+
+    /// <summary>Fait recalculer la rangée des pastilles (Une fois, Deux fois, Local, ★ STR).</summary>
+    private void RemeasureChips()
+    {
+        try
+        {
+            ((Microsoft.Maui.IView)ChipRow).InvalidateMeasure();
+        }
+        catch (Exception)
+        {
+            // Page pas encore affichée : sa première mise en page s'en chargera.
+        }
     }
 
     private readonly UpdateViewModel _update;
@@ -32,6 +57,7 @@ public partial class PlayerPage : ContentPage
     {
         base.OnAppearing();
         _viewModel.OnAppearing();
+        RemeasureChips();
 
         // Au plus une fois par jour, et seulement si l'utilisateur ne l'a pas coupé.
         _ = _update.AutoCheckAsync();

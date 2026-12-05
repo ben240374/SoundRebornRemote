@@ -47,19 +47,13 @@
             <Border Style="{StaticResource Card}" Padding="12,12,12,8">
                 <VerticalStackLayout Spacing="10">
 
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Grid.Column="0" Text="{DynamicResource L_Speaker}" Style="{StaticResource SectionLabel}"
-                               VerticalOptions="Center" />
-
-                        <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
-                            <Ellipse WidthRequest="8" HeightRequest="8" VerticalOptions="Center"
-                                     Fill="{StaticResource SuccessBrush}" IsVisible="{Binding IsLive}" />
-                            <Ellipse WidthRequest="8" HeightRequest="8" VerticalOptions="Center"
-                                     IsVisible="{Binding IsLive, Converter={StaticResource InvertedBool}}"
-                                     Fill="{AppThemeBinding Light={StaticResource MutedBrushLight}, Dark={StaticResource MutedBrushDark}}" />
-                            <Label Text="{Binding LiveLabel}" Style="{StaticResource CaptionLabel}" VerticalOptions="Center" />
-                        </HorizontalStackLayout>
-                    </Grid>
+                    <!--
+                        L'état de la liaison avec l'enceinte (« direct » ou « sondage ») n'est
+                        plus affiché ici : on le prenait pour l'état allumé. Il reste dans
+                        Réglages, Diagnostic. Chaque carte dit maintenant si son enceinte
+                        est allumée (pastille sous le haut-parleur).
+                    -->
+                    <Label Text="{DynamicResource L_Speaker}" Style="{StaticResource SectionLabel}" />
 
                     <!--
                         Disposition souple plutôt qu'une liste horizontale à largeur
@@ -82,10 +76,22 @@
                                     </Border.GestureRecognizers>
 
                                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                                        <Path Grid.Column="0" Style="{StaticResource IconPath}"
-                                              WidthRequest="18" HeightRequest="18" VerticalOptions="Start"
-                                              Margin="0,2,0,0"
-                                              Data="M4,9 H7.5 L12.5,5 V19 L7.5,15 H4 Z" />
+                                        <!--
+                                            Le haut-parleur, et dessous l'état de l'enceinte : vert
+                                            allumée, gris en veille, rien quand elle ne répond pas.
+                                        -->
+                                        <VerticalStackLayout Grid.Column="0" Spacing="5" VerticalOptions="Start" Margin="0,2,0,0">
+                                            <Path Style="{StaticResource IconPath}"
+                                                  WidthRequest="18" HeightRequest="18"
+                                                  Data="M4,9 H7.5 L12.5,5 V19 L7.5,15 H4 Z" />
+                                            <Ellipse WidthRequest="8" HeightRequest="8" HorizontalOptions="Center"
+                                                     Fill="{StaticResource SuccessBrush}" IsVisible="{Binding IsOn}"
+                                                     SemanticProperties.Description="{Binding PowerDescription}" />
+                                            <Ellipse WidthRequest="8" HeightRequest="8" HorizontalOptions="Center"
+                                                     Fill="{AppThemeBinding Light={StaticResource MutedBrushLight}, Dark={StaticResource MutedBrushDark}}"
+                                                     IsVisible="{Binding IsStandby}"
+                                                     SemanticProperties.Description="{Binding PowerDescription}" />
+                                        </VerticalStackLayout>
 
                                         <VerticalStackLayout Grid.Column="1" Spacing="0">
                                             <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold"
@@ -514,7 +520,7 @@
                         chevaucher celui de gauche. Une puce masquée ne laisse pas de trou : elle
                         est dans un groupe, et le groupe ne compte que ses puces visibles.
                     -->
-                    <FlexLayout Wrap="Wrap" Direction="Row" JustifyContent="SpaceBetween" AlignItems="Center">
+                    <FlexLayout x:Name="ChipRow" Wrap="Wrap" Direction="Row" JustifyContent="SpaceBetween" AlignItems="Center">
                         <HorizontalStackLayout Spacing="8" Margin="0,3" FlexLayout.Shrink="0">
                             <Border Style="{StaticResource Chip}" Padding="12,6"
                                     SemanticProperties.Description="{DynamicResource L_RowOnce}"

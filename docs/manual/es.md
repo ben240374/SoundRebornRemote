@@ -102,9 +102,7 @@ Arriba, una tarjeta por altavoz conocido, con su modelo y la versión de su agen
 tarjeta con borde azul es el altavoz que se controla; toca otra tarjeta para cambiar, sin
 pasar por los ajustes.
 
-El puntito de la derecha indica el enlace: **directo** significa que el altavoz envía sus
-cambios en tiempo real, **sondeo** que la aplicación los vuelve a leer a intervalos. En
-modo sondeo, un cambio hecho desde otro mando tarda uno o dos segundos en aparecer.
+Bajo el pequeño altavoz de cada tarjeta, un punto indica el estado del altavoz: **verde**, está encendido (reproduce, está en pausa o espera una fuente); **gris**, está en reposo; sin punto, no responde. Cada altavoz se vuelve a leer cada 30 segundos aproximadamente, el controlado al momento. El enlace con el altavoz (directo o sondeo) se ve en Ajustes, **Diagnóstico**.
 
 Un altavoz que forma parte de un par estéreo muestra el nombre del par en su tarjeta. Cuando la aplicación pasa a segundo plano (minimizada o con la pantalla apagada), deja de consultar los altavoces; al volver, lo relee todo enseguida. Cuando existe una versión más reciente del agente STR, aparece en rojo oscuro junto a la versión («1.10.2 disponible»). Un SoundTouch Portable muestra además su carga («🔋 62 %», «cargando», «conectado a la red» o el tiempo restante), en rojo al 20 % o menos con batería (agente STR 1.10.2 o posterior).
 
@@ -436,6 +434,12 @@ servicio de streaming cuya cuenta ya no es accesible desde el cierre de la nube.
 `.m3u8` — y lo lanza en el altavoz. Útil para una radio en línea ausente del directorio.
 Requiere el agente STR.
 
+**Biblioteca musical** (requiere el agente STR) abre la música de tus servidores de la red — un NAS Synology, una FRITZ!Box, Plex… — y de la memoria USB conectada al altavoz. Es el agente quien los busca y lee sus carpetas: la lista muestra los servidores activados en el altavoz. **Añadir un servidor** muestra los que el altavoz ve en la red: **Activar** convierte uno en fuente de música de este altavoz, y se puede explorar al momento; la reproducción en el altavoz puede tardar unos minutos la primera vez. Si no hay ningún servidor activado, esa lista aparece sola. Toca un servidor y luego una carpeta; **Subir**, o el botón atrás de Android, vuelve un nivel, y **Mostrar más** lee las carpetas de más de 200 elementos.
+
+En cada pista, el **altavoz** la reproduce en el altavoz, los **auriculares** la escuchan en este teléfono o tableta, leída directamente del servidor: hay que estar en la misma wifi. **Reproducir la carpeta en el altavoz** inicia toda la carpeta en el orden de las pistas, o los álbumes de una carpeta de artista; **Siguiente** pasa a la pista siguiente. Para guardar lo que suena en una tecla: pestaña Reproducción, **Guardar lo que suena en una tecla**.
+
+Mientras se escucha en el dispositivo, una barra en la parte inferior de la página muestra la pista, su avance y los botones anterior, pausa, siguiente y detener; al final de una pista, sigue la siguiente de la carpeta. La escucha se detiene al salir de la página. El altavoz no reproduce archivos FLAC o WAV de más de 48 kHz: la aplicación lo indica, y se pueden escuchar en el dispositivo. Un servidor apagado se señala.
+
 **Grabar** guarda en el teléfono un fragmento de la radio por internet que reproduce el
 altavoz, para volver a escucharlo o enviarlo (WhatsApp, correo…). Toca **Grabar**: la
 grabación se detiene cuando tocas **Detener**, o sola a los 5 minutos. Continúa con la
@@ -710,7 +714,7 @@ de prueba lanzada desde Visual Studio a la versión publicada. Expórtalas antes
 - **La aplicación no instala el agente STR.** Eso exige acceso de sistema al altavoz y un
   reinicio; es el trabajo de la herramienta STR para PC o Mac.
 - **Spotify se controla desde Spotify**, mediante Spotify Connect.
-- **Sin exploración de biblioteca DLNA**, por ahora.
+- **La escucha de la biblioteca en el dispositivo** se detiene al salir de su página: por ahora no con la pantalla apagada, ni con controles en la pantalla de bloqueo.
 - **Solo Android.** No existe versión para iOS.
 - **La segunda fila, el temporizador y «guardar lo que suena» requieren un agente STR
   reciente.** Con un agente más antiguo, estos mandos no aparecen o se rechazan.

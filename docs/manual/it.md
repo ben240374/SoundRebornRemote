@@ -102,10 +102,7 @@ In alto, una scheda per ogni diffusore conosciuto, con il modello e la versione
 dell'agente STR. La scheda bordata di blu è quella comandata; tocca un'altra scheda per
 cambiare, senza passare dalle impostazioni.
 
-Il pallino a destra indica il collegamento: **in diretta** significa che il diffusore
-invia i suoi cambiamenti in tempo reale, **interrogazione** che l'app li rilegge a
-intervalli. In questo secondo caso, una modifica fatta da un altro telecomando impiega un
-secondo o due a comparire.
+Sotto il piccolo altoparlante di ogni scheda, un pallino indica lo stato del diffusore: **verde**, è acceso (riproduce, è in pausa o attende una sorgente); **grigio**, è in standby; nessun pallino, non risponde. Ogni diffusore viene riletto all'incirca ogni 30 secondi, quello comandato subito. Il collegamento con il diffusore (in diretta o interrogazione) si legge in Impostazioni, **Diagnostica**.
 
 Un diffusore che fa parte di una coppia stereo mostra sulla sua scheda il nome della coppia. Quando l'app passa in secondo piano (ridotta, o schermo spento), smette di interrogare i diffusori; al ritorno rilegge subito tutto. Quando esiste una versione più recente dell'agente STR, compare in rosso scuro accanto alla versione («1.10.2 disponibile»). Un SoundTouch Portable mostra anche la sua carica («🔋 62 %», «in carica», «alla rete» o il tempo restante), in rosso al 20 % o meno a batteria (agente STR 1.10.2 o successivo).
 
@@ -439,6 +436,12 @@ un servizio di streaming il cui account non è più raggiungibile dalla chiusura
 `.m3u8` — e lo avvia sul diffusore. Utile per una web radio assente dall'elenco. Richiede
 l'agente STR.
 
+**Libreria musicale** (richiede l'agente STR) apre la musica dei tuoi server di rete — un NAS Synology, una FRITZ!Box, Plex… — e della chiavetta USB inserita nel diffusore. È l'agente a cercarli e a leggerne le cartelle: l'elenco mostra i server attivati sul diffusore. **Aggiungi un server** mostra quelli che il diffusore vede in rete: **Attiva** ne fa una sorgente musicale di questo diffusore, e si può sfogliare subito; la riproduzione sul diffusore può richiedere qualche minuto la prima volta. Se nessun server è attivato, quell'elenco compare da solo. Tocca un server, poi una cartella; **Su**, o il tasto indietro di Android, torna di un livello, e **Mostra altro** legge le cartelle con più di 200 elementi.
+
+Su ogni brano, l'**altoparlante** lo riproduce sul diffusore, le **cuffie** lo fanno ascoltare su questo telefono o tablet, letto direttamente dal server: bisogna essere sulla stessa rete Wi-Fi. **Riproduci la cartella sul diffusore** avvia tutta la cartella nell'ordine dei brani, o gli album di una cartella di artista; **Avanti** passa al brano successivo. Per tenere su un tasto ciò che suona: scheda Riproduzione, **Salva su un tasto ciò che suona**.
+
+Durante l'ascolto sul dispositivo, una barra in fondo alla pagina mostra il brano, l'avanzamento e i pulsanti precedente, pausa, successivo e stop; alla fine di un brano segue il successivo della cartella. L'ascolto si ferma quando lasci la pagina. Il diffusore non riproduce file FLAC o WAV oltre i 48 kHz: l'app lo dice, e si possono ascoltare sul dispositivo. Un server spento viene segnalato.
+
 **Registra** conserva sul telefono un estratto della radio internet che suona sul
 diffusore, per riascoltarlo o inviarlo (WhatsApp, e-mail…). Tocca **Registra**: la
 registrazione si ferma quando tocchi **Ferma**, o da sola dopo 5 minuti. Continua anche a
@@ -716,7 +719,7 @@ Impostazioni → **Backup**, poi importa il file.
 - **L'app non installa l'agente STR.** Servono un accesso di sistema al diffusore e un
   riavvio; è il compito dello strumento STR per PC o Mac.
 - **Spotify si comanda da Spotify**, tramite Spotify Connect.
-- **Nessuna navigazione nella libreria DLNA** per ora.
+- **L'ascolto della libreria sul dispositivo** si ferma quando lasci la sua pagina: per ora niente ascolto a schermo spento, né comandi sulla schermata di blocco.
 - **Solo Android.** Non esiste una versione iOS.
 - **La seconda fila, il timer di spegnimento e «salva ciò che suona» richiedono un agente
   STR recente.** Con un agente più vecchio questi comandi non compaiono o vengono rifiutati.

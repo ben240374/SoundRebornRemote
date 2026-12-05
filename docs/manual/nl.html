@@ -182,10 +182,7 @@ daarvoor bestemde veld en tik op <strong>Toevoegen</strong>.</p>
 <p>Bovenaan één kaart per bekende speaker, met model en versie van de STR-agent. De blauw
 omlijnde kaart is de bediende speaker; tik op een andere kaart om te wisselen, zonder
 langs de instellingen te gaan.</p>
-<p>Het puntje rechts toont de verbinding: <strong>live</strong> betekent dat de speaker zijn wijzigingen
-meteen doorgeeft, <strong>peiling</strong> dat de app ze met tussenpozen opnieuw uitleest. Bij peiling
-duurt het een seconde of twee voor een wijziging van een andere afstandsbediening
-zichtbaar wordt.</p>
+<p>Onder het kleine speakerpictogram van elke kaart toont een stip de toestand van de speaker: <strong>groen</strong>, hij staat aan (speelt, is gepauzeerd of wacht op een bron); <strong>grijs</strong>, hij staat in stand-by; geen stip, hij antwoordt niet. Elke speaker wordt ongeveer elke 30 seconden opnieuw gelezen, de bediende meteen. De verbinding met de speaker (live of peiling) staat in Instellingen, <strong>Diagnose</strong>.</p>
 <p>Een speaker die deel uitmaakt van een stereopaar toont de naam van het paar op zijn kaart. Gaat de app naar de achtergrond (geminimaliseerd, of scherm uit), dan vraagt ze de speakers niets meer; bij terugkeer leest ze meteen alles opnieuw. Bestaat er een nieuwere versie van de STR-agent, dan staat die in donkerrood naast de versie ("1.10.2 beschikbaar"). Een SoundTouch Portable toont ook zijn lading ("🔋 62 %", "laadt op", "op netstroom" of de resterende tijd), in rood bij 20 % of minder op batterij (STR-agent 1.10.2 of nieuwer).</p>
 <h3 id="nu-aan-het-spelen">Nu aan het spelen</h3>
 <p>De hoes, de titel en de bron van wat er speelt. Bij een radiozender diens logo en naam,
@@ -437,6 +434,9 @@ streamingdienst waarvan het account sinds de cloud-afsluiting onbereikbaar is.</
 <p><strong>Een stream afspelen</strong> aanvaardt het adres van een rechtstreekse audiostream — een
 <code>.mp3</code> of een <code>.m3u8</code> — en start die op de speaker. Handig voor een webradio die in de
 gids ontbreekt. Hiervoor is de STR-agent nodig.</p>
+<p><strong>Muziekbibliotheek</strong> (STR-agent nodig) opent de muziek op je servers in het netwerk — een Synology-NAS, een FRITZ!Box, Plex… — en op de USB-stick in de speaker. De agent zoekt ze en leest hun mappen: de lijst toont de servers die op de speaker zijn ingeschakeld. <strong>Server toevoegen</strong> toont de servers die de speaker in het netwerk ziet: <strong>Inschakelen</strong> maakt er een muziekbron van deze speaker van, en hij is meteen te doorbladeren; afspelen op de speaker kan de eerste keer enkele minuten duren. Als er geen server is ingeschakeld, verschijnt die lijst vanzelf. Tik op een server en dan op een map; <strong>Omhoog</strong>, of de terugknop van Android, gaat één niveau terug, en <strong>Meer tonen</strong> leest mappen met meer dan 200 items.</p>
+<p>Bij elk nummer speelt het <strong>speaker</strong>pictogram het af op de speaker, de <strong>koptelefoon</strong> op deze telefoon of tablet, rechtstreeks van de server gelezen: je moet op hetzelfde wifi zitten. <strong>Map op de speaker afspelen</strong> start de hele map in de volgorde van de nummers, of de albums van een artiestenmap; <strong>Volgende</strong> gaat naar het volgende nummer. Om wat speelt op een toets te bewaren: tabblad Afspelen, <strong>Wat nu speelt op een toets zetten</strong>.</p>
+<p>Tijdens het luisteren op het apparaat toont een balk onderaan de pagina het nummer, de voortgang en de knoppen vorige, pauze, volgende en stop; aan het einde van een nummer volgt het volgende uit de map. Het luisteren stopt wanneer je de pagina verlaat. De speaker speelt geen FLAC- of WAV-bestanden boven 48 kHz: de app zegt het, en ze zijn op het apparaat te beluisteren. Een uitgeschakelde server wordt gemeld.</p>
 <p><strong>Opnemen</strong> bewaart een fragment van de internetradio die de speaker afspeelt op je
 telefoon, om het opnieuw te beluisteren of door te sturen (WhatsApp, e-mail…). Tik op
 <strong>Opnemen</strong>: de opname stopt wanneer je op <strong>Stoppen</strong> tikt, of vanzelf na 5 minuten. Ze
@@ -651,7 +651,7 @@ van de app</strong> en importeer daarna het bestand.</p>
 <li><strong>De app installeert de STR-agent niet.</strong> Dat vergt systeemtoegang tot de speaker en een
   herstart; dat is het werk van het STR-programma voor pc of Mac.</li>
 <li><strong>Spotify wordt vanuit Spotify bediend</strong>, via Spotify Connect.</li>
-<li><strong>Geen DLNA-bibliotheek doorbladeren</strong>, vooralsnog.</li>
+<li><strong>Het luisteren naar de bibliotheek op het apparaat</strong> stopt wanneer je de pagina verlaat: vooralsnog niet met het scherm uit, en geen bediening op het vergrendelscherm.</li>
 <li><strong>Alleen Android.</strong> Er is geen iOS-versie.</li>
 <li><strong>De tweede rij, de slaaptimer en ‘wat nu speelt op een toets zetten’ vereisen een
   recente STR-agent.</strong> Met een oudere agent verschijnen deze opdrachten niet of worden ze
