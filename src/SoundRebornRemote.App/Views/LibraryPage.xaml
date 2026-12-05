@@ -242,7 +242,18 @@
                 <Label Text="{Binding PhoneDetail}" Style="{StaticResource CaptionLabel}" LineBreakMode="TailTruncation"
                        IsVisible="{Binding PhoneDetail, Converter={StaticResource StringNotEmpty}}" />
 
-                <ProgressBar Progress="{Binding PhoneProgress}" ProgressColor="{StaticResource Accent}" />
+                <!--
+                    Avancement : une boule à faire glisser pour avancer ou reculer dans
+                    le morceau. La position suit la lecture, sauf pendant le glissement.
+                -->
+                <Slider x:Name="PhoneSeek" Minimum="0" Maximum="1"
+                        Value="{Binding PhoneProgress, Mode=TwoWay}"
+                        MinimumTrackColor="{StaticResource Accent}"
+                        ThumbColor="{StaticResource Accent}"
+                        SemanticProperties.Description="{DynamicResource L_SeekBar}"
+                        DragStarted="OnPhoneSeekStarted"
+                        DragCompleted="OnPhoneSeekCompleted"
+                        ValueChanged="OnPhoneSeekChanged" />
 
                 <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="8">
                     <Grid Grid.Column="0" VerticalOptions="Center">

@@ -27,6 +27,9 @@ public interface ILocalPlayer
     /// <summary>Arrête et libère le lecteur. Sans effet s'il n'y a rien.</summary>
     void Stop();
 
+    /// <summary>Déplace la lecture à cette position du morceau, en secondes. Sans effet s'il n'y a rien.</summary>
+    void SeekTo(double seconds);
+
     /// <summary>Position dans le morceau, en secondes (0 si inconnue).</summary>
     double PositionSeconds { get; }
 
@@ -56,6 +59,10 @@ public sealed class NoLocalPlayer : ILocalPlayer
     }
 
     public void Stop()
+    {
+    }
+
+    public void SeekTo(double seconds)
     {
     }
 

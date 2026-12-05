@@ -115,6 +115,8 @@ nummer uit de bibliotheek), verschijnt onder de titel een voortgangsbalk met de 
 tijd en de lengte. Geen balk voor een radiozender of een Spotify-toets van STR: de agent
 geeft de lengte van zijn nummers nog niet door.
 
+Bij een nummer uit de muziekbibliotheek dat de speaker zelf ophaalt, heeft de balk een klein bolletje: schuif het om vooruit of terug te gaan in het nummer. De STR-agent staat dat alleen toe terwijl het nummer speelt, niet tijdens een pauze; bij een radio of Spotify blijft de balk een gewone balk.
+
 Als Spotify speelt en de STR-agent versie 1.8.1 of nieuwer heeft, verschijnen onder de
 titel twee knoppen: **Vind ik leuk** voegt het huidige nummer toe aan Gelikete nummers,
 **Vind ik niet leuk** haalt het eruit, zoals de duimtoetsen van de afstandsbediening. Het
@@ -148,6 +150,8 @@ je de app sluit, maar een herstart van de speaker annuleert hem. De link verschi
 alleen als de agent de timer kent. Met STR-agent 1.11.1 of nieuwer wordt de muziek in de laatste twee minuten langzaam zachter, in plaats van abrupt te stoppen.
 
 Terwijl de Spotify van STR speelt (STR-agent 1.10.0 of nieuwer), komen er twee knoppen bij: **willekeurig afspelen** zet het aan of uit voor de afspeellijst, **herhalen** gaat van geen herhaling naar de hele afspeellijst, dan naar het ene nummer en weer naar geen. Een knop die aan staat is gekleurd; voor het ene nummer verandert het herhaalpictogram.
+
+Terwijl een map uit de muziekbibliotheek op de speaker speelt (gestart vanaf de pagina **Muziekbibliotheek**, een kaart ‘Onlangs beluisterd’ of een toets met een map), verschijnen dezelfde twee knoppen: **willekeurig afspelen** mengt de map, **herhalen** gaat van geen herhaling naar de hele map, dan naar het ene nummer en weer naar geen. De STR-agent onthoudt deze instelling voor de volgende mappen, toetsen inbegrepen. Niets bij een radio, Spotify (zijn eigen knoppen hierboven) of Bluetooth.
 
 ### Volume
 
@@ -433,7 +437,7 @@ gids ontbreekt. Hiervoor is de STR-agent nodig.
 
 Bij elk nummer speelt het **speaker**pictogram het af op de speaker, de **koptelefoon** op deze telefoon of tablet, rechtstreeks van de server gelezen: je moet op hetzelfde wifi zitten. **Map op de speaker afspelen** start de hele map in de volgorde van de nummers, of de albums van een artiestenmap; **Volgende** gaat naar het volgende nummer. Om wat speelt op een toets te bewaren: tabblad Afspelen, **Wat nu speelt op een toets zetten**.
 
-Tijdens het luisteren op het apparaat toont een balk onderaan de pagina het nummer, de voortgang en de knoppen vorige, pauze, volgende en stop; aan het einde van een nummer volgt het volgende uit de map. Het luisteren stopt wanneer je de pagina verlaat. De speaker speelt geen FLAC- of WAV-bestanden boven 48 kHz: de app zegt het, en ze zijn op het apparaat te beluisteren. Een uitgeschakelde server wordt gemeld.
+Tijdens het luisteren op het apparaat toont een balk onderaan de pagina het nummer, de voortgang en de knoppen vorige, pauze, volgende en stop; aan het einde van een nummer volgt het volgende uit de map. Schuif het kleine bolletje op de balk om vooruit of terug te gaan in het nummer. Het luisteren stopt wanneer je de pagina verlaat. De speaker speelt geen FLAC- of WAV-bestanden boven 48 kHz: de app zegt het, en ze zijn op het apparaat te beluisteren. Een uitgeschakelde server wordt gemeld.
 
 **Opnemen** bewaart een fragment van de internetradio die de speaker afspeelt op je
 telefoon, om het opnieuw te beluisteren of door te sturen (WhatsApp, e-mail…). Tik op
@@ -731,6 +735,7 @@ van de app** en importeer daarna het bestand.
   de STR-agent noch de Bose-firmware laat toe vooruit of terug te springen in een
   Spotify-nummer. Vorige en volgende blijven onder **Bediening**.
 - **Willekeurig afspelen en herhalen: STR-agent 1.10.0 of nieuwer**, en alleen terwijl de Spotify van STR speelt.
+- **Willekeurig afspelen en herhalen voor een map:** alleen terwijl een map uit de muziekbibliotheek op de speaker speelt. **Verplaatsen in een nummer:** een nummer uit de muziekbibliotheek, terwijl het speelt.
 - **Deezer in huis: STR-agent 1.10.0 of nieuwer.**
 - **Batterij van de Portable: STR-agent 1.10.2 of nieuwer.**
 

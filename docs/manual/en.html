@@ -189,6 +189,7 @@ name; for Spotify, the album cover.</p>
 track), a progress bar appears below the title with the elapsed time and the length. No
 bar for a radio station or an STR Spotify key: the agent does not give the length of its
 tracks yet.</p>
+<p>For a music-library track the speaker fetches itself, the bar has a small ball: slide it to move forward or back in the track. The STR agent allows it only while the track plays, not while paused; for a radio or Spotify, the bar stays a plain bar.</p>
 <p>When Spotify plays and the STR agent is version 1.8.1 or later, two buttons appear under
 the title: <strong>Like</strong> adds the current song to Liked Songs, <strong>Dislike</strong> removes it, like the
 thumbs keys of the remote. The song goes to the Spotify account the <strong>speaker</strong> is logged
@@ -213,6 +214,7 @@ speaker. The timer lives in the speaker's STR agent: it keeps running if you clo
 app, but a speaker restart cancels it. The link only appears when the agent knows the
 timer. With STR agent 1.11.1 or later, the music fades out over the last two minutes instead of stopping abruptly.</p>
 <p>While STR's Spotify plays (STR agent 1.10.0 or later), two more buttons appear: <strong>shuffle</strong> turns it on or off for the playlist, <strong>repeat</strong> steps from no repeat to the whole playlist, then to the one song, then back to none. A button that is on is coloured; the repeat icon changes for the one song.</p>
+<p>While a music-library folder plays on the speaker (started from the <strong>Music library</strong> page, a Recently played card or a key that holds a folder), the same two buttons appear: <strong>shuffle</strong> mixes the folder, <strong>repeat</strong> steps from no repeat to the whole folder, then to the one track, then back to none. The STR agent keeps this setting for the next folders, keys included. Nothing for a radio, Spotify (its own buttons above) or Bluetooth.</p>
 <h3 id="volume">Volume</h3>
 <p>Mute, level, minus, slider, plus. The percentage is shown on the right. In a group, mute notes the level of every speaker in the group, the main speaker included, then sets their volume to 0; a second tap gives each one its earlier level back (even if the app was closed in between; a volume raised in between is kept). A speaker that did not follow is named. A speaker on its own keeps its own mute.</p>
 <p>For a stereo pair, the slider is titled "Volume of the stereo pair" followed by the pair's name, and sets both speakers together; there are no <strong>Per speaker</strong> lines.</p>
@@ -430,7 +432,7 @@ streaming service whose account is no longer reachable since the cloud shutdown.
 directory. This needs the STR agent.</p>
 <p><strong>Music library</strong> (STR agent needed) opens the music on your network servers — a Synology NAS, a FRITZ!Box, Plex… — and on the USB stick in the speaker. The agent finds them and reads their folders: the list shows the servers enabled on the speaker. <strong>Add a server</strong> shows the ones the speaker sees on the network: <strong>Enable</strong> makes one a music source of this speaker, and it can be browsed at once; playing on the speaker can take a few minutes the first time. When no server is enabled, that list shows by itself. Tap a server, then a folder; <strong>Up</strong>, or Android's back button, goes back one level, and <strong>Show more</strong> reads folders of more than 200 items.</p>
 <p>On each track, the <strong>speaker</strong> icon plays it on the speaker, the <strong>headphones</strong> play it on this phone or tablet, read straight from the server: you need to be on the same Wi-Fi. <strong>Play the folder on the speaker</strong> starts the whole folder in track order, or the albums of an artist folder; <strong>Next</strong> goes to the next track. To keep what plays on a key: Now playing tab, <strong>Keep what's playing on a key</strong>.</p>
-<p>While listening on the device, a bar at the bottom of the page shows the track, its progress and the previous, pause, next and stop buttons; at the end of a track, the next one in the folder follows. Listening stops when you leave the page. The speaker cannot play FLAC or WAV files above 48 kHz: the app says so, and they can be heard on the device. A server that is off is reported.</p>
+<p>While listening on the device, a bar at the bottom of the page shows the track, its progress and the previous, pause, next and stop buttons; at the end of a track, the next one in the folder follows. Slide the small ball on the bar to move forward or back in the track. Listening stops when you leave the page. The speaker cannot play FLAC or WAV files above 48 kHz: the app says so, and they can be heard on the device. A server that is off is reported.</p>
 <p><strong>Record</strong> keeps an extract of the internet radio the speaker is playing on your phone,
 to listen to it again or send it (WhatsApp, e-mail…). Tap <strong>Record</strong>: recording stops when
 you tap <strong>Stop</strong>, or on its own after 5 minutes. It goes on with the screen off: a
@@ -654,6 +656,7 @@ started from Visual Studio to the published version. Export them first in Settin
   STR agent nor the Bose firmware can skip forward or back within a Spotify track.
   Previous and next stay under <strong>Controls</strong>.</li>
 <li><strong>Shuffle and repeat: STR agent 1.10.0 or later</strong>, and only while STR's Spotify plays.</li>
+<li><strong>Shuffle and repeat for a folder:</strong> only while a music-library folder plays on the speaker. <strong>Moving within a track:</strong> a music-library track, while it plays.</li>
 <li><strong>Deezer around the home: STR agent 1.10.0 or later.</strong></li>
 <li><strong>Portable battery: STR agent 1.10.2 or later.</strong></li>
 </ul>

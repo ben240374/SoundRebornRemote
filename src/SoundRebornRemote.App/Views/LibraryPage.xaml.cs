@@ -58,6 +58,14 @@ public partial class LibraryPage : ContentPage
         return base.OnBackButtonPressed();
     }
 
+    // ------------------------------------------------ Barre d'avancement de l'écoute
+
+    private void OnPhoneSeekStarted(object? sender, EventArgs e) => _viewModel.BeginPhoneSeek();
+
+    private void OnPhoneSeekChanged(object? sender, ValueChangedEventArgs e) => _viewModel.PreviewPhoneSeek(e.NewValue);
+
+    private void OnPhoneSeekCompleted(object? sender, EventArgs e) => _viewModel.EndPhoneSeek(PhoneSeek.Value);
+
     private async void OnBack(object? sender, TappedEventArgs e)
     {
         // « async void » : une exception ici fermerait l'application.

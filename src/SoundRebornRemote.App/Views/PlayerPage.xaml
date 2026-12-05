@@ -180,7 +180,21 @@
                         qui enveloppe : cachée, elle ne réserve aucune place.
                     -->
                     <Grid IsVisible="{Binding HasProgress}" RowDefinitions="Auto,Auto" RowSpacing="2">
-                        <ProgressBar Grid.Row="0" Progress="{Binding Progress}" ProgressColor="{StaticResource Accent}" />
+                        <ProgressBar Grid.Row="0" Progress="{Binding Progress}" ProgressColor="{StaticResource Accent}"
+                                     IsVisible="{Binding CanSeek, Converter={StaticResource InvertedBool}}" />
+                        <!--
+                            Un morceau de la bibliothèque que l'agent sait déplacer : une
+                            boule à faire glisser pour avancer ou reculer.
+                        -->
+                        <Slider Grid.Row="0" x:Name="SeekSlider" Minimum="0" Maximum="1"
+                                Value="{Binding Progress, Mode=TwoWay}"
+                                MinimumTrackColor="{StaticResource Accent}"
+                                ThumbColor="{StaticResource Accent}"
+                                IsVisible="{Binding CanSeek}"
+                                SemanticProperties.Description="{DynamicResource L_SeekBar}"
+                                DragStarted="OnSeekStarted"
+                                DragCompleted="OnSeekCompleted"
+                                ValueChanged="OnSeekChanged" />
                         <Label Grid.Row="1" Text="{Binding ProgressText}" Style="{StaticResource CaptionLabel}"
                                HorizontalOptions="End" />
                     </Grid>
@@ -307,6 +321,54 @@
                             </Border.Triggers>
                         </Border>
                     </HorizontalStackLayout>
+
+                    <!--
+                        Les mêmes boutons pour un dossier de la bibliothèque qui joue sur
+                        l'enceinte (la file de l'agent). Répétition : aucune, tout le
+                        dossier, puis le morceau seul (le « 1 »).
+                    -->
+                    <HorizontalStackLayout Spacing="14" HorizontalOptions="Center" IsVisible="{Binding Queue.ShowModes}">
+                        <Border Style="{StaticResource IconCircle}" WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22"
+                                SemanticProperties.Description="{DynamicResource L_Shuffle}"
+                                ToolTipProperties.Text="{DynamicResource L_Shuffle}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Queue.ToggleShuffleCommand}" />
+                            </Border.GestureRecognizers>
+                            <Path Style="{StaticResource IconPathSmall}"
+                                  Data="M10.59,9.17 L5.41,4 L4,5.41 L9.17,10.58 Z M14.5,4 L16.54,6.04 L4,18.59 L5.41,20 L17.96,7.46 L20,9.5 V4 Z M14.83,13.41 L13.42,14.82 L16.55,17.95 L14.5,20 H20 V14.5 L17.96,16.54 Z" />
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding Queue.IsShuffle}" Value="True">
+                                    <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                    <Setter Property="StrokeThickness" Value="2" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                        </Border>
+
+                        <Border Style="{StaticResource IconCircle}" WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22"
+                                SemanticProperties.Description="{DynamicResource L_RepeatFolder}"
+                                ToolTipProperties.Text="{DynamicResource L_RepeatFolder}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Queue.StepRepeatCommand}" />
+                            </Border.GestureRecognizers>
+                            <Grid>
+                                <Path Style="{StaticResource IconPathSmall}" IsVisible="{Binding Queue.IsRepeatAll}"
+                                      Data="M17,17 H7 V14 L3,18 L7,22 V19 H19 V13 H17 Z M7,7 H17 V10 L21,6 L17,2 V5 H5 V11 H7 Z" />
+                                <Path Style="{StaticResource IconPathSmall}" IsVisible="{Binding Queue.IsRepeatOne}"
+                                      Data="M13,15 V9 H12 L10,10 V11 H11.5 V15 Z M17,17 H7 V14 L3,18 L7,22 V19 H19 V13 H17 Z M7,7 H17 V10 L21,6 L17,2 V5 H5 V11 H7 Z" />
+                            </Grid>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding Queue.IsRepeatOn}" Value="True">
+                                    <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                    <Setter Property="StrokeThickness" Value="2" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                        </Border>
+                    </HorizontalStackLayout>
+
+                    <Label Text="{Binding Queue.Note}"
+                           TextColor="{Binding Queue.NoteIsError, Converter={StaticResource ErrorColor}}"
+                           FontSize="13" LineBreakMode="WordWrap" HorizontalTextAlignment="Center"
+                           IsVisible="{Binding Queue.Note, Converter={StaticResource StringNotEmpty}}" />
 
                     <!-- Marche / arrêt : vert quand l'enceinte joue, gris en veille -->
                     <Border Style="{StaticResource PowerPill}">

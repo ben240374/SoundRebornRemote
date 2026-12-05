@@ -192,6 +192,7 @@ nombre; para Spotify, la portada del álbum.</p>
 altavoz, una pista de la biblioteca), aparece bajo el título una barra de progreso con el
 tiempo transcurrido y la duración. No hay barra para una emisora ni para una tecla de
 Spotify de STR: el agente aún no da la duración de sus canciones.</p>
+<p>Para una pista de la biblioteca que el altavoz obtiene por sí mismo, la barra tiene una pequeña bola: deslízala para avanzar o retroceder en la pista. El agente STR solo lo permite mientras suena, no en pausa; para una emisora o Spotify, la barra sigue siendo una barra simple.</p>
 <p>Cuando suena Spotify y el agente STR es la versión 1.8.1 o posterior, aparecen dos botones
 bajo el título: <strong>Me gusta</strong> añade la canción actual a Tus me gusta, <strong>No me gusta</strong> la
 quita, como las teclas de pulgar del mando. La canción va a la cuenta de Spotify con la que
@@ -217,6 +218,7 @@ solo el altavoz seleccionado. El temporizador vive en el agente STR del altavoz:
 corriendo si cierras la aplicación, pero un reinicio del altavoz lo cancela. El enlace
 solo aparece si el agente conoce el temporizador. Con el agente STR 1.11.1 o posterior, la música baja poco a poco durante los dos últimos minutos, en lugar de cortarse de golpe.</p>
 <p>Mientras suena el Spotify de STR (agente STR 1.10.0 o posterior), aparecen dos botones más: <strong>aleatorio</strong> lo activa o desactiva para la lista, <strong>repetir</strong> pasa de no repetir a toda la lista, luego a la canción sola y vuelve a no repetir. Un botón activado aparece en color; el icono de repetir cambia para la canción sola.</p>
+<p>Mientras una carpeta de la biblioteca suena en el altavoz (iniciada desde la página <strong>Biblioteca musical</strong>, una tarjeta de Escuchado recientemente o una tecla que guarda una carpeta), aparecen los mismos dos botones: <strong>aleatorio</strong> mezcla la carpeta, <strong>repetir</strong> pasa de no repetir a toda la carpeta, luego a la pista sola y vuelve a no repetir. El agente STR guarda este ajuste para las carpetas siguientes, teclas incluidas. Nada para una emisora, Spotify (sus propios botones arriba) o el Bluetooth.</p>
 <h3 id="volumen">Volumen</h3>
 <p>Silencio, igualar, menos, control deslizante, más. El porcentaje aparece a la derecha. En un grupo, el silencio anota el nivel de cada altavoz del grupo, el principal incluido, y luego pone su volumen a 0; una segunda pulsación devuelve a cada uno su nivel anterior (aunque la aplicación se haya cerrado entretanto; un volumen subido entretanto se conserva). Se nombra el que no haya seguido. Un altavoz solo conserva su propio silencio.</p>
 <p>En un par estéreo, el control se titula «Volumen del par estéreo», seguido del nombre del par, y ajusta los dos altavoces juntos; no hay líneas <strong>Por altavoz</strong>.</p>
@@ -441,7 +443,7 @@ servicio de streaming cuya cuenta ya no es accesible desde el cierre de la nube.
 Requiere el agente STR.</p>
 <p><strong>Biblioteca musical</strong> (requiere el agente STR) abre la música de tus servidores de la red — un NAS Synology, una FRITZ!Box, Plex… — y de la memoria USB conectada al altavoz. Es el agente quien los busca y lee sus carpetas: la lista muestra los servidores activados en el altavoz. <strong>Añadir un servidor</strong> muestra los que el altavoz ve en la red: <strong>Activar</strong> convierte uno en fuente de música de este altavoz, y se puede explorar al momento; la reproducción en el altavoz puede tardar unos minutos la primera vez. Si no hay ningún servidor activado, esa lista aparece sola. Toca un servidor y luego una carpeta; <strong>Subir</strong>, o el botón atrás de Android, vuelve un nivel, y <strong>Mostrar más</strong> lee las carpetas de más de 200 elementos.</p>
 <p>En cada pista, el <strong>altavoz</strong> la reproduce en el altavoz, los <strong>auriculares</strong> la escuchan en este teléfono o tableta, leída directamente del servidor: hay que estar en la misma wifi. <strong>Reproducir la carpeta en el altavoz</strong> inicia toda la carpeta en el orden de las pistas, o los álbumes de una carpeta de artista; <strong>Siguiente</strong> pasa a la pista siguiente. Para guardar lo que suena en una tecla: pestaña Reproducción, <strong>Guardar lo que suena en una tecla</strong>.</p>
-<p>Mientras se escucha en el dispositivo, una barra en la parte inferior de la página muestra la pista, su avance y los botones anterior, pausa, siguiente y detener; al final de una pista, sigue la siguiente de la carpeta. La escucha se detiene al salir de la página. El altavoz no reproduce archivos FLAC o WAV de más de 48 kHz: la aplicación lo indica, y se pueden escuchar en el dispositivo. Un servidor apagado se señala.</p>
+<p>Mientras se escucha en el dispositivo, una barra en la parte inferior de la página muestra la pista, su avance y los botones anterior, pausa, siguiente y detener; al final de una pista, sigue la siguiente de la carpeta. Desliza la pequeña bola de la barra para avanzar o retroceder en la pista. La escucha se detiene al salir de la página. El altavoz no reproduce archivos FLAC o WAV de más de 48 kHz: la aplicación lo indica, y se pueden escuchar en el dispositivo. Un servidor apagado se señala.</p>
 <p><strong>Grabar</strong> guarda en el teléfono un fragmento de la radio por internet que reproduce el
 altavoz, para volver a escucharlo o enviarlo (WhatsApp, correo…). Toca <strong>Grabar</strong>: la
 grabación se detiene cuando tocas <strong>Detener</strong>, o sola a los 5 minutos. Continúa con la
@@ -680,6 +682,7 @@ de prueba lanzada desde Visual Studio a la versión publicada. Expórtalas antes
   leer, pero ni el agente STR ni el firmware de Bose permiten avanzar o retroceder dentro de
   una canción de Spotify. Anterior y siguiente siguen en <strong>Controles</strong>.</li>
 <li><strong>Aleatorio y repetir: agente STR 1.10.0 o posterior</strong>, y solo mientras suena el Spotify de STR.</li>
+<li><strong>Aleatorio y repetir para una carpeta:</strong> solo mientras una carpeta de la biblioteca suena en el altavoz. <strong>Moverse en una pista:</strong> una pista de la biblioteca, mientras suena.</li>
 <li><strong>Deezer en casa: agente STR 1.10.0 o posterior.</strong></li>
 <li><strong>Batería del Portable: agente STR 1.10.2 o posterior.</strong></li>
 </ul>

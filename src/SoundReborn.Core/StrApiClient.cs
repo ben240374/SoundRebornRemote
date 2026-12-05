@@ -1237,6 +1237,56 @@ public sealed class StrApiClient
         }
     }
 
+    // ---------------------------------------------------------------- File de lecture (dossier)
+
+    /// <summary>Délai de lecture de la file : elle se lit à côté du reste, sans le retarder.</summary>
+    public static TimeSpan QueueTimeout { get; set; } = TimeSpan.FromSeconds(8);
+
+    /// <summary>
+    /// GET /api/queue : la file de lecture de l'agent (un dossier de la bibliothèque
+    /// qui joue). Seuls l'état actif, l'aléatoire et la répétition sont lus.
+    /// </summary>
+    public async Task<StrQueueState> GetQueueAsync(CancellationToken ct = default)
+        => StrQueueState.Parse(await GetStringAsync("/api/queue", ct, QueueTimeout).ConfigureAwait(false));
+
+    /// <summary>
+    /// POST /api/queue/shuffle {"on"} : lecture aléatoire de la file. L'agent la
+    /// retient aussi pour les prochains dossiers (touches comprises). Rend la file.
+    /// </summary>
+    public async Task<StrQueueState> SetQueueShuffleAsync(bool on, CancellationToken ct = default)
+        => StrQueueState.Parse(await PostJsonReadAsync("/api/queue/shuffle", new { on }, ct, QueueTimeout).ConfigureAwait(false));
+
+    /// <summary>
+    /// POST /api/queue/repeat {"mode"} : off, all (tout le dossier) ou one (la piste).
+    /// Retenue comme l'aléatoire. Rend la file.
+    /// </summary>
+    public async Task<StrQueueState> SetQueueRepeatAsync(string mode, CancellationToken ct = default)
+        => StrQueueState.Parse(await PostJsonReadAsync("/api/queue/repeat", new { mode }, ct, QueueTimeout).ConfigureAwait(false));
+
+    // ---------------------------------------------------------------- Position dans le morceau
+
+    /// <summary>Délai de lecture de la position : l'agent lui-même borne sa question à 3 s.</summary>
+    public static TimeSpan PositionTimeout { get; set; } = TimeSpan.FromSeconds(5);
+
+    /// <summary>Délai d'un déplacement : l'agent attend l'enceinte jusqu'à 12 s.</summary>
+    public static TimeSpan SeekTimeout { get; set; } = TimeSpan.FromSeconds(15);
+
+    /// <summary>
+    /// GET /api/position : position et durée du morceau selon l'enceinte, et si
+    /// l'agent accepterait de déplacer la lecture (« seekable »).
+    /// </summary>
+    public async Task<StrTrackPosition> GetPositionAsync(CancellationToken ct = default)
+        => StrTrackPosition.Parse(await GetStringAsync("/api/position", ct, PositionTimeout).ConfigureAwait(false));
+
+    /// <summary>
+    /// POST /api/seek {"positionSec"} : déplace la lecture d'un morceau de la
+    /// bibliothèque. Un refus (409 not-seekable, not-playing, length-unknown ; 400
+    /// out-of-range ; 502 seek-refused) remonte en <see cref="SpeakerException"/> ;
+    /// <see cref="StrLikedResult.ReasonOf"/> en lit la raison.
+    /// </summary>
+    public async Task<StrTrackPosition> SeekAsync(int positionSec, CancellationToken ct = default)
+        => StrTrackPosition.Parse(await PostJsonReadAsync("/api/seek", new { positionSec = Math.Max(0, positionSec) }, ct, SeekTimeout).ConfigureAwait(false));
+
     // ---------------------------------------------------------------- Batterie (SoundTouch Portable)
 
     /// <summary>Délai de lecture de la batterie : elle se lit à côté du reste, sans le retarder.</summary>

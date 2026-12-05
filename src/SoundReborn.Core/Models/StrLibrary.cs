@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace SoundReborn.Core.Models;
@@ -211,4 +212,127 @@ public sealed class StrMediaServer
 public sealed class StrMediaServerList
 {
     [JsonPropertyName("servers")] public List<StrMediaServer> Servers { get; set; } = new();
+}
+
+/// <summary>
+/// La file de lecture de l'agent (GET /api/queue, et la réponse de POST
+/// /api/queue/shuffle et /api/queue/repeat) : ce qui joue quand un dossier de la
+/// bibliothèque, une carte « Écoutés récemment » ou une touche portant un dossier
+/// est lancé. Seuls l'état actif, l'aléatoire et la répétition sont lus : la liste
+/// des pistes ne sert pas ici.
+///
+/// Une réponse illisible (une page HTML d'un agent qui ne connaît pas la route,
+/// un corps vide) se lit comme une file inactive.
+/// </summary>
+public sealed class StrQueueState
+{
+    /// <summary>Répétition : aucune, tout le dossier, la piste seule (parseRepeat de l'agent).</summary>
+    public const string RepeatOff = "off";
+    public const string RepeatAll = "all";
+    public const string RepeatOne = "one";
+
+    /// <summary>Vrai quand une file joue sur l'enceinte.</summary>
+    public bool Active { get; init; }
+
+    public bool Shuffle { get; init; }
+
+    /// <summary>off, all ou one ; off pour toute autre valeur.</summary>
+    public string Repeat { get; init; } = RepeatOff;
+
+    /// <summary>La répétition qui suit : aucune → tout le dossier → la piste → aucune.</summary>
+    public static string NextRepeat(string? repeat) => repeat switch
+    {
+        RepeatOff => RepeatAll,
+        RepeatAll => RepeatOne,
+        _ => RepeatOff,
+    };
+
+    public static StrQueueState Parse(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return new StrQueueState();
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            var root = document.RootElement;
+
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                return new StrQueueState();
+            }
+
+            var repeat = root.TryGetProperty("repeat", out var r) && r.ValueKind == JsonValueKind.String
+                ? (r.GetString() ?? "").Trim().ToLowerInvariant()
+                : "";
+
+            return new StrQueueState
+            {
+                Active = root.TryGetProperty("active", out var a) && a.ValueKind == JsonValueKind.True,
+                Shuffle = root.TryGetProperty("shuffle", out var s) && s.ValueKind == JsonValueKind.True,
+                Repeat = repeat is RepeatAll or RepeatOne ? repeat : RepeatOff,
+            };
+        }
+        catch (JsonException)
+        {
+            return new StrQueueState();
+        }
+    }
+}
+
+/// <summary>
+/// Où l'enceinte en est dans le morceau (GET /api/position, et la réponse de POST
+/// /api/seek). « Seekable » : l'agent accepterait maintenant de déplacer la
+/// lecture, seulement pour un fichier de la bibliothèque que l'enceinte lit
+/// elle-même, pendant qu'il joue. Une réponse illisible se lit comme « rien ».
+/// </summary>
+public sealed class StrTrackPosition
+{
+    public bool Ok { get; init; }
+
+    /// <summary>Position en secondes, -1 si la réponse n'en donne pas.</summary>
+    public int PositionSec { get; init; } = -1;
+
+    /// <summary>Durée en secondes ; 0 pour une radio, -1 si la réponse n'en donne pas.</summary>
+    public int DurationSec { get; init; } = -1;
+
+    public bool Seekable { get; init; }
+
+    public static StrTrackPosition Parse(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return new StrTrackPosition();
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            var root = document.RootElement;
+
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                return new StrTrackPosition();
+            }
+
+            return new StrTrackPosition
+            {
+                Ok = root.TryGetProperty("ok", out var ok) && ok.ValueKind == JsonValueKind.True,
+                PositionSec = Seconds(root, "positionSec"),
+                DurationSec = Seconds(root, "durationSec"),
+                Seekable = root.TryGetProperty("seekable", out var seek) && seek.ValueKind == JsonValueKind.True,
+            };
+        }
+        catch (JsonException)
+        {
+            return new StrTrackPosition();
+        }
+    }
+
+    private static int Seconds(JsonElement root, string name)
+        => root.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number && value.TryGetDouble(out var number) && number >= 0
+            ? (int)Math.Min(number, int.MaxValue)
+            : -1;
 }

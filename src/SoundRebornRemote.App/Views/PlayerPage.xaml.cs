@@ -73,6 +73,25 @@ public partial class PlayerPage : ContentPage
     }
 
     /// <summary>Le doigt se pose sur le bouton rond : l'enregistrement commence.</summary>
+    // ------------------------------------------------ Barre d'avancement déplaçable
+
+    private void OnSeekStarted(object? sender, EventArgs e) => _viewModel.BeginSeek();
+
+    private void OnSeekChanged(object? sender, ValueChangedEventArgs e) => _viewModel.PreviewSeek(e.NewValue);
+
+    private async void OnSeekCompleted(object? sender, EventArgs e)
+    {
+        // « async void » : une exception ici fermerait l'application.
+        try
+        {
+            await _viewModel.EndSeekAsync(SeekSlider.Value);
+        }
+        catch (Exception)
+        {
+            // Le message éventuel est déjà affiché par la vue-modèle.
+        }
+    }
+
     private void OnVoicePressed(object? sender, EventArgs e)
     {
 #if ANDROID

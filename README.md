@@ -38,7 +38,7 @@ no service in between.
 **Sources tab**
 - Bluetooth, AUX and the speaker's own sources; play any stream address.
 - Listening history, replayed the right way: a station, a library track, or a whole album.
-- Music library: the music on your network servers (Synology, FRITZ!Box, Plex…) or on the speaker's USB stick, browsed through the STR agent, with the servers the speaker sees enabled in one tap; a track or a whole folder on the speaker, or a track on the phone itself, with pause, progress and the next track of the folder.
+- Music library: the music on your network servers (Synology, FRITZ!Box, Plex…) or on the speaker's USB stick, browsed through the STR agent, with the servers the speaker sees enabled in one tap; a track or a whole folder on the speaker, or a track on the phone itself, with pause, progress and the next track of the folder. Shuffle and repeat (folder, track) while a folder plays on the speaker; a slider to move within a library track, on the speaker and on the phone.
 - Record the internet radio that is playing (up to 5 minutes) on the phone; keep the last 10, play them back with a counter and a slider to move within them, share them (WhatsApp, e-mail…) or delete them, even when no speaker is reachable.
 
 **Groups tab**
@@ -132,7 +132,9 @@ attached to the latest release: [English](https://github.com/ben240374/SoundRebo
 | Recording the internet radio that plays (5 min, last 10 kept, play, share, delete) | Sources tab | stream address from `GET :8888/api/recent`, the STR presets or `now_playing`; the phone opens the station's own stream, never the agent's relay; Android foreground service |
 | Listening history, replayed by kind (station, library track, whole album) | Sources tab | `GET :8888/api/recent`, then `POST :8888/api/play` or `POST :8888/api/queue/replay-card` |
 | Music library: servers, folders, a track or a folder on the speaker | Library page (Sources tab) | `GET/POST :8888/api/box/mediaservers` (servers the speaker sees, enable one), `GET :8888/api/library/servers`, `GET :8888/api/library/browse?udn=&id=&start=`, `POST :8888/api/play` with `mime`, `POST :8888/api/library/play-folder` |
-| Music library on the phone | Library page | the track's own address on the media server, played with Media3 (ExoPlayer) |
+| Music library on the phone | Library page | the track's own address on the media server, played with Media3 (ExoPlayer), moved with its own seek |
+| Shuffle and repeat of a library folder playing on the speaker | Play tab | `GET :8888/api/queue` (shown while `active`), `POST :8888/api/queue/shuffle {"on"}`, `POST :8888/api/queue/repeat {"mode":"off"/"all"/"one"}` |
+| Moving within a library track on the speaker | Play tab | `GET :8888/api/position` (slider only when `seekable`), `POST :8888/api/seek {"positionSec"}` |
 | Speaker on or in standby | Play tab | `GET :8090/now_playing` of each known speaker, about every 30 s |
 | Multi-room groups | Groups tab | `POST :8888/api/box/zone`, falling back to `POST :8090/setZone` |
 | Per-speaker volume in a group | Play and Groups tabs | `GET/POST :8888/api/box/zone/volume` |
@@ -418,7 +420,7 @@ aucun service intermédiaire.
 **Onglet Sources**
 - Bluetooth, AUX et les sources de l'enceinte ; lecture de n'importe quelle adresse de flux.
 - Historique d'écoute, relancé comme il faut : une station, une piste de bibliothèque ou un album entier.
-- Bibliothèque musicale : la musique de tes serveurs du réseau (Synology, FRITZ!Box, Plex…) ou de la clé USB de l'enceinte, parcourue par l'agent STR, avec les serveurs que l'enceinte voit activés d'un appui ; une piste ou tout un dossier sur l'enceinte, ou une piste sur le téléphone même, avec pause, avancement et morceau suivant du dossier.
+- Bibliothèque musicale : la musique de tes serveurs du réseau (Synology, FRITZ!Box, Plex…) ou de la clé USB de l'enceinte, parcourue par l'agent STR, avec les serveurs que l'enceinte voit activés d'un appui ; une piste ou tout un dossier sur l'enceinte, ou une piste sur le téléphone même, avec pause, avancement et morceau suivant du dossier. Aléatoire et répétition (dossier, morceau) pendant qu'un dossier joue sur l'enceinte ; une boule pour avancer ou reculer dans un morceau de la bibliothèque, sur l'enceinte et sur le téléphone.
 - Enregistrement sur le téléphone de la radio internet qui joue (5 minutes au plus) ; les 10 derniers enregistrements se réécoutent, avec un compteur et une barre pour s'y déplacer, se partagent (WhatsApp, e-mail…) ou se suppriment, même sans enceinte joignable.
 
 **Onglet Groupes**
@@ -513,7 +515,9 @@ jointes à la dernière release : [Français](https://github.com/ben240374/Sound
 | Enregistrement de la radio internet qui joue (5 min, 10 derniers gardés, écoute, partage, suppression) | onglet Sources | adresse du flux tirée de `GET :8888/api/recent`, des présélections STR ou de `now_playing` ; le téléphone ouvre le flux de la station elle-même, jamais le relais de l'agent ; service Android au premier plan |
 | Historique d'écoute, relancé selon sa nature (station, piste, album entier) | onglet Sources | `GET :8888/api/recent`, puis `POST :8888/api/play` ou `POST :8888/api/queue/replay-card` |
 | Bibliothèque musicale : serveurs, dossiers, une piste ou un dossier sur l'enceinte | page Bibliothèque (onglet Sources) | `GET/POST :8888/api/box/mediaservers` (serveurs vus par l'enceinte, en activer un), `GET :8888/api/library/servers`, `GET :8888/api/library/browse?udn=&id=&start=`, `POST :8888/api/play` avec `mime`, `POST :8888/api/library/play-folder` |
-| Bibliothèque musicale sur le téléphone | page Bibliothèque | l'adresse même du morceau sur le serveur, lue par Media3 (ExoPlayer) |
+| Bibliothèque musicale sur le téléphone | page Bibliothèque | l'adresse même du morceau sur le serveur, lue par Media3 (ExoPlayer), déplacée par son propre seek |
+| Aléatoire et répétition d'un dossier de la bibliothèque qui joue sur l'enceinte | onglet Lecture | `GET :8888/api/queue` (proposées pendant `active`), `POST :8888/api/queue/shuffle {"on"}`, `POST :8888/api/queue/repeat {"mode":"off"/"all"/"one"}` |
+| Avancer ou reculer dans un morceau de la bibliothèque sur l'enceinte | onglet Lecture | `GET :8888/api/position` (boule seulement si `seekable`), `POST :8888/api/seek {"positionSec"}` |
 | Enceinte allumée ou en veille | onglet Lecture | `GET :8090/now_playing` de chaque enceinte connue, environ toutes les 30 s |
 | Groupes multi-pièces | onglet Groupes | `POST :8888/api/box/zone`, repli sur `POST :8090/setZone` |
 | Volume par enceinte du groupe | onglets Lecture et Groupes | `GET/POST :8888/api/box/zone/volume` |

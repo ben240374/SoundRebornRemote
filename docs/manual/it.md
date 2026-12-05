@@ -116,6 +116,8 @@ brano della libreria), sotto il titolo compare una barra di avanzamento con il t
 trascorso e la durata. Nessuna barra per una radio o per un tasto Spotify di STR: l'agente
 non fornisce ancora la durata dei suoi brani.
 
+Per un brano della libreria che il diffusore legge da sé, la barra ha una pallina: trascinala per andare avanti o indietro nel brano. L'agente STR lo consente solo durante la riproduzione, non in pausa; per una radio o Spotify la barra resta una semplice barra.
+
 Quando suona Spotify e l'agente STR è alla versione 1.8.1 o successiva, sotto il titolo
 compaiono due pulsanti: **Mi piace** aggiunge il brano in corso ai Brani che ti piacciono,
 **Non mi piace** lo toglie, come i tasti con il pollice del telecomando. Il brano va
@@ -148,6 +150,8 @@ chiudi l'app, ma un riavvio del diffusore lo annulla. Il collegamento compare so
 l'agente conosce il timer. Con l'agente STR 1.11.1 o successivo, la musica si abbassa gradualmente negli ultimi due minuti, invece di fermarsi di colpo.
 
 Mentre suona lo Spotify di STR (agente STR 1.10.0 o successivo), compaiono due pulsanti in più: **riproduzione casuale** la attiva o disattiva per la playlist, **ripeti** passa da nessuna ripetizione all'intera playlist, poi al solo brano, poi di nuovo a nessuna. Un pulsante attivo è colorato; per il solo brano l'icona di ripetizione cambia.
+
+Mentre una cartella della libreria suona sul diffusore (avviata dalla pagina **Libreria musicale**, da una scheda Ascoltati di recente o da un tasto che contiene una cartella), compaiono gli stessi due pulsanti: **riproduzione casuale** mescola la cartella, **ripeti** passa da nessuna ripetizione all'intera cartella, poi al solo brano, poi di nuovo a nessuna. L'agente STR conserva questa impostazione per le cartelle successive, tasti compresi. Niente per una radio, Spotify (i suoi pulsanti qui sopra) o il Bluetooth.
 
 ### Volume
 
@@ -440,7 +444,7 @@ l'agente STR.
 
 Su ogni brano, l'**altoparlante** lo riproduce sul diffusore, le **cuffie** lo fanno ascoltare su questo telefono o tablet, letto direttamente dal server: bisogna essere sulla stessa rete Wi-Fi. **Riproduci la cartella sul diffusore** avvia tutta la cartella nell'ordine dei brani, o gli album di una cartella di artista; **Avanti** passa al brano successivo. Per tenere su un tasto ciò che suona: scheda Riproduzione, **Salva su un tasto ciò che suona**.
 
-Durante l'ascolto sul dispositivo, una barra in fondo alla pagina mostra il brano, l'avanzamento e i pulsanti precedente, pausa, successivo e stop; alla fine di un brano segue il successivo della cartella. L'ascolto si ferma quando lasci la pagina. Il diffusore non riproduce file FLAC o WAV oltre i 48 kHz: l'app lo dice, e si possono ascoltare sul dispositivo. Un server spento viene segnalato.
+Durante l'ascolto sul dispositivo, una barra in fondo alla pagina mostra il brano, l'avanzamento e i pulsanti precedente, pausa, successivo e stop; alla fine di un brano segue il successivo della cartella. Trascina la pallina sulla barra per andare avanti o indietro nel brano. L'ascolto si ferma quando lasci la pagina. Il diffusore non riproduce file FLAC o WAV oltre i 48 kHz: l'app lo dice, e si possono ascoltare sul dispositivo. Un server spento viene segnalato.
 
 **Registra** conserva sul telefono un estratto della radio internet che suona sul
 diffusore, per riascoltarlo o inviarlo (WhatsApp, e-mail…). Tocca **Registra**: la
@@ -741,6 +745,7 @@ Impostazioni → **Backup**, poi importa il file.
   l'agente STR né il firmware Bose permettono di andare avanti o indietro in un brano
   Spotify. Precedente e successivo restano sotto **Comandi**.
 - **Riproduzione casuale e ripetizione: agente STR 1.10.0 o successivo**, e solo mentre suona lo Spotify di STR.
+- **Riproduzione casuale e ripetizione di una cartella:** solo mentre una cartella della libreria suona sul diffusore. **Spostarsi nel brano:** un brano della libreria, mentre suona.
 - **Deezer in casa: agente STR 1.10.0 o successivo.**
 - **Batteria del Portable: agente STR 1.10.2 o successivo.**
 

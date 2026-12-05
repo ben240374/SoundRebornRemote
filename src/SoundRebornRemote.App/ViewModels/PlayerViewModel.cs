@@ -337,6 +337,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
     /// <summary>« J'aime » / « Je n'aime pas » pour le titre Spotify en cours (agent 1.8.1+).</summary>
     public SpotifyLikeViewModel Like { get; }
 
+    /// <summary>Aléatoire et répétition d'un dossier de la bibliothèque qui joue sur l'enceinte.</summary>
+    public LibraryQueueViewModel Queue { get; }
+
     public PlayerViewModel(SpeakerManager speakers, PresetsViewModel presets, ArtworkCache artwork, ZoneLocator zones)
         : base(speakers)
     {
@@ -344,6 +347,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
         _artwork = artwork;
         _zones = zones;
         Like = new SpotifyLikeViewModel(speakers);
+        Queue = new LibraryQueueViewModel(speakers);
 
         Speakers.DeviceChanged += (_, device) => OnMainThread(() =>
         {
@@ -3235,6 +3239,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
             // Allumée ou en veille, chaque enceinte : toutes les 30 s (PowerInterval).
             _ = RefreshPowersAsync(false);
 
+            // La file de lecture d'un dossier : relue de loin en loin pendant qu'il joue.
+            Queue.Tick();
+
             // Le WebSocket est la source normale ; ce rafraîchissement ne sert
             // que lorsqu'il est tombé, pour ne pas matraquer le firmware.
             if (!device.Notifications.IsConnected)
@@ -3457,6 +3464,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
         {
             HasProgress = false;
             StopProgressTimer();
+            UpdateSeekable(null);
             return;
         }
 
@@ -3465,6 +3473,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
         _progressAt = DateTime.UtcNow;
         _progressRunning = nowPlaying.IsPlaying;
         HasProgress = true;
+        UpdateSeekable(nowPlaying);
         PaintProgress();
 
         if (_progressRunning)
@@ -3479,7 +3488,8 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
     private void PaintProgress()
     {
-        if (!HasProgress || _progressDuration <= 0)
+        // Pendant que le doigt déplace la boule, elle n'est pas ramenée en arrière.
+        if (!HasProgress || _progressDuration <= 0 || _seeking)
         {
             return;
         }
@@ -3532,6 +3542,159 @@ public sealed partial class PlayerViewModel : BaseViewModel
         }
     }
 
+    // ================================================================ Déplacer la lecture
+
+    /// <summary>
+    /// La barre devient une boule à faire glisser : l'agent dit que la lecture peut
+    /// être déplacée (GET /api/position, « seekable ») — un morceau de la
+    /// bibliothèque que l'enceinte lit elle-même, pendant qu'il joue. Jamais pour
+    /// une radio, Spotify ou en pause : l'agent refuserait.
+    /// </summary>
+    [ObservableProperty]
+    private bool _canSeek;
+
+    /// <summary>Le morceau et son état pour lesquels « seekable » a été demandé.</summary>
+    private string _seekKey = "";
+
+    /// <summary>Le doigt est sur la boule.</summary>
+    private bool _seeking;
+
+    /// <summary>Demande « seekable » à chaque morceau, et à chaque reprise après une pause.</summary>
+    private void UpdateSeekable(NowPlaying? nowPlaying)
+    {
+        if (nowPlaying is null || !nowPlaying.IsPlaying || Device?.Str is null)
+        {
+            // Un glissement en cours ne survit pas : la boule disparaît.
+            _seekKey = "";
+            _seeking = false;
+            CanSeek = false;
+            return;
+        }
+
+        var key = string.Join('|', Device?.Host, nowPlaying.Track, nowPlaying.Content?.Location);
+
+        if (string.Equals(key, _seekKey, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        _seekKey = key;
+        _seeking = false;
+        CanSeek = false;
+        _ = ReadSeekableAsync(key);
+    }
+
+    private async Task ReadSeekableAsync(string key)
+    {
+        if (Device?.Str is not { } str)
+        {
+            return;
+        }
+
+        try
+        {
+            var position = await str.GetPositionAsync().ConfigureAwait(true);
+
+            if (string.Equals(key, _seekKey, StringComparison.Ordinal))
+            {
+                CanSeek = position.Seekable && HasProgress;
+            }
+        }
+        catch (Exception)
+        {
+            // Agent sans /api/position, ou muet : la barre reste une simple barre.
+        }
+    }
+
+    /// <summary>Le doigt se pose sur la barre : l'avancement ne la déplace plus.</summary>
+    public void BeginSeek()
+    {
+        if (CanSeek)
+        {
+            _seeking = true;
+        }
+    }
+
+    /// <summary>Pendant le glissement : le temps visé (0 à 1 de la barre).</summary>
+    public void PreviewSeek(double fraction)
+    {
+        if (_seeking && _progressDuration > 0 && !double.IsNaN(fraction))
+        {
+            ProgressText = $"{TrackClock(Math.Clamp(fraction, 0, 1) * _progressDuration)} / {TrackClock(_progressDuration)}";
+        }
+    }
+
+    /// <summary>
+    /// Le doigt se lève : la lecture va à l'endroit choisi (POST /api/seek). La barre
+    /// y saute tout de suite ; l'enceinte confirme par son annonce suivante. Refusé :
+    /// la raison s'affiche et la barre revient où en est le morceau.
+    /// </summary>
+    public async Task EndSeekAsync(double fraction)
+    {
+        if (!_seeking)
+        {
+            return;
+        }
+
+        _seeking = false;
+
+        if (!CanSeek || _progressDuration <= 0 || double.IsNaN(fraction) || Device?.Str is not { } str)
+        {
+            PaintProgress();
+            return;
+        }
+
+        // Pas jusqu'au bout exact : l'agent le refuserait, ou le morceau finirait aussitôt.
+        var target = (int)Math.Round(Math.Clamp(fraction, 0, 1) * _progressDuration);
+        target = Math.Min(target, Math.Max(0, _progressDuration - 1));
+
+        var before = _progressBase + (_progressRunning ? (DateTime.UtcNow - _progressAt).TotalSeconds : 0);
+        var key = _seekKey;
+        SetProgressBase(target);
+
+        try
+        {
+            var result = await str.SeekAsync(target).ConfigureAwait(true);
+
+            if (string.Equals(key, _seekKey, StringComparison.Ordinal) && result.PositionSec >= 0)
+            {
+                SetProgressBase(result.PositionSec);
+            }
+        }
+        catch (Exception ex)
+        {
+            if (!string.Equals(key, _seekKey, StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            SetProgressBase(before);
+            var reason = StrLikedResult.ReasonOf(ex);
+
+            if (reason is "not-seekable" or "not-playing" or "length-unknown")
+            {
+                CanSeek = false;
+            }
+
+            IsError = true;
+            StatusMessage = ex is SpeakerException
+                ? Localization.Get(reason switch
+                {
+                    "not-playing" => "S_SeekNotPlaying",
+                    "not-seekable" or "length-unknown" => "S_SeekNotPossible",
+                    _ => "S_SeekRefused",
+                })
+                : Localization.Get("S_LikedUnreachable");
+        }
+    }
+
+    private void SetProgressBase(double seconds)
+    {
+        _progressBase = Math.Clamp(seconds, 0, _progressDuration);
+        _progressAt = DateTime.UtcNow;
+        PaintProgress();
+    }
+
     /// <summary>« 3:07 », ou « 1:02:07 » au-delà d'une heure.</summary>
     public static string TrackClock(double seconds)
     {
@@ -3546,6 +3709,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
     {
         _lastNowPlaying = nowPlaying;
         Like.Update(Device, nowPlaying);
+        Queue.Update(Device, nowPlaying);
 
         // La pastille « allumée » de l'enceinte pilotée suit ce qu'elle annonce.
         // NowPlaying.Standby n'est qu'un état par défaut (aucune enceinte), pas une lecture.

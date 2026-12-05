@@ -755,6 +755,7 @@ public sealed partial class LibraryViewModel : BaseViewModel
         PhoneTitle = track.DisplayTitle;
         PhoneDetail = string.IsNullOrWhiteSpace(track.Artist) ? track.Album ?? "" : track.Artist!;
         PhoneProgress = 0;
+        _phoneSeeking = false;
         UpdatePhoneButtons();
         UpdatePhoneTime();
         StatusMessage = null;
@@ -803,6 +804,7 @@ public sealed partial class LibraryViewModel : BaseViewModel
         IsPhoneActive = false;
         IsPhonePlaying = false;
         IsPhoneStarting = false;
+        _phoneSeeking = false;
         PhoneProgress = 0;
         PhoneTime = "";
         _phoneIndex = -1;
@@ -888,7 +890,77 @@ public sealed partial class LibraryViewModel : BaseViewModel
             return;
         }
 
+        // Pendant que le doigt déplace la boule, elle n'est pas ramenée en arrière.
+        if (_phoneSeeking)
+        {
+            return;
+        }
+
         var position = _phone.PositionSeconds;
+        var duration = PhoneDuration();
+
+        PhoneProgress = duration > 0 ? Math.Clamp(position / duration, 0, 1) : 0;
+        PhoneTime = FormatPhoneTime(position, duration);
+    }
+
+    // ================================================================ Déplacer la lecture
+
+    /// <summary>Le doigt est sur la boule de la barre d'avancement.</summary>
+    private bool _phoneSeeking;
+
+    /// <summary>Le doigt se pose sur la barre : l'avancement ne la déplace plus.</summary>
+    public void BeginPhoneSeek()
+    {
+        if (IsPhoneActive)
+        {
+            _phoneSeeking = true;
+        }
+    }
+
+    /// <summary>Pendant le glissement : le temps visé (0 à 1 de la barre).</summary>
+    public void PreviewPhoneSeek(double fraction)
+    {
+        if (!_phoneSeeking)
+        {
+            return;
+        }
+
+        var duration = PhoneDuration();
+
+        if (duration > 0)
+        {
+            PhoneTime = FormatPhoneTime(Math.Clamp(fraction, 0, 1) * duration, duration);
+        }
+    }
+
+    /// <summary>Le doigt se lève : la lecture va à l'endroit choisi (0 à 1 de la barre).</summary>
+    public void EndPhoneSeek(double fraction)
+    {
+        if (!_phoneSeeking)
+        {
+            return;
+        }
+
+        _phoneSeeking = false;
+        var duration = PhoneDuration();
+
+        if (IsPhoneActive && !IsPhoneStarting && duration > 0 && !double.IsNaN(fraction))
+        {
+            var target = Math.Clamp(fraction, 0, 1) * duration;
+
+            // Pas jusqu'au bout exact : le morceau finirait aussitôt.
+            _phone.SeekTo(Math.Min(target, Math.Max(0, duration - 1)));
+            PhoneProgress = Math.Clamp(target / duration, 0, 1);
+            PhoneTime = FormatPhoneTime(target, duration);
+            return;
+        }
+
+        UpdatePhoneTime();
+    }
+
+    /// <summary>La durée du lecteur, ou celle du serveur quand le lecteur ne la connaît pas encore.</summary>
+    private double PhoneDuration()
+    {
         var duration = _phone.DurationSeconds;
 
         if (duration <= 0 && _phoneIndex >= 0 && _phoneIndex < _phoneQueue.Count)
@@ -896,10 +968,12 @@ public sealed partial class LibraryViewModel : BaseViewModel
             duration = _phoneQueue[_phoneIndex].DurationSec;
         }
 
-        PhoneProgress = duration > 0 ? Math.Clamp(position / duration, 0, 1) : 0;
-        PhoneTime = duration > 0
+        return duration;
+    }
+
+    private static string FormatPhoneTime(double position, double duration)
+        => duration > 0
             ? string.Format(CultureInfo.InvariantCulture, "{0} / {1}",
                 StrLibraryTrack.FormatDuration((int)position), StrLibraryTrack.FormatDuration((int)duration))
             : StrLibraryTrack.FormatDuration((int)position);
-    }
 }

@@ -119,6 +119,8 @@ un morceau de la bibliothèque), une barre d'avancement apparaît sous le titre,
 temps écoulé et la durée. Pas de barre pour une radio, ni pour une touche Spotify de STR :
 l'agent ne donne pas encore la durée de ses morceaux.
 
+Pour un morceau de la bibliothèque que l'enceinte lit elle-même, la barre porte une petite boule : fais-la glisser pour avancer ou reculer dans le morceau. L'agent STR le permet seulement pendant la lecture, pas en pause ; pour une radio ou Spotify, la barre reste une simple barre.
+
 Quand Spotify joue et que l'agent STR est en version 1.8.1 ou plus récente, deux boutons
 apparaissent sous le titre : **J'aime** ajoute le morceau en cours aux Titres likés,
 **Je n'aime pas** l'en retire, comme les touches pouce de la télécommande. Le morceau va
@@ -151,6 +153,8 @@ elle continue si tu fermes l'application, mais un redémarrage de l'enceinte l'a
 lien n'apparaît que si l'agent connaît la minuterie. Avec l'agent STR 1.11.1 ou plus récent, le son baisse progressivement pendant les deux dernières minutes, au lieu de s'arrêter net.
 
 Quand le Spotify de STR joue (agent STR 1.10.0 ou plus récent), deux boutons s'ajoutent : **lecture aléatoire** l'allume ou l'éteint pour la playlist, **répéter** passe d'aucune répétition à toute la playlist, puis au seul titre, puis revient à aucune. Un bouton allumé est en couleur ; l'icône de répétition change pour le seul titre.
+
+Quand un dossier de la bibliothèque joue sur l'enceinte (lancé depuis la page **Bibliothèque musicale**, une carte « Écoutés récemment » ou une touche qui porte un dossier), les mêmes deux boutons apparaissent : **lecture aléatoire** mélange le dossier, **répéter** passe d'aucune répétition à tout le dossier, puis au seul morceau, puis revient à aucune. L'agent STR retient ce réglage pour les dossiers suivants, touches comprises. Rien pour une radio, Spotify (ses propres boutons ci-dessus) ou le Bluetooth.
 
 ### Volume
 
@@ -446,7 +450,7 @@ fonction demande l'agent STR.
 
 Sur chaque morceau, le **haut-parleur** le joue sur l'enceinte, le **casque** l'écoute sur ce téléphone ou cette tablette, lu directement sur le serveur : il faut être sur le même Wi-Fi. **Jouer le dossier sur l'enceinte** lance tout le dossier dans l'ordre des pistes, ou les albums d'un dossier d'artiste ; **Suivant** passe au morceau suivant. Pour garder ce qui joue sur une touche : onglet Lecture, **Garder ce qui joue sur une touche**.
 
-Pendant l'écoute sur l'appareil, une barre en bas de la page montre le morceau, son avancement et les boutons précédent, pause, suivant et arrêt ; à la fin d'un morceau, le suivant du dossier s'enchaîne. L'écoute s'arrête quand tu quittes la page. L'enceinte ne lit pas les fichiers FLAC ou WAV au-delà de 48 kHz : l'application le dit, et ils s'écoutent sur l'appareil. Un serveur éteint est signalé.
+Pendant l'écoute sur l'appareil, une barre en bas de la page montre le morceau, son avancement et les boutons précédent, pause, suivant et arrêt ; à la fin d'un morceau, le suivant du dossier s'enchaîne. Fais glisser la petite boule de la barre pour avancer ou reculer dans le morceau. L'écoute s'arrête quand tu quittes la page. L'enceinte ne lit pas les fichiers FLAC ou WAV au-delà de 48 kHz : l'application le dit, et ils s'écoutent sur l'appareil. Un serveur éteint est signalé.
 
 **Enregistrer** garde sur le téléphone un extrait de la radio internet que joue
 l'enceinte, pour le réécouter ou l'envoyer (WhatsApp, e-mail…). Touche **Enregistrer** :
@@ -748,6 +752,7 @@ dans Réglages → **Sauvegarde** avant, puis importe le fichier.
   l'agent STR ni le firmware Bose ne permettent d'avancer ou de reculer dans un titre
   Spotify. Précédent et suivant restent sous **Commandes**.
 - **Aléatoire et répétition : agent STR 1.10.0 ou plus récent**, et seulement pendant que le Spotify de STR joue.
+- **Aléatoire et répétition d'un dossier :** seulement pendant qu'un dossier de la bibliothèque joue sur l'enceinte. **Déplacer la lecture :** un morceau de la bibliothèque, pendant qu'il joue.
 - **Deezer dans la maison : agent STR 1.10.0 ou plus récent.**
 - **Batterie de la Portable : agent STR 1.10.2 ou plus récent.**
 

@@ -113,6 +113,8 @@ track), a progress bar appears below the title with the elapsed time and the len
 bar for a radio station or an STR Spotify key: the agent does not give the length of its
 tracks yet.
 
+For a music-library track the speaker fetches itself, the bar has a small ball: slide it to move forward or back in the track. The STR agent allows it only while the track plays, not while paused; for a radio or Spotify, the bar stays a plain bar.
+
 When Spotify plays and the STR agent is version 1.8.1 or later, two buttons appear under
 the title: **Like** adds the current song to Liked Songs, **Dislike** removes it, like the
 thumbs keys of the remote. The song goes to the Spotify account the **speaker** is logged
@@ -144,6 +146,8 @@ app, but a speaker restart cancels it. The link only appears when the agent know
 timer. With STR agent 1.11.1 or later, the music fades out over the last two minutes instead of stopping abruptly.
 
 While STR's Spotify plays (STR agent 1.10.0 or later), two more buttons appear: **shuffle** turns it on or off for the playlist, **repeat** steps from no repeat to the whole playlist, then to the one song, then back to none. A button that is on is coloured; the repeat icon changes for the one song.
+
+While a music-library folder plays on the speaker (started from the **Music library** page, a Recently played card or a key that holds a folder), the same two buttons appear: **shuffle** mixes the folder, **repeat** steps from no repeat to the whole folder, then to the one track, then back to none. The STR agent keeps this setting for the next folders, keys included. Nothing for a radio, Spotify (its own buttons above) or Bluetooth.
 
 ### Volume
 
@@ -427,7 +431,7 @@ directory. This needs the STR agent.
 
 On each track, the **speaker** icon plays it on the speaker, the **headphones** play it on this phone or tablet, read straight from the server: you need to be on the same Wi-Fi. **Play the folder on the speaker** starts the whole folder in track order, or the albums of an artist folder; **Next** goes to the next track. To keep what plays on a key: Now playing tab, **Keep what's playing on a key**.
 
-While listening on the device, a bar at the bottom of the page shows the track, its progress and the previous, pause, next and stop buttons; at the end of a track, the next one in the folder follows. Listening stops when you leave the page. The speaker cannot play FLAC or WAV files above 48 kHz: the app says so, and they can be heard on the device. A server that is off is reported.
+While listening on the device, a bar at the bottom of the page shows the track, its progress and the previous, pause, next and stop buttons; at the end of a track, the next one in the folder follows. Slide the small ball on the bar to move forward or back in the track. Listening stops when you leave the page. The speaker cannot play FLAC or WAV files above 48 kHz: the app says so, and they can be heard on the device. A server that is off is reported.
 
 **Record** keeps an extract of the internet radio the speaker is playing on your phone,
 to listen to it again or send it (WhatsApp, e-mail…). Tap **Record**: recording stops when
@@ -710,6 +714,7 @@ started from Visual Studio to the published version. Export them first in Settin
   STR agent nor the Bose firmware can skip forward or back within a Spotify track.
   Previous and next stay under **Controls**.
 - **Shuffle and repeat: STR agent 1.10.0 or later**, and only while STR's Spotify plays.
+- **Shuffle and repeat for a folder:** only while a music-library folder plays on the speaker. **Moving within a track:** a music-library track, while it plays.
 - **Deezer around the home: STR agent 1.10.0 or later.**
 - **Portable battery: STR agent 1.10.2 or later.**
 

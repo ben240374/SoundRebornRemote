@@ -118,6 +118,8 @@ ein Titel aus der Bibliothek), erscheint unter dem Titel ein Fortschrittsbalken 
 abgelaufener Zeit und Länge. Kein Balken bei einem Radiosender oder einer Spotify-Taste
 von STR: Der Agent gibt die Länge seiner Titel noch nicht an.
 
+Bei einem Stück aus der Musikbibliothek, das der Lautsprecher selbst abruft, hat die Leiste eine kleine Kugel: Schiebe sie, um im Stück vor- oder zurückzuspringen. Der STR-Agent erlaubt das nur während der Wiedergabe, nicht in der Pause; bei einem Radio oder Spotify bleibt die Leiste eine einfache Leiste.
+
 Wenn Spotify läuft und der STR-Agent Version 1.8.1 oder neuer hat, erscheinen unter dem
 Titel zwei Tasten: **Gefällt mir** fügt den laufenden Song zu den Lieblingssongs hinzu,
 **Gefällt mir nicht** entfernt ihn, wie die Daumentasten der Fernbedienung. Der Song landet
@@ -151,6 +153,8 @@ Er läuft weiter, wenn du die App schließt, ein Neustart des Lautsprechers bric
 ab. Der Link erscheint nur, wenn der Agent den Timer kennt. Mit dem STR-Agenten 1.11.1 oder neuer wird die Musik in den letzten zwei Minuten langsam leiser, statt abrupt zu enden.
 
 Wenn das Spotify von STR spielt (STR-Agent 1.10.0 oder neuer), kommen zwei Tasten hinzu: **Zufallswiedergabe** schaltet sie für die Playlist ein oder aus, **Wiederholen** wechselt von keiner Wiederholung zur ganzen Playlist, dann zum einzelnen Titel und wieder zu keiner. Eine eingeschaltete Taste ist farbig; für den einzelnen Titel ändert sich das Wiederholen-Symbol.
+
+Während ein Ordner der Musikbibliothek auf dem Lautsprecher spielt (gestartet über die Seite **Musikbibliothek**, eine Karte „Zuletzt gehört“ oder eine Taste mit einem Ordner), erscheinen dieselben zwei Tasten: **Zufallswiedergabe** mischt den Ordner, **Wiederholen** wechselt von keiner Wiederholung zum ganzen Ordner, dann zum einzelnen Stück und wieder zu keiner. Der STR-Agent behält diese Einstellung für die nächsten Ordner, Tasten eingeschlossen. Nichts bei einem Radio, Spotify (seine eigenen Tasten oben) oder Bluetooth.
 
 ### Lautstärke
 
@@ -444,7 +448,7 @@ Webradio, das im Verzeichnis fehlt. Dafür ist der STR-Agent nötig.
 
 Bei jedem Titel spielt das **Lautsprecher**-Symbol ihn auf dem Lautsprecher, der **Kopfhörer** auf diesem Handy oder Tablet, direkt vom Server gelesen: Du musst im selben WLAN sein. **Ordner auf dem Lautsprecher abspielen** startet den ganzen Ordner in Titelreihenfolge oder die Alben eines Künstlerordners; **Weiter** springt zum nächsten Titel. Um das Gespielte auf einer Taste zu behalten: Tab Wiedergabe, **Laufendes auf eine Taste legen**.
 
-Während der Wiedergabe auf dem Gerät zeigt eine Leiste unten auf der Seite den Titel, seinen Fortschritt und die Tasten Zurück, Pause, Weiter und Stopp; am Ende eines Titels folgt der nächste aus dem Ordner. Die Wiedergabe endet, wenn du die Seite verlässt. Der Lautsprecher spielt keine FLAC- oder WAV-Dateien über 48 kHz: Die App sagt es, und sie lassen sich auf dem Gerät hören. Ein ausgeschalteter Server wird gemeldet.
+Während der Wiedergabe auf dem Gerät zeigt eine Leiste unten auf der Seite den Titel, seinen Fortschritt und die Tasten Zurück, Pause, Weiter und Stopp; am Ende eines Titels folgt der nächste aus dem Ordner. Schiebe die kleine Kugel auf der Leiste, um im Stück vor- oder zurückzuspringen. Die Wiedergabe endet, wenn du die Seite verlässt. Der Lautsprecher spielt keine FLAC- oder WAV-Dateien über 48 kHz: Die App sagt es, und sie lassen sich auf dem Gerät hören. Ein ausgeschalteter Server wird gemeldet.
 
 **Aufnehmen** speichert einen Ausschnitt des Internetradios, das der Lautsprecher
 spielt, auf dem Telefon – zum erneuten Anhören oder zum Versenden (WhatsApp, E-Mail…).
@@ -750,6 +754,7 @@ vorher unter Einstellungen → **Sicherung** und importiere dann die Datei.
   weder der STR-Agent noch die Bose-Firmware erlauben es, in einem Spotify-Titel vor- oder
   zurückzuspringen. Zurück und Weiter bleiben unter **Steuerung**.
 - **Zufallswiedergabe und Wiederholen: STR-Agent 1.10.0 oder neuer**, und nur, während das Spotify von STR spielt.
+- **Zufallswiedergabe und Wiederholen für einen Ordner:** nur, während ein Ordner der Musikbibliothek auf dem Lautsprecher spielt. **Im Stück springen:** ein Stück der Musikbibliothek, während es spielt.
 - **Deezer im Haus: STR-Agent 1.10.0 oder neuer.**
 - **Akku der Portable: STR-Agent 1.10.2 oder neuer.**
 

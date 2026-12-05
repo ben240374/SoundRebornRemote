@@ -116,6 +116,8 @@ altavoz, una pista de la biblioteca), aparece bajo el título una barra de progr
 tiempo transcurrido y la duración. No hay barra para una emisora ni para una tecla de
 Spotify de STR: el agente aún no da la duración de sus canciones.
 
+Para una pista de la biblioteca que el altavoz obtiene por sí mismo, la barra tiene una pequeña bola: deslízala para avanzar o retroceder en la pista. El agente STR solo lo permite mientras suena, no en pausa; para una emisora o Spotify, la barra sigue siendo una barra simple.
+
 Cuando suena Spotify y el agente STR es la versión 1.8.1 o posterior, aparecen dos botones
 bajo el título: **Me gusta** añade la canción actual a Tus me gusta, **No me gusta** la
 quita, como las teclas de pulgar del mando. La canción va a la cuenta de Spotify con la que
@@ -148,6 +150,8 @@ corriendo si cierras la aplicación, pero un reinicio del altavoz lo cancela. El
 solo aparece si el agente conoce el temporizador. Con el agente STR 1.11.1 o posterior, la música baja poco a poco durante los dos últimos minutos, en lugar de cortarse de golpe.
 
 Mientras suena el Spotify de STR (agente STR 1.10.0 o posterior), aparecen dos botones más: **aleatorio** lo activa o desactiva para la lista, **repetir** pasa de no repetir a toda la lista, luego a la canción sola y vuelve a no repetir. Un botón activado aparece en color; el icono de repetir cambia para la canción sola.
+
+Mientras una carpeta de la biblioteca suena en el altavoz (iniciada desde la página **Biblioteca musical**, una tarjeta de Escuchado recientemente o una tecla que guarda una carpeta), aparecen los mismos dos botones: **aleatorio** mezcla la carpeta, **repetir** pasa de no repetir a toda la carpeta, luego a la pista sola y vuelve a no repetir. El agente STR guarda este ajuste para las carpetas siguientes, teclas incluidas. Nada para una emisora, Spotify (sus propios botones arriba) o el Bluetooth.
 
 ### Volumen
 
@@ -438,7 +442,7 @@ Requiere el agente STR.
 
 En cada pista, el **altavoz** la reproduce en el altavoz, los **auriculares** la escuchan en este teléfono o tableta, leída directamente del servidor: hay que estar en la misma wifi. **Reproducir la carpeta en el altavoz** inicia toda la carpeta en el orden de las pistas, o los álbumes de una carpeta de artista; **Siguiente** pasa a la pista siguiente. Para guardar lo que suena en una tecla: pestaña Reproducción, **Guardar lo que suena en una tecla**.
 
-Mientras se escucha en el dispositivo, una barra en la parte inferior de la página muestra la pista, su avance y los botones anterior, pausa, siguiente y detener; al final de una pista, sigue la siguiente de la carpeta. La escucha se detiene al salir de la página. El altavoz no reproduce archivos FLAC o WAV de más de 48 kHz: la aplicación lo indica, y se pueden escuchar en el dispositivo. Un servidor apagado se señala.
+Mientras se escucha en el dispositivo, una barra en la parte inferior de la página muestra la pista, su avance y los botones anterior, pausa, siguiente y detener; al final de una pista, sigue la siguiente de la carpeta. Desliza la pequeña bola de la barra para avanzar o retroceder en la pista. La escucha se detiene al salir de la página. El altavoz no reproduce archivos FLAC o WAV de más de 48 kHz: la aplicación lo indica, y se pueden escuchar en el dispositivo. Un servidor apagado se señala.
 
 **Grabar** guarda en el teléfono un fragmento de la radio por internet que reproduce el
 altavoz, para volver a escucharlo o enviarlo (WhatsApp, correo…). Toca **Grabar**: la
@@ -736,6 +740,7 @@ de prueba lanzada desde Visual Studio a la versión publicada. Expórtalas antes
   leer, pero ni el agente STR ni el firmware de Bose permiten avanzar o retroceder dentro de
   una canción de Spotify. Anterior y siguiente siguen en **Controles**.
 - **Aleatorio y repetir: agente STR 1.10.0 o posterior**, y solo mientras suena el Spotify de STR.
+- **Aleatorio y repetir para una carpeta:** solo mientras una carpeta de la biblioteca suena en el altavoz. **Moverse en una pista:** una pista de la biblioteca, mientras suena.
 - **Deezer en casa: agente STR 1.10.0 o posterior.**
 - **Batería del Portable: agente STR 1.10.2 o posterior.**
 

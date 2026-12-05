@@ -185,6 +185,23 @@ public sealed class AndroidLocalPlayer : ILocalPlayer
         }
     });
 
+    public void SeekTo(double seconds) => OnMain(() =>
+    {
+        if (_player is not { } player)
+        {
+            return;
+        }
+
+        try
+        {
+            player.SeekTo((long)(Math.Max(0, seconds) * 1000));
+        }
+        catch (Exception)
+        {
+            // Morceau pas encore prêt : la lecture continue où elle en est.
+        }
+    });
+
     public void Stop() => OnMain(() =>
     {
         _generation++;
