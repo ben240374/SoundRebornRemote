@@ -1,6 +1,6 @@
 # SoundReborn Remote — Handleiding
 
-Versie 1.9.3 · Android 7 en hoger
+Versie 1.12.0 · Android 7 en hoger
 
 > Talen: [Français](fr.md) · [English](en.md) · [Deutsch](de.md) · **Nederlands** · [Español](es.md) · [Italiano](it.md)
 

@@ -1,6 +1,6 @@
 # SoundReborn Remote — Handbuch
 
-Version 1.9.3 · Android 7 und neuer
+Version 1.12.0 · Android 7 und neuer
 
 > Sprachen: [Français](fr.md) · [English](en.md) · **Deutsch** · [Nederlands](nl.md) · [Español](es.md) · [Italiano](it.md)
 
