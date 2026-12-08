@@ -6,6 +6,16 @@ Android remote for Bose SoundTouch speakers, written in C# with .NET MAUI.
 It talks to the speaker directly over the local network: no account, no cloud,
 no service in between.
 
+<p align="center">
+  <a href="https://github.com/ben240374/SoundRebornRemote/releases/latest/download/SoundRebornRemote.apk"><img src="https://img.shields.io/badge/Download-APK%20for%20Android-2f7ff0?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK for Android" /></a>
+  <a href="https://github.com/ben240374/SoundRebornRemote/releases/latest"><img src="https://img.shields.io/github/v/release/ben240374/SoundRebornRemote?label=version&color=2f7ff0" alt="Latest version" /></a>
+</p>
+
+**Just want the app?** [Download the APK](https://github.com/ben240374/SoundRebornRemote/releases/latest/download/SoundRebornRemote.apk) (the latest release, always), open it on
+an Android 7.0 or newer phone or tablet and allow the installation when Android asks. No need
+for the source code. Release notes and the manuals in PDF are on the
+[latest release page](https://github.com/ben240374/SoundRebornRemote/releases/latest). Once installed, the app checks GitHub for new versions itself.
+
 > A personal project, unaffiliated with Bose Corporation. "Bose" and "SoundTouch" are
 > trademarks of Bose Corporation, named here only to state what hardware this works with.
 >
@@ -388,6 +398,17 @@ Trademark notices, the credit to STR and the support scope are in [NOTICE.md](NO
 Télécommande Android pour enceintes Bose SoundTouch, écrite en C# avec .NET MAUI.
 Elle parle directement à l'enceinte sur le réseau local : aucun compte, aucun cloud,
 aucun service intermédiaire.
+
+<p align="center">
+  <a href="https://github.com/ben240374/SoundRebornRemote/releases/latest/download/SoundRebornRemote.apk"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-l%27APK%20Android-2f7ff0?style=for-the-badge&logo=android&logoColor=white" alt="Télécharger l'APK pour Android" /></a>
+  <a href="https://github.com/ben240374/SoundRebornRemote/releases/latest"><img src="https://img.shields.io/github/v/release/ben240374/SoundRebornRemote?label=version&color=2f7ff0" alt="Dernière version" /></a>
+</p>
+
+**Tu veux juste l'application ?** [Télécharge l'APK](https://github.com/ben240374/SoundRebornRemote/releases/latest/download/SoundRebornRemote.apk) (toujours la dernière version),
+ouvre-le sur un téléphone ou une tablette Android 7.0 ou plus récent et autorise
+l'installation quand Android le demande. Pas besoin du code source. Les notes de version et
+les manuels en PDF sont sur la [page de la dernière version](https://github.com/ben240374/SoundRebornRemote/releases/latest). Une fois installée,
+l'application cherche elle-même les nouvelles versions sur GitHub.
 
 > Projet personnel, sans lien avec Bose Corporation. « Bose » et « SoundTouch » sont des
 > marques de Bose Corporation, citées ici uniquement pour indiquer la compatibilité.
