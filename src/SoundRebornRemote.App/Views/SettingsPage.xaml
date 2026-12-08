@@ -275,6 +275,94 @@
                                 <Button Text="{DynamicResource L_AlarmAdd}" Command="{Binding AddAlarmCommand}"
                                         IsVisible="{Binding ShowAddButton}" />
 
+                                <!--
+                                    Jours sans réveil : aucun réveil de cette enceinte ne sonne ces
+                                    jours-là. Une date, une période (avec, au besoin, seulement certains
+                                    jours de la semaine) et les jours fériés d'un pays, tenus à jour.
+                                -->
+                                <VerticalStackLayout IsVisible="{Binding SkipDaysAvailable}" Margin="0,8,0,0">
+                                    <views:CollapsibleSection Title="{DynamicResource L_SkipTitle}">
+                                        <VerticalStackLayout Spacing="8">
+                                            <Label Text="{DynamicResource L_SkipNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+
+                                            <Label Text="{DynamicResource L_SkipNone}" Style="{StaticResource CaptionLabel}"
+                                                   IsVisible="{Binding HasSkipRows, Converter={StaticResource InvertedBool}}" />
+
+                                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding SkipRows}" Spacing="4">
+                                                <BindableLayout.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:SkipDayRow">
+                                                        <Border Style="{StaticResource TileCard}" Padding="10,6">
+                                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                                <VerticalStackLayout Grid.Column="0" Spacing="1" VerticalOptions="Center">
+                                                                    <Label Text="{Binding Text}" FontSize="14" LineBreakMode="WordWrap" />
+                                                                    <Label Text="{Binding Detail}" Style="{StaticResource CaptionLabel}"
+                                                                           IsVisible="{Binding HasDetail}" />
+                                                                </VerticalStackLayout>
+                                                                <Border Grid.Column="1" Style="{StaticResource IconSquareSmall}" VerticalOptions="Center"
+                                                                        SemanticProperties.Description="{DynamicResource L_SkipRemove}">
+                                                                    <Border.GestureRecognizers>
+                                                                        <TapGestureRecognizer
+                                                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AlarmsViewModel}}, Path=RemoveSkipRowCommand}"
+                                                                            CommandParameter="{Binding .}" />
+                                                                    </Border.GestureRecognizers>
+                                                                    <Path Style="{StaticResource IconPathSmall}" Fill="{StaticResource DangerBrush}"
+                                                                          Data="M9,3 H15 V5 H20 V7 H4 V5 H9 Z M6,8 H18 L17,21 H7 Z" />
+                                                                </Border>
+                                                            </Grid>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </BindableLayout.ItemTemplate>
+                                            </VerticalStackLayout>
+
+                                            <Label Text="{Binding SkipCountText}" Style="{StaticResource CaptionLabel}" />
+
+                                            <!-- Jours fériés du pays choisi, ajoutés pour les douze prochains mois et tenus à jour. -->
+                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                                <CheckBox Grid.Column="0" IsChecked="{Binding HolidaysOn, Mode=TwoWay}" VerticalOptions="Center" />
+                                                <Label Grid.Column="1" Text="{DynamicResource L_SkipHolidays}" Style="{StaticResource SubtitleLabel}"
+                                                       VerticalOptions="Center" LineBreakMode="WordWrap" />
+                                            </Grid>
+                                            <Picker Title="{DynamicResource L_SkipCountry}" ItemsSource="{Binding HolidayCountryLabels}"
+                                                    SelectedIndex="{Binding HolidayCountryIndex, Mode=TwoWay}" />
+                                            <Label Text="{DynamicResource L_SkipHolidaysNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+
+                                            <!-- Ajouter une date ou une période. -->
+                                            <Label Text="{DynamicResource L_SkipAddTitle}" Style="{StaticResource CaptionLabel}" Margin="0,6,0,0" />
+                                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="8">
+                                                <Label Grid.Row="0" Grid.Column="0" Text="{DynamicResource L_SkipFrom}" VerticalOptions="Center" />
+                                                <DatePicker Grid.Row="0" Grid.Column="1" Date="{Binding SkipFrom, Mode=TwoWay}" Format="ddd dd/MM/yyyy" />
+                                                <Label Grid.Row="1" Grid.Column="0" Text="{DynamicResource L_SkipTo}" VerticalOptions="Center" />
+                                                <DatePicker Grid.Row="1" Grid.Column="1" Date="{Binding SkipTo, Mode=TwoWay}" Format="ddd dd/MM/yyyy" />
+                                            </Grid>
+
+                                            <!-- Sur une période : seulement les jours de la semaine cochés. -->
+                                            <VerticalStackLayout Spacing="2" IsVisible="{Binding IsSkipRange}">
+                                                <Label Text="{DynamicResource L_SkipWeekdays}" Style="{StaticResource CaptionLabel}" />
+                                                <Grid ColumnDefinitions="Auto,*,Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="2">
+                                                    <CheckBox Grid.Row="0" Grid.Column="0" IsChecked="{Binding SkipOnMonday, Mode=TwoWay}" VerticalOptions="Center" />
+                                                    <Label Grid.Row="0" Grid.Column="1" Text="{DynamicResource L_DayMonday}" VerticalOptions="Center" />
+                                                    <CheckBox Grid.Row="0" Grid.Column="2" IsChecked="{Binding SkipOnTuesday, Mode=TwoWay}" VerticalOptions="Center" />
+                                                    <Label Grid.Row="0" Grid.Column="3" Text="{DynamicResource L_DayTuesday}" VerticalOptions="Center" />
+                                                    <CheckBox Grid.Row="0" Grid.Column="4" IsChecked="{Binding SkipOnWednesday, Mode=TwoWay}" VerticalOptions="Center" />
+                                                    <Label Grid.Row="0" Grid.Column="5" Text="{DynamicResource L_DayWednesday}" VerticalOptions="Center" />
+                                                    <CheckBox Grid.Row="1" Grid.Column="0" IsChecked="{Binding SkipOnThursday, Mode=TwoWay}" VerticalOptions="Center" />
+                                                    <Label Grid.Row="1" Grid.Column="1" Text="{DynamicResource L_DayThursday}" VerticalOptions="Center" />
+                                                    <CheckBox Grid.Row="1" Grid.Column="2" IsChecked="{Binding SkipOnFriday, Mode=TwoWay}" VerticalOptions="Center" />
+                                                    <Label Grid.Row="1" Grid.Column="3" Text="{DynamicResource L_DayFriday}" VerticalOptions="Center" />
+                                                    <CheckBox Grid.Row="1" Grid.Column="4" IsChecked="{Binding SkipOnSaturday, Mode=TwoWay}" VerticalOptions="Center" />
+                                                    <Label Grid.Row="1" Grid.Column="5" Text="{DynamicResource L_DaySaturday}" VerticalOptions="Center" />
+                                                    <CheckBox Grid.Row="2" Grid.Column="0" IsChecked="{Binding SkipOnSunday, Mode=TwoWay}" VerticalOptions="Center" />
+                                                    <Label Grid.Row="2" Grid.Column="1" Text="{DynamicResource L_DaySunday}" VerticalOptions="Center" />
+                                                </Grid>
+                                            </VerticalStackLayout>
+
+                                            <Label Text="{Binding SkipPreview}" FontSize="13" LineBreakMode="WordWrap" />
+                                            <Button Text="{DynamicResource L_SkipAdd}" Command="{Binding AddSkipDaysCommand}"
+                                                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBool}}" />
+                                        </VerticalStackLayout>
+                                    </views:CollapsibleSection>
+                                </VerticalStackLayout>
+
                                 <!-- Touche de répétition : quelle touche de la télécommande répète un réveil qui sonne. -->
                                 <VerticalStackLayout Spacing="6" IsVisible="{Binding ShowSnoozeKeys}" Margin="0,8,0,0">
                                     <Label Text="{DynamicResource L_SnoozeKeysTitle}" Style="{StaticResource SectionLabel}" />
@@ -368,6 +456,15 @@
                                                 VerticalOptions="Center" />
                                         <Label Grid.Column="1" Text="{Binding AlarmVolumeLabel}" WidthRequest="36"
                                                HorizontalTextAlignment="End" VerticalOptions="Center" />
+                                    </Grid>
+
+                                    <!-- Montée progressive : seulement avec un volume, et un agent qui la connaît. -->
+                                    <Grid IsVisible="{Binding UseAlarmVolume}">
+                                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding FadeInAvailable}">
+                                            <CheckBox Grid.Column="0" IsChecked="{Binding AlarmFadeIn, Mode=TwoWay}" VerticalOptions="Center" />
+                                            <Label Grid.Column="1" Text="{DynamicResource L_AlarmFadeIn}" Style="{StaticResource SubtitleLabel}"
+                                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
+                                        </Grid>
                                     </Grid>
 
                                     <Label Text="{DynamicResource L_AlarmAutoOffTitle}" Style="{StaticResource CaptionLabel}" />

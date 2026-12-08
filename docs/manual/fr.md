@@ -105,7 +105,7 @@ En haut, une carte par enceinte connue, avec son modèle et la version de son ag
 La carte encadrée de bleu est l'enceinte pilotée ; touche une autre carte pour basculer,
 sans passer par les réglages.
 
-Sous le petit haut-parleur de chaque carte, une pastille dit l'état de l'enceinte : **verte**, elle est allumée (elle joue, est en pause ou attend une source) ; **grise**, elle est en veille ; pas de pastille, elle ne répond pas. L'état de chaque enceinte est relu toutes les 30 secondes environ, celui de l'enceinte pilotée tout de suite. La liaison avec l'enceinte (direct ou sondage) se lit dans Réglages, **Diagnostic**.
+Sous le petit haut-parleur de chaque carte, une pastille dit l'état de l'enceinte : **verte**, elle est allumée (elle joue, est en pause ou attend une source) ; **grise**, elle est en veille ; pas de pastille, elle ne répond pas. L'état de chaque enceinte est relu toutes les 30 secondes environ, celui de l'enceinte pilotée tout de suite. La liaison avec l'enceinte (direct ou sondage) se lit dans Réglages, **Diagnostic**. À côté, des arcs disent le **Wi-Fi** de l'enceinte : quatre pour un signal excellent, trois bon, deux moyen (en orange), un faible (en rouge) ; une **prise** veut dire qu'elle est reliée par un câble. Rien quand ce n'est pas connu. Le signal est lu sur l'enceinte elle-même toutes les cinq minutes environ.
 
 Une enceinte qui fait partie d'une paire stéréo porte sur sa carte le nom de la paire. Quand l'application passe en arrière-plan (réduite, ou écran éteint), elle cesse d'interroger les enceintes ; à son retour, elle relit tout aussitôt. Quand une version plus récente de l'agent STR existe, elle s'affiche en rouge foncé à côté de la version (« 1.10.2 dispo »). Une SoundTouch Portable montre aussi sa charge (« 🔋 62 % », « en charge », « sur secteur » ou le temps restant), en rouge à 20 % ou moins sur batterie (agent STR 1.10.2 ou plus récent).
 
@@ -360,6 +360,7 @@ plus tard. **Une fois** ou **Deux fois** ramène les touches.
 - **★ Ajouter ce qui joue** garde la radio que l'enceinte joue ; dans la recherche,
   **⋯ Touches, Local…** propose **★ Ajouter aux favoris STR**.
 - Une station Pandora s'affiche, mais se lance depuis l'application STR.
+- **Ranger la liste** (dès deux favoris), ou un appui long sur un favori puis le glisser sur un autre, change l'ordre, comme pour **Local**. L'ordre est envoyé à l'enceinte, qui le transmet aux autres enceintes STR et à l'application sur ordinateur.
 - La pastille du bouton **★ STR** indique le nombre de favoris.
 
 ### Trouver une station
@@ -448,7 +449,7 @@ fonction demande l'agent STR.
 
 **Bibliothèque musicale** (agent STR requis) ouvre la musique de tes serveurs du réseau — un NAS Synology, une FRITZ!Box, Plex… — et de la clé USB branchée sur l'enceinte. C'est l'agent qui les cherche et lit leurs dossiers : la liste montre les serveurs activés sur l'enceinte. **Ajouter un serveur** montre ceux que l'enceinte voit sur le réseau : **Activer** en fait une source de musique de cette enceinte, et il se parcourt aussitôt ; la lecture sur l'enceinte peut demander quelques minutes la première fois. Quand aucun serveur n'est activé, cette liste s'affiche d'elle-même. Touche un serveur, puis un dossier ; **Remonter**, ou le bouton retour d'Android, revient d'un cran, et **Afficher la suite** lit les dossiers de plus de 200 éléments.
 
-Sur chaque morceau, le **haut-parleur** le joue sur l'enceinte, le **casque** l'écoute sur ce téléphone ou cette tablette, lu directement sur le serveur : il faut être sur le même Wi-Fi. **Jouer le dossier sur l'enceinte** lance tout le dossier dans l'ordre des pistes, ou les albums d'un dossier d'artiste ; **Suivant** passe au morceau suivant. Pour garder ce qui joue sur une touche : onglet Lecture, **Garder ce qui joue sur une touche**.
+Sur chaque morceau, le **haut-parleur** le joue sur l'enceinte, le **casque** l'écoute sur ce téléphone ou cette tablette, lu directement sur le serveur : il faut être sur le même Wi-Fi. **Jouer le dossier sur l'enceinte** lance tout le dossier dans l'ordre des pistes, ou les albums d'un dossier d'artiste ; **Suivant** passe au morceau suivant. Pour garder ce qui joue sur une touche : onglet Lecture, **Garder ce qui joue sur une touche**. Dans un dossier de plusieurs morceaux, le haut-parleur joue ce morceau puis la suite du dossier : suivant, précédent, aléatoire et répétition fonctionnent (pour les morceaux affichés).
 
 Pendant l'écoute sur l'appareil, une barre en bas de la page montre le morceau, son avancement et les boutons précédent, pause, suivant et arrêt ; à la fin d'un morceau, le suivant du dossier s'enchaîne. Fais glisser la petite boule de la barre pour avancer ou reculer dans le morceau. L'écoute s'arrête quand tu quittes la page. L'enceinte ne lit pas les fichiers FLAC ou WAV au-delà de 48 kHz : l'application le dit, et ils s'écoutent sur l'appareil. Un serveur éteint est signalé.
 
@@ -523,7 +524,7 @@ garderait de côté derrière lui serait remplacé.
 
 ## 8. L'onglet Réglages
 
-![Enceintes connues](../images/07-reglages-enceintes.jpg)
+![Réglages de l'enceinte](../images/07-reglages-enceintes.jpg)
 
 Les rubriques **Langue** (avec le thème), **Volume de départ**, **Écran de l'enceinte**, **Réveils**, **Spotify & Deezer** et **Sauvegarde** sont repliées : un appui sur leur titre ou sur la flèche à droite les ouvre ou les replie. Toutes sont repliées à chaque lancement de l'application.
 
@@ -560,6 +561,10 @@ horloge n'est pas encore à l'heure. Si le fuseau horaire de l'enceinte est vide
 celui du téléphone est enregistré avec le réveil suivant. Les réveils modifiés ailleurs —
 page téléphone STR, application de bureau — ne sont pas écrasés : l'application
 n'enregistre que ce que tu as changé. Agent STR requis. L'heure se règle sur le cadran du téléphone. La corbeille d'une ligne supprime le réveil, après confirmation.
+
+**Montée progressive** (agent STR 1.13.0 ou plus récent) : avec un volume choisi, la case fait démarrer le réveil doucement ; il atteint son volume en une minute. Toucher au volume pendant la montée l'arrête.
+
+**Jours sans réveil** (dans la carte des réveils) : aucun réveil de cette enceinte ne sonne ces jours-là. Choisis une date, ou une période **Du** … **Au** … ; sur une période, décoche les jours de la semaine à ne pas prendre (par exemple, seulement les mercredis de juillet). Chaque date s'affiche avec son jour, et des jours qui se suivent forment une seule ligne. **Jours fériés du pays** ajoute les jours fériés nationaux des douze prochains mois pour le pays choisi (par défaut celui du téléphone) : Belgique, France, Luxembourg, Suisse, Pays-Bas, Allemagne, Autriche, Espagne, Italie, Royaume-Uni (Angleterre et pays de Galles) ou États-Unis. L'application les tient à jour à chaque ouverture des réveils et retire les dates passées ; un jour férié retiré de la liste n'est pas remis. Les jours propres à une région n'y sont pas : ajoute-les à la main. L'enceinte garde 120 jours au plus (60 sur un agent plus ancien).
 
 **Touche de répétition** (dans la carte des réveils) : coche la touche de la télécommande
 qui répète un réveil qui sonne — **AUX**, **Pouce levé** ou **Pouce baissé** — puis
@@ -752,6 +757,7 @@ dans Réglages → **Sauvegarde** avant, puis importe le fichier.
   l'agent STR ni le firmware Bose ne permettent d'avancer ou de reculer dans un titre
   Spotify. Précédent et suivant restent sous **Commandes**.
 - **Aléatoire et répétition : agent STR 1.10.0 ou plus récent**, et seulement pendant que le Spotify de STR joue.
+- **Jours fériés : nationaux seulement**, calculés par l'application ; les jours d'une région, d'un canton ou d'un Land s'ajoutent à la main.
 - **Aléatoire et répétition d'un dossier :** seulement pendant qu'un dossier de la bibliothèque joue sur l'enceinte. **Déplacer la lecture :** un morceau de la bibliothèque, pendant qu'il joue.
 - **Deezer dans la maison : agent STR 1.10.0 ou plus récent.**
 - **Batterie de la Portable : agent STR 1.10.2 ou plus récent.**

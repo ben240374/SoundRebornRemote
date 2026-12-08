@@ -102,7 +102,7 @@ Arriba, una tarjeta por altavoz conocido, con su modelo y la versión de su agen
 tarjeta con borde azul es el altavoz que se controla; toca otra tarjeta para cambiar, sin
 pasar por los ajustes.
 
-Bajo el pequeño altavoz de cada tarjeta, un punto indica el estado del altavoz: **verde**, está encendido (reproduce, está en pausa o espera una fuente); **gris**, está en reposo; sin punto, no responde. Cada altavoz se vuelve a leer cada 30 segundos aproximadamente, el controlado al momento. El enlace con el altavoz (directo o sondeo) se ve en Ajustes, **Diagnóstico**.
+Bajo el pequeño altavoz de cada tarjeta, un punto indica el estado del altavoz: **verde**, está encendido (reproduce, está en pausa o espera una fuente); **gris**, está en reposo; sin punto, no responde. Cada altavoz se vuelve a leer cada 30 segundos aproximadamente, el controlado al momento. El enlace con el altavoz (directo o sondeo) se ve en Ajustes, **Diagnóstico**. Al lado, unos arcos indican el **Wi-Fi** del altavoz: cuatro con una señal excelente, tres buena, dos regular (en naranja), uno débil (en rojo); un **enchufe** significa que está conectado por cable. Nada cuando no se sabe. La señal se lee en el propio altavoz cada cinco minutos aproximadamente.
 
 Un altavoz que forma parte de un par estéreo muestra el nombre del par en su tarjeta. Cuando la aplicación pasa a segundo plano (minimizada o con la pantalla apagada), deja de consultar los altavoces; al volver, lo relee todo enseguida. Cuando existe una versión más reciente del agente STR, aparece en rojo oscuro junto a la versión («1.10.2 disponible»). Un SoundTouch Portable muestra además su carga («🔋 62 %», «cargando», «conectado a la red» o el tiempo restante), en rojo al 20 % o menos con batería (agente STR 1.10.2 o posterior).
 
@@ -354,6 +354,7 @@ el ordenador. **Una vez** o **Dos veces** devuelve las teclas.
 - **★ Añadir lo que suena** guarda la radio que suena en el altavoz; en la búsqueda,
   **⋯ Teclas, Local…** ofrece **★ Añadir a favoritos STR**.
 - Una emisora de Pandora aparece en la lista, pero se pone desde la aplicación STR.
+- **Ordenar la lista** (desde dos favoritos), o mantener pulsado un favorito y arrastrarlo sobre otro, cambia el orden, como en **Local**. El orden se envía al altavoz, que lo pasa a los demás altavoces STR y a la aplicación del ordenador.
 - La insignia del botón **★ STR** indica el número de favoritos.
 
 ### Encontrar una emisora
@@ -440,7 +441,7 @@ Requiere el agente STR.
 
 **Biblioteca musical** (requiere el agente STR) abre la música de tus servidores de la red — un NAS Synology, una FRITZ!Box, Plex… — y de la memoria USB conectada al altavoz. Es el agente quien los busca y lee sus carpetas: la lista muestra los servidores activados en el altavoz. **Añadir un servidor** muestra los que el altavoz ve en la red: **Activar** convierte uno en fuente de música de este altavoz, y se puede explorar al momento; la reproducción en el altavoz puede tardar unos minutos la primera vez. Si no hay ningún servidor activado, esa lista aparece sola. Toca un servidor y luego una carpeta; **Subir**, o el botón atrás de Android, vuelve un nivel, y **Mostrar más** lee las carpetas de más de 200 elementos.
 
-En cada pista, el **altavoz** la reproduce en el altavoz, los **auriculares** la escuchan en este teléfono o tableta, leída directamente del servidor: hay que estar en la misma wifi. **Reproducir la carpeta en el altavoz** inicia toda la carpeta en el orden de las pistas, o los álbumes de una carpeta de artista; **Siguiente** pasa a la pista siguiente. Para guardar lo que suena en una tecla: pestaña Reproducción, **Guardar lo que suena en una tecla**.
+En cada pista, el **altavoz** la reproduce en el altavoz, los **auriculares** la escuchan en este teléfono o tableta, leída directamente del servidor: hay que estar en la misma wifi. **Reproducir la carpeta en el altavoz** inicia toda la carpeta en el orden de las pistas, o los álbumes de una carpeta de artista; **Siguiente** pasa a la pista siguiente. Para guardar lo que suena en una tecla: pestaña Reproducción, **Guardar lo que suena en una tecla**. En una carpeta con varias pistas, el altavoz reproduce esta pista y luego el resto de la carpeta: siguiente, anterior, aleatorio y repetir funcionan (para las pistas mostradas).
 
 Mientras se escucha en el dispositivo, una barra en la parte inferior de la página muestra la pista, su avance y los botones anterior, pausa, siguiente y detener; al final de una pista, sigue la siguiente de la carpeta. Desliza la pequeña bola de la barra para avanzar o retroceder en la pista. La escucha se detiene al salir de la página. El altavoz no reproduce archivos FLAC o WAV de más de 48 kHz: la aplicación lo indica, y se pueden escuchar en el dispositivo. Un servidor apagado se señala.
 
@@ -512,7 +513,7 @@ detrás de él sería sustituido.
 
 ## 8. La pestaña Ajustes
 
-![Altavoces conocidos](../images/07-reglages-enceintes.jpg)
+![Ajustes del altavoz](../images/07-reglages-enceintes.jpg)
 
 Las secciones **Idioma** (con el tema), **Volumen de inicio**, **Pantalla del altavoz**, **Alarmas**, **Spotify y Deezer** y **Copia de seguridad** están plegadas: toca su título o la flecha de la derecha para abrirlas o plegarlas. Todas vuelven a estar plegadas cada vez que se inicia la aplicación.
 
@@ -548,6 +549,10 @@ no está en hora. Si la zona horaria del altavoz está vacía (UTC), se guarda l
 teléfono con la siguiente alarma. Las alarmas cambiadas en otro lugar — página de
 teléfono de STR, aplicación de escritorio — no se sobrescriben: la aplicación solo guarda
 lo que usted cambió. Requiere el agente STR. La hora se ajusta en el reloj del teléfono. La papelera de una línea elimina la alarma, tras confirmación.
+
+**Subida progresiva** (agente STR 1.13.0 o posterior): con un volumen elegido, la casilla hace que la alarma empiece bajo; alcanza su volumen en un minuto. Cambiar el volumen durante la subida la detiene.
+
+**Días sin alarma** (en la tarjeta de alarmas): ninguna alarma de este altavoz suena esos días. Elige una fecha, o un periodo **Del** … **Al** …; en un periodo, desmarca los días de la semana que no deben contar (por ejemplo, solo los miércoles de julio). Cada fecha se muestra con su día, y los días seguidos forman una sola línea. **Festivos del país** añade los festivos nacionales de los próximos doce meses del país elegido (por defecto el del teléfono): Bélgica, Francia, Luxemburgo, Suiza, Países Bajos, Alemania, Austria, España, Italia, Reino Unido (Inglaterra y Gales) o Estados Unidos. La aplicación los actualiza cada vez que se abren las alarmas y quita las fechas pasadas; un festivo quitado de la lista no vuelve. Los días regionales no están incluidos: añádelos a mano. El altavoz guarda 120 días como máximo (60 con un agente más antiguo).
 
 **Tecla de repetición** (en la tarjeta de alarmas): marca la tecla del mando que repite una
 alarma que suena — **AUX**, **Pulgar arriba** o **Pulgar abajo** — y luego **Guardar la
@@ -740,6 +745,7 @@ de prueba lanzada desde Visual Studio a la versión publicada. Expórtalas antes
   leer, pero ni el agente STR ni el firmware de Bose permiten avanzar o retroceder dentro de
   una canción de Spotify. Anterior y siguiente siguen en **Controles**.
 - **Aleatorio y repetir: agente STR 1.10.0 o posterior**, y solo mientras suena el Spotify de STR.
+- **Festivos: solo nacionales**, calculados por la aplicación; los días de una comunidad, cantón o estado se añaden a mano.
 - **Aleatorio y repetir para una carpeta:** solo mientras una carpeta de la biblioteca suena en el altavoz. **Moverse en una pista:** una pista de la biblioteca, mientras suena.
 - **Deezer en casa: agente STR 1.10.0 o posterior.**
 - **Batería del Portable: agente STR 1.10.2 o posterior.**

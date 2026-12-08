@@ -21,6 +21,9 @@ public static class AgentRequirement
     /// <summary>Copie des touches vers une autre enceinte (POST /api/box/preset-copy) : agent 1.6.5.</summary>
     public static Version PresetCopy { get; } = new(1, 6, 5);
 
+    /// <summary>Montée progressive d'un réveil (champ « fadeIn ») : agent 1.13.0.</summary>
+    public static Version AlarmFadeIn { get; } = new(1, 13, 0);
+
     /// <summary>
     /// Lit « v1.6.3 », « 1.6.3 », « 1.6.3-beta » ou « 1.6 ». Null quand le texte
     /// ne commence pas par au moins deux nombres séparés par un point : une version
@@ -81,4 +84,10 @@ public static class AgentRequirement
     /// Une version inconnue ne bloque rien : l'agent dira lui-même s'il ne sait pas.
     /// </summary>
     public static bool IsBelow(string? version, Version minimum) => Parse(version) is { } read && read < minimum;
+
+    /// <summary>
+    /// Vrai seulement pour une version LUE et au moins égale à <paramref name="minimum"/>.
+    /// Sert à proposer un réglage qu'un agent plus ancien ne connaîtrait pas.
+    /// </summary>
+    public static bool IsAtLeast(string? version, Version minimum) => Parse(version) is { } read && read >= minimum;
 }

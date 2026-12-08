@@ -102,7 +102,7 @@ In alto, una scheda per ogni diffusore conosciuto, con il modello e la versione
 dell'agente STR. La scheda bordata di blu è quella comandata; tocca un'altra scheda per
 cambiare, senza passare dalle impostazioni.
 
-Sotto il piccolo altoparlante di ogni scheda, un pallino indica lo stato del diffusore: **verde**, è acceso (riproduce, è in pausa o attende una sorgente); **grigio**, è in standby; nessun pallino, non risponde. Ogni diffusore viene riletto all'incirca ogni 30 secondi, quello comandato subito. Il collegamento con il diffusore (in diretta o interrogazione) si legge in Impostazioni, **Diagnostica**.
+Sotto il piccolo altoparlante di ogni scheda, un pallino indica lo stato del diffusore: **verde**, è acceso (riproduce, è in pausa o attende una sorgente); **grigio**, è in standby; nessun pallino, non risponde. Ogni diffusore viene riletto all'incirca ogni 30 secondi, quello comandato subito. Il collegamento con il diffusore (in diretta o interrogazione) si legge in Impostazioni, **Diagnostica**. Accanto, degli archi indicano il **Wi-Fi** del diffusore: quattro per un segnale eccellente, tre buono, due discreto (in arancione), uno debole (in rosso); una **spina** indica che è collegato via cavo. Niente quando non si sa. Il segnale viene letto sul diffusore stesso circa ogni cinque minuti.
 
 Un diffusore che fa parte di una coppia stereo mostra sulla sua scheda il nome della coppia. Quando l'app passa in secondo piano (ridotta, o schermo spento), smette di interrogare i diffusori; al ritorno rilegge subito tutto. Quando esiste una versione più recente dell'agente STR, compare in rosso scuro accanto alla versione («1.10.2 disponibile»). Un SoundTouch Portable mostra anche la sua carica («🔋 62 %», «in carica», «alla rete» o il tempo restante), in rosso al 20 % o meno a batteria (agente STR 1.10.2 o successivo).
 
@@ -357,6 +357,7 @@ qui lo è anche, pochi secondi dopo, sugli altri diffusori e sul computer. **Una
 - **★ Aggiungi ciò che suona** salva la radio che il diffusore sta suonando; nella ricerca,
   **⋯ Tasti, Local…** propone **★ Aggiungi ai preferiti STR**.
 - Una stazione Pandora compare nell'elenco, ma si avvia dall'app STR.
+- **Riordina l'elenco** (da due preferiti), oppure una pressione lunga su un preferito e il trascinamento su un altro, cambia l'ordine, come per **Locale**. L'ordine viene inviato al diffusore, che lo passa agli altri diffusori STR e all'app sul computer.
 - Il badge del pulsante **★ STR** indica il numero di preferiti.
 
 ### Trovare una stazione
@@ -442,7 +443,7 @@ l'agente STR.
 
 **Libreria musicale** (richiede l'agente STR) apre la musica dei tuoi server di rete — un NAS Synology, una FRITZ!Box, Plex… — e della chiavetta USB inserita nel diffusore. È l'agente a cercarli e a leggerne le cartelle: l'elenco mostra i server attivati sul diffusore. **Aggiungi un server** mostra quelli che il diffusore vede in rete: **Attiva** ne fa una sorgente musicale di questo diffusore, e si può sfogliare subito; la riproduzione sul diffusore può richiedere qualche minuto la prima volta. Se nessun server è attivato, quell'elenco compare da solo. Tocca un server, poi una cartella; **Su**, o il tasto indietro di Android, torna di un livello, e **Mostra altro** legge le cartelle con più di 200 elementi.
 
-Su ogni brano, l'**altoparlante** lo riproduce sul diffusore, le **cuffie** lo fanno ascoltare su questo telefono o tablet, letto direttamente dal server: bisogna essere sulla stessa rete Wi-Fi. **Riproduci la cartella sul diffusore** avvia tutta la cartella nell'ordine dei brani, o gli album di una cartella di artista; **Avanti** passa al brano successivo. Per tenere su un tasto ciò che suona: scheda Riproduzione, **Salva su un tasto ciò che suona**.
+Su ogni brano, l'**altoparlante** lo riproduce sul diffusore, le **cuffie** lo fanno ascoltare su questo telefono o tablet, letto direttamente dal server: bisogna essere sulla stessa rete Wi-Fi. **Riproduci la cartella sul diffusore** avvia tutta la cartella nell'ordine dei brani, o gli album di una cartella di artista; **Avanti** passa al brano successivo. Per tenere su un tasto ciò che suona: scheda Riproduzione, **Salva su un tasto ciò che suona**. In una cartella con più brani, l'altoparlante riproduce questo brano e poi il resto della cartella: successivo, precedente, casuale e ripeti funzionano (per i brani mostrati).
 
 Durante l'ascolto sul dispositivo, una barra in fondo alla pagina mostra il brano, l'avanzamento e i pulsanti precedente, pausa, successivo e stop; alla fine di un brano segue il successivo della cartella. Trascina la pallina sulla barra per andare avanti o indietro nel brano. L'ascolto si ferma quando lasci la pagina. Il diffusore non riproduce file FLAC o WAV oltre i 48 kHz: l'app lo dice, e si possono ascoltare sul dispositivo. Un server spento viene segnalato.
 
@@ -516,7 +517,7 @@ di esso verrebbe sostituito.
 
 ## 8. La scheda Impostazioni
 
-![Diffusori conosciuti](../images/07-reglages-enceintes.jpg)
+![Impostazioni del diffusore](../images/07-reglages-enceintes.jpg)
 
 Le sezioni **Lingua** (con il tema), **Volume di avvio**, **Display del diffusore**, **Sveglie**, **Spotify e Deezer** e **Backup** sono chiuse: tocca il titolo o la freccia a destra per aprirle o chiuderle. A ogni avvio dell'app sono di nuovo tutte chiuse.
 
@@ -553,6 +554,10 @@ con la prossima sveglia. Le sveglie modificate altrove — la pagina STR del tel
 per computer — non vengono sovrascritte: l'app salva solo ciò che hai cambiato. Richiede
 l'agente STR. L'ora si imposta sul quadrante dell'orologio del telefono. Il cestino su una
 riga elimina la sveglia, dopo conferma.
+
+**Volume graduale** (agente STR 1.13.0 o successivo): con un volume scelto, la casella fa partire la sveglia piano; raggiunge il volume in un minuto. Cambiare il volume durante la salita la interrompe.
+
+**Giorni senza sveglia** (nella scheda delle sveglie): in questi giorni nessuna sveglia di questo diffusore suona. Scegli una data, o un periodo **Dal** … **Al** …; in un periodo, togli la spunta ai giorni della settimana da escludere (per esempio, solo i mercoledì di luglio). Ogni data è mostrata con il suo giorno, e i giorni consecutivi formano una sola riga. **Festività del paese** aggiunge le festività nazionali dei prossimi dodici mesi per il paese scelto (di base quello del telefono): Belgio, Francia, Lussemburgo, Svizzera, Paesi Bassi, Germania, Austria, Spagna, Italia, Regno Unito (Inghilterra e Galles) o Stati Uniti. L'app le aggiorna a ogni apertura delle sveglie e toglie le date passate; una festività tolta dalla lista non torna. I giorni regionali non ci sono: aggiungili a mano. Il diffusore conserva al massimo 120 giorni (60 con un agente più vecchio).
 
 **Tasto posticipa** (nella scheda delle sveglie): spunta il tasto del telecomando che
 posticipa una sveglia che suona — **AUX**, **Pollice su** o **Pollice giù** — poi **Salva il
@@ -745,6 +750,7 @@ Impostazioni → **Backup**, poi importa il file.
   l'agente STR né il firmware Bose permettono di andare avanti o indietro in un brano
   Spotify. Precedente e successivo restano sotto **Comandi**.
 - **Riproduzione casuale e ripetizione: agente STR 1.10.0 o successivo**, e solo mentre suona lo Spotify di STR.
+- **Festività: solo nazionali**, calcolate dall'app; i giorni di una regione, cantone o stato si aggiungono a mano.
 - **Riproduzione casuale e ripetizione di una cartella:** solo mentre una cartella della libreria suona sul diffusore. **Spostarsi nel brano:** un brano della libreria, mentre suona.
 - **Deezer in casa: agente STR 1.10.0 o successivo.**
 - **Batteria del Portable: agente STR 1.10.2 o successivo.**

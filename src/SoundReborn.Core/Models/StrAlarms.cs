@@ -78,6 +78,61 @@ public sealed class StrAlarmDocument
 
     public string? NextAlarmId => Text(Status, "nextAlarmId");
 
+    /// <summary>Limite de l'agent quand il ne la dit pas (avant la discussion #2312).</summary>
+    public const int DefaultMaxSkipDates = 60;
+
+    /// <summary>
+    /// L'agent connaît les jours sans réveil : le document en porte la liste, ou
+    /// son bloc d'état en donne le maximum.
+    /// </summary>
+    public bool SupportsSkipDates => _root.ContainsKey("skipDates") || Status?["maxSkipDates"] is JsonValue;
+
+    /// <summary>Le nombre de jours sans réveil que l'agent accepte (120 sur un agent récent).</summary>
+    public int MaxSkipDates => Status is { } status && Number(status, "maxSkipDates") is > 0 and var max
+        ? max
+        : DefaultMaxSkipDates;
+
+    /// <summary>
+    /// Les jours sans réveil (« skipDates ») : aucun réveil de l'enceinte ne sonne
+    /// ces jours-là. Triés, sans doublon ; une valeur illisible est ignorée.
+    /// </summary>
+    public IReadOnlyList<DateOnly> SkipDates
+    {
+        get
+        {
+            if (_root["skipDates"] is not JsonArray array)
+            {
+                return Array.Empty<DateOnly>();
+            }
+
+            var dates = new SortedSet<DateOnly>();
+
+            foreach (var item in array)
+            {
+                if (item is JsonValue value && value.TryGetValue<string>(out var text) &&
+                    DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
+                {
+                    dates.Add(date);
+                }
+            }
+
+            return dates.ToList();
+        }
+    }
+
+    /// <summary>Remplace la liste des jours sans réveil, triée et sans doublon (« AAAA-MM-JJ »).</summary>
+    public void SetSkipDates(IEnumerable<DateOnly> dates)
+    {
+        var array = new JsonArray();
+
+        foreach (var date in dates.Distinct().OrderBy(d => d))
+        {
+            array.Add(date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+        }
+
+        _root["skipDates"] = array;
+    }
+
     public StrAlarm? Find(string id) => Alarms.FirstOrDefault(a => a.Id == id);
 
     /// <summary>Ajoute un réveil sans identifiant : l'agent lui en donne un à l'enregistrement.</summary>
@@ -230,6 +285,19 @@ public sealed class StrAlarm
 
     /// <summary>Heure d'arrêt « HH:MM » fixée ailleurs. Quand elle existe, l'agent ignore <see cref="AutoOff"/>.</summary>
     public string? OffAt => StrAlarmDocument.Text(_node, "offAt") is { Length: > 0 } text ? text : null;
+
+    /// <summary>
+    /// Montée progressive (agent 1.13.0) : avec un volume, le réveil démarre à un
+    /// cinquième de ce volume et y monte en une minute. Sans volume, sans effet.
+    /// </summary>
+    public bool FadeIn
+    {
+        get => StrAlarmDocument.Flag(_node, "fadeIn") ?? false;
+        set => _node["fadeIn"] = value;
+    }
+
+    /// <summary>Le champ existe dans le document : l'agent qui l'a écrit le connaît.</summary>
+    public bool HasFadeIn => _node.ContainsKey("fadeIn");
 
     /// <summary>5, 9, 10 ou 15 minutes ; 0 = 9.</summary>
     public int Snooze

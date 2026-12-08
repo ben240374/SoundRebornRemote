@@ -104,7 +104,7 @@ Oben je eine Karte pro bekanntem Lautsprecher, mit Modell und Version des STR-Ag
 Die blau umrandete Karte ist der gesteuerte Lautsprecher; tippe auf eine andere Karte, um
 zu wechseln, ohne den Umweg über die Einstellungen.
 
-Unter dem kleinen Lautsprecher-Symbol jeder Karte zeigt ein Punkt den Zustand des Lautsprechers: **grün**, er ist eingeschaltet (spielt, ist pausiert oder wartet auf eine Quelle); **grau**, er ist im Standby; kein Punkt, er antwortet nicht. Jeder Lautsprecher wird etwa alle 30 Sekunden neu gelesen, der gesteuerte sofort. Die Verbindung zum Lautsprecher (direkt oder Abfrage) steht unter Einstellungen, **Diagnose**.
+Unter dem kleinen Lautsprecher-Symbol jeder Karte zeigt ein Punkt den Zustand des Lautsprechers: **grün**, er ist eingeschaltet (spielt, ist pausiert oder wartet auf eine Quelle); **grau**, er ist im Standby; kein Punkt, er antwortet nicht. Jeder Lautsprecher wird etwa alle 30 Sekunden neu gelesen, der gesteuerte sofort. Die Verbindung zum Lautsprecher (direkt oder Abfrage) steht unter Einstellungen, **Diagnose**. Daneben zeigen Bögen das **WLAN** des Lautsprechers: vier bei sehr gutem Signal, drei gut, zwei ausreichend (orange), einer schwach (rot); ein **Stecker** heißt, dass er per Kabel verbunden ist. Nichts, wenn es nicht bekannt ist. Das Signal wird etwa alle fünf Minuten am Lautsprecher selbst gelesen.
 
 Ein Lautsprecher, der zu einem Stereopaar gehört, zeigt auf seiner Karte den Namen des Paars. Geht die App in den Hintergrund (minimiert oder Bildschirm aus), fragt sie die Lautsprecher nicht mehr ab; zurück im Vordergrund liest sie sofort alles neu. Gibt es eine neuere Version des STR-Agenten, erscheint sie in Dunkelrot neben der Version („1.10.2 verfügbar“). Eine SoundTouch Portable zeigt außerdem ihren Ladestand („🔋 62 %“, „lädt“, „am Netz“ oder die Restzeit), in Rot bei 20 % oder weniger im Akkubetrieb (STR-Agent 1.10.2 oder neuer).
 
@@ -360,6 +360,7 @@ Lautsprechern und am Computer. **Einmal** oder **Zweimal** holt die Tasten zurü
 - **★ Laufendes hinzufügen** übernimmt das Radio, das der Lautsprecher spielt; in der Suche
   bietet **⋯ Tasten, Local…** **★ Zu STR-Favoriten**.
 - Ein Pandora-Sender wird angezeigt, startet aber über die STR-App.
+- **Liste ordnen** (ab zwei Favoriten) oder langes Drücken auf einen Favoriten und Ziehen auf einen anderen ändert die Reihenfolge, wie bei **Lokal**. Die Reihenfolge geht an den Lautsprecher, der sie an die anderen STR-Lautsprecher und die App am Computer weitergibt.
 - Die Plakette auf der Schaltfläche **★ STR** zeigt die Zahl der Favoriten.
 
 ### Einen Sender finden
@@ -446,7 +447,7 @@ Webradio, das im Verzeichnis fehlt. Dafür ist der STR-Agent nötig.
 
 **Musikbibliothek** (STR-Agent nötig) öffnet die Musik deiner Server im Netzwerk — ein Synology-NAS, eine FRITZ!Box, Plex… — und des USB-Sticks im Lautsprecher. Der Agent findet sie und liest ihre Ordner: Die Liste zeigt die auf dem Lautsprecher aktivierten Server. **Server hinzufügen** zeigt die, die der Lautsprecher im Netzwerk sieht: **Aktivieren** macht einen davon zur Musikquelle dieses Lautsprechers, und er lässt sich sofort durchsuchen; die Wiedergabe auf dem Lautsprecher kann beim ersten Mal einige Minuten dauern. Ist kein Server aktiviert, erscheint diese Liste von selbst. Tippe auf einen Server, dann auf einen Ordner; **Nach oben** oder die Zurück-Taste von Android geht eine Ebene zurück, **Mehr anzeigen** liest Ordner mit mehr als 200 Einträgen.
 
-Bei jedem Titel spielt das **Lautsprecher**-Symbol ihn auf dem Lautsprecher, der **Kopfhörer** auf diesem Handy oder Tablet, direkt vom Server gelesen: Du musst im selben WLAN sein. **Ordner auf dem Lautsprecher abspielen** startet den ganzen Ordner in Titelreihenfolge oder die Alben eines Künstlerordners; **Weiter** springt zum nächsten Titel. Um das Gespielte auf einer Taste zu behalten: Tab Wiedergabe, **Laufendes auf eine Taste legen**.
+Bei jedem Titel spielt das **Lautsprecher**-Symbol ihn auf dem Lautsprecher, der **Kopfhörer** auf diesem Handy oder Tablet, direkt vom Server gelesen: Du musst im selben WLAN sein. **Ordner auf dem Lautsprecher abspielen** startet den ganzen Ordner in Titelreihenfolge oder die Alben eines Künstlerordners; **Weiter** springt zum nächsten Titel. Um das Gespielte auf einer Taste zu behalten: Tab Wiedergabe, **Laufendes auf eine Taste legen**. In einem Ordner mit mehreren Titeln spielt das Lautsprecher-Symbol diesen Titel und danach den Rest des Ordners: Weiter, Zurück, Zufall und Wiederholen funktionieren (für die angezeigten Titel).
 
 Während der Wiedergabe auf dem Gerät zeigt eine Leiste unten auf der Seite den Titel, seinen Fortschritt und die Tasten Zurück, Pause, Weiter und Stopp; am Ende eines Titels folgt der nächste aus dem Ordner. Schiebe die kleine Kugel auf der Leiste, um im Stück vor- oder zurückzuspringen. Die Wiedergabe endet, wenn du die Seite verlässt. Der Lautsprecher spielt keine FLAC- oder WAV-Dateien über 48 kHz: Die App sagt es, und sie lassen sich auf dem Gerät hören. Ein ausgeschalteter Server wird gemeldet.
 
@@ -522,7 +523,7 @@ dahinter zurückhält, würde ersetzt.
 
 ## 8. Der Reiter Einstellungen
 
-![Bekannte Lautsprecher](../images/07-reglages-enceintes.jpg)
+![Lautsprecher-Einstellungen](../images/07-reglages-enceintes.jpg)
 
 Die Abschnitte **Sprache** (mit dem Thema), **Startlautstärke**, **Lautsprecher-Display**, **Wecker**, **Spotify & Deezer** und **Sicherung** sind eingeklappt: Ein Tippen auf den Titel oder den Pfeil rechts klappt sie auf oder zu. Bei jedem Start der App sind alle wieder eingeklappt.
 
@@ -559,6 +560,10 @@ wie ihn der Lautsprecher plant, und warnt, wenn seine Uhr noch nicht gestellt is
 Zeitzone des Lautsprechers leer (UTC), wird die des Telefons mit dem nächsten Wecker
 gespeichert. Anderswo geänderte Wecker — STR-Telefonseite, Desktop-App — werden nicht
 überschrieben: Die App speichert nur, was du geändert hast. Erfordert den STR-Agenten. Die Uhrzeit wird auf dem Ziffernblatt des Telefons eingestellt. Der Papierkorb einer Zeile löscht den Wecker nach Bestätigung.
+
+**Langsam lauter** (STR-Agent 1.13.0 oder neuer): Mit gewählter Lautstärke lässt das Kästchen den Wecker leise beginnen; er erreicht seine Lautstärke in einer Minute. Wer die Lautstärke währenddessen ändert, beendet das Lauterwerden.
+
+**Tage ohne Wecker** (in der Wecker-Karte): An diesen Tagen klingelt kein Wecker dieses Lautsprechers. Wähle ein Datum oder einen Zeitraum **Vom** … **Bis** …; bei einem Zeitraum entfernst du die Häkchen der Wochentage, die nicht zählen sollen (zum Beispiel nur die Mittwoche im Juli). Jedes Datum wird mit seinem Wochentag angezeigt, aufeinanderfolgende Tage bilden eine Zeile. **Feiertage des Landes** fügt die landesweiten Feiertage der nächsten zwölf Monate für das gewählte Land hinzu (standardmäßig das des Telefons): Belgien, Frankreich, Luxemburg, Schweiz, Niederlande, Deutschland, Österreich, Spanien, Italien, Vereinigtes Königreich (England und Wales) oder Vereinigte Staaten. Die App hält sie bei jedem Öffnen der Wecker aktuell und entfernt vergangene Tage; ein aus der Liste entfernter Feiertag kommt nicht zurück. Regionale Feiertage sind nicht dabei: Füge sie von Hand hinzu. Der Lautsprecher speichert höchstens 120 Tage (60 bei einem älteren Agenten).
 
 **Schlummertaste** (in der Weckerkarte): hake die Taste der Fernbedienung an, die einen
 klingelnden Wecker schlummern lässt — **AUX**, **Daumen hoch** oder **Daumen runter** —,
@@ -754,6 +759,7 @@ vorher unter Einstellungen → **Sicherung** und importiere dann die Datei.
   weder der STR-Agent noch die Bose-Firmware erlauben es, in einem Spotify-Titel vor- oder
   zurückzuspringen. Zurück und Weiter bleiben unter **Steuerung**.
 - **Zufallswiedergabe und Wiederholen: STR-Agent 1.10.0 oder neuer**, und nur, während das Spotify von STR spielt.
+- **Feiertage: nur landesweite**, von der App berechnet; Tage eines Bundeslands, Kantons oder einer Region fügst du von Hand hinzu.
 - **Zufallswiedergabe und Wiederholen für einen Ordner:** nur, während ein Ordner der Musikbibliothek auf dem Lautsprecher spielt. **Im Stück springen:** ein Stück der Musikbibliothek, während es spielt.
 - **Deezer im Haus: STR-Agent 1.10.0 oder neuer.**
 - **Akku der Portable: STR-Agent 1.10.2 oder neuer.**

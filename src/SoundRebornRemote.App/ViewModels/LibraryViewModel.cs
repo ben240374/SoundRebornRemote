@@ -569,6 +569,12 @@ public sealed partial class LibraryViewModel : BaseViewModel
 
     // ================================================================ Sur l'enceinte
 
+    /// <summary>
+    /// Le haut-parleur d'une piste. Dans un dossier d'au moins deux pistes, tout le
+    /// dossier (les pistes affichées) joue à partir de celle-ci, par la file de
+    /// l'agent : suivant, précédent, aléatoire et répétition fonctionnent. Seule
+    /// dans son dossier, la piste joue seule, comme avant.
+    /// </summary>
     [RelayCommand]
     private async Task PlayOnSpeakerAsync(StrLibraryTrack? track)
     {
@@ -577,6 +583,16 @@ public sealed partial class LibraryViewModel : BaseViewModel
         if (track is null || agent is null)
         {
             return;
+        }
+
+        var index = Tracks.IndexOf(track);
+
+        if (index >= 0 && Tracks.Count >= 2 && _server is { Udn.Length: > 0 } server)
+        {
+            if (await PlayFromTrackAsync(agent, server, index).ConfigureAwait(true))
+            {
+                return;
+            }
         }
 
         try
@@ -595,6 +611,56 @@ public sealed partial class LibraryViewModel : BaseViewModel
         catch (Exception ex)
         {
             ShowError(ex);
+        }
+    }
+
+    /// <summary>
+    /// Les pistes affichées sur l'enceinte, à partir de la piste <paramref name="index"/>.
+    /// Faux seulement quand l'agent ne connaît pas la file (404) : la piste joue
+    /// alors seule. Un refus (serveur éteint, haute résolution…) est dit et compte
+    /// comme traité.
+    /// </summary>
+    private async Task<bool> PlayFromTrackAsync(StrApiClient agent, StrLibraryServer server, int index)
+    {
+        var tracks = Tracks.ToList();
+        var track = tracks[index];
+        var folder = _path.Count > 0 ? _path[^1] : default;
+
+        var request = new StrQueueStartRequest
+        {
+            Items = tracks.Select(StrQueueStartItem.From).ToList(),
+            Start = index,
+            // Au haut du serveur, il n'y a pas de dossier à retenir.
+            Card = _path.Count == 0 ? null : new StrQueueCard
+            {
+                Key = $"queue:{server.Udn}:{folder.Id}",
+                Name = folder.Title,
+                Art = tracks.FirstOrDefault(t => !string.IsNullOrWhiteSpace(t.Art))?.Art,
+                Source = server.DisplayName,
+            },
+        };
+
+        IsBusy = true;
+
+        try
+        {
+            await agent.PlayQueueAsync(request).ConfigureAwait(true);
+            ShowInfo(Localization.Get("S_LibraryPlayingFrom", track.DisplayTitle, SpeakerName));
+            return true;
+        }
+        catch (SpeakerException ex) when (ex.StatusCode == HttpStatusCode.NotFound && StrRefusal.From(ex) is null)
+        {
+            // Agent sans file : la piste seule, comme avant.
+            return false;
+        }
+        catch (Exception ex)
+        {
+            ShowError(ex);
+            return true;
+        }
+        finally
+        {
+            IsBusy = false;
         }
     }
 

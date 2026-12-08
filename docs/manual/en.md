@@ -99,7 +99,7 @@ At the top, one card per known speaker, with its model and STR agent version. Th
 outlined in blue is the one being controlled; tap another card to switch, without going
 through the settings.
 
-Under the small speaker icon of each card, a dot shows the speaker's state: **green**, it is on (playing, paused or waiting for a source); **grey**, it is in standby; no dot, it does not answer. Each speaker is read again about every 30 seconds, the controlled one at once. The link with the speaker (live or polling) is shown in Settings, **Diagnostics**.
+Under the small speaker icon of each card, a dot shows the speaker's state: **green**, it is on (playing, paused or waiting for a source); **grey**, it is in standby; no dot, it does not answer. Each speaker is read again about every 30 seconds, the controlled one at once. The link with the speaker (live or polling) is shown in Settings, **Diagnostics**. Next to it, arcs show the speaker's **Wi-Fi**: four for an excellent signal, three good, two fair (in orange), one weak (in red); a **plug** means it is connected by a cable. Nothing when it is not known. The signal is read on the speaker itself about every five minutes.
 
 A speaker that is part of a stereo pair shows the pair's name on its card. When the app goes to the background (minimised, or screen off), it stops asking the speakers; when it comes back, it reads everything again at once. When a newer STR agent version exists, it shows in dark red next to the version ("1.10.2 available"). A SoundTouch Portable also shows its charge ("🔋 62 %", "charging", "on mains" or the time left), in red at 20 % or less on battery (STR agent 1.10.2 or later).
 
@@ -345,6 +345,7 @@ brings the keys back.
 - **★ Add what's playing** keeps the radio the speaker is playing; in the search,
   **⋯ Keys, Local…** offers **★ Add to STR favourites**.
 - A Pandora station is listed, but plays from the STR app.
+- **Reorder the list** (from two favourites), or a long press on a favourite then dragging it onto another, changes the order, as for **Local**. The order is sent to the speaker, which passes it on to the other STR speakers and to the desktop app.
 - The badge on the **★ STR** button shows how many favourites there are.
 
 ### Find a station
@@ -429,7 +430,7 @@ directory. This needs the STR agent.
 
 **Music library** (STR agent needed) opens the music on your network servers — a Synology NAS, a FRITZ!Box, Plex… — and on the USB stick in the speaker. The agent finds them and reads their folders: the list shows the servers enabled on the speaker. **Add a server** shows the ones the speaker sees on the network: **Enable** makes one a music source of this speaker, and it can be browsed at once; playing on the speaker can take a few minutes the first time. When no server is enabled, that list shows by itself. Tap a server, then a folder; **Up**, or Android's back button, goes back one level, and **Show more** reads folders of more than 200 items.
 
-On each track, the **speaker** icon plays it on the speaker, the **headphones** play it on this phone or tablet, read straight from the server: you need to be on the same Wi-Fi. **Play the folder on the speaker** starts the whole folder in track order, or the albums of an artist folder; **Next** goes to the next track. To keep what plays on a key: Now playing tab, **Keep what's playing on a key**.
+On each track, the **speaker** icon plays it on the speaker, the **headphones** play it on this phone or tablet, read straight from the server: you need to be on the same Wi-Fi. **Play the folder on the speaker** starts the whole folder in track order, or the albums of an artist folder; **Next** goes to the next track. To keep what plays on a key: Now playing tab, **Keep what's playing on a key**. In a folder of several tracks, the speaker icon plays this track and then the rest of the folder: next, previous, shuffle and repeat work (for the tracks shown).
 
 While listening on the device, a bar at the bottom of the page shows the track, its progress and the previous, pause, next and stop buttons; at the end of a track, the next one in the folder follows. Slide the small ball on the bar to move forward or back in the track. Listening stops when you leave the page. The speaker cannot play FLAC or WAV files above 48 kHz: the app says so, and they can be heard on the device. A server that is off is reported.
 
@@ -499,7 +500,7 @@ app also asks first: a permanent group the agent keeps aside behind it would be 
 
 ## 8. The Settings tab
 
-![Known speakers](../images/07-reglages-enceintes.jpg)
+![Speaker settings](../images/07-reglages-enceintes.jpg)
 
 The **Language** (with the theme), **Start volume**, **Speaker display**, **Alarms**, **Spotify & Deezer** and **Backup** sections are folded: tap their title or the arrow on the right to open or fold them. All of them are folded again each time the app starts.
 
@@ -533,6 +534,10 @@ plans it, and warns when its clock is not set yet. If the speaker's time zone is
 (UTC), the phone's is saved with the next alarm. Alarms changed elsewhere — the STR phone
 page, the desktop app — are not overwritten: the app saves only what you changed. Needs
 the STR agent. The time is set on the phone's clock dial. The bin on a line deletes the alarm, after confirmation.
+
+**Fade in** (STR agent 1.13.0 or later): with a volume chosen, the box makes the alarm start quietly; it reaches its volume in one minute. Changing the volume during the fade stops it.
+
+**Days without alarms** (in the alarms card): no alarm of this speaker rings on these days. Pick a date, or a period **From** … **To** …; for a period, untick the days of the week to leave out (for example, only the Wednesdays of July). Each date is shown with its day, and consecutive days form a single line. **Public holidays of the country** adds the national public holidays of the next twelve months for the chosen country (by default the phone's): Belgium, France, Luxembourg, Switzerland, Netherlands, Germany, Austria, Spain, Italy, United Kingdom (England and Wales) or United States. The app keeps them up to date each time the alarms open and removes past dates; a holiday removed from the list is not put back. Regional days are not included: add them by hand. The speaker keeps 120 days at most (60 on an older agent).
 
 **Snooze key** (in the alarms card): tick the remote key that snoozes a ringing alarm —
 **AUX**, **Thumbs up** or **Thumbs down** — then **Save the snooze key**. Outside an alarm,
@@ -714,6 +719,7 @@ started from Visual Studio to the published version. Export them first in Settin
   STR agent nor the Bose firmware can skip forward or back within a Spotify track.
   Previous and next stay under **Controls**.
 - **Shuffle and repeat: STR agent 1.10.0 or later**, and only while STR's Spotify plays.
+- **Public holidays: national only**, worked out by the app; days of a region, canton or state are added by hand.
 - **Shuffle and repeat for a folder:** only while a music-library folder plays on the speaker. **Moving within a track:** a music-library track, while it plays.
 - **Deezer around the home: STR agent 1.10.0 or later.**
 - **Portable battery: STR agent 1.10.2 or later.**

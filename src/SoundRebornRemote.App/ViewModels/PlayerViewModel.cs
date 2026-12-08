@@ -80,6 +80,49 @@ public sealed partial class SpeakerChoice : ObservableObject
     public string PowerDescription => IsOn
         ? Localization.Get("L_PowerOn")
         : IsStandby ? Localization.Get("L_PowerStandby") : "";
+
+    /// <summary>
+    /// Le signal Wi-Fi tel que l'enceinte le donne : 4 excellent, 3 bon, 2 moyen,
+    /// 1 faible ; 0 quand il n'est pas connu (ou qu'elle est sur câble).
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasWifi), nameof(WifiArc2), nameof(WifiArc3), nameof(WifiArc4),
+        nameof(WifiFair), nameof(WifiWeak), nameof(HasNetwork), nameof(NetworkDescription))]
+    private int _wifiLevel;
+
+    /// <summary>Reliée par un câble réseau : une prise à la place des arcs.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNetwork), nameof(NetworkDescription))]
+    private bool _isWired;
+
+    public bool HasWifi => WifiLevel > 0;
+
+    /// <summary>Les arcs allumés, du plus petit au plus grand ; le premier l'est dès qu'il y a un signal.</summary>
+    public bool WifiArc2 => WifiLevel >= 2;
+
+    public bool WifiArc3 => WifiLevel >= 3;
+
+    public bool WifiArc4 => WifiLevel >= 4;
+
+    /// <summary>Signal moyen : arcs orange.</summary>
+    public bool WifiFair => WifiLevel == 2;
+
+    /// <summary>Signal faible : arc rouge.</summary>
+    public bool WifiWeak => WifiLevel == 1;
+
+    public bool HasNetwork => HasWifi || IsWired;
+
+    /// <summary>« Wi-Fi : bon », « câble réseau », pour l'infobulle et la lecture d'écran.</summary>
+    public string NetworkDescription => IsWired
+        ? Localization.Get("L_NetWired")
+        : WifiLevel switch
+        {
+            4 => Localization.Get("L_WifiExcellent"),
+            3 => Localization.Get("L_WifiGood"),
+            2 => Localization.Get("L_WifiFair"),
+            1 => Localization.Get("L_WifiWeak"),
+            _ => "",
+        };
 }
 
 /// <summary>Le volume d'une enceinte du groupe, réglable individuellement.</summary>
@@ -1037,6 +1080,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
         SpeakerListEmpty = SpeakerChoices.Count == 0;
         ApplyBatteries();
         ApplyPowers();
+        ApplyNetworks();
     }
 
     // ================================================================ Allumée ou en veille, par enceinte
@@ -1144,6 +1188,102 @@ public sealed partial class PlayerViewModel : BaseViewModel
             {
                 choice.IsOn = false;
                 choice.IsStandby = false;
+            }
+        }
+    }
+
+    // ================================================================ Wi-Fi ou câble, par enceinte
+
+    /// <summary>
+    /// Intervalle entre deux lectures de la liaison réseau : la classe du signal
+    /// bouge lentement, la carte se regarde d'un coup d'œil.
+    /// </summary>
+    public static TimeSpan NetworkInterval { get; set; } = TimeSpan.FromMinutes(5);
+
+    /// <summary>Une lecture garde sa valeur malgré des relectures manquées, jusqu'à cet âge.</summary>
+    public static TimeSpan NetworkKeep { get; set; } = TimeSpan.FromMinutes(15);
+
+    /// <summary>Dernière liaison lue, par adresse, avec son heure.</summary>
+    private readonly Dictionary<string, (NetworkLink Link, DateTime At)> _networks = new(StringComparer.OrdinalIgnoreCase);
+
+    private DateTime _networksReadAt = DateTime.MinValue;
+    private bool _readingNetworks;
+
+    /// <summary>
+    /// Lit la liaison de chaque enceinte connue sur son firmware (/networkInfo, et
+    /// /netStats pour une enceinte à coprocesseur). Sans <paramref name="force"/>,
+    /// au plus une fois par <see cref="NetworkInterval"/>. Une enceinte muette garde
+    /// sa dernière lecture jusqu'à <see cref="NetworkKeep"/>.
+    /// </summary>
+    public async Task RefreshNetworksAsync(bool force)
+    {
+        if (_readingNetworks || (!force && DateTime.UtcNow - _networksReadAt < NetworkInterval))
+        {
+            return;
+        }
+
+        _readingNetworks = true;
+        _networksReadAt = DateTime.UtcNow;
+
+        try
+        {
+            var hosts = Speakers.KnownSpeakers
+                .Select(e => e.Host)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            var results = await Task.WhenAll(hosts.Select(ReadNetworkAsync)).ConfigureAwait(true);
+            var now = DateTime.UtcNow;
+
+            foreach (var (host, link) in results)
+            {
+                if (link is not null)
+                {
+                    _networks[host] = (link, now);
+                }
+                else if (_networks.TryGetValue(host, out var known) && now - known.At > NetworkKeep)
+                {
+                    _networks.Remove(host);
+                }
+            }
+
+            ApplyNetworks();
+        }
+        finally
+        {
+            _readingNetworks = false;
+        }
+    }
+
+    /// <summary>La liaison d'une enceinte, ou null quand elle ne répond pas.</summary>
+    private async Task<(string Host, NetworkLink? Link)> ReadNetworkAsync(string host)
+    {
+        try
+        {
+            using var cts = new CancellationTokenSource(PowerReadTimeout);
+            var link = await new BoseApiClient(host, Speakers.Http).GetNetworkLinkAsync(cts.Token).ConfigureAwait(false);
+            return (host, link);
+        }
+        catch (Exception)
+        {
+            return (host, null);
+        }
+    }
+
+    /// <summary>Pose la liaison connue sur chaque carte d'enceinte.</summary>
+    private void ApplyNetworks()
+    {
+        foreach (var choice in SpeakerChoices)
+        {
+            if (_networks.TryGetValue(choice.Host, out var known))
+            {
+                choice.WifiLevel = known.Link.IsWiFi ? Math.Clamp(known.Link.Level, 1, 4) : 0;
+                choice.IsWired = known.Link.IsWired;
+            }
+            else
+            {
+                choice.WifiLevel = 0;
+                choice.IsWired = false;
             }
         }
     }
@@ -2427,8 +2567,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
         // La batterie aussi, toutes les enceintes, même celles qui n'en avaient pas.
         _ = RefreshBatteriesAsync(true);
 
-        // Et qui est allumée.
+        // Et qui est allumée, et comment chacune est reliée au réseau.
         _ = RefreshPowersAsync(true);
+        _ = RefreshNetworksAsync(true);
 
         if (!IsError)
         {
@@ -3081,8 +3222,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
         // La batterie d'une SoundTouch Portable, sur sa carte.
         _ = RefreshBatteriesAsync(false);
 
-        // Allumée ou en veille, sur chaque carte.
+        // Allumée ou en veille, sur chaque carte ; et le Wi-Fi, de loin en loin.
         _ = RefreshPowersAsync(true);
+        _ = RefreshNetworksAsync(false);
     }
 
     public void OnDisappearing()
@@ -3238,6 +3380,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
             // Allumée ou en veille, chaque enceinte : toutes les 30 s (PowerInterval).
             _ = RefreshPowersAsync(false);
+
+            // Wi-Fi ou câble, chaque enceinte : toutes les 5 minutes (NetworkInterval).
+            _ = RefreshNetworksAsync(false);
 
             // La file de lecture d'un dossier : relue de loin en loin pendant qu'il joue.
             Queue.Tick();

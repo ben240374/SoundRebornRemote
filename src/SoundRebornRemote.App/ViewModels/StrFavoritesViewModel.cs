@@ -40,6 +40,26 @@ public sealed partial class StrFavoriteItem : ObservableObject, IPreviewable
     /// <summary>Vrai pour la station que l'enceinte joue en ce moment.</summary>
     [ObservableProperty]
     private bool _isActive;
+
+    /// <summary>En tête de liste : pas de flèche « monter ».</summary>
+    [ObservableProperty]
+    private bool _isFirst;
+
+    /// <summary>En fin de liste : pas de flèche « descendre ».</summary>
+    [ObservableProperty]
+    private bool _isLast;
+
+    /// <summary>La ligne qu'on fait glisser : estompée le temps du geste.</summary>
+    [ObservableProperty]
+    private bool _isDragged;
+
+    /// <summary>Pendant un glisser : le favori tombera juste au-dessus de cette ligne.</summary>
+    [ObservableProperty]
+    private bool _dropAbove;
+
+    /// <summary>Pendant un glisser : le favori tombera juste au-dessous de cette ligne.</summary>
+    [ObservableProperty]
+    private bool _dropBelow;
 }
 
 /// <summary>
@@ -76,6 +96,9 @@ public sealed partial class StrFavoritesViewModel : BaseViewModel
     {
         _artwork = artwork;
         Speakers.DeviceChanged += (_, _) => OnMainThread(() => _ = LoadAsync());
+
+        // Les flèches du rangement suivent chaque lecture et chaque déplacement.
+        Items.CollectionChanged += (_, _) => MarkEdges();
     }
 
     public ObservableCollection<StrFavoriteItem> Items { get; } = new();
@@ -88,8 +111,17 @@ public sealed partial class StrFavoritesViewModel : BaseViewModel
     private bool _isLoading;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsEmpty), nameof(ShowCount))]
+    [NotifyPropertyChangedFor(nameof(IsEmpty), nameof(ShowCount), nameof(CanReorder), nameof(ShowReorder))]
     private int _count;
+
+    partial void OnCountChanged(int value)
+    {
+        // Moins de deux favoris : plus rien à ranger.
+        if (value < 2)
+        {
+            IsReordering = false;
+        }
+    }
 
     public bool IsEmpty => Count == 0;
 
@@ -236,6 +268,201 @@ public sealed partial class StrFavoritesViewModel : BaseViewModel
             {
                 _ = LoadArtAsync(item);
             }
+        }
+    }
+
+    // ================================================================ Ranger
+
+    /// <summary>
+    /// Mode « ranger » : chaque ligne montre ▲ et ▼ à la place de ⋯. Chaque
+    /// déplacement est envoyé à l'agent (POST /api/favorites/order), qui le
+    /// transmet aux autres enceintes et à l'application sur ordinateur.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowReorder))]
+    private bool _isReordering;
+
+    /// <summary>Au moins deux favoris : il y a de quoi ranger.</summary>
+    public bool CanReorder => Count > 1;
+
+    /// <summary>Le bouton « Ranger la liste » (hors mode rangement).</summary>
+    public bool ShowReorder => CanReorder && !IsReordering;
+
+    [RelayCommand]
+    private void ToggleReorder() => IsReordering = !IsReordering && CanReorder;
+
+    [RelayCommand]
+    private void MoveUp(StrFavoriteItem? item) => Move(item, -1);
+
+    [RelayCommand]
+    private void MoveDown(StrFavoriteItem? item) => Move(item, +1);
+
+    private void Move(StrFavoriteItem? item, int step)
+    {
+        if (item is null)
+        {
+            return;
+        }
+
+        var from = Items.IndexOf(item);
+        MoveFrom(from, from + step);
+    }
+
+    /// <summary>La ligne en cours de glissement (appui long sur Android) ; un appui court joue le favori.</summary>
+    private StrFavoriteItem? _dragged;
+
+    [RelayCommand]
+    private void DragStart(StrFavoriteItem? item)
+    {
+        EndDrag();
+        _dragged = item;
+
+        if (item is not null)
+        {
+            item.IsDragged = true;
+        }
+    }
+
+    /// <summary>Le doigt passe sur une ligne : un trait montre où le favori tombera.</summary>
+    [RelayCommand]
+    private void DragOver(StrFavoriteItem? target)
+    {
+        var dragged = _dragged;
+
+        if (dragged is null || target is null)
+        {
+            return;
+        }
+
+        var from = Items.IndexOf(dragged);
+        var to = Items.IndexOf(target);
+
+        foreach (var item in Items)
+        {
+            if (!ReferenceEquals(item, target))
+            {
+                item.DropAbove = false;
+                item.DropBelow = false;
+            }
+        }
+
+        target.DropAbove = to < from;
+        target.DropBelow = to > from;
+    }
+
+    [RelayCommand]
+    private void DragLeave(StrFavoriteItem? target)
+    {
+        if (target is not null)
+        {
+            target.DropAbove = false;
+            target.DropBelow = false;
+        }
+    }
+
+    /// <summary>Déposé sur une autre ligne : le favori glissé prend sa place.</summary>
+    [RelayCommand]
+    private void DropOn(StrFavoriteItem? target)
+    {
+        var dragged = _dragged;
+        EndDrag();
+
+        if (dragged is null || target is null || ReferenceEquals(dragged, target))
+        {
+            return;
+        }
+
+        MoveFrom(Items.IndexOf(dragged), Items.IndexOf(target));
+    }
+
+    [RelayCommand]
+    private void EndDrag()
+    {
+        if (_dragged is not null)
+        {
+            _dragged.IsDragged = false;
+            _dragged = null;
+        }
+
+        foreach (var item in Items)
+        {
+            item.DropAbove = false;
+            item.DropBelow = false;
+        }
+    }
+
+    private void MoveFrom(int from, int to)
+    {
+        if (from < 0 || to < 0 || from >= Items.Count || to >= Items.Count || from == to)
+        {
+            return;
+        }
+
+        Items.Move(from, to);
+        _ = SaveOrderAsync();
+    }
+
+    /// <summary>Un envoi d'ordre en cours ; un déplacement pendant ce temps en demande un autre.</summary>
+    private bool _orderSending;
+    private bool _orderPending;
+
+    /// <summary>
+    /// Envoie l'ordre affiché. Les envois ne se croisent pas : des déplacements
+    /// rapprochés n'en font partir qu'un de plus, avec l'ordre le plus récent.
+    /// Refusé : la liste est relue, pour montrer l'ordre que l'enceinte garde.
+    /// </summary>
+    private async Task SaveOrderAsync()
+    {
+        if (_orderSending)
+        {
+            _orderPending = true;
+            return;
+        }
+
+        var str = Device?.Str;
+
+        if (str is null)
+        {
+            return;
+        }
+
+        _orderSending = true;
+
+        try
+        {
+            do
+            {
+                _orderPending = false;
+                var keys = Items.Select(i => i.Favorite.Key).ToList();
+                await str.SetFavoritesOrderAsync(keys).ConfigureAwait(true);
+            }
+            while (_orderPending);
+
+            StatusMessage = null;
+            IsError = false;
+        }
+        catch (Exception ex)
+        {
+            _orderPending = false;
+            IsReordering = false;
+            IsError = true;
+            StatusMessage = ex is SpeakerException { StatusCode: HttpStatusCode.NotFound }
+                ? Localization.Get("S_FavOrderNeedsAgent")
+                : Localization.Get("S_FavOrderFailed");
+            _ = LoadAsync();
+        }
+        finally
+        {
+            _orderSending = false;
+        }
+    }
+
+    private void MarkEdges()
+    {
+        for (var i = 0; i < Items.Count; i++)
+        {
+            Items[i].IsFirst = i == 0;
+            Items[i].IsLast = i == Items.Count - 1;
         }
     }
 

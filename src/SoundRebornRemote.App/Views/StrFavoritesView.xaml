@@ -24,12 +24,40 @@
         <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}" Spacing="0">
             <BindableLayout.ItemTemplate>
                 <DataTemplate x:DataType="vm:StrFavoriteItem">
-                    <Grid Padding="2,8" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="6">
+                    <!--
+                        Appui court : le favori joue. Appui long puis glisser sur une autre
+                        ligne : il prend sa place, partout (comme la liste « Local »).
+                    -->
+                    <Grid Padding="2,8" ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="6">
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer
                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=PlayCommand}"
                                 CommandParameter="{Binding .}" />
+                            <DragGestureRecognizer CanDrag="True"
+                                DragStartingCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=DragStartCommand}"
+                                DragStartingCommandParameter="{Binding .}"
+                                DropCompletedCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=EndDragCommand}" />
+                            <DropGestureRecognizer AllowDrop="True"
+                                DragOverCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=DragOverCommand}"
+                                DragOverCommandParameter="{Binding .}"
+                                DragLeaveCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=DragLeaveCommand}"
+                                DragLeaveCommandParameter="{Binding .}"
+                                DropCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=DropOnCommand}"
+                                DropCommandParameter="{Binding .}" />
                         </Grid.GestureRecognizers>
+                        <Grid.Triggers>
+                            <DataTrigger TargetType="Grid" Binding="{Binding IsDragged}" Value="True">
+                                <Setter Property="Opacity" Value="0.4" />
+                            </DataTrigger>
+                        </Grid.Triggers>
+
+                        <!-- Repère d'insertion pendant un glisser (voir LocalPresetsView). -->
+                        <BoxView Grid.ColumnSpan="5" HeightRequest="4" CornerRadius="2" VerticalOptions="Start"
+                                 Margin="0,-8,0,0" Color="{StaticResource Accent}" InputTransparent="True"
+                                 IsVisible="{Binding DropAbove}" />
+                        <BoxView Grid.ColumnSpan="5" HeightRequest="4" CornerRadius="2" VerticalOptions="End"
+                                 Margin="0,0,0,-8" Color="{StaticResource Accent}" InputTransparent="True"
+                                 IsVisible="{Binding DropBelow}" />
 
                         <Border Grid.Column="0" Style="{StaticResource TileCard}"
                                 WidthRequest="46" HeightRequest="46">
@@ -81,21 +109,61 @@
                         </Border>
 
                         <!-- Un bouton et non un geste : l'appui ne lance pas la station par la même occasion. -->
-                        <Button Grid.Column="3" Text="⋯" Style="{StaticResource TileIconButton}" VerticalOptions="Center"
+                        <Button Grid.Column="3" Grid.ColumnSpan="2" Text="⋯" Style="{StaticResource TileIconButton}" VerticalOptions="Center"
+                                HorizontalOptions="End"
                                 SemanticProperties.Description="{DynamicResource L_MoreActions}"
                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=MoreCommand}"
-                                CommandParameter="{Binding .}" />
+                                CommandParameter="{Binding .}"
+                                IsVisible="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=IsReordering, Converter={StaticResource InvertedBool}}" />
+
+                        <!-- Rangement : monter, descendre ; la flèche inutile garde sa place. -->
+                        <Grid Grid.Column="3" Grid.ColumnSpan="2" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Center"
+                              IsVisible="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=IsReordering}">
+                            <Button Grid.Column="0" Text="▲" FontSize="15" Style="{StaticResource TileIconButton}"
+                                    IsEnabled="{Binding IsFirst, Converter={StaticResource InvertedBool}}"
+                                    SemanticProperties.Description="{DynamicResource L_LocalMoveUp}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=MoveUpCommand}"
+                                    CommandParameter="{Binding .}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsFirst}" Value="True">
+                                        <Setter Property="Opacity" Value="0" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                            <Button Grid.Column="1" Text="▼" FontSize="15" Style="{StaticResource TileIconButton}"
+                                    IsEnabled="{Binding IsLast, Converter={StaticResource InvertedBool}}"
+                                    SemanticProperties.Description="{DynamicResource L_LocalMoveDown}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:StrFavoritesViewModel}}, Path=MoveDownCommand}"
+                                    CommandParameter="{Binding .}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsLast}" Value="True">
+                                        <Setter Property="Opacity" Value="0" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </Grid>
                     </Grid>
                 </DataTemplate>
             </BindableLayout.ItemTemplate>
         </VerticalStackLayout>
 
-        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+        <!-- Pendant le rangement, un seul bouton : « Terminé ». -->
+        <Button Text="{DynamicResource L_LocalReorderDone}" Style="{StaticResource AccentButton}"
+                Command="{Binding ToggleReorderCommand}" IsVisible="{Binding IsReordering}" />
+
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"
+              IsVisible="{Binding IsReordering, Converter={StaticResource InvertedBool}}">
             <Button Grid.Column="0" Text="{DynamicResource L_FavAddPlaying}" Style="{StaticResource QuietButton}"
                     Command="{Binding AddPlayingCommand}" LineBreakMode="WordWrap" />
             <Button Grid.Column="1" Text="{DynamicResource L_Refresh}" Style="{StaticResource QuietButton}"
                     Command="{Binding RefreshCommand}" />
         </Grid>
+
+        <Label Text="{DynamicResource L_LocalDragHint}" Style="{StaticResource CaptionLabel}"
+               LineBreakMode="WordWrap" IsVisible="{Binding ShowReorder}" />
+
+        <Button Text="{DynamicResource L_LocalReorder}" Style="{StaticResource QuietButton}"
+                Command="{Binding ToggleReorderCommand}" IsVisible="{Binding ShowReorder}" />
 
         <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}"
                            HorizontalOptions="Start" HeightRequest="24" />

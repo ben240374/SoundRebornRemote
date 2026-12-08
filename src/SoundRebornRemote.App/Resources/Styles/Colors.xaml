@@ -44,6 +44,7 @@
     <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource Accent}" />
     <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource Success}" />
     <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource Danger}" />
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource Warning}" />
     <SolidColorBrush x:Key="MutedBrushDark" Color="{StaticResource TextMutedDark}" />
     <SolidColorBrush x:Key="MutedBrushLight" Color="{StaticResource TextMutedLight}" />
     <SolidColorBrush x:Key="OnAccentBrush" Color="{StaticResource OnAccent}" />

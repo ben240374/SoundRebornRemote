@@ -45,6 +45,30 @@ public sealed class BoseApiClient
     public async Task<NowPlaying> GetNowPlayingAsync(CancellationToken ct = default)
         => FirmwareXml.ParseNowPlaying(await GetXmlAsync("/now_playing", ct).ConfigureAwait(false));
 
+    /// <summary>
+    /// La liaison réseau : Wi-Fi et la classe de son signal, câble, ou inconnue.
+    /// <c>/networkInfo</c>, puis <c>/netStats</c> pour une enceinte à coprocesseur.
+    /// Un <c>/netStats</c> absent ou illisible laisse la liaison inconnue.
+    /// </summary>
+    public async Task<NetworkLink> GetNetworkLinkAsync(CancellationToken ct = default)
+    {
+        var link = NetworkLink.FromNetworkInfo(await GetXmlAsync("/networkInfo", ct).ConfigureAwait(false));
+
+        if (!link.NeedsNetStats)
+        {
+            return link;
+        }
+
+        try
+        {
+            return NetworkLink.FromNetStats(await GetXmlAsync("/netStats", ct).ConfigureAwait(false), link.Ip);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or System.Xml.XmlException or SpeakerException)
+        {
+            return NetworkLink.Unknown;
+        }
+    }
+
     public async Task<VolumeState> GetVolumeAsync(CancellationToken ct = default)
         => FirmwareXml.ParseVolume(await GetXmlAsync("/volume", ct).ConfigureAwait(false));
 

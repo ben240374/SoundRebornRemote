@@ -72,7 +72,7 @@ public sealed partial class AlarmsViewModel : BaseViewModel
     private AlarmValues? _original;
 
     private sealed record AlarmValues(
-        bool Enabled, int Hour, int Minute, string Days, int Slot, int Volume, int? AutoOff, int Snooze);
+        bool Enabled, int Hour, int Minute, string Days, int Slot, int Volume, int? AutoOff, int Snooze, bool FadeIn);
 
     public AlarmsViewModel(SpeakerManager speakers) : base(speakers)
     {
@@ -184,6 +184,20 @@ public sealed partial class AlarmsViewModel : BaseViewModel
     private double _alarmVolume = 20;
 
     public string AlarmVolumeLabel => Level(AlarmVolume).ToString(CultureInfo.InvariantCulture);
+
+    /// <summary>
+    /// Montée progressive : avec un volume, le réveil démarre doucement et monte en
+    /// une minute jusqu'à ce volume (agent 1.13.0).
+    /// </summary>
+    [ObservableProperty]
+    private bool _alarmFadeIn;
+
+    /// <summary>
+    /// L'agent connaît la montée progressive : version 1.13.0 ou plus, ou un réveil
+    /// qui la porte déjà. Sinon la case reste cachée et le champ n'est jamais écrit.
+    /// </summary>
+    [ObservableProperty]
+    private bool _fadeInAvailable;
 
     [ObservableProperty]
     private int _autoOffIndex;
@@ -349,10 +363,13 @@ public sealed partial class AlarmsViewModel : BaseViewModel
             }
 
             var secondRow = false;
+            string? agentVersion = null;
 
             try
             {
-                secondRow = (await agent.GetAgentInfoAsync().ConfigureAwait(true))?.HasSecondPresetRow ?? false;
+                var info = await agent.GetAgentInfoAsync().ConfigureAwait(true);
+                secondRow = info?.HasSecondPresetRow ?? false;
+                agentVersion = info?.Version;
             }
             catch (Exception)
             {
@@ -390,12 +407,17 @@ public sealed partial class AlarmsViewModel : BaseViewModel
             _keyNames = names;
             _hasSecondRow = secondRow;
             _document = document;
+            FadeInAvailable = AgentRequirement.IsAtLeast(agentVersion, AgentRequirement.AlarmFadeIn) ||
+                              document.Alarms.Any(a => a.HasFadeIn);
 
             IsAvailable = true;
             UnavailableNote = "";
             ApplyDocument(document);
             ApplyStartVolume(startVolume);
             ApplyKeyActions(keyActions);
+
+            // Jours fériés choisis pour cette enceinte : ceux des douze prochains mois.
+            await RenewHolidaysAsync().ConfigureAwait(true);
         }
         finally
         {
@@ -542,6 +564,8 @@ public sealed partial class AlarmsViewModel : BaseViewModel
                 ? Localization.Get("L_AlarmZoneUtc")
                 : Localization.Get("L_AlarmZoneUtcFix", phone)
             : Localization.Get("L_AlarmZone", document.Zone);
+
+        ApplySkipDays(document);
     }
 
     private void ApplyStartVolume(int? level)
@@ -752,6 +776,7 @@ public sealed partial class AlarmsViewModel : BaseViewModel
         AlarmEnabled = true;
         UseAlarmVolume = false;
         AlarmVolume = 20;
+        AlarmFadeIn = false;
 
         // Un nouveau réveil s'arrête de lui-même au bout d'une heure, comme sur la
         // page téléphone de STR : personne n'est là pour un réveil qui joue toute la journée.
@@ -789,6 +814,7 @@ public sealed partial class AlarmsViewModel : BaseViewModel
         AlarmEnabled = alarm.Enabled;
         UseAlarmVolume = alarm.Volume > 0;
         AlarmVolume = alarm.Volume > 0 ? alarm.Volume : 20;
+        AlarmFadeIn = alarm.FadeIn;
 
         BuildKeyLabels(alarm.Slot);
         KeyIndex = Math.Max(0, _keySlots.IndexOf(alarm.Slot));
@@ -903,6 +929,13 @@ public sealed partial class AlarmsViewModel : BaseViewModel
             if (all || edited.Snooze != original!.Snooze)
             {
                 alarm.Snooze = edited.Snooze;
+            }
+
+            // Écrit seulement s'il a changé, ou coché sur un nouveau réveil : un agent
+            // qui ne connaît pas le champ ne le reçoit jamais.
+            if (all ? edited.FadeIn : edited.FadeIn != original!.FadeIn)
+            {
+                alarm.FadeIn = edited.FadeIn;
             }
 
             return true;
@@ -1087,7 +1120,8 @@ public sealed partial class AlarmsViewModel : BaseViewModel
             KeyIndex >= 0 && KeyIndex < _keySlots.Count ? _keySlots[KeyIndex] : 0,
             UseAlarmVolume ? Math.Clamp(Level(AlarmVolume), 1, 100) : 0,
             autoOff,
-            snooze);
+            snooze,
+            AlarmFadeIn);
     }
 
     private static List<int> ParseDays(string days)

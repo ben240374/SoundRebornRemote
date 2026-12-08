@@ -91,6 +91,83 @@
                                                      Fill="{AppThemeBinding Light={StaticResource MutedBrushLight}, Dark={StaticResource MutedBrushDark}}"
                                                      IsVisible="{Binding IsStandby}"
                                                      SemanticProperties.Description="{Binding PowerDescription}" />
+
+                                            <!--
+                                                La liaison réseau, lue sur l'enceinte : 1 à 4 arcs pour le
+                                                Wi-Fi (vert, orange si moyen, rouge si faible ; les arcs non
+                                                atteints restent pâles), une prise pour un câble, rien
+                                                quand ce n'est pas connu.
+                                            -->
+                                            <Grid WidthRequest="20" HeightRequest="15" HorizontalOptions="Center"
+                                                  IsVisible="{Binding HasWifi}"
+                                                  SemanticProperties.Description="{Binding NetworkDescription}"
+                                                  ToolTipProperties.Text="{Binding NetworkDescription}">
+                                                <Path Aspect="None" Data="M2.50,6.25 A10.6,10.6 0 0 1 17.50,6.25" StrokeThickness="1.6" StrokeLineCap="Round"
+                                                      Opacity="0.35" Stroke="{AppThemeBinding Light={StaticResource MutedBrushLight}, Dark={StaticResource MutedBrushDark}}" />
+                                                <Path Aspect="None" Data="M4.27,8.02 A8.1,8.1 0 0 1 15.73,8.02" StrokeThickness="1.6" StrokeLineCap="Round"
+                                                      Opacity="0.35" Stroke="{AppThemeBinding Light={StaticResource MutedBrushLight}, Dark={StaticResource MutedBrushDark}}" />
+                                                <Path Aspect="None" Data="M6.04,9.79 A5.6,5.6 0 0 1 13.96,9.79" StrokeThickness="1.6" StrokeLineCap="Round"
+                                                      Opacity="0.35" Stroke="{AppThemeBinding Light={StaticResource MutedBrushLight}, Dark={StaticResource MutedBrushDark}}" />
+                                                <Path Aspect="None" Data="M7.81,11.56 A3.1,3.1 0 0 1 12.19,11.56" StrokeThickness="1.6" StrokeLineCap="Round"
+                                                      Opacity="0.35" Stroke="{AppThemeBinding Light={StaticResource MutedBrushLight}, Dark={StaticResource MutedBrushDark}}" />
+                                                <Path Aspect="None" Data="M8.9,13.75 A1.1,1.1 0 1 1 11.1,13.75 A1.1,1.1 0 1 1 8.9,13.75 Z" Fill="{StaticResource SuccessBrush}">
+                                                    <Path.Triggers>
+                                                        <DataTrigger TargetType="Path" Binding="{Binding WifiFair}" Value="True">
+                                                            <Setter Property="Fill" Value="{StaticResource WarningBrush}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Path" Binding="{Binding WifiWeak}" Value="True">
+                                                            <Setter Property="Fill" Value="{StaticResource DangerBrush}" />
+                                                        </DataTrigger>
+                                                    </Path.Triggers>
+                                                </Path>
+                                                <Path Aspect="None" Data="M7.81,11.56 A3.1,3.1 0 0 1 12.19,11.56" StrokeThickness="1.6" StrokeLineCap="Round" Stroke="{StaticResource SuccessBrush}">
+                                                    <Path.Triggers>
+                                                        <DataTrigger TargetType="Path" Binding="{Binding WifiFair}" Value="True">
+                                                            <Setter Property="Stroke" Value="{StaticResource WarningBrush}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Path" Binding="{Binding WifiWeak}" Value="True">
+                                                            <Setter Property="Stroke" Value="{StaticResource DangerBrush}" />
+                                                        </DataTrigger>
+                                                    </Path.Triggers>
+                                                </Path>
+                                                <Path Aspect="None" Data="M6.04,9.79 A5.6,5.6 0 0 1 13.96,9.79" StrokeThickness="1.6" StrokeLineCap="Round" Stroke="{StaticResource SuccessBrush}" IsVisible="{Binding WifiArc2}">
+                                                    <Path.Triggers>
+                                                        <DataTrigger TargetType="Path" Binding="{Binding WifiFair}" Value="True">
+                                                            <Setter Property="Stroke" Value="{StaticResource WarningBrush}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Path" Binding="{Binding WifiWeak}" Value="True">
+                                                            <Setter Property="Stroke" Value="{StaticResource DangerBrush}" />
+                                                        </DataTrigger>
+                                                    </Path.Triggers>
+                                                </Path>
+                                                <Path Aspect="None" Data="M4.27,8.02 A8.1,8.1 0 0 1 15.73,8.02" StrokeThickness="1.6" StrokeLineCap="Round" Stroke="{StaticResource SuccessBrush}" IsVisible="{Binding WifiArc3}">
+                                                    <Path.Triggers>
+                                                        <DataTrigger TargetType="Path" Binding="{Binding WifiFair}" Value="True">
+                                                            <Setter Property="Stroke" Value="{StaticResource WarningBrush}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Path" Binding="{Binding WifiWeak}" Value="True">
+                                                            <Setter Property="Stroke" Value="{StaticResource DangerBrush}" />
+                                                        </DataTrigger>
+                                                    </Path.Triggers>
+                                                </Path>
+                                                <Path Aspect="None" Data="M2.50,6.25 A10.6,10.6 0 0 1 17.50,6.25" StrokeThickness="1.6" StrokeLineCap="Round" Stroke="{StaticResource SuccessBrush}" IsVisible="{Binding WifiArc4}">
+                                                    <Path.Triggers>
+                                                        <DataTrigger TargetType="Path" Binding="{Binding WifiFair}" Value="True">
+                                                            <Setter Property="Stroke" Value="{StaticResource WarningBrush}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Path" Binding="{Binding WifiWeak}" Value="True">
+                                                            <Setter Property="Stroke" Value="{StaticResource DangerBrush}" />
+                                                        </DataTrigger>
+                                                    </Path.Triggers>
+                                                </Path>
+                                            </Grid>
+                                            <Path WidthRequest="16" HeightRequest="16" HorizontalOptions="Center" Aspect="Uniform"
+                                                  IsVisible="{Binding IsWired}"
+                                                  Data="M7,2 V6 M13,2 V6 M5,6 H15 V9 A5,5 0 0 1 5,9 Z M10,14 V18"
+                                                  StrokeThickness="1.6" StrokeLineCap="Round" StrokeLineJoin="Round"
+                                                  Stroke="{AppThemeBinding Light={StaticResource MutedBrushLight}, Dark={StaticResource MutedBrushDark}}"
+                                                  SemanticProperties.Description="{Binding NetworkDescription}"
+                                                  ToolTipProperties.Text="{Binding NetworkDescription}" />
                                         </VerticalStackLayout>
 
                                         <VerticalStackLayout Grid.Column="1" Spacing="0">

@@ -22,7 +22,7 @@ no service in between.
 - *Group with*: one tap adds a speaker to the group or removes it, with the progress shown in place; asks first when the speaker you add is playing something else.
 - Like or dislike the Spotify song that is playing (STR agent 1.8.1 or later); shuffle and repeat while STR's Spotify plays (STR agent 1.10.0 or later).
 - Mute in a group: every speaker, the main one included, goes to volume 0 and gets its own level back on the second tap. A stereo pair shows under its own name.
-- Speaker cards: a dot under the speaker icon shows whether each speaker is on (green) or in standby (grey); a newer STR agent version shows in dark red; a SoundTouch Portable shows its battery charge, in red when low (STR agent 1.10.2 or later).
+- Speaker cards: a dot under the speaker icon shows whether each speaker is on (green) or in standby (grey); a newer STR agent version shows in dark red; a SoundTouch Portable shows its battery charge, in red when low (STR agent 1.10.2 or later). The Wi-Fi signal of each speaker shows as one to four arcs, or a plug for a cable, read on the speaker's own firmware.
 - Voice message: hold the round button to talk and release it to send, or type a text the speaker reads with Google's voice (up to ten texts kept), at an announcement volume of your choice; the speaker plays it, then goes back to what it was playing.
 
 **Presets tab**
@@ -33,12 +33,12 @@ no service in between.
 - Rename or clear a key.
 - *Local* presets kept on the phone, as many as you like, in the order you choose (drag and drop, or arrows): the radio that is playing, a station from the search or a pasted address, whose name and address can be changed; started on any STR speaker.
 - Copy all the keys to another STR speaker, or to all of them (STR agent 1.6.5 or later).
-- STR favourites (*★ STR* button next to *Local*, also in the Play tab), the starred stations of the STR desktop app, shared by every STR speaker: play one, put it on a key or in *Local*, add a station from the search or what is playing, remove one (recent STR agent).
+- STR favourites (*★ STR* button next to *Local*, also in the Play tab), the starred stations of the STR desktop app, shared by every STR speaker: play one, put it on a key or in *Local*, add a station from the search or what is playing, remove one (recent STR agent). Reorder them by drag and drop or arrows; the order reaches every STR speaker and the desktop app.
 
 **Sources tab**
 - Bluetooth, AUX and the speaker's own sources; play any stream address.
 - Listening history, replayed the right way: a station, a library track, or a whole album.
-- Music library: the music on your network servers (Synology, FRITZ!Box, Plex…) or on the speaker's USB stick, browsed through the STR agent, with the servers the speaker sees enabled in one tap; a track or a whole folder on the speaker, or a track on the phone itself, with pause, progress and the next track of the folder. Shuffle and repeat (folder, track) while a folder plays on the speaker; a slider to move within a library track, on the speaker and on the phone.
+- Music library: the music on your network servers (Synology, FRITZ!Box, Plex…) or on the speaker's USB stick, browsed through the STR agent, with the servers the speaker sees enabled in one tap; a track or a whole folder on the speaker, or a track on the phone itself, with pause, progress and the next track of the folder. Shuffle and repeat (folder, track) while a folder plays on the speaker; a slider to move within a library track, on the speaker and on the phone. A track in a folder plays that track and then the rest of the folder.
 - Record the internet radio that is playing (up to 5 minutes) on the phone; keep the last 10, play them back with a counter and a slider to move within them, share them (WhatsApp, e-mail…) or delete them, even when no speaker is reachable.
 
 **Groups tab**
@@ -48,7 +48,7 @@ no service in between.
 
 **Settings tab**
 - The selected speaker first, then language and theme, then its start volume, display and alarms; the longer sections (language and theme, start volume, display, alarms, Spotify & Deezer, backup) fold away behind an arrow and are all folded again at every launch.
-- Alarms of each speaker: time on the phone's clock dial, days (with Mon → Fri, Weekend and Every day shortcuts), key, volume, automatic switch-off, snooze. Changes made in other STR apps are kept.
+- Alarms of each speaker: time on the phone's clock dial, days (with Mon → Fri, Weekend and Every day shortcuts), key, volume, automatic switch-off, snooze. Changes made in other STR apps are kept. Fade in (STR agent 1.13.0 or later). Days without alarms: a date, a period with chosen weekdays, and the national public holidays of eleven countries, kept up to date.
 - Snooze key: choose which remote key (AUX, thumbs up, thumbs down) snoozes a ringing alarm; actions set elsewhere on other keys are kept.
 - Start volume: the level the speaker takes when it is switched on.
 - Battery of a SoundTouch Portable: charge, low-battery beep on or off, and a test of the warning (STR agent 1.10.2 or later).
@@ -121,7 +121,7 @@ attached to the latest release: [English](https://github.com/ben240374/SoundRebo
 | Deezer around the home, copying a login, older login | Spotify & Deezer page | `GET :8888/api/deezer/household`, `POST :8888/api/deezer/copy`, `POST :8888/api/deezer/use-older` (agent 1.10.0) |
 | Asking before grouping a speaker that plays something else | Play tab | its `GET :8090/now_playing`, compared by source and stream address |
 | Sleep timer | Play tab | `GET/POST/DELETE :8888/api/box/sleep` |
-| Alarms of the selected speaker (time, days, key, volume, switch-off, snooze) | Settings tab | `GET/PUT :8888/api/alarms` with `rev`; on `409` the user's change is applied again to the current document |
+| Alarms of the selected speaker (time, days, key, volume, fade in, switch-off, snooze, days without alarms) | Settings tab | `GET/PUT :8888/api/alarms` with `rev`; on `409` the user's change is applied again to the current document |
 | Start volume | Settings tab | `GET/POST :8888/api/box/start-volume` |
 | Snooze key (AUX, thumbs up, thumbs down) | Settings tab | `GET/PUT :8888/api/keyactions` — the document is read again just before saving and only the keys the user changed are written |
 | Speaker backup and restore (keys, alarms, start and maximum volumes, snooze key, display) | Settings tab | `GET :8888/api/presets`, `/api/alarms`, `/api/box/start-volume`, `/api/box/max-volume`, `/api/keyactions`, `/api/box/display-*`; restore with `PUT :8888/api/presets` (whole set), `PUT /api/alarms` with the target's `rev`, then the others |
@@ -131,11 +131,12 @@ attached to the latest release: [English](https://github.com/ben240374/SoundRebo
 | Playing an arbitrary URL | Sources tab | `POST :8888/api/play` |
 | Recording the internet radio that plays (5 min, last 10 kept, play, share, delete) | Sources tab | stream address from `GET :8888/api/recent`, the STR presets or `now_playing`; the phone opens the station's own stream, never the agent's relay; Android foreground service |
 | Listening history, replayed by kind (station, library track, whole album) | Sources tab | `GET :8888/api/recent`, then `POST :8888/api/play` or `POST :8888/api/queue/replay-card` |
-| Music library: servers, folders, a track or a folder on the speaker | Library page (Sources tab) | `GET/POST :8888/api/box/mediaservers` (servers the speaker sees, enable one), `GET :8888/api/library/servers`, `GET :8888/api/library/browse?udn=&id=&start=`, `POST :8888/api/play` with `mime`, `POST :8888/api/library/play-folder` |
+| Music library: servers, folders, a track or a folder on the speaker | Library page (Sources tab) | `GET/POST :8888/api/box/mediaservers` (servers the speaker sees, enable one), `GET :8888/api/library/servers`, `GET :8888/api/library/browse?udn=&id=&start=`, `POST :8888/api/play` with `mime`, `POST :8888/api/library/play-folder`, `POST :8888/api/queue` (a track of the folder, then the rest) |
 | Music library on the phone | Library page | the track's own address on the media server, played with Media3 (ExoPlayer), moved with its own seek |
 | Shuffle and repeat of a library folder playing on the speaker | Play tab | `GET :8888/api/queue` (shown while `active`), `POST :8888/api/queue/shuffle {"on"}`, `POST :8888/api/queue/repeat {"mode":"off"/"all"/"one"}` |
 | Moving within a library track on the speaker | Play tab | `GET :8888/api/position` (slider only when `seekable`), `POST :8888/api/seek {"positionSec"}` |
 | Speaker on or in standby | Play tab | `GET :8090/now_playing` of each known speaker, about every 30 s |
+| Wi-Fi or cable of each speaker | Play tab | `GET :8090/networkInfo`, and `GET :8090/netStats` for a coprocessor speaker (newer SoundTouch 20, 30, Portable), about every 5 minutes |
 | Multi-room groups | Groups tab | `POST :8888/api/box/zone`, falling back to `POST :8090/setZone` |
 | Per-speaker volume in a group | Play and Groups tabs | `GET/POST :8888/api/box/zone/volume` |
 | Speaker discovery | Settings tab | mDNS (`_streborn._tcp`, `_soundtouch._tcp`), falling back to a `/24` sweep on `GET :8090/info` |
@@ -145,7 +146,7 @@ attached to the latest release: [English](https://github.com/ben240374/SoundRebo
 | Assigning a station to a key (1 to 12) | Presets tab | `PUT :8888/api/presets/{slot}` |
 | Renaming or clearing a key | Presets tab | `PATCH :8888/api/presets/{slot}` with `{"name"}`, `DELETE :8888/api/presets/{slot}` |
 | Copying all keys to another speaker, or to all | Presets tab | `POST :8888/api/box/preset-copy` (agent 1.6.5 or later) |
-| STR favourites | Presets tab | `GET`, `POST`, `DELETE :8888/api/favorites` (never `PUT`, which is the desktop app's sync) |
+| STR favourites | Presets tab | `GET`, `POST`, `DELETE :8888/api/favorites`, `POST :8888/api/favorites/order` (never `PUT`, which is the desktop app's sync) |
 | Latest STR agent release | Settings and Play tabs | `GET https://api.github.com/repos/JRpersonal/streborn/releases/latest`, at most once a day |
 | Interface language | Settings tab | EN, FR, DE, NL, ES, IT — applied immediately, no restart |
 | Light or dark theme | Settings tab | System, Light or Dark — switches immediately |
@@ -404,7 +405,7 @@ aucun service intermédiaire.
 - *Grouper avec* : un appui ajoute une enceinte au groupe ou l'en retire, avec l'avancement affiché sur place ; demande d'abord quand l'enceinte ajoutée joue autre chose.
 - « J'aime » ou « Je n'aime pas » sur le titre Spotify en cours (agent STR 1.8.1 ou plus récent) ; lecture aléatoire et répétition pendant que le Spotify de STR joue (agent STR 1.10.0 ou plus récent).
 - Sourdine en groupe : chaque enceinte, la principale comprise, passe à un volume de 0 et retrouve son propre niveau au second appui. Une paire stéréo s'affiche sous son nom.
-- Cartes des enceintes : une pastille sous le haut-parleur dit si chaque enceinte est allumée (verte) ou en veille (grise) ; une version plus récente de l'agent STR s'affiche en rouge foncé ; une SoundTouch Portable montre sa charge, en rouge quand elle est faible (agent STR 1.10.2 ou plus récent).
+- Cartes des enceintes : une pastille sous le haut-parleur dit si chaque enceinte est allumée (verte) ou en veille (grise) ; une version plus récente de l'agent STR s'affiche en rouge foncé ; une SoundTouch Portable montre sa charge, en rouge quand elle est faible (agent STR 1.10.2 ou plus récent). Le signal Wi-Fi de chaque enceinte s'affiche en un à quatre arcs, ou une prise pour un câble, lu sur le firmware de l'enceinte.
 - Message vocal : maintenir le bouton rond pour parler et le relâcher pour envoyer, ou un texte que l'enceinte lit avec la voix de Google (dix textes gardés au plus), au volume d'annonce choisi ; l'enceinte le joue, puis reprend ce qu'elle jouait.
 
 **Onglet Présélections**
@@ -415,12 +416,12 @@ aucun service intermédiaire.
 - Renommer ou effacer une touche.
 - Présélections *Local* gardées dans le téléphone, en nombre libre et dans l'ordre choisi (glisser-déposer ou flèches) : la radio qui joue, une station de la recherche ou une adresse collée, dont le nom et l'adresse se modifient ; lancées sur n'importe quelle enceinte STR.
 - Copie de toutes les touches vers une autre enceinte STR, ou vers toutes (agent STR 1.6.5 ou plus récent).
-- Favoris STR (bouton *★ STR* à côté de *Local*, aussi dans l'onglet Lecture), les stations étoilées de l'application STR sur ordinateur, partagés par toutes les enceintes STR : en lancer un, le mettre sur une touche ou dans *Local*, ajouter une station de la recherche ou ce qui joue, en retirer un (agent STR récent).
+- Favoris STR (bouton *★ STR* à côté de *Local*, aussi dans l'onglet Lecture), les stations étoilées de l'application STR sur ordinateur, partagés par toutes les enceintes STR : en lancer un, le mettre sur une touche ou dans *Local*, ajouter une station de la recherche ou ce qui joue, en retirer un (agent STR récent). Rangés par glisser-déposer ou flèches ; l'ordre arrive sur toutes les enceintes STR et dans l'application sur ordinateur.
 
 **Onglet Sources**
 - Bluetooth, AUX et les sources de l'enceinte ; lecture de n'importe quelle adresse de flux.
 - Historique d'écoute, relancé comme il faut : une station, une piste de bibliothèque ou un album entier.
-- Bibliothèque musicale : la musique de tes serveurs du réseau (Synology, FRITZ!Box, Plex…) ou de la clé USB de l'enceinte, parcourue par l'agent STR, avec les serveurs que l'enceinte voit activés d'un appui ; une piste ou tout un dossier sur l'enceinte, ou une piste sur le téléphone même, avec pause, avancement et morceau suivant du dossier. Aléatoire et répétition (dossier, morceau) pendant qu'un dossier joue sur l'enceinte ; une boule pour avancer ou reculer dans un morceau de la bibliothèque, sur l'enceinte et sur le téléphone.
+- Bibliothèque musicale : la musique de tes serveurs du réseau (Synology, FRITZ!Box, Plex…) ou de la clé USB de l'enceinte, parcourue par l'agent STR, avec les serveurs que l'enceinte voit activés d'un appui ; une piste ou tout un dossier sur l'enceinte, ou une piste sur le téléphone même, avec pause, avancement et morceau suivant du dossier. Aléatoire et répétition (dossier, morceau) pendant qu'un dossier joue sur l'enceinte ; une boule pour avancer ou reculer dans un morceau de la bibliothèque, sur l'enceinte et sur le téléphone. Une piste d'un dossier joue cette piste puis la suite du dossier.
 - Enregistrement sur le téléphone de la radio internet qui joue (5 minutes au plus) ; les 10 derniers enregistrements se réécoutent, avec un compteur et une barre pour s'y déplacer, se partagent (WhatsApp, e-mail…) ou se suppriment, même sans enceinte joignable.
 
 **Onglet Groupes**
@@ -430,7 +431,7 @@ aucun service intermédiaire.
 
 **Onglet Réglages**
 - L'enceinte sélectionnée d'abord, puis la langue et le thème, puis son volume de départ, son écran et ses réveils ; les rubriques longues (langue et thème, volume de départ, écran, réveils, Spotify & Deezer, sauvegarde) se replient derrière une flèche et sont toutes repliées à chaque lancement.
-- Réveils de chaque enceinte : heure sur le cadran du téléphone, jours (raccourcis Lun → Ven, Week-end, Tous les jours), touche, volume, arrêt automatique, répétition. Les modifications faites dans les autres applications STR sont conservées.
+- Réveils de chaque enceinte : heure sur le cadran du téléphone, jours (raccourcis Lun → Ven, Week-end, Tous les jours), touche, volume, arrêt automatique, répétition. Les modifications faites dans les autres applications STR sont conservées. Montée progressive (agent STR 1.13.0 ou plus récent). Jours sans réveil : une date, une période avec les jours de la semaine choisis, et les jours fériés nationaux de onze pays, tenus à jour.
 - Touche de répétition : la touche de la télécommande (AUX, pouce levé, pouce baissé) qui répète un réveil qui sonne ; les actions réglées ailleurs sur les autres touches sont gardées.
 - Volume de départ : le niveau que prend l'enceinte quand on l'allume.
 - Batterie d'une SoundTouch Portable : charge, bip de batterie faible activé ou non, et essai de l'avertissement (agent STR 1.10.2 ou plus récent).
@@ -504,7 +505,7 @@ jointes à la dernière release : [Français](https://github.com/ben240374/Sound
 | Deezer dans la maison, copie d'une connexion, ancienne connexion | page Spotify & Deezer | `GET :8888/api/deezer/household`, `POST :8888/api/deezer/copy`, `POST :8888/api/deezer/use-older` (agent 1.10.0) |
 | Question avant de grouper une enceinte qui joue autre chose | onglet Lecture | son `GET :8090/now_playing`, comparé par source et adresse du flux |
 | Minuterie de sommeil | onglet Lecture | `GET/POST/DELETE :8888/api/box/sleep` |
-| Réveils de l'enceinte sélectionnée (heure, jours, touche, volume, arrêt, répétition) | onglet Réglages | `GET/PUT :8888/api/alarms` avec `rev` ; sur un `409`, la modification de l'utilisateur est refaite sur le document actuel |
+| Réveils de l'enceinte sélectionnée (heure, jours, touche, volume, montée progressive, arrêt, répétition, jours sans réveil) | onglet Réglages | `GET/PUT :8888/api/alarms` avec `rev` ; sur un `409`, la modification de l'utilisateur est refaite sur le document actuel |
 | Volume de départ | onglet Réglages | `GET/POST :8888/api/box/start-volume` |
 | Touche de répétition (AUX, pouce levé, pouce baissé) | onglet Réglages | `GET/PUT :8888/api/keyactions` — le document est relu juste avant l'enregistrement et seules les touches changées par l'utilisateur sont écrites |
 | Sauvegarde et restauration d'une enceinte (touches, réveils, volumes de départ et maximum, touche de répétition, écran) | onglet Réglages | `GET :8888/api/presets`, `/api/alarms`, `/api/box/start-volume`, `/api/box/max-volume`, `/api/keyactions`, `/api/box/display-*` ; restauration par `PUT :8888/api/presets` (jeu entier), `PUT /api/alarms` avec la `rev` de la cible, puis le reste |
@@ -514,11 +515,12 @@ jointes à la dernière release : [Français](https://github.com/ben240374/Sound
 | Lecture d'une URL quelconque | onglet Sources | `POST :8888/api/play` |
 | Enregistrement de la radio internet qui joue (5 min, 10 derniers gardés, écoute, partage, suppression) | onglet Sources | adresse du flux tirée de `GET :8888/api/recent`, des présélections STR ou de `now_playing` ; le téléphone ouvre le flux de la station elle-même, jamais le relais de l'agent ; service Android au premier plan |
 | Historique d'écoute, relancé selon sa nature (station, piste, album entier) | onglet Sources | `GET :8888/api/recent`, puis `POST :8888/api/play` ou `POST :8888/api/queue/replay-card` |
-| Bibliothèque musicale : serveurs, dossiers, une piste ou un dossier sur l'enceinte | page Bibliothèque (onglet Sources) | `GET/POST :8888/api/box/mediaservers` (serveurs vus par l'enceinte, en activer un), `GET :8888/api/library/servers`, `GET :8888/api/library/browse?udn=&id=&start=`, `POST :8888/api/play` avec `mime`, `POST :8888/api/library/play-folder` |
+| Bibliothèque musicale : serveurs, dossiers, une piste ou un dossier sur l'enceinte | page Bibliothèque (onglet Sources) | `GET/POST :8888/api/box/mediaservers` (serveurs vus par l'enceinte, en activer un), `GET :8888/api/library/servers`, `GET :8888/api/library/browse?udn=&id=&start=`, `POST :8888/api/play` avec `mime`, `POST :8888/api/library/play-folder`, `POST :8888/api/queue` (une piste du dossier, puis la suite) |
 | Bibliothèque musicale sur le téléphone | page Bibliothèque | l'adresse même du morceau sur le serveur, lue par Media3 (ExoPlayer), déplacée par son propre seek |
 | Aléatoire et répétition d'un dossier de la bibliothèque qui joue sur l'enceinte | onglet Lecture | `GET :8888/api/queue` (proposées pendant `active`), `POST :8888/api/queue/shuffle {"on"}`, `POST :8888/api/queue/repeat {"mode":"off"/"all"/"one"}` |
 | Avancer ou reculer dans un morceau de la bibliothèque sur l'enceinte | onglet Lecture | `GET :8888/api/position` (boule seulement si `seekable`), `POST :8888/api/seek {"positionSec"}` |
 | Enceinte allumée ou en veille | onglet Lecture | `GET :8090/now_playing` de chaque enceinte connue, environ toutes les 30 s |
+| Wi-Fi ou câble de chaque enceinte | onglet Lecture | `GET :8090/networkInfo`, et `GET :8090/netStats` pour une enceinte à coprocesseur (SoundTouch 20 récente, 30, Portable), environ toutes les 5 minutes |
 | Groupes multi-pièces | onglet Groupes | `POST :8888/api/box/zone`, repli sur `POST :8090/setZone` |
 | Volume par enceinte du groupe | onglets Lecture et Groupes | `GET/POST :8888/api/box/zone/volume` |
 | Découverte des enceintes | onglet Réglages | mDNS (`_streborn._tcp`, `_soundtouch._tcp`), repli sur le balayage du `/24` sur `GET :8090/info` |
@@ -528,7 +530,7 @@ jointes à la dernière release : [Français](https://github.com/ben240374/Sound
 | Affectation à une touche (1 à 12) | onglet Présélections | `PUT :8888/api/presets/{slot}` |
 | Renommer ou effacer une touche | onglet Présélections | `PATCH :8888/api/presets/{slot}` avec `{"name"}`, `DELETE :8888/api/presets/{slot}` |
 | Copie de toutes les touches vers une autre enceinte, ou vers toutes | onglet Présélections | `POST :8888/api/box/preset-copy` (agent 1.6.5 ou plus récent) |
-| Favoris STR | onglet Présélections | `GET`, `POST`, `DELETE :8888/api/favorites` (jamais `PUT`, réservé à la synchronisation de l'application sur ordinateur) |
+| Favoris STR | onglet Présélections | `GET`, `POST`, `DELETE :8888/api/favorites`, `POST :8888/api/favorites/order` (jamais `PUT`, réservé à la synchronisation de l'application sur ordinateur) |
 | Dernière version de l'agent STR | onglets Réglages et Lecture | `GET https://api.github.com/repos/JRpersonal/streborn/releases/latest`, au plus une fois par jour |
 | Langue de l'interface | onglet Réglages | FR, EN, DE, NL, ES, IT — changement immédiat, sans redémarrage |
 | Thème clair ou foncé | onglet Réglages | Système, Clair ou Foncé — bascule immédiate |

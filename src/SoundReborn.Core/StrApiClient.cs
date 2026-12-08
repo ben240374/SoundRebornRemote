@@ -766,6 +766,19 @@ public sealed class StrApiClient
         }
     }
 
+    /// <summary>
+    /// POST /api/favorites/order {"ids"} — range les favoris dans cet ordre. L'agent
+    /// le transmet aux autres enceintes STR, et l'application sur ordinateur le
+    /// reprend. Une clé inconnue est ignorée ; un favori absent de la liste suit,
+    /// dans son ordre d'avant. Un agent qui ne le connaît pas répond 404
+    /// (<see cref="SpeakerException"/>).
+    /// </summary>
+    public async Task SetFavoritesOrderAsync(IEnumerable<string> keys, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(keys);
+        await PostJsonReadAsync("/api/favorites/order", new { ids = keys.ToArray() }, ct).ConfigureAwait(false);
+    }
+
     /// <summary>DELETE /api/favorites?id=&lt;clé&gt; — retire un favori, partout.</summary>
     public async Task RemoveFavoriteAsync(string key, CancellationToken ct = default)
     {
@@ -1248,6 +1261,18 @@ public sealed class StrApiClient
     /// </summary>
     public async Task<StrQueueState> GetQueueAsync(CancellationToken ct = default)
         => StrQueueState.Parse(await GetStringAsync("/api/queue", ct, QueueTimeout).ConfigureAwait(false));
+
+    /// <summary>
+    /// POST /api/queue : l'enceinte joue la liste de pistes à partir de la position
+    /// <c>start</c> ; suivant et précédent parcourent la liste. Un serveur éteint
+    /// (502 library-server-offline), une liste de fichiers haute résolution (422)
+    /// ou une enceinte en paire stéréo (409) remontent en <see cref="SpeakerException"/>.
+    /// </summary>
+    public async Task<StrQueueState> PlayQueueAsync(StrQueueStartRequest request, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return StrQueueState.Parse(await PostJsonReadAsync("/api/queue", request, ct, LibraryTimeout).ConfigureAwait(false));
+    }
 
     /// <summary>
     /// POST /api/queue/shuffle {"on"} : lecture aléatoire de la file. L'agent la

@@ -101,7 +101,7 @@ Bovenaan één kaart per bekende speaker, met model en versie van de STR-agent. 
 omlijnde kaart is de bediende speaker; tik op een andere kaart om te wisselen, zonder
 langs de instellingen te gaan.
 
-Onder het kleine speakerpictogram van elke kaart toont een stip de toestand van de speaker: **groen**, hij staat aan (speelt, is gepauzeerd of wacht op een bron); **grijs**, hij staat in stand-by; geen stip, hij antwoordt niet. Elke speaker wordt ongeveer elke 30 seconden opnieuw gelezen, de bediende meteen. De verbinding met de speaker (live of peiling) staat in Instellingen, **Diagnose**.
+Onder het kleine speakerpictogram van elke kaart toont een stip de toestand van de speaker: **groen**, hij staat aan (speelt, is gepauzeerd of wacht op een bron); **grijs**, hij staat in stand-by; geen stip, hij antwoordt niet. Elke speaker wordt ongeveer elke 30 seconden opnieuw gelezen, de bediende meteen. De verbinding met de speaker (live of peiling) staat in Instellingen, **Diagnose**. Ernaast tonen bogen de **wifi** van de speaker: vier bij een uitstekend signaal, drie goed, twee redelijk (oranje), één zwak (rood); een **stekker** betekent dat hij met een kabel verbonden is. Niets als het niet bekend is. Het signaal wordt ongeveer elke vijf minuten op de speaker zelf gelezen.
 
 Een speaker die deel uitmaakt van een stereopaar toont de naam van het paar op zijn kaart. Gaat de app naar de achtergrond (geminimaliseerd, of scherm uit), dan vraagt ze de speakers niets meer; bij terugkeer leest ze meteen alles opnieuw. Bestaat er een nieuwere versie van de STR-agent, dan staat die in donkerrood naast de versie ("1.10.2 beschikbaar"). Een SoundTouch Portable toont ook zijn lading ("🔋 62 %", "laadt op", "op netstroom" of de resterende tijd), in rood bij 20 % of minder op batterij (STR-agent 1.10.2 of nieuwer).
 
@@ -350,6 +350,7 @@ verwijdert, verandert enkele seconden later ook op de andere speakers en op de c
 - **★ Wat nu speelt toevoegen** bewaart de radio die de speaker speelt; in het zoeken biedt
   **⋯ Toetsen, Local…** **★ Aan STR-favorieten toevoegen**.
 - Een Pandora-zender staat in de lijst, maar start vanuit de STR-app.
+- **Lijst ordenen** (vanaf twee favorieten), of een favoriet lang indrukken en op een andere slepen, wijzigt de volgorde, zoals bij **Lokaal**. De volgorde gaat naar de speaker, die hem doorgeeft aan de andere STR-speakers en aan de app op de computer.
 - Het badge op de knop **★ STR** toont het aantal favorieten.
 
 ### Een zender vinden
@@ -435,7 +436,7 @@ gids ontbreekt. Hiervoor is de STR-agent nodig.
 
 **Muziekbibliotheek** (STR-agent nodig) opent de muziek op je servers in het netwerk — een Synology-NAS, een FRITZ!Box, Plex… — en op de USB-stick in de speaker. De agent zoekt ze en leest hun mappen: de lijst toont de servers die op de speaker zijn ingeschakeld. **Server toevoegen** toont de servers die de speaker in het netwerk ziet: **Inschakelen** maakt er een muziekbron van deze speaker van, en hij is meteen te doorbladeren; afspelen op de speaker kan de eerste keer enkele minuten duren. Als er geen server is ingeschakeld, verschijnt die lijst vanzelf. Tik op een server en dan op een map; **Omhoog**, of de terugknop van Android, gaat één niveau terug, en **Meer tonen** leest mappen met meer dan 200 items.
 
-Bij elk nummer speelt het **speaker**pictogram het af op de speaker, de **koptelefoon** op deze telefoon of tablet, rechtstreeks van de server gelezen: je moet op hetzelfde wifi zitten. **Map op de speaker afspelen** start de hele map in de volgorde van de nummers, of de albums van een artiestenmap; **Volgende** gaat naar het volgende nummer. Om wat speelt op een toets te bewaren: tabblad Afspelen, **Wat nu speelt op een toets zetten**.
+Bij elk nummer speelt het **speaker**pictogram het af op de speaker, de **koptelefoon** op deze telefoon of tablet, rechtstreeks van de server gelezen: je moet op hetzelfde wifi zitten. **Map op de speaker afspelen** start de hele map in de volgorde van de nummers, of de albums van een artiestenmap; **Volgende** gaat naar het volgende nummer. Om wat speelt op een toets te bewaren: tabblad Afspelen, **Wat nu speelt op een toets zetten**. In een map met meerdere nummers speelt het speakerpictogram dit nummer en daarna de rest van de map: volgende, vorige, willekeurig en herhalen werken (voor de getoonde nummers).
 
 Tijdens het luisteren op het apparaat toont een balk onderaan de pagina het nummer, de voortgang en de knoppen vorige, pauze, volgende en stop; aan het einde van een nummer volgt het volgende uit de map. Schuif het kleine bolletje op de balk om vooruit of terug te gaan in het nummer. Het luisteren stopt wanneer je de pagina verlaat. De speaker speelt geen FLAC- of WAV-bestanden boven 48 kHz: de app zegt het, en ze zijn op het apparaat te beluisteren. Een uitgeschakelde server wordt gemeld.
 
@@ -510,7 +511,7 @@ Het blok **Groepsvolume** verschijnt alleen wanneer er een groep bestaat.
 
 ## 8. Het tabblad Instellingen
 
-![Bekende speakers](../images/07-reglages-enceintes.jpg)
+![Speakerinstellingen](../images/07-reglages-enceintes.jpg)
 
 De rubrieken **Taal** (met het thema), **Startvolume**, **Display van de speaker**, **Wekkers**, **Spotify & Deezer** en **Back-up** zijn ingeklapt: tik op de titel of op de pijl rechts om ze te openen of in te klappen. Bij elke start van de app zijn ze allemaal weer ingeklapt.
 
@@ -546,6 +547,10 @@ goed staat. Is de tijdzone van de speaker leeg (UTC), dan wordt die van de telef
 de volgende wekker opgeslagen. Elders gewijzigde wekkers — STR-telefoonpagina,
 desktopapp — worden niet overschreven: de app slaat alleen op wat jij hebt gewijzigd.
 Vereist de STR-agent. Het uur stel je in op de klok van de telefoon. Het prullenbakje van een regel verwijdert de wekker, na bevestiging.
+
+**Geleidelijk luider** (STR-agent 1.13.0 of nieuwer): met een gekozen volume laat het vakje de wekker zacht beginnen; hij bereikt zijn volume in één minuut. Het volume tijdens het luider worden wijzigen stopt het.
+
+**Dagen zonder wekker** (in de wekkerkaart): op deze dagen gaat geen wekker van deze speaker af. Kies een datum, of een periode **Van** … **Tot** …; bij een periode vink je de dagen van de week uit die niet mogen tellen (bijvoorbeeld alleen de woensdagen van juli). Elke datum staat er met zijn dag bij, en opeenvolgende dagen vormen één regel. **Feestdagen van het land** voegt de landelijke feestdagen van de komende twaalf maanden toe voor het gekozen land (standaard dat van de telefoon): België, Frankrijk, Luxemburg, Zwitserland, Nederland, Duitsland, Oostenrijk, Spanje, Italië, Verenigd Koninkrijk (Engeland en Wales) of Verenigde Staten. De app houdt ze bij elke opening van de wekkers bij en verwijdert voorbije data; een feestdag die je uit de lijst haalt, komt niet terug. Regionale dagen zitten er niet bij: voeg ze met de hand toe. De speaker bewaart maximaal 120 dagen (60 bij een oudere agent).
 
 **Sluimertoets** (in de wekkerkaart): vink de toets van de afstandsbediening aan die een
 afgaande wekker laat sluimeren — **AUX**, **Duim omhoog** of **Duim omlaag** — en dan
@@ -735,6 +740,7 @@ van de app** en importeer daarna het bestand.
   de STR-agent noch de Bose-firmware laat toe vooruit of terug te springen in een
   Spotify-nummer. Vorige en volgende blijven onder **Bediening**.
 - **Willekeurig afspelen en herhalen: STR-agent 1.10.0 of nieuwer**, en alleen terwijl de Spotify van STR speelt.
+- **Feestdagen: alleen landelijke**, berekend door de app; dagen van een regio, kanton of deelstaat voeg je met de hand toe.
 - **Willekeurig afspelen en herhalen voor een map:** alleen terwijl een map uit de muziekbibliotheek op de speaker speelt. **Verplaatsen in een nummer:** een nummer uit de muziekbibliotheek, terwijl het speelt.
 - **Deezer in huis: STR-agent 1.10.0 of nieuwer.**
 - **Batterij van de Portable: STR-agent 1.10.2 of nieuwer.**

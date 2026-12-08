@@ -336,3 +336,52 @@ public sealed class StrTrackPosition
             ? (int)Math.Min(number, int.MaxValue)
             : -1;
 }
+
+/// <summary>
+/// Corps de POST /api/queue : une liste de pistes jouée par l'agent à partir de
+/// <see cref="Start"/>, avec suivant, précédent, aléatoire et répétition.
+/// L'aléatoire et la répétition ne sont pas envoyés : la file prend ceux que
+/// l'enceinte retient.
+/// </summary>
+public sealed class StrQueueStartRequest
+{
+    [JsonPropertyName("items")] public List<StrQueueStartItem> Items { get; set; } = new();
+
+    /// <summary>La position de la première piste jouée dans <see cref="Items"/>.</summary>
+    [JsonPropertyName("start")] public int Start { get; set; }
+
+    /// <summary>Le dossier, pour « Écoutés récemment » et pour garder le dossier sur une touche.</summary>
+    [JsonPropertyName("card")] public StrQueueCard? Card { get; set; }
+}
+
+/// <summary>Une piste de la file : son adresse sur le serveur de musique et ce qu'on en sait.</summary>
+public sealed class StrQueueStartItem
+{
+    [JsonPropertyName("url")] public string Url { get; set; } = "";
+    [JsonPropertyName("title")] public string? Title { get; set; }
+    [JsonPropertyName("art")] public string? Art { get; set; }
+    [JsonPropertyName("mime")] public string? Mime { get; set; }
+    [JsonPropertyName("duration_sec")] public int? DurationSec { get; set; }
+    [JsonPropertyName("artist")] public string? Artist { get; set; }
+    [JsonPropertyName("album")] public string? Album { get; set; }
+
+    public static StrQueueStartItem From(StrLibraryTrack track) => new()
+    {
+        Url = track.Url,
+        Title = track.DisplayTitle,
+        Art = string.IsNullOrWhiteSpace(track.Art) ? null : track.Art,
+        Mime = string.IsNullOrWhiteSpace(track.Mime) ? null : track.Mime,
+        DurationSec = track.DurationSec > 0 ? track.DurationSec : null,
+        Artist = string.IsNullOrWhiteSpace(track.Artist) ? null : track.Artist,
+        Album = string.IsNullOrWhiteSpace(track.Album) ? null : track.Album,
+    };
+}
+
+/// <summary>L'identité du dossier joué : « queue:&lt;udn&gt;:&lt;dossier&gt; », son nom, sa pochette, son serveur.</summary>
+public sealed class StrQueueCard
+{
+    [JsonPropertyName("key")] public string Key { get; set; } = "";
+    [JsonPropertyName("name")] public string? Name { get; set; }
+    [JsonPropertyName("art")] public string? Art { get; set; }
+    [JsonPropertyName("source")] public string? Source { get; set; }
+}
