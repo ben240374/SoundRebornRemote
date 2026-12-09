@@ -376,6 +376,7 @@ public sealed partial class PresetsViewModel : BaseViewModel
             });
         }
 
+        HookKeyReorder();
         BuildFilters();
 
         Speakers.DeviceChanged += (_, _) => OnMainThread(() => _ = RefreshAsync());
@@ -639,7 +640,8 @@ public sealed partial class PresetsViewModel : BaseViewModel
     [RelayCommand]
     private Task RecallAsync(PresetTile? tile)
     {
-        if (tile is null || tile.IsEmpty)
+        // Pendant le rangement, un appui ne lance pas la touche.
+        if (tile is null || tile.IsEmpty || IsReorderingKeys)
         {
             return Task.CompletedTask;
         }

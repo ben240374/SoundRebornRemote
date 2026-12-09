@@ -2613,6 +2613,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
             var volume = await device.GetVolumeAsync().ConfigureAwait(true);
             ApplyVolume(volume);
 
+            // Le widget et la notification reçoivent aussi le volume relu.
+            PublishSnapshot();
+
             if (BassAvailable)
             {
                 var bass = await device.GetBassAsync().ConfigureAwait(true);
@@ -3260,11 +3263,16 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
         _quietDevice = Device;
         _backgroundStop = _quietDevice?.Notifications.StopAsync() ?? Task.CompletedTask;
+
+        HandOverToNotification();
     }
 
     /// <summary>Retour au premier plan : le lien de notifications repart et l'écran se relit.</summary>
     public async Task LeaveBackgroundAsync()
     {
+        // La notification s'efface dès le retour : l'application reprend la main.
+        TakeBackFromNotification();
+
         if (!_inBackground)
         {
             return;
@@ -3884,6 +3892,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
         await ApplyLiveSongAsync(nowPlaying, force: false).ConfigureAwait(true);
         await LoadArtAsync(nowPlaying).ConfigureAwait(true);
+        PublishSnapshot();
     }
 
     /// <summary>Titre, sous-titre et source tels que l'enceinte les annonce.</summary>
@@ -3948,6 +3957,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
         await ApplyLiveSongAsync(nowPlaying, force: true).ConfigureAwait(true);
         await LoadArtAsync(nowPlaying).ConfigureAwait(true);
+        PublishSnapshot();
     }
 
     /// <summary>
@@ -4115,6 +4125,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
             Title = radio.Song;
             Subtitle = radio.Artist ?? "";
             SourceLabel = string.IsNullOrWhiteSpace(station) ? source : $"{station} · {source}";
+            RecordHeardSong(radio, station, nowPlaying);
         }
     }
 
@@ -4195,6 +4206,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
                 }
             }
         }
+
+        // Le widget et la notification montrent la même vignette.
+        _snapshotArt = string.Join('|', candidates);
 
         if (candidates.Count == 0)
         {

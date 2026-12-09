@@ -164,6 +164,21 @@ public sealed class SpeakerDevice : IAsyncDisposable
         return device;
     }
 
+    /// <summary>
+    /// Une session légère, pour une commande isolée (widget, notification) : ni
+    /// sonde de l'agent, ni lecture des graves, ni flux de notifications. Le port de
+    /// l'agent doit déjà être connu, sans quoi tout passe par le firmware. La version
+    /// de l'agent n'est pas lue : les fonctions qui en dépendent restent éteintes.
+    /// </summary>
+    public static SpeakerDevice CreateLight(SpeakerEndpoint endpoint, HttpClient http)
+    {
+        ArgumentNullException.ThrowIfNull(endpoint);
+        ArgumentNullException.ThrowIfNull(http);
+
+        var str = endpoint.StrPort is { } port ? new StrApiClient(endpoint.Host, port, http) : null;
+        return new SpeakerDevice(endpoint, new BoseApiClient(endpoint.Host, http), str, new GabboSocket(endpoint.Host));
+    }
+
     // ---------------------------------------------------------------- Lecture d'état
 
     public async Task<NowPlaying> GetNowPlayingAsync(CancellationToken ct = default)

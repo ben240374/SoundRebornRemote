@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nom et description du widget dans la liste des widgets du téléphone (langue du téléphone). -->
+<resources>
+    <string name="widget_label">SoundReborn Remote</string>
+    <string name="widget_description">I tasti da 1 a 6 del diffusore, il volume e riproduci/pausa, nella schermata Home.</string>
+</resources>

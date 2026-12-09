@@ -114,16 +114,19 @@ public partial class App : Application
             return;
         }
 
+        // L'adresse d'un flux (radio, podcast) joue sur l'enceinte ; un lien Deezer
+        // ou Spotify va à la page qui sait le mettre sur une touche.
+        if (SharedAudioService.StreamUrlIn(text) is { } stream)
+        {
+            PlayShared(service => service.PlayStreamAsync(stream));
+            return;
+        }
+
         MainThread.BeginInvokeOnMainThread(async () =>
         {
             try
             {
-                for (var attempt = 0; attempt < 50 && Shell.Current is null; attempt++)
-                {
-                    await Task.Delay(100).ConfigureAwait(true);
-                }
-
-                if (Shell.Current is not { } shell)
+                if (await WaitForShellAsync().ConfigureAwait(true) is not { } shell)
                 {
                     return;
                 }
@@ -140,6 +143,74 @@ public partial class App : Application
                 // Un partage ne doit jamais fermer l'application.
             }
         });
+    }
+
+    /// <summary>
+    /// Des fichiers audio partagés vers l'application, déjà copiés : ils jouent sur
+    /// l'enceinte choisie, et l'onglet Lecture en donne le compte rendu.
+    /// </summary>
+    public static void HandleSharedAudio(IReadOnlyList<SoundReborn.Core.Sharing.SharedAudioFile> files)
+    {
+        if (files.Count == 0)
+        {
+            // Rien de lisible : pas de question sur l'enceinte, seulement le compte rendu.
+            PlayShared(_ => Task.FromResult((Localization.Get("S_ShareNothingReadable"), true)), chooseSpeaker: false);
+            return;
+        }
+
+        PlayShared(service => service.PlayFilesAsync(files));
+    }
+
+    /// <summary>L'onglet Lecture, le choix de l'enceinte, la lecture, puis le compte rendu.</summary>
+    private static void PlayShared(
+        Func<SharedAudioService, Task<(string Message, bool IsError)>> play,
+        bool chooseSpeaker = true)
+    {
+        MainThread.BeginInvokeOnMainThread(async () =>
+        {
+            try
+            {
+                if (await WaitForShellAsync().ConfigureAwait(true) is not { } shell)
+                {
+                    return;
+                }
+
+                await shell.GoToAsync("//player").ConfigureAwait(true);
+
+                var service = ServiceHelper.Get<SharedAudioService>();
+
+                // Au lancement à froid, l'enceinte pilotée se reconnecte encore.
+                var speakers = ServiceHelper.Get<SpeakerManager>();
+
+                for (var attempt = 0; attempt < 50 && speakers.Current is null; attempt++)
+                {
+                    await Task.Delay(100).ConfigureAwait(true);
+                }
+
+                if (chooseSpeaker && !await service.ChooseSpeakerAsync().ConfigureAwait(true))
+                {
+                    return;
+                }
+
+                var (message, isError) = await play(service).ConfigureAwait(true);
+                ServiceHelper.Get<ViewModels.PlayerViewModel>().ShowShortcutResult(message, isError);
+            }
+            catch (Exception)
+            {
+                // Un partage ne doit jamais fermer l'application.
+            }
+        });
+    }
+
+    /// <summary>Au lancement à froid, l'interface n'existe pas encore : on l'attend quelques secondes.</summary>
+    private static async Task<Shell?> WaitForShellAsync()
+    {
+        for (var attempt = 0; attempt < 50 && Shell.Current is null; attempt++)
+        {
+            await Task.Delay(100).ConfigureAwait(true);
+        }
+
+        return Shell.Current;
     }
 
     /// <summary>

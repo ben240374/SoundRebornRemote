@@ -1,6 +1,6 @@
 # SoundReborn Remote — Manuel d'utilisation
 
-Version 1.12.0 · Android 7 et suivants
+Version 1.14.0 · Android 7 et suivants
 
 > Langues : **Français** · [English](en.md) · [Deutsch](de.md) · [Nederlands](nl.md) · [Español](es.md) · [Italiano](it.md)
 
@@ -105,7 +105,7 @@ En haut, une carte par enceinte connue, avec son modèle et la version de son ag
 La carte encadrée de bleu est l'enceinte pilotée ; touche une autre carte pour basculer,
 sans passer par les réglages.
 
-Sous le petit haut-parleur de chaque carte, une pastille dit l'état de l'enceinte : **verte**, elle est allumée (elle joue, est en pause ou attend une source) ; **grise**, elle est en veille ; pas de pastille, elle ne répond pas. L'état de chaque enceinte est relu toutes les 30 secondes environ, celui de l'enceinte pilotée tout de suite. La liaison avec l'enceinte (direct ou sondage) se lit dans Réglages, **Diagnostic**. À côté, des arcs disent le **Wi-Fi** de l'enceinte : quatre pour un signal excellent, trois bon, deux moyen (en orange), un faible (en rouge) ; une **prise** veut dire qu'elle est reliée par un câble. Rien quand ce n'est pas connu. Le signal est lu sur l'enceinte elle-même toutes les cinq minutes environ.
+Sous le petit haut-parleur de chaque carte, une pastille dit l'état de l'enceinte : **verte**, elle est allumée (elle joue, est en pause ou attend une source) ; **grise**, elle est en veille ; pas de pastille, elle ne répond pas. L'état de chaque enceinte est relu toutes les 30 secondes environ, celui de l'enceinte pilotée tout de suite. La liaison avec l'enceinte (direct ou sondage) se lit dans Réglages, **Diagnostic**. À côté, des arcs disent le **Wi-Fi** de l'enceinte : quatre pour un signal excellent, trois bon, deux moyen (en orange), un faible (en rouge) ; une **prise réseau (RJ45)** veut dire qu'elle est reliée par un câble. Rien quand ce n'est pas connu. Le signal est lu sur l'enceinte elle-même toutes les cinq minutes environ.
 
 Une enceinte qui fait partie d'une paire stéréo porte sur sa carte le nom de la paire. Quand l'application passe en arrière-plan (réduite, ou écran éteint), elle cesse d'interroger les enceintes ; à son retour, elle relit tout aussitôt. Quand une version plus récente de l'agent STR existe, elle s'affiche en rouge foncé à côté de la version (« 1.10.2 dispo »). Une SoundTouch Portable montre aussi sa charge (« 🔋 62 % », « en charge », « sur secteur » ou le temps restant), en rouge à 20 % ou moins sur batterie (agent STR 1.10.2 ou plus récent).
 
@@ -138,6 +138,10 @@ Internet » comme source. Une station qui n'envoie rien, ou seulement son nom, g
 l'affichage habituel ; un texte sans artiste (une émission, une publicité) s'affiche tel
 quel. Le morceau est relu toutes les cinq secondes environ.
 
+**♪ C'était quoi cette chanson ?**, en bas de la carte, ouvre la liste des morceaux que les radios ont annoncés pendant que l'application (ou sa notification de lecture) suivait l'enceinte, du plus récent au plus ancien, avec l'heure et la station. Seuls les titres qui donnent un artiste sont gardés : une émission ou une publicité n'y entre pas, et un morceau que la station répète dans les trois quarts d'heure n'est noté qu'une fois. Un appui sur un morceau propose **Chercher dans Spotify** (l'application si elle est installée, sinon le site), Deezer ou YouTube, **Copier « artiste – titre »** ou **Retirer de la liste** ; **Vider la liste** efface tout. La liste reste sur le téléphone (200 morceaux au plus) et rien n'est envoyé à ces services par l'application.
+
+Quand rien n'est annoncé (une radio muette, l'entrée AUX, le Bluetooth), **Identifier avec Shazam** ouvre l'application Shazam, qui écoute l'enceinte par le micro du téléphone ; sans Shazam, sa page du Play Store s'ouvre.
+
 ### Commandes
 
 Quatre touches : arrêt, précédent, lecture/pause, suivant. Selon la source, certaines
@@ -155,6 +159,8 @@ lien n'apparaît que si l'agent connaît la minuterie. Avec l'agent STR 1.11.1 o
 Quand le Spotify de STR joue (agent STR 1.10.0 ou plus récent), deux boutons s'ajoutent : **lecture aléatoire** l'allume ou l'éteint pour la playlist, **répéter** passe d'aucune répétition à toute la playlist, puis au seul titre, puis revient à aucune. Un bouton allumé est en couleur ; l'icône de répétition change pour le seul titre.
 
 Quand un dossier de la bibliothèque joue sur l'enceinte (lancé depuis la page **Bibliothèque musicale**, une carte « Écoutés récemment » ou une touche qui porte un dossier), les mêmes deux boutons apparaissent : **lecture aléatoire** mélange le dossier, **répéter** passe d'aucune répétition à tout le dossier, puis au seul morceau, puis revient à aucune. L'agent STR retient ce réglage pour les dossiers suivants, touches comprises. Rien pour une radio, Spotify (ses propres boutons ci-dessus) ou le Bluetooth.
+
+**Passer à une autre enceinte**, sous la minuterie, fait continuer ce qui joue sur une autre enceinte : choisis-la dans la liste, elle reprend la station ou le dossier de la bibliothèque, puis l'enceinte de départ se met en veille et l'application pilote la nouvelle. Le bouton n'apparaît que si une autre enceinte a l'agent STR. Ça marche pour une radio et pour la bibliothèque musicale (un dossier, ou un morceau seul) ; pas pour Spotify, le Bluetooth ou l'entrée AUX, ni pour une enceinte qui dirige un groupe (défais le groupe d'abord). Une radio repart du direct, un dossier reprend à son début.
 
 ### Volume
 
@@ -175,6 +181,8 @@ Sous le curseur, **Par enceinte** donne une ligne par membre du groupe, avec son
 curseur et ses touches − et +, pour baisser la cuisine sans toucher au salon. Une
 enceinte éteinte apparaît estompée et ne réagit pas : lui envoyer une commande ne ferait
 qu'attendre pour rien.
+
+**Touches de volume du téléphone** : application ouverte, elles règlent l'enceinte pilotée, de 2 en 2. Le téléphone garde ses touches quand il joue lui-même du son (écoute d'une station, enregistrement), pendant un appel, ou quand l'enceinte est en veille. Le réglage est dans **Réglages → Contrôle depuis le téléphone**.
 
 ### Graves et présélections
 
@@ -270,6 +278,22 @@ veille, ou qui joue déjà la même chose, est ajoutée sans question.
 
 ---
 
+### Hors de l'application : notification et widget
+
+**Notification de lecture.** Quand tu quittes l'application pendant que l'enceinte joue, une notification montre ce qui joue, avec la pochette, **précédent**, **lecture/pause**, **suivant** et une croix pour la fermer, dans le volet comme sur l'écran verrouillé. Tant qu'elle est là, les touches de volume du téléphone règlent l'enceinte, écran éteint compris, et le curseur de volume d'Android affiche celui de l'enceinte. Elle se relit toutes les huit secondes environ et s'efface d'elle-même quand l'enceinte se met en veille, quand elle reste en pause plus de trois minutes, quand elle ne répond plus, ou quand tu reviens dans l'application. Un appui sur la notification rouvre l'application. Les morceaux annoncés par la radio pendant ce temps vont dans **C'était quoi cette chanson ?**.
+
+**Widget.** Appui long sur l'écran d'accueil → **Widgets** → **SoundReborn Remote**. Il montre l'enceinte pilotée, ce qu'elle joue et sa pochette, ses touches 1 à 6 avec leur nom, le volume − et +, et lecture/pause. Il marche sans ouvrir l'application ; un appui sur le titre l'ouvre. Il n'interroge pas l'enceinte de lui-même : il se met à jour quand l'application ou la notification la relit, et après chaque appui.
+
+Les deux se règlent dans **Réglages → Contrôle depuis le téléphone**.
+
+### Partager vers l'enceinte
+
+Dans une application de fichiers ou de musique, **Partager → SoundReborn Remote** fait jouer un ou plusieurs fichiers audio du téléphone sur l'enceinte, en Wi-Fi, sans Bluetooth. Le téléphone sert les fichiers et l'agent STR les donne à l'enceinte comme des morceaux de la bibliothèque : titre, artiste et pochette viennent des étiquettes du fichier. Plusieurs fichiers forment une file, où **précédent** et **suivant** fonctionnent (avec un agent plus ancien, sans file de lecture, seul le premier fichier joue). Avec plusieurs enceintes équipées de STR, l'application demande laquelle doit jouer. Un nouveau partage remplace le précédent.
+
+Le téléphone doit rester sur le même Wi-Fi que l'enceinte, et l'application doit rester en vie pendant l'écoute : la notification de lecture s'en charge quand tu la quittes.
+
+L'adresse d'un flux (radio, podcast) partagée comme lien joue de la même façon, comme une station. Un lien Deezer ou Spotify va, comme avant, à la page **Spotify & Deezer**.
+
 ## 5. L'onglet Présélections
 
 ![Présélections](../images/03-preselections.jpg)
@@ -334,6 +358,10 @@ indique combien de touches de la seconde rangée portent une station.
 
 Une touche que seul le firmware de l'enceinte connaît, et une touche vide, n'ont pas ces
 boutons : l'agent n'aurait rien à renommer ni à effacer.
+
+### Ranger les touches
+
+Avec l'agent STR 1.8.0 ou plus récent, l'ordre des touches se change dans la grille même : appui long sur une touche, puis glisse-la sur une autre, et les deux s'échangent. Pendant le glisser, la touche visée s'entoure de bleu et affiche « Bel RTL ici », et la touche de départ affiche ce qu'elle recevra en échange (ou « Touche vide »). **Ranger les touches**, sous la grille, ajoute ◀ et ▶ pour déplacer une touche d'une place. Bel RTL en 1 et Classic 21 en 2 : ▶ sur Bel RTL, et Classic 21 passe en 1. Une touche peut aussi aller sur une touche vide. Les touches 1 à 6 et 7 à 12 (pressées deux fois) se rangent chacune dans leur rangée ; passe de **Une fois** à **Deux fois** pour ranger l'autre. Chaque déplacement part tout de suite : la touche garde son nom, son logo, son compte Spotify ou son dossier, et les touches de l'enceinte suivent. Pendant le rangement, un appui ne lance pas la touche ; **Terminé** revient à la grille habituelle. Une touche que seule l'enceinte connaît (enregistrée avant STR, sans nom dans l'agent) reste à sa place : enregistre-la à nouveau pour la ranger.
 
 ### Copier les touches vers une autre enceinte
 
@@ -526,7 +554,7 @@ garderait de côté derrière lui serait remplacé.
 
 ![Réglages de l'enceinte](../images/07-reglages-enceintes.jpg)
 
-Les rubriques **Langue** (avec le thème), **Volume de départ**, **Écran de l'enceinte**, **Réveils**, **Spotify & Deezer** et **Sauvegarde** sont repliées : un appui sur leur titre ou sur la flèche à droite les ouvre ou les replie. Toutes sont repliées à chaque lancement de l'application.
+Les rubriques **Langue** (avec le thème), **Contrôle depuis le téléphone**, **Volume de départ**, **Écran de l'enceinte**, **Réveils**, **Spotify & Deezer** et **Sauvegarde** sont repliées : un appui sur leur titre ou sur la flèche à droite les ouvre ou les replie. Toutes sont repliées à chaque lancement de l'application.
 
 **Enceinte sélectionnée** : nom, adresse et modèle. C'est l'enceinte que tu as choisie —
 pas forcément celle qui reçoit les commandes. Quand elle suit un groupe, une ligne ambre
@@ -537,6 +565,8 @@ immédiat, sans redémarrage, et il est mémorisé.
 
 **Thème** : Système, Clair ou Foncé. « Système » suit le réglage d'affichage du
 téléphone, y compris sa bascule automatique le soir.
+
+**Contrôle depuis le téléphone** : deux cases, cochées au départ. **Touches de volume** : application ouverte, les touches du téléphone règlent l'enceinte. **Notification de lecture** : en quittant l'application pendant la lecture, la notification prend le relais, avec les touches de volume (voir [Hors de l'application](#hors-de-lapplication--notification-et-widget)). Le widget s'ajoute depuis l'écran d'accueil.
 
 **Volume de départ** : le niveau que prend l'enceinte quand on l'allume et qu'elle se met
 à jouer. Coche la case, choisis le niveau, puis **Enregistrer le volume de départ**. Un
@@ -761,6 +791,8 @@ dans Réglages → **Sauvegarde** avant, puis importe le fichier.
 - **Aléatoire et répétition d'un dossier :** seulement pendant qu'un dossier de la bibliothèque joue sur l'enceinte. **Déplacer la lecture :** un morceau de la bibliothèque, pendant qu'il joue.
 - **Deezer dans la maison : agent STR 1.10.0 ou plus récent.**
 - **Batterie de la Portable : agent STR 1.10.2 ou plus récent.**
+- **Fichiers partagés** : le téléphone les sert lui-même. Si Android arrête l'application (notification de lecture coupée, économie de batterie agressive), la lecture s'arrête au fil du morceau en cours.
+- **Widget** : il ne se met pas à jour seul ; ce qui change ailleurs (télécommande, autre téléphone) n'y apparaît qu'à la relecture suivante.
 
 ---
 

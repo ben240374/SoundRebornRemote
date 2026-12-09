@@ -59,6 +59,31 @@
             </Border>
 
             <!--
+                Contrôle depuis le téléphone : touches de volume, notification de lecture
+                (écran verrouillé) et widget. Réglages du téléphone, pas de l'enceinte :
+                ils valent pour toutes les enceintes. Chaque case s'enregistre aussitôt.
+            -->
+            <Border Style="{StaticResource Card}">
+                <views:CollapsibleSection Title="{DynamicResource L_PhoneTitle}">
+                    <VerticalStackLayout Spacing="8">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4">
+                            <CheckBox Grid.Column="0" IsChecked="{Binding PhoneVolumeKeys, Mode=TwoWay}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{DynamicResource L_PhoneVolumeKeys}" Style="{StaticResource SubtitleLabel}"
+                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4">
+                            <CheckBox Grid.Column="0" IsChecked="{Binding PhoneNotification, Mode=TwoWay}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{DynamicResource L_PhoneNotification}" Style="{StaticResource SubtitleLabel}"
+                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
+                        </Grid>
+
+                        <Label Text="{DynamicResource L_PhoneWidgetNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </views:CollapsibleSection>
+            </Border>
+
+            <!--
                 Volume de départ de l'enceinte DÉSIGNÉE : le niveau qu'elle prend quand on
                 l'allume. Il appartient à la vue-modèle des réveils (même lecture de l'agent).
             -->

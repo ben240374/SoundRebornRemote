@@ -95,7 +95,7 @@
                                             <!--
                                                 La liaison réseau, lue sur l'enceinte : 1 à 4 arcs pour le
                                                 Wi-Fi (vert, orange si moyen, rouge si faible ; les arcs non
-                                                atteints restent pâles), une prise pour un câble, rien
+                                                atteints restent pâles), une prise RJ45 pour un câble, rien
                                                 quand ce n'est pas connu.
                                             -->
                                             <Grid WidthRequest="20" HeightRequest="15" HorizontalOptions="Center"
@@ -161,13 +161,18 @@
                                                     </Path.Triggers>
                                                 </Path>
                                             </Grid>
-                                            <Path WidthRequest="16" HeightRequest="16" HorizontalOptions="Center" Aspect="Uniform"
+                                            <!-- Câble : une prise RJ45 vue de face (le contour à ergot et ses contacts). -->
+                                            <Grid WidthRequest="18" HeightRequest="16" HorizontalOptions="Center"
                                                   IsVisible="{Binding IsWired}"
-                                                  Data="M7,2 V6 M13,2 V6 M5,6 H15 V9 A5,5 0 0 1 5,9 Z M10,14 V18"
-                                                  StrokeThickness="1.6" StrokeLineCap="Round" StrokeLineJoin="Round"
-                                                  Stroke="{AppThemeBinding Light={StaticResource MutedBrushLight}, Dark={StaticResource MutedBrushDark}}"
                                                   SemanticProperties.Description="{Binding NetworkDescription}"
-                                                  ToolTipProperties.Text="{Binding NetworkDescription}" />
+                                                  ToolTipProperties.Text="{Binding NetworkDescription}">
+                                                <Path Aspect="None" Data="M2.5,2.5 H15.5 V11 H12.5 V13.5 H5.5 V11 H2.5 Z"
+                                                      StrokeThickness="1.4" StrokeLineJoin="Round"
+                                                      Stroke="{AppThemeBinding Light={StaticResource MutedBrushLight}, Dark={StaticResource MutedBrushDark}}" />
+                                                <Path Aspect="None" Data="M6,2.5 V5.5 M8,2.5 V5.5 M10,2.5 V5.5 M12,2.5 V5.5"
+                                                      StrokeThickness="1"
+                                                      Stroke="{AppThemeBinding Light={StaticResource MutedBrushLight}, Dark={StaticResource MutedBrushDark}}" />
+                                            </Grid>
                                         </VerticalStackLayout>
 
                                         <VerticalStackLayout Grid.Column="1" Spacing="0">
@@ -305,6 +310,17 @@
                                    LineBreakMode="WordWrap" />
                         </VerticalStackLayout>
                     </ContentView>
+                    </Grid>
+
+                    <!--
+                        « C'était quoi cette chanson ? » : les morceaux que les radios ont
+                        annoncés, et Shazam quand rien n'est annoncé. Page à part.
+                    -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Button Grid.Column="0" Style="{StaticResource QuietButton}" HorizontalOptions="Start"
+                                Text="{DynamicResource L_SongHistoryOpen}" Clicked="OnOpenSongHistory" />
+                        <Label Grid.Column="1" Text="{Binding History.CountText}" Style="{StaticResource CaptionLabel}"
+                               VerticalOptions="Center" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>
@@ -474,6 +490,19 @@
                     <Button Text="{Binding SleepLabel}" Style="{StaticResource QuietButton}"
                             Command="{Binding SleepCommand}" HorizontalOptions="Center"
                             IsVisible="{Binding SleepAvailable}" />
+
+                    <!--
+                        Passer la musique à une autre enceinte : elle reprend ce qui joue,
+                        celle-ci se met en veille. Seulement quand une autre enceinte
+                        avec l'agent STR est connue.
+                    -->
+                    <Grid IsVisible="{Binding CanTransfer}">
+                        <Button Text="{DynamicResource L_TransferOpen}" Style="{StaticResource QuietButton}"
+                                Command="{Binding TransferCommand}" HorizontalOptions="Center"
+                                IsVisible="{Binding IsNotTransferring}" />
+                        <ActivityIndicator IsRunning="{Binding IsTransferring}" IsVisible="{Binding IsTransferring}"
+                                           WidthRequest="24" HeightRequest="24" HorizontalOptions="Center" />
+                    </Grid>
 
                 </VerticalStackLayout>
             </Border>

@@ -1,6 +1,6 @@
 # SoundReborn Remote — Manual de uso
 
-Versión 1.12.0 · Android 7 y posteriores
+Versión 1.14.0 · Android 7 y posteriores
 
 > Idiomas: [Français](fr.md) · [English](en.md) · [Deutsch](de.md) · [Nederlands](nl.md) · **Español** · [Italiano](it.md)
 
@@ -102,7 +102,7 @@ Arriba, una tarjeta por altavoz conocido, con su modelo y la versión de su agen
 tarjeta con borde azul es el altavoz que se controla; toca otra tarjeta para cambiar, sin
 pasar por los ajustes.
 
-Bajo el pequeño altavoz de cada tarjeta, un punto indica el estado del altavoz: **verde**, está encendido (reproduce, está en pausa o espera una fuente); **gris**, está en reposo; sin punto, no responde. Cada altavoz se vuelve a leer cada 30 segundos aproximadamente, el controlado al momento. El enlace con el altavoz (directo o sondeo) se ve en Ajustes, **Diagnóstico**. Al lado, unos arcos indican el **Wi-Fi** del altavoz: cuatro con una señal excelente, tres buena, dos regular (en naranja), uno débil (en rojo); un **enchufe** significa que está conectado por cable. Nada cuando no se sabe. La señal se lee en el propio altavoz cada cinco minutos aproximadamente.
+Bajo el pequeño altavoz de cada tarjeta, un punto indica el estado del altavoz: **verde**, está encendido (reproduce, está en pausa o espera una fuente); **gris**, está en reposo; sin punto, no responde. Cada altavoz se vuelve a leer cada 30 segundos aproximadamente, el controlado al momento. El enlace con el altavoz (directo o sondeo) se ve en Ajustes, **Diagnóstico**. Al lado, unos arcos indican el **Wi-Fi** del altavoz: cuatro con una señal excelente, tres buena, dos regular (en naranja), uno débil (en rojo); una **toma de red (RJ45)** significa que está conectado por cable. Nada cuando no se sabe. La señal se lee en el propio altavoz cada cinco minutos aproximadamente.
 
 Un altavoz que forma parte de un par estéreo muestra el nombre del par en su tarjeta. Cuando la aplicación pasa a segundo plano (minimizada o con la pantalla apagada), deja de consultar los altavoces; al volver, lo relee todo enseguida. Cuando existe una versión más reciente del agente STR, aparece en rojo oscuro junto a la versión («1.10.2 disponible»). Un SoundTouch Portable muestra además su carga («🔋 62 %», «cargando», «conectado a la red» o el tiempo restante), en rojo al 20 % o menos con batería (agente STR 1.10.2 o posterior).
 
@@ -135,6 +135,10 @@ Radio por Internet» como fuente. Una emisora que no envía nada, o solo su nomb
 la presentación habitual; un texto sin artista (un programa, un anuncio) se muestra tal
 cual. La canción se vuelve a leer cada cinco segundos aproximadamente.
 
+**♪ ¿Qué canción era?**, al pie de la tarjeta, abre la lista de canciones que las emisoras anunciaron mientras la aplicación (o su notificación de reproducción) seguía el altavoz, de la más reciente a la más antigua, con la hora y la emisora. Solo se guardan los títulos que indican un artista: un programa o un anuncio no entra, y una canción que la emisora repite en menos de tres cuartos de hora se anota una vez. Al tocar una canción se ofrece **Buscar en Spotify** (la aplicación si está instalada, si no el sitio web), Deezer o YouTube, **Copiar «artista – título»** o **Quitar de la lista**; **Vaciar la lista** lo borra todo. La lista se queda en el teléfono (200 canciones como máximo) y la aplicación no envía nada a esos servicios.
+
+Cuando no se anuncia nada (una emisora muda, la entrada AUX, el Bluetooth), **Identificar con Shazam** abre la aplicación Shazam, que escucha el altavoz por el micrófono del teléfono; sin Shazam, se abre su página de Play Store.
+
 ### Mandos
 
 Cuatro teclas: parar, anterior, reproducir/pausar, siguiente. Según la fuente, algunas no
@@ -152,6 +156,8 @@ solo aparece si el agente conoce el temporizador. Con el agente STR 1.11.1 o pos
 Mientras suena el Spotify de STR (agente STR 1.10.0 o posterior), aparecen dos botones más: **aleatorio** lo activa o desactiva para la lista, **repetir** pasa de no repetir a toda la lista, luego a la canción sola y vuelve a no repetir. Un botón activado aparece en color; el icono de repetir cambia para la canción sola.
 
 Mientras una carpeta de la biblioteca suena en el altavoz (iniciada desde la página **Biblioteca musical**, una tarjeta de Escuchado recientemente o una tecla que guarda una carpeta), aparecen los mismos dos botones: **aleatorio** mezcla la carpeta, **repetir** pasa de no repetir a toda la carpeta, luego a la pista sola y vuelve a no repetir. El agente STR guarda este ajuste para las carpetas siguientes, teclas incluidas. Nada para una emisora, Spotify (sus propios botones arriba) o el Bluetooth.
+
+**Pasar a otro altavoz**, bajo el temporizador, hace que lo que suena continúe en otro altavoz: elígelo en la lista, retoma la emisora o la carpeta de la biblioteca, luego el altavoz de origen pasa a reposo y la aplicación controla el nuevo. El botón solo aparece si otro altavoz tiene el agente STR. Funciona con una radio y con la biblioteca musical (una carpeta o una pista suelta); no con Spotify, el Bluetooth o la entrada AUX, ni con un altavoz que dirige un grupo (deshaz el grupo antes). Una radio vuelve al directo, una carpeta vuelve a empezar desde el principio.
 
 ### Volumen
 
@@ -172,6 +178,8 @@ Debajo del control, **Por altavoz** muestra una línea por miembro del grupo, co
 propio control y sus teclas − y +, para bajar la cocina sin tocar el salón. Un altavoz
 apagado aparece atenuado y no responde: enviarle una orden solo haría esperar a la
 aplicación para nada.
+
+**Teclas de volumen del teléfono**: con la aplicación abierta, ajustan el altavoz controlado, de 2 en 2. El teléfono conserva sus teclas cuando él mismo reproduce sonido (escucha previa de una emisora, grabación), durante una llamada o cuando el altavoz está en reposo. El ajuste está en **Ajustes → Control desde el teléfono**.
 
 ### Graves y presintonías
 
@@ -264,6 +272,22 @@ reposo, o que ya reproduce lo mismo, se añade sin preguntar.
 
 ---
 
+### Fuera de la aplicación: notificación y widget
+
+**Notificación de reproducción.** Cuando sales de la aplicación mientras el altavoz suena, una notificación muestra lo que suena, con la carátula, **anterior**, **reproducir/pausa**, **siguiente** y una cruz para cerrarla, en el panel de notificaciones y en la pantalla de bloqueo. Mientras está ahí, las teclas de volumen del teléfono ajustan el altavoz, incluso con la pantalla apagada, y el control de volumen de Android muestra el del altavoz. Se relee cada ocho segundos aproximadamente y desaparece sola cuando el altavoz pasa a reposo, se queda en pausa más de tres minutos, deja de responder o cuando vuelves a la aplicación. Al tocar la notificación se vuelve a abrir la aplicación. Las canciones que la emisora anuncia mientras tanto van a **¿Qué canción era?**.
+
+**Widget.** Pulsación larga en la pantalla de inicio → **Widgets** → **SoundReborn Remote**. Muestra el altavoz controlado, lo que suena y su carátula, sus teclas 1 a 6 con su nombre, el volumen − y +, y reproducir/pausa. Funciona sin abrir la aplicación; al tocar el título se abre. No consulta el altavoz por sí solo: se actualiza cuando la aplicación o la notificación leen el altavoz, y después de cada toque.
+
+Ambos se ajustan en **Ajustes → Control desde el teléfono**.
+
+### Compartir con el altavoz
+
+En una aplicación de archivos o de música, **Compartir → SoundReborn Remote** reproduce uno o varios archivos de audio del teléfono en el altavoz, por Wi-Fi, sin Bluetooth. El teléfono sirve los archivos y el agente STR se los pasa al altavoz como pistas de la biblioteca musical: título, artista y carátula vienen de las etiquetas del archivo. Varios archivos forman una cola, donde **anterior** y **siguiente** funcionan (con un agente más antiguo, sin cola de reproducción, solo suena el primer archivo). Con varios altavoces con STR, la aplicación pregunta cuál debe sonar. Un nuevo envío sustituye al anterior.
+
+El teléfono debe seguir en la misma Wi-Fi que el altavoz, y la aplicación debe seguir viva mientras escuchas: la notificación de reproducción se encarga de ello cuando sales.
+
+La dirección de una transmisión (radio, pódcast) compartida como enlace suena igual, como una emisora. Un enlace de Deezer o de Spotify va, como antes, a la página **Spotify y Deezer**.
+
 ## 5. La pestaña Presintonías
 
 ![Presintonías](../images/03-preselections.jpg)
@@ -328,6 +352,10 @@ cuántas teclas de la segunda fila tienen una emisora.
 
 Una tecla que solo conoce el firmware del altavoz, y una tecla vacía, no tienen esos botones:
 el agente no tendría nada que renombrar ni borrar.
+
+### Ordenar las teclas
+
+Con el agente STR 1.8.0 o posterior, el orden de las teclas se cambia en la propia cuadrícula: mantén pulsada una tecla, arrástrala sobre otra, y las dos se intercambian. Al arrastrar, la tecla de destino se enmarca en azul y muestra «Bel RTL aquí», y la tecla de origen muestra lo que recibirá a cambio (o «Tecla vacía»). **Ordenar las teclas**, bajo la cuadrícula, añade ◀ y ▶ para mover una tecla un lugar. Bel RTL en la 1 y Classic 21 en la 2: ▶ sobre Bel RTL, y Classic 21 pasa a la 1. Una tecla también puede ir a una tecla vacía. Las teclas 1 a 6 y 7 a 12 (pulsadas dos veces) se ordenan cada una en su fila; pasa de **Una vez** a **Dos veces** para ordenar la otra. Cada movimiento se envía enseguida: la tecla conserva su nombre, su logotipo, su cuenta de Spotify o su carpeta, y las teclas del altavoz siguen. Mientras se ordena, un toque no lanza la tecla; **Hecho** vuelve a la cuadrícula habitual. Una tecla que solo conoce el altavoz (guardada antes de STR, sin nombre en el agente) se queda en su sitio: guárdala de nuevo para ordenarla.
 
 ### Copiar las teclas a otro altavoz
 
@@ -515,7 +543,7 @@ detrás de él sería sustituido.
 
 ![Ajustes del altavoz](../images/07-reglages-enceintes.jpg)
 
-Las secciones **Idioma** (con el tema), **Volumen de inicio**, **Pantalla del altavoz**, **Alarmas**, **Spotify y Deezer** y **Copia de seguridad** están plegadas: toca su título o la flecha de la derecha para abrirlas o plegarlas. Todas vuelven a estar plegadas cada vez que se inicia la aplicación.
+Las secciones **Idioma** (con el tema), **Control desde el teléfono**, **Volumen de inicio**, **Pantalla del altavoz**, **Alarmas**, **Spotify y Deezer** y **Copia de seguridad** están plegadas: toca su título o la flecha de la derecha para abrirlas o plegarlas. Todas vuelven a estar plegadas cada vez que se inicia la aplicación.
 
 **Altavoz seleccionado**: nombre, dirección y modelo. Es el altavoz que has elegido — no
 necesariamente el que recibe las órdenes. Cuando sigue a un grupo, una línea ámbar
@@ -526,6 +554,8 @@ reiniciar, y queda memorizado.
 
 **Tema**: Sistema, Claro u Oscuro. «Sistema» sigue el ajuste de pantalla del teléfono,
 incluido su cambio automático al anochecer.
+
+**Control desde el teléfono**: dos casillas, marcadas al principio. **Teclas de volumen**: con la aplicación abierta, las teclas del teléfono ajustan el altavoz. **Notificación de reproducción**: al salir de la aplicación durante la reproducción, la notificación toma el relevo, con las teclas de volumen (ver [Fuera de la aplicación](#fuera-de-la-aplicación-notificación-y-widget)). El widget se añade desde la pantalla de inicio.
 
 **Volumen de inicio**: el nivel que toma el altavoz al encenderlo y empezar a sonar.
 Marque la casilla, elija el nivel y pulse **Guardar el volumen de inicio**. Un volumen
@@ -749,6 +779,8 @@ de prueba lanzada desde Visual Studio a la versión publicada. Expórtalas antes
 - **Aleatorio y repetir para una carpeta:** solo mientras una carpeta de la biblioteca suena en el altavoz. **Moverse en una pista:** una pista de la biblioteca, mientras suena.
 - **Deezer en casa: agente STR 1.10.0 o posterior.**
 - **Batería del Portable: agente STR 1.10.2 o posterior.**
+- **Archivos compartidos**: los sirve el propio teléfono. Si Android detiene la aplicación (notificación de reproducción desactivada, ahorro de batería agresivo), la reproducción se detiene durante la pista en curso.
+- **Widget**: no se actualiza solo; lo que cambia en otro lugar (mando a distancia, otro teléfono) solo aparece en la siguiente lectura.
 
 ---
 

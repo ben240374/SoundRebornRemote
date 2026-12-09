@@ -37,5 +37,8 @@ public partial class PresetsPage : ContentPage
 
         // L'écoute sur l'appareil est un aperçu : elle ne suit pas dans les autres onglets.
         _viewModel.StopPreview();
+
+        // Le rangement des touches se termine en quittant l'onglet.
+        _viewModel.IsReorderingKeys = false;
     }
 }

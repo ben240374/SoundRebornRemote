@@ -96,6 +96,9 @@ th { background: var(--raised); }
 footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
          color: var(--faint); font-size: 13.5px; }
 footer a { color: var(--muted); }
+
+/* Impression : un titre ne reste jamais seul en bas de page. */
+@media print { h2, h3 { break-after: avoid; page-break-after: avoid; } }
 </style>
 </head>
 <body>
@@ -107,7 +110,7 @@ footer a { color: var(--muted); }
 </div></header>
 <div class="wrap">
 <h1 id="soundreborn-remote--manuale-duso">SoundReborn Remote — Manuale d'uso</h1>
-<p>Versione 1.12.0 · Android 7 e successivi</p>
+<p>Versione 1.14.0 · Android 7 e successivi</p>
 <ul class="langbar"><li><a href="fr.html">Français</a></li><li><a href="en.html">English</a></li><li><a href="de.html">Deutsch</a></li><li><a href="nl.html">Nederlands</a></li><li><a href="es.html">Español</a></li><li><a href="it.html" aria-current="page">Italiano</a></li></ul><hr />
 <h2 id="indice">Indice</h2>
 <ol>
@@ -183,7 +186,7 @@ previsto e tocca <strong>Aggiungi</strong>.</p>
 <p>In alto, una scheda per ogni diffusore conosciuto, con il modello e la versione
 dell'agente STR. La scheda bordata di blu è quella comandata; tocca un'altra scheda per
 cambiare, senza passare dalle impostazioni.</p>
-<p>Sotto il piccolo altoparlante di ogni scheda, un pallino indica lo stato del diffusore: <strong>verde</strong>, è acceso (riproduce, è in pausa o attende una sorgente); <strong>grigio</strong>, è in standby; nessun pallino, non risponde. Ogni diffusore viene riletto all'incirca ogni 30 secondi, quello comandato subito. Il collegamento con il diffusore (in diretta o interrogazione) si legge in Impostazioni, <strong>Diagnostica</strong>. Accanto, degli archi indicano il <strong>Wi-Fi</strong> del diffusore: quattro per un segnale eccellente, tre buono, due discreto (in arancione), uno debole (in rosso); una <strong>spina</strong> indica che è collegato via cavo. Niente quando non si sa. Il segnale viene letto sul diffusore stesso circa ogni cinque minuti.</p>
+<p>Sotto il piccolo altoparlante di ogni scheda, un pallino indica lo stato del diffusore: <strong>verde</strong>, è acceso (riproduce, è in pausa o attende una sorgente); <strong>grigio</strong>, è in standby; nessun pallino, non risponde. Ogni diffusore viene riletto all'incirca ogni 30 secondi, quello comandato subito. Il collegamento con il diffusore (in diretta o interrogazione) si legge in Impostazioni, <strong>Diagnostica</strong>. Accanto, degli archi indicano il <strong>Wi-Fi</strong> del diffusore: quattro per un segnale eccellente, tre buono, due discreto (in arancione), uno debole (in rosso); una <strong>presa di rete (RJ45)</strong> indica che è collegato via cavo. Niente quando non si sa. Il segnale viene letto sul diffusore stesso circa ogni cinque minuti.</p>
 <p>Un diffusore che fa parte di una coppia stereo mostra sulla sua scheda il nome della coppia. Quando l'app passa in secondo piano (ridotta, o schermo spento), smette di interrogare i diffusori; al ritorno rilegge subito tutto. Quando esiste una versione più recente dell'agente STR, compare in rosso scuro accanto alla versione («1.10.2 disponibile»). Un SoundTouch Portable mostra anche la sua carica («🔋 62 %», «in carica», «alla rete» o il tempo restante), in rosso al 20 % o meno a batteria (agente STR 1.10.2 o successivo).</p>
 <h3 id="ora">Ora</h3>
 <p>La copertina, il titolo e la sorgente di ciò che suona. Per una radio, il suo logo e il
@@ -207,6 +210,8 @@ display del diffusore: il titolo in grande, l'artista sotto e «stazione · Radi
 come sorgente. Una stazione che non invia nulla, o solo il proprio nome, mantiene la
 visualizzazione abituale; un testo senza artista (un programma, una pubblicità) è mostrato
 così com'è. Il brano viene riletto circa ogni cinque secondi.</p>
+<p><strong>♪ Che canzone era?</strong>, in fondo alla scheda, apre l'elenco dei brani che le radio hanno annunciato mentre l'app (o la sua notifica di riproduzione) seguiva il diffusore, dal più recente al più vecchio, con l'ora e la stazione. Si tengono solo i titoli che indicano un artista: una trasmissione o una pubblicità non entra, e un brano che la stazione ripete entro tre quarti d'ora viene annotato una volta. Toccando un brano si può scegliere <strong>Cerca in Spotify</strong> (l'app se installata, altrimenti il sito), Deezer o YouTube, <strong>Copia «artista – titolo»</strong> o <strong>Rimuovi dall'elenco</strong>; <strong>Svuota l'elenco</strong> cancella tutto. L'elenco resta sul telefono (200 brani al massimo) e l'app non invia nulla a questi servizi.</p>
+<p>Quando non viene annunciato nulla (una radio muta, l'ingresso AUX, il Bluetooth), <strong>Riconosci con Shazam</strong> apre l'app Shazam, che ascolta il diffusore dal microfono del telefono; senza Shazam, si apre la sua pagina del Play Store.</p>
 <h3 id="comandi">Comandi</h3>
 <p>Quattro tasti: stop, precedente, riproduci/pausa, successivo. A seconda della sorgente
 alcuni non hanno effetto: un flusso radio in diretta non si può riavvolgere.</p>
@@ -219,6 +224,7 @@ chiudi l'app, ma un riavvio del diffusore lo annulla. Il collegamento compare so
 l'agente conosce il timer. Con l'agente STR 1.11.1 o successivo, la musica si abbassa gradualmente negli ultimi due minuti, invece di fermarsi di colpo.</p>
 <p>Mentre suona lo Spotify di STR (agente STR 1.10.0 o successivo), compaiono due pulsanti in più: <strong>riproduzione casuale</strong> la attiva o disattiva per la playlist, <strong>ripeti</strong> passa da nessuna ripetizione all'intera playlist, poi al solo brano, poi di nuovo a nessuna. Un pulsante attivo è colorato; per il solo brano l'icona di ripetizione cambia.</p>
 <p>Mentre una cartella della libreria suona sul diffusore (avviata dalla pagina <strong>Libreria musicale</strong>, da una scheda Ascoltati di recente o da un tasto che contiene una cartella), compaiono gli stessi due pulsanti: <strong>riproduzione casuale</strong> mescola la cartella, <strong>ripeti</strong> passa da nessuna ripetizione all'intera cartella, poi al solo brano, poi di nuovo a nessuna. L'agente STR conserva questa impostazione per le cartelle successive, tasti compresi. Niente per una radio, Spotify (i suoi pulsanti qui sopra) o il Bluetooth.</p>
+<p><strong>Passa a un altro diffusore</strong>, sotto il timer, fa continuare ciò che suona su un altro diffusore: sceglilo nell'elenco, riprende la stazione o la cartella della libreria, poi il diffusore di partenza va in standby e l'app controlla il nuovo. Il pulsante compare solo se un altro diffusore ha l'agente STR. Funziona per una radio e per la libreria musicale (una cartella o un brano singolo); non per Spotify, il Bluetooth o l'ingresso AUX, né per un diffusore che guida un gruppo (sciogli prima il gruppo). Una radio riparte in diretta, una cartella ricomincia dall'inizio.</p>
 <h3 id="volume">Volume</h3>
 <p>Muto, livello, meno, cursore, più. La percentuale è indicata a destra. In un gruppo, il muto annota il livello di ogni diffusore del gruppo, quello principale compreso, poi ne porta il volume a 0; un secondo tocco restituisce a ciascuno il livello di prima (anche se l'app è stata chiusa nel frattempo; un volume alzato nel frattempo resta). Un diffusore che non ha seguito viene indicato. Un diffusore da solo mantiene il proprio muto.</p>
 <p>Per una coppia stereo, il cursore si intitola «Volume della coppia stereo», seguito dal nome della coppia, e regola insieme i due diffusori; non ci sono righe <strong>Per diffusore</strong>.</p>
@@ -233,6 +239,7 @@ un diffusore non ha nulla da livellare.</p>
 suoi tasti − e +, così puoi abbassare la cucina senza toccare il soggiorno. Un diffusore
 spento appare attenuato e non reagisce: mandargli un comando farebbe solo aspettare l'app
 per niente.</p>
+<p><strong>Tasti del volume del telefono</strong>: con l'app aperta, regolano il diffusore controllato, di 2 in 2. Il telefono tiene i suoi tasti quando riproduce lui stesso un suono (ascolto di prova di una stazione, registrazione), durante una chiamata o quando il diffusore è in standby. L'impostazione è in <strong>Impostazioni → Controllo dal telefono</strong>.</p>
 <h3 id="bassi-e-preselezioni">Bassi e preselezioni</h3>
 <p><img alt="Bassi e preselezioni" src="../images/02-lecture-graves.jpg" /></p>
 <p>I bassi vanno da -10 a +10 a seconda del modello. <strong>Non c'è regolazione degli acuti</strong>:
@@ -306,6 +313,14 @@ raggruppare: «Salon sta riproducendo Radio Contact. Aggiungerlo al gruppo inter
 ascolto per riprodurre Bel RTL.» Non cambia nulla finché non tocchi <strong>Aggiungi</strong>. Un
 diffusore in standby, o che suona già la stessa cosa, viene aggiunto senza domanda.</p>
 <hr />
+<h3 id="fuori-dallapp-notifica-e-widget">Fuori dall'app: notifica e widget</h3>
+<p><strong>Notifica di riproduzione.</strong> Quando lasci l'app mentre il diffusore suona, una notifica mostra ciò che suona, con la copertina, <strong>precedente</strong>, <strong>riproduci/pausa</strong>, <strong>successivo</strong> e una croce per chiuderla, nella tendina delle notifiche e sulla schermata di blocco. Finché c'è, i tasti del volume del telefono regolano il diffusore, anche a schermo spento, e il cursore del volume di Android mostra quello del diffusore. Si rilegge circa ogni otto secondi e sparisce da sola quando il diffusore va in standby, resta in pausa più di tre minuti, non risponde più, o quando torni nell'app. Toccando la notifica si riapre l'app. I brani che la radio annuncia nel frattempo vanno in <strong>Che canzone era?</strong>.</p>
+<p><strong>Widget.</strong> Pressione prolungata sulla schermata iniziale → <strong>Widget</strong> → <strong>SoundReborn Remote</strong>. Mostra il diffusore controllato, ciò che suona e la copertina, i tasti da 1 a 6 con il loro nome, volume − e +, e riproduci/pausa. Funziona senza aprire l'app; toccando il titolo la si apre. Non interroga il diffusore da solo: si aggiorna quando l'app o la notifica leggono il diffusore, e dopo ogni tocco.</p>
+<p>Entrambi si regolano in <strong>Impostazioni → Controllo dal telefono</strong>.</p>
+<h3 id="condividere-verso-il-diffusore">Condividere verso il diffusore</h3>
+<p>In un'app di file o di musica, <strong>Condividi → SoundReborn Remote</strong> fa suonare uno o più file audio del telefono sul diffusore, via Wi-Fi, senza Bluetooth. Il telefono serve i file e l'agente STR li passa al diffusore come brani della libreria musicale: titolo, artista e copertina vengono dai tag del file. Più file formano una coda, dove <strong>precedente</strong> e <strong>successivo</strong> funzionano (con un agente più vecchio, senza coda di riproduzione, suona solo il primo file). Con più diffusori dotati di STR, l'app chiede quale deve suonare. Una nuova condivisione sostituisce la precedente.</p>
+<p>Il telefono deve restare sulla stessa rete Wi-Fi del diffusore, e l'app deve restare attiva durante l'ascolto: ci pensa la notifica di riproduzione quando la lasci.</p>
+<p>L'indirizzo di un flusso (radio, podcast) condiviso come link suona allo stesso modo, come una stazione. Un link Deezer o Spotify va, come prima, alla pagina <strong>Spotify e Deezer</strong>.</p>
 <h2 id="5-la-scheda-preselezioni">5. La scheda Preselezioni</h2>
 <p><img alt="Preselezioni" src="../images/03-preselections.jpg" /></p>
 <h3 id="i-sei-tasti">I sei tasti</h3>
@@ -352,6 +367,8 @@ playlist di un tasto Spotify restano. Un nome conta al massimo 64 caratteri. Il 
 <strong>Due volte</strong> indica quanti tasti della seconda fila hanno una stazione.</p>
 <p>Un tasto che conosce solo il firmware del diffusore, e un tasto vuoto, non hanno questi
 pulsanti: l'agente non avrebbe nulla da rinominare né da cancellare.</p>
+<h3 id="riordinare-i-tasti">Riordinare i tasti</h3>
+<p>Con l'agente STR 1.8.0 o successivo, l'ordine dei tasti si cambia direttamente nella griglia: tieni premuto un tasto, trascinalo su un altro, e i due si scambiano. Durante il trascinamento, il tasto di destinazione si incornicia di blu e mostra «Bel RTL qui», e il tasto di partenza mostra ciò che riceverà in cambio (o «Tasto vuoto»). <strong>Riordina i tasti</strong>, sotto la griglia, aggiunge ◀ e ▶ per spostare un tasto di un posto. Bel RTL sull'1 e Classic 21 sul 2: ▶ su Bel RTL, e Classic 21 passa all'1. Un tasto può anche andare su un tasto vuoto. I tasti da 1 a 6 e da 7 a 12 (premuti due volte) si riordinano ciascuno nella propria fila; passa da <strong>Una volta</strong> a <strong>Due volte</strong> per riordinare l'altra. Ogni spostamento parte subito: il tasto conserva nome, logo, account Spotify o cartella, e i tasti del diffusore seguono. Durante il riordino, un tocco non avvia il tasto; <strong>Fatto</strong> torna alla griglia abituale. Un tasto che conosce solo il diffusore (salvato prima di STR, senza nome nell'agente) resta al suo posto: salvalo di nuovo per riordinarlo.</p>
 <h3 id="copiare-i-tasti-su-un-altro-diffusore">Copiare i tasti su un altro diffusore</h3>
 <p>Il riquadro <strong>Copia i tasti</strong> copia tutti i tasti del diffusore selezionato su un altro
 diffusore STR, o su tutti. Tocca <strong>Copia su…</strong>, scegli la destinazione, poi conferma. Ogni
@@ -500,7 +517,7 @@ di esso verrebbe sostituito.</p>
 <hr />
 <h2 id="8-la-scheda-impostazioni">8. La scheda Impostazioni</h2>
 <p><img alt="Impostazioni del diffusore" src="../images/07-reglages-enceintes.jpg" /></p>
-<p>Le sezioni <strong>Lingua</strong> (con il tema), <strong>Volume di avvio</strong>, <strong>Display del diffusore</strong>, <strong>Sveglie</strong>, <strong>Spotify e Deezer</strong> e <strong>Backup</strong> sono chiuse: tocca il titolo o la freccia a destra per aprirle o chiuderle. A ogni avvio dell'app sono di nuovo tutte chiuse.</p>
+<p>Le sezioni <strong>Lingua</strong> (con il tema), <strong>Controllo dal telefono</strong>, <strong>Volume di avvio</strong>, <strong>Display del diffusore</strong>, <strong>Sveglie</strong>, <strong>Spotify e Deezer</strong> e <strong>Backup</strong> sono chiuse: tocca il titolo o la freccia a destra per aprirle o chiuderle. A ogni avvio dell'app sono di nuovo tutte chiuse.</p>
 <p><strong>Diffusore selezionato</strong>: nome, indirizzo e modello. È il diffusore che hai scelto — non
 per forza quello che riceve i comandi. Quando segue un gruppo, una riga in ambra dice dove
 vanno davvero i comandi, e perché.</p>
@@ -508,6 +525,7 @@ vanno davvero i comandi, e perché.</p>
 immediata, senza riavvio, e viene ricordata.</p>
 <p><strong>Tema</strong>: Sistema, Chiaro o Scuro. «Sistema» segue l'impostazione di visualizzazione del
 telefono, compreso il passaggio automatico della sera.</p>
+<p><strong>Controllo dal telefono</strong>: due caselle, spuntate all'inizio. <strong>Tasti del volume</strong>: con l'app aperta, i tasti del telefono regolano il diffusore. <strong>Notifica di riproduzione</strong>: lasciando l'app durante la riproduzione, la notifica prende il testimone, con i tasti del volume (vedi <a href="#fuori-dallapp-notifica-e-widget">Fuori dall'app</a>). Il widget si aggiunge dalla schermata iniziale.</p>
 <p><strong>Volume di avvio</strong>: il livello che il diffusore assume quando viene acceso e inizia a
 suonare. Spunta la casella, scegli il livello, poi <strong>Salva il volume di avvio</strong>. Un volume
 regolato durante l'ascolto non viene mai modificato. Da STR 1.11.0 il diffusore ricorda anche, per ogni stazione, di quanto alzi o abbassi il volume subito dopo averla avviata, e la riavvia lì la volta successiva (al massimo 8 passi, mai oltre il volume massimo, non in un gruppo). Il volume di avvio ha la precedenza: quando una riproduzione accende il diffusore si applica lui, e una sveglia mantiene il proprio volume.</p>
@@ -694,6 +712,8 @@ Impostazioni → <strong>Backup</strong>, poi importa il file.</p>
 <li><strong>Riproduzione casuale e ripetizione di una cartella:</strong> solo mentre una cartella della libreria suona sul diffusore. <strong>Spostarsi nel brano:</strong> un brano della libreria, mentre suona.</li>
 <li><strong>Deezer in casa: agente STR 1.10.0 o successivo.</strong></li>
 <li><strong>Batteria del Portable: agente STR 1.10.2 o successivo.</strong></li>
+<li><strong>File condivisi</strong>: li serve il telefono stesso. Se Android ferma l'app (notifica di riproduzione disattivata, risparmio energetico aggressivo), la riproduzione si ferma durante il brano in corso.</li>
+<li><strong>Widget</strong>: non si aggiorna da solo; ciò che cambia altrove (telecomando, altro telefono) compare solo alla lettura successiva.</li>
 </ul>
 <hr />
 <h2 id="12-note-legali">12. Note legali</h2>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couleurs du widget, thème clair : celles de l'application (Resources/Styles/Colors.xaml). -->
+<resources>
+    <color name="widget_surface">#FFFFFF</color>
+    <color name="widget_key">#EDF1F6</color>
+    <color name="widget_text">#141A21</color>
+    <color name="widget_text_secondary">#53616F</color>
+    <color name="widget_accent">#2F7FF0</color>
+    <color name="widget_on_accent">#FFFFFF</color>
+</resources>

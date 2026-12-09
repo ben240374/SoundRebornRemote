@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nom et description du widget dans la liste des widgets du téléphone (langue du téléphone). -->
+<resources>
+    <string name="widget_label">SoundReborn Remote</string>
+    <string name="widget_description">Die Tasten 1 bis 6 des Lautsprechers, Lautstärke und Wiedergabe/Pause auf dem Startbildschirm.</string>
+</resources>

@@ -23,6 +23,8 @@
       <action android:name="android.intent.action.VIEW" />
       <data android:scheme="spotify" />
     </intent>
+    <!-- « Identifier avec Shazam » (titres entendus) : ouvrir l'application si elle est là. -->
+    <package android:name="com.shazam.android" />
   </queries>
 
   <uses-permission android:name="android.permission.INTERNET" />
@@ -42,6 +44,12 @@
        RecordingForegroundService. -->
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+  <!-- Notification de lecture (application à l'arrière-plan pendant que l'enceinte
+       joue) : un service au premier plan de type « mediaPlayback », exigé par
+       Android 14 pour une notification qui porte une session multimédia. Déclaré
+       par l'attribut [Service] de SpeakerControlService. -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
   <uses-permission android:name="android.permission.WAKE_LOCK" />
 

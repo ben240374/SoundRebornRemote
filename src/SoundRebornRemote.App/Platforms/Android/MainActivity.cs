@@ -1,5 +1,6 @@
 using Android.App;
 using Android.Content.PM;
+using Android.Media;
 using Android.OS;
 using Android.Views;
 using Microsoft.Maui.ApplicationModel;
@@ -57,6 +58,7 @@ public class MainActivity : MauiAppCompatActivity
         if (savedInstanceState is null)
         {
             TakeSharedText(Intent);
+            TakeSharedAudio(Intent);
         }
     }
 
@@ -77,6 +79,7 @@ public class MainActivity : MauiAppCompatActivity
         base.OnNewIntent(intent);
         Microsoft.Maui.ApplicationModel.Platform.OnNewIntent(intent);
         TakeSharedText(intent);
+        TakeSharedAudio(intent);
     }
 
     // ---------------------------------------------------------- Texte partagé
@@ -104,6 +107,106 @@ public class MainActivity : MauiAppCompatActivity
         catch (Exception)
         {
             // Un partage ne doit jamais empêcher l'application de s'ouvrir.
+        }
+    }
+
+    // ---------------------------------------------------------- Fichiers audio partagés
+    //
+    // Relayés par ShareReceiverActivity avec l'autorisation de les lire : ils sont
+    // copiés tout de suite, en tâche de fond, puis joués sur l'enceinte.
+
+    private void TakeSharedAudio(global::Android.Content.Intent? intent)
+    {
+        try
+        {
+            if (intent?.Action != ShareReceiverActivity.SharedAudioAction)
+            {
+                return;
+            }
+
+            var uris = (intent.GetStringArrayExtra(ShareReceiverActivity.SharedAudioExtra) ?? Array.Empty<string>())
+                .Select(text => global::Android.Net.Uri.Parse(text))
+                .OfType<global::Android.Net.Uri>()
+                .ToList();
+
+            // Consommée : un retour à l'activité ne doit pas la rejouer.
+            intent.SetAction(null);
+            intent.RemoveExtra(ShareReceiverActivity.SharedAudioExtra);
+
+            if (uris.Count == 0)
+            {
+                return;
+            }
+
+            var context = ApplicationContext ?? this;
+
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    App.HandleSharedAudio(await SharedAudioImporter.ImportAsync(context, uris).ConfigureAwait(false));
+                }
+                catch (Exception)
+                {
+                    App.HandleSharedAudio(Array.Empty<SoundReborn.Core.Sharing.SharedAudioFile>());
+                }
+            });
+        }
+        catch (Exception)
+        {
+            // Un partage ne doit jamais empêcher l'application de s'ouvrir.
+        }
+    }
+
+    // ---------------------------------------------------------- Touches de volume
+    //
+    // Application ouverte, les touches de volume du téléphone règlent l'enceinte
+    // pilotée (réglage « Contrôle depuis le téléphone »). Le téléphone garde la
+    // main quand il joue lui-même du son (écoute d'une station, enregistrement),
+    // pendant un appel, ou quand aucune enceinte n'est pilotée.
+
+    private bool _volumeKeyTaken;
+
+    public override bool OnKeyDown([global::Android.Runtime.GeneratedEnum] Keycode keyCode, KeyEvent? e)
+    {
+        if (keyCode is Keycode.VolumeUp or Keycode.VolumeDown && TakeVolumeKey(keyCode == Keycode.VolumeUp))
+        {
+            _volumeKeyTaken = true;
+            return true;
+        }
+
+        return base.OnKeyDown(keyCode, e);
+    }
+
+    public override bool OnKeyUp([global::Android.Runtime.GeneratedEnum] Keycode keyCode, KeyEvent? e)
+    {
+        // Le relâchement d'une touche déjà prise ne doit pas régler le téléphone.
+        if (keyCode is Keycode.VolumeUp or Keycode.VolumeDown && _volumeKeyTaken)
+        {
+            _volumeKeyTaken = false;
+            return true;
+        }
+
+        return base.OnKeyUp(keyCode, e);
+    }
+
+    private bool TakeVolumeKey(bool up)
+    {
+        try
+        {
+            if (GetSystemService(AudioService) is AudioManager audio &&
+                (audio.IsMusicActive || (int)audio.Mode != 0))
+            {
+                return false;
+            }
+
+            return SoundRebornRemote.App.Services.ServiceHelper
+                .Get<SoundRebornRemote.App.ViewModels.PlayerViewModel>()
+                .HandleVolumeKey(up);
+        }
+        catch (Exception)
+        {
+            return false;
         }
     }
 

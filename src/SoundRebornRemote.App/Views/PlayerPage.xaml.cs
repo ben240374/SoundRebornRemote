@@ -53,6 +53,20 @@ public partial class PlayerPage : ContentPage
 
     private readonly UpdateViewModel _update;
 
+    /// <summary>« Titres entendus » : la page de l'historique, par-dessus les onglets.</summary>
+    private async void OnOpenSongHistory(object? sender, EventArgs e)
+    {
+        // « async void » : une exception ici fermerait l'application.
+        try
+        {
+            await SongHistoryPage.ShowAsync(Navigation);
+        }
+        catch (Exception)
+        {
+            // Déjà ouverte (double appui) : rien à faire.
+        }
+    }
+
     protected override void OnAppearing()
     {
         base.OnAppearing();

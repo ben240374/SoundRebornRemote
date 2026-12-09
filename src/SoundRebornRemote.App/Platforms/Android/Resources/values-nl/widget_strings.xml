@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nom et description du widget dans la liste des widgets du téléphone (langue du téléphone). -->
+<resources>
+    <string name="widget_label">SoundReborn Remote</string>
+    <string name="widget_description">De toetsen 1 tot 6 van de speaker, volume en afspelen/pauzeren, op het startscherm.</string>
+</resources>

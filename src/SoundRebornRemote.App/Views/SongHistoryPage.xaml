@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    « C'était quoi cette chanson ? », ouverte depuis la carte « En ce moment » de
+    l'onglet Lecture, par-dessus les onglets (page modale : le bouton retour
+    d'Android la referme).
+
+    Les morceaux que les radios ont annoncés pendant que l'application les suivait,
+    le plus récent en tête, groupés par jour. Un appui ouvre la recherche dans
+    Spotify, Deezer ou YouTube. Shazam, en haut, écoute l'enceinte par le micro
+    quand rien n'est annoncé.
+
+    Une liste par BindableLayout et non une CollectionView : elle vit dans la page
+    qui défile, et une liste défilante imbriquée s'y écrase.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SoundRebornRemote.App.ViewModels"
+             x:Class="SoundRebornRemote.App.Views.SongHistoryPage"
+             x:DataType="vm:SongHistoryViewModel"
+             Title="{DynamicResource L_SongHistoryTitle}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12,16,24" Spacing="14">
+
+            <!-- ================================================= En-tête -->
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <Border Grid.Column="0" Style="{StaticResource IconCircle}" VerticalOptions="Center"
+                        WidthRequest="40" HeightRequest="40" StrokeShape="RoundRectangle 20"
+                        SemanticProperties.Description="{DynamicResource L_Back}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBack" />
+                    </Border.GestureRecognizers>
+                    <!-- Flèche vers la gauche. -->
+                    <Path Style="{StaticResource IconPathSmall}" Data="M15.5,4 L17.6,6.1 L11.7,12 L17.6,17.9 L15.5,20 L7.5,12 Z" />
+                </Border>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                    <Label Text="{DynamicResource L_SongHistoryTitle}" Style="{StaticResource TitleLabel}" />
+                    <Label Text="{Binding CountText}" Style="{StaticResource CaptionLabel}"
+                           IsVisible="{Binding CountText, Converter={StaticResource StringNotEmpty}}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- ================================================= Shazam -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{DynamicResource L_ShazamTitle}" Style="{StaticResource SectionLabel}" />
+                    <Label Text="{DynamicResource L_ShazamNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                    <Button Text="{DynamicResource L_ShazamOpen}" Style="{StaticResource AccentButton}"
+                            Command="{Binding ShazamCommand}" />
+                    <Label Text="{Binding StatusMessage}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap"
+                           IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ================================================= Les morceaux -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{DynamicResource L_SongHistoryHeard}" Style="{StaticResource SectionLabel}" />
+
+                    <Label Text="{DynamicResource L_SongHistoryEmpty}" Style="{StaticResource SubtitleLabel}"
+                           LineBreakMode="WordWrap" IsVisible="{Binding IsEmpty}" />
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Rows}" Spacing="0">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:HeardSongRow">
+                                <VerticalStackLayout Spacing="0">
+                                    <!-- Le jour, au-dessus de son premier morceau. -->
+                                    <Label Text="{Binding DayLabel}" Style="{StaticResource AccentHeadingLabel}"
+                                           Margin="0,10,0,2" IsVisible="{Binding ShowDay}" />
+
+                                    <Grid Padding="2,8" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SongHistoryViewModel}}, Path=OpenCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Grid.GestureRecognizers>
+
+                                        <!-- Une note : la liste se lit comme une discothèque. -->
+                                        <Border Grid.Column="0" Style="{StaticResource IconSquareSmall}" VerticalOptions="Center">
+                                            <Label Text="♪" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                                            <Label Text="{Binding Title}" Style="{StaticResource SubtitleLabel}" FontAttributes="Bold"
+                                                   LineBreakMode="TailTruncation" MaxLines="1" />
+                                            <Label Text="{Binding Artist}" Style="{StaticResource SubtitleLabel}"
+                                                   LineBreakMode="TailTruncation" MaxLines="1" />
+                                            <Label Text="{Binding Detail}" Style="{StaticResource CaptionLabel}"
+                                                   LineBreakMode="TailTruncation" MaxLines="1" />
+                                        </VerticalStackLayout>
+
+                                        <!-- Chevron : un appui ouvre les choix. -->
+                                        <Path Grid.Column="2" Style="{StaticResource IconPathSmall}" VerticalOptions="Center"
+                                              Data="M8.5,4 L6.4,6.1 L12.3,12 L6.4,17.9 L8.5,20 L16.5,12 Z" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                    <Button Text="{DynamicResource L_SongHistoryMore}" Style="{StaticResource QuietButton}"
+                            Command="{Binding ShowMoreCommand}" IsVisible="{Binding HasMore}" />
+
+                    <Button Text="{DynamicResource L_SongHistoryClear}" Style="{StaticResource QuietButton}"
+                            Command="{Binding ClearCommand}" IsVisible="{Binding HasSongs}" />
+
+                    <Label Text="{DynamicResource L_SongHistoryNote}" Style="{StaticResource CaptionLabel}"
+                           LineBreakMode="WordWrap" Margin="0,4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

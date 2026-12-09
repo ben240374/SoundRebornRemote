@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Petite icône de la notification de lecture : une enceinte (boîtier, haut-parleur
+     et tweeter), blanche sur fond transparent comme Android l'exige pour la barre
+     d'état. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M7,2 L17,2 A2,2 0 0,1 19,4 L19,20 A2,2 0 0,1 17,22 L7,22 A2,2 0 0,1 5,20 L5,4 A2,2 0 0,1 7,2 Z M12,5 A1.6,1.6 0 1,0 12.01,5 Z M12,10 A4.5,4.5 0 1,0 12.01,10 Z M12,12.5 A2,2 0 1,1 11.99,12.5 Z" />
+</vector>

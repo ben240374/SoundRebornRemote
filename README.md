@@ -32,15 +32,18 @@ for the source code. Release notes and the manuals in PDF are on the
 - *Group with*: one tap adds a speaker to the group or removes it, with the progress shown in place; asks first when the speaker you add is playing something else.
 - Like or dislike the Spotify song that is playing (STR agent 1.8.1 or later); shuffle and repeat while STR's Spotify plays (STR agent 1.10.0 or later).
 - Mute in a group: every speaker, the main one included, goes to volume 0 and gets its own level back on the second tap. A stereo pair shows under its own name.
-- Speaker cards: a dot under the speaker icon shows whether each speaker is on (green) or in standby (grey); a newer STR agent version shows in dark red; a SoundTouch Portable shows its battery charge, in red when low (STR agent 1.10.2 or later). The Wi-Fi signal of each speaker shows as one to four arcs, or a plug for a cable, read on the speaker's own firmware.
+- Speaker cards: a dot under the speaker icon shows whether each speaker is on (green) or in standby (grey); a newer STR agent version shows in dark red; a SoundTouch Portable shows its battery charge, in red when low (STR agent 1.10.2 or later). The Wi-Fi signal of each speaker shows as one to four arcs, or an RJ45 network socket for a cable, read on the speaker's own firmware.
 - Voice message: hold the round button to talk and release it to send, or type a text the speaker reads with Google's voice (up to ten texts kept), at an announcement volume of your choice; the speaker plays it, then goes back to what it was playing.
+- *What was that song?*: the songs the radios announced (artist and title), with the time and the station, kept on the phone; a tap searches Spotify, Deezer or YouTube, or copies the title. When nothing is announced, a button opens Shazam.
+- *Move to another speaker*: a radio or a music-library folder carries on on another STR speaker, and the first one goes to standby.
+- The phone's volume keys set the speaker while the app is open.
 
 **Presets tab**
 - Internet station search (radio-browser.info), as in the STR desktop app: name, country, language, genre chips (two of them chosen for the country), sort (popularity, plays, trend, name, bitrate), minimum bitrate, working stations only, streams the speaker can play, pasted stream address, "Show more", and a link to add a missing station to the directory.
 - Listen to a station on the phone or tablet before playing it on the speaker: an open result line offers "📱 ▶ Listen on this phone" and "🔊 Play on <speaker>", which cannot be mistaken for one another.
 - A small speaker on the keys (*Once*, *Twice*), on *Local* and *★ STR* plays the station on the phone first, with Media3 (ExoPlayer); up to three tries if it fails — the later ones through a local relay that opens the stream itself — and the message shows right in the listening bar.
 - Assign a station to any of the twelve keys.
-- Rename or clear a key.
+- Rename or clear a key; reorder the keys of each row (1 to 6, 7 to 12): long-press a key and drag it onto another, each key showing what it will hold, or use arrows; the speaker's own keys follow (STR agent 1.8.0 or later).
 - *Local* presets kept on the phone, as many as you like, in the order you choose (drag and drop, or arrows): the radio that is playing, a station from the search or a pasted address, whose name and address can be changed; started on any STR speaker.
 - Copy all the keys to another STR speaker, or to all of them (STR agent 1.6.5 or later).
 - STR favourites (*★ STR* button next to *Local*, also in the Play tab), the starred stations of the STR desktop app, shared by every STR speaker: play one, put it on a key or in *Local*, add a station from the search or what is playing, remove one (recent STR agent). Reorder them by drag and drop or arrows; the order reaches every STR speaker and the desktop app.
@@ -57,7 +60,7 @@ for the source code. Release notes and the manuals in PDF are on the
 - Safeguards: asks before replacing a saved permanent group; a stereo pair is never asked to lead a group.
 
 **Settings tab**
-- The selected speaker first, then language and theme, then its start volume, display and alarms; the longer sections (language and theme, start volume, display, alarms, Spotify & Deezer, backup) fold away behind an arrow and are all folded again at every launch.
+- The selected speaker first, then language and theme, control from the phone, then its start volume, display and alarms; the longer sections (language and theme, control from the phone, start volume, display, alarms, Spotify & Deezer, backup) fold away behind an arrow and are all folded again at every launch.
 - Alarms of each speaker: time on the phone's clock dial, days (with Mon → Fri, Weekend and Every day shortcuts), key, volume, automatic switch-off, snooze. Changes made in other STR apps are kept. Fade in (STR agent 1.13.0 or later). Days without alarms: a date, a period with chosen weekdays, and the national public holidays of eleven countries, kept up to date.
 - Snooze key: choose which remote key (AUX, thumbs up, thumbs down) snoozes a ringing alarm; actions set elsewhere on other keys are kept.
 - Start volume: the level the speaker takes when it is switched on.
@@ -68,6 +71,11 @@ for the source code. Release notes and the manuals in PDF are on the
 - In About, a QR code to the latest release on GitHub: another device scans it and downloads the APK. Not in the Google Play build.
 - Speaker discovery (mDNS, then a network sweep) or manual address; flags speakers without the STR agent or with an agent older than 1.8.0, and those whose agent is older than the latest STR release on GitHub (read at most once a day).
 - Interface in English, French, German, Dutch, Spanish and Italian; light or dark theme; diagnostics.
+
+**Outside the app**
+- Playback notification when you leave the app while the speaker plays: what is playing with its artwork, previous, play/pause, next, also on the lock screen; the phone's volume keys then set the speaker, screen off included (`MediaSession` with remote volume).
+- Home-screen widget: the controlled speaker, what it plays, keys 1 to 6 with their names, volume − and +, play/pause; works without opening the app.
+- *Share → SoundReborn Remote* from a file or music app: one or more audio files of the phone play on the speaker over Wi-Fi (the phone serves them, the STR agent plays them as a queue); a shared stream address plays as a station.
 
 **Everywhere**
 - Commands follow the group's master, because the master is what plays.
@@ -267,6 +275,10 @@ SoundRebornRemote.sln
 │   ├── RadioBrowserClient.cs             radio-browser.info directory, mirrors and filters
 │   ├── SpeakerDevice.cs                  façade: picks STR or firmware, handles fallbacks
 │   ├── RemoteKey.cs                      key enumeration and protocol names
+│   ├── QuickRemote.cs                    one-shot commands for the widget and notification
+│   ├── PlaybackTransfer.cs               moving what plays to another speaker
+│   ├── PresetReorder.cs                  reordering the keys in the agent's store
+│   ├── Sharing/                          files shared from the phone, served over HTTP
 │   ├── Internal/XmlParsing.cs            reading and building XML bodies
 │   ├── Recording/                        radio recording: stream address, copy, file library
 │   └── Models/                           data models
@@ -280,7 +292,8 @@ SoundRebornRemote.sln
     │                                     and Spotify like; MVVM with CommunityToolkit
     ├── Views/                            the XAML pages
     └── Platforms/Android/                manifest, permissions, cleartext traffic,
-                                          recording foreground service and player
+                                          recording foreground service and player,
+                                          playback notification, widget, share target
 ```
 
 `SoundReborn.Core` depends on nothing but the framework. You can reference it as-is from
@@ -367,7 +380,6 @@ the models and this document are in English.
 
 ## Possible extensions
 
-- Android widget and lock-screen controls (`MediaSession`).
 - Listening to the music library on the phone with the screen off, with controls on the lock screen.
 - Storing a preset from the phone (`POST :8090/storePreset`).
 - Announcements with playback resume (the agent's `POST :17008/api/announce`).
@@ -426,15 +438,18 @@ l'application cherche elle-même les nouvelles versions sur GitHub.
 - *Grouper avec* : un appui ajoute une enceinte au groupe ou l'en retire, avec l'avancement affiché sur place ; demande d'abord quand l'enceinte ajoutée joue autre chose.
 - « J'aime » ou « Je n'aime pas » sur le titre Spotify en cours (agent STR 1.8.1 ou plus récent) ; lecture aléatoire et répétition pendant que le Spotify de STR joue (agent STR 1.10.0 ou plus récent).
 - Sourdine en groupe : chaque enceinte, la principale comprise, passe à un volume de 0 et retrouve son propre niveau au second appui. Une paire stéréo s'affiche sous son nom.
-- Cartes des enceintes : une pastille sous le haut-parleur dit si chaque enceinte est allumée (verte) ou en veille (grise) ; une version plus récente de l'agent STR s'affiche en rouge foncé ; une SoundTouch Portable montre sa charge, en rouge quand elle est faible (agent STR 1.10.2 ou plus récent). Le signal Wi-Fi de chaque enceinte s'affiche en un à quatre arcs, ou une prise pour un câble, lu sur le firmware de l'enceinte.
+- Cartes des enceintes : une pastille sous le haut-parleur dit si chaque enceinte est allumée (verte) ou en veille (grise) ; une version plus récente de l'agent STR s'affiche en rouge foncé ; une SoundTouch Portable montre sa charge, en rouge quand elle est faible (agent STR 1.10.2 ou plus récent). Le signal Wi-Fi de chaque enceinte s'affiche en un à quatre arcs, ou une prise réseau RJ45 pour un câble, lu sur le firmware de l'enceinte.
 - Message vocal : maintenir le bouton rond pour parler et le relâcher pour envoyer, ou un texte que l'enceinte lit avec la voix de Google (dix textes gardés au plus), au volume d'annonce choisi ; l'enceinte le joue, puis reprend ce qu'elle jouait.
+- *C'était quoi cette chanson ?* : les morceaux annoncés par les radios (artiste et titre), avec l'heure et la station, gardés dans le téléphone ; un appui cherche dans Spotify, Deezer ou YouTube, ou copie le titre. Quand rien n'est annoncé, un bouton ouvre Shazam.
+- *Passer à une autre enceinte* : une radio ou un dossier de la bibliothèque continue sur une autre enceinte STR, et la première se met en veille.
+- Les touches de volume du téléphone règlent l'enceinte quand l'application est ouverte.
 
 **Onglet Présélections**
 - Recherche de stations internet (radio-browser.info), comme dans l'application PC de STR : nom, pays, langue, pastilles de genres (dont deux choisies pour le pays), tri (popularité, écoutes, tendance, nom, débit), débit minimal, stations en service uniquement, flux que l'enceinte sait lire, adresse de flux collée, « Voir plus », et un lien pour ajouter à l'annuaire une station qui manque.
 - Écoute d'une station sur le téléphone ou la tablette avant de la diffuser sur l'enceinte : une ligne de résultat ouverte propose « 📱 ▶ Écouter sur ce téléphone » et « 🔊 Diffuser sur <enceinte> », impossibles à confondre.
 - Un petit haut-parleur sur les touches (*Une fois*, *Deux fois*), sur *Local* et *★ STR* fait d'abord jouer la station sur le téléphone, avec Media3 (ExoPlayer) ; jusqu'à trois essais en cas d'échec — les derniers par un relais local qui ouvre lui-même le flux — et le message s'affiche dans la barre d'écoute même.
 - Affectation d'une station à l'une des douze touches.
-- Renommer ou effacer une touche.
+- Renommer ou effacer une touche ; ranger les touches de chaque rangée (1 à 6, 7 à 12) : appui long sur une touche puis glisser sur une autre, chaque touche disant ce qu'elle portera, ou par flèches ; les touches de l'enceinte suivent (agent STR 1.8.0 ou plus récent).
 - Présélections *Local* gardées dans le téléphone, en nombre libre et dans l'ordre choisi (glisser-déposer ou flèches) : la radio qui joue, une station de la recherche ou une adresse collée, dont le nom et l'adresse se modifient ; lancées sur n'importe quelle enceinte STR.
 - Copie de toutes les touches vers une autre enceinte STR, ou vers toutes (agent STR 1.6.5 ou plus récent).
 - Favoris STR (bouton *★ STR* à côté de *Local*, aussi dans l'onglet Lecture), les stations étoilées de l'application STR sur ordinateur, partagés par toutes les enceintes STR : en lancer un, le mettre sur une touche ou dans *Local*, ajouter une station de la recherche ou ce qui joue, en retirer un (agent STR récent). Rangés par glisser-déposer ou flèches ; l'ordre arrive sur toutes les enceintes STR et dans l'application sur ordinateur.
@@ -451,7 +466,7 @@ l'application cherche elle-même les nouvelles versions sur GitHub.
 - Garde-fous : confirmation avant de remplacer un groupe permanent enregistré ; une paire stéréo n'est jamais appelée à diriger un groupe.
 
 **Onglet Réglages**
-- L'enceinte sélectionnée d'abord, puis la langue et le thème, puis son volume de départ, son écran et ses réveils ; les rubriques longues (langue et thème, volume de départ, écran, réveils, Spotify & Deezer, sauvegarde) se replient derrière une flèche et sont toutes repliées à chaque lancement.
+- L'enceinte sélectionnée d'abord, puis la langue et le thème, le contrôle depuis le téléphone, puis son volume de départ, son écran et ses réveils ; les rubriques longues (langue et thème, contrôle depuis le téléphone, volume de départ, écran, réveils, Spotify & Deezer, sauvegarde) se replient derrière une flèche et sont toutes repliées à chaque lancement.
 - Réveils de chaque enceinte : heure sur le cadran du téléphone, jours (raccourcis Lun → Ven, Week-end, Tous les jours), touche, volume, arrêt automatique, répétition. Les modifications faites dans les autres applications STR sont conservées. Montée progressive (agent STR 1.13.0 ou plus récent). Jours sans réveil : une date, une période avec les jours de la semaine choisis, et les jours fériés nationaux de onze pays, tenus à jour.
 - Touche de répétition : la touche de la télécommande (AUX, pouce levé, pouce baissé) qui répète un réveil qui sonne ; les actions réglées ailleurs sur les autres touches sont gardées.
 - Volume de départ : le niveau que prend l'enceinte quand on l'allume.
@@ -462,6 +477,11 @@ l'application cherche elle-même les nouvelles versions sur GitHub.
 - Dans À propos, un QR code vers la dernière version sur GitHub : un autre appareil le scanne et télécharge l'APK. Absent de la version Google Play.
 - Découverte des enceintes (mDNS, puis balayage du réseau) ou adresse manuelle ; signale les enceintes sans agent STR ou avec un agent antérieur à 1.8.0, et celles dont l'agent est plus ancien que la dernière version de STR sur GitHub (lue au plus une fois par jour).
 - Interface en français, anglais, allemand, néerlandais, espagnol et italien ; thème clair ou foncé ; diagnostic.
+
+**Hors de l'application**
+- Notification de lecture quand tu quittes l'application pendant que l'enceinte joue : ce qui joue avec sa pochette, précédent, lecture/pause, suivant, aussi sur l'écran verrouillé ; les touches de volume du téléphone règlent alors l'enceinte, écran éteint compris (`MediaSession` avec volume à distance).
+- Widget de l'écran d'accueil : l'enceinte pilotée, ce qu'elle joue, les touches 1 à 6 avec leur nom, volume − et +, lecture/pause ; il marche sans ouvrir l'application.
+- *Partager → SoundReborn Remote* depuis une application de fichiers ou de musique : un ou plusieurs fichiers audio du téléphone jouent sur l'enceinte en Wi-Fi (le téléphone les sert, l'agent STR les joue en file) ; l'adresse d'un flux partagée joue comme une station.
 
 **Partout**
 - Les commandes suivent le maître du groupe, puisque c'est lui qui diffuse.
@@ -666,6 +686,10 @@ SoundRebornRemote.sln
 │   ├── RadioBrowserClient.cs             annuaire radio-browser.info, miroirs et filtres
 │   ├── SpeakerDevice.cs                  façade : choisit STR ou firmware, gère les replis
 │   ├── RemoteKey.cs                      énumération des touches et leur nom protocolaire
+│   ├── QuickRemote.cs                    commandes ponctuelles du widget et de la notification
+│   ├── PlaybackTransfer.cs               passage de ce qui joue à une autre enceinte
+│   ├── PresetReorder.cs                  rangement des touches dans le magasin de l'agent
+│   ├── Sharing/                          fichiers partagés du téléphone, servis en HTTP
 │   ├── Internal/XmlParsing.cs            lecture et construction des corps XML
 │   ├── Recording/                        enregistrement radio : adresse du flux, copie, fichiers
 │   └── Models/                           modèles de données
@@ -679,7 +703,8 @@ SoundRebornRemote.sln
     │                                     copie des touches et « J'aime » ; MVVM
     ├── Views/                            les pages XAML
     └── Platforms/Android/                manifeste, autorisations, trafic en clair,
-                                          service d'enregistrement et lecteur
+                                          service d'enregistrement et lecteur,
+                                          notification de lecture, widget, partage
 ```
 
 `SoundReborn.Core` ne dépend de rien d'autre que du framework. Tu peux la référencer telle
@@ -774,7 +799,6 @@ noms publics, les modèles et ce document sont en anglais.
 
 ## Pistes d'extension
 
-- Widget Android et contrôles sur l'écran de verrouillage (`MediaSession`).
 - Écoute de la bibliothèque sur le téléphone écran éteint, avec les commandes sur l'écran de verrouillage.
 - Enregistrement d'une présélection depuis le téléphone (`POST :8090/storePreset`).
 - Annonces avec reprise de la lecture (`POST :17008/api/announce` de l'agent).

@@ -120,7 +120,27 @@ public static class MauiProgram
         builder.Services.AddSingleton<ILocalPlayer, NoLocalPlayer>();
 #endif
 
-        builder.Services.AddSingleton<PlayerViewModel>();
+        // Pilotage depuis le téléphone : widget, notification de lecture, Shazam.
+#if ANDROID
+        builder.Services.AddSingleton<IRemoteSurfaces, AndroidRemoteSurfaces>();
+        builder.Services.AddSingleton<IExternalApps, AndroidExternalApps>();
+#else
+        builder.Services.AddSingleton<IRemoteSurfaces>(NoRemoteSurfaces.Instance);
+        builder.Services.AddSingleton<IExternalApps>(NoExternalApps.Instance);
+#endif
+
+        // « Partager → SoundReborn Remote » : fichiers audio et adresses de flux.
+        builder.Services.AddSingleton<SharedAudioService>();
+
+        builder.Services.AddSingleton<PlayerViewModel>(services => new PlayerViewModel(
+            services.GetRequiredService<SpeakerManager>(),
+            services.GetRequiredService<PresetsViewModel>(),
+            services.GetRequiredService<ArtworkCache>(),
+            services.GetRequiredService<ZoneLocator>())
+        {
+            Surfaces = services.GetRequiredService<IRemoteSurfaces>(),
+            ExternalApps = services.GetRequiredService<IExternalApps>(),
+        });
         builder.Services.AddSingleton<PresetsViewModel>();
         builder.Services.AddSingleton<SourcesViewModel>();
         builder.Services.AddSingleton<MultiroomViewModel>();

@@ -155,6 +155,20 @@ public sealed partial class SettingsViewModel : BaseViewModel
         }
     }
 
+    // ------------------------------------------ Contrôle depuis le téléphone
+
+    /// <summary>Les touches de volume du téléphone règlent l'enceinte, application ouverte.</summary>
+    [ObservableProperty]
+    private bool _phoneVolumeKeys = PhoneControl.VolumeKeysEnabled;
+
+    partial void OnPhoneVolumeKeysChanged(bool value) => PhoneControl.VolumeKeysEnabled = value;
+
+    /// <summary>La notification de lecture quand l'application passe à l'arrière-plan.</summary>
+    [ObservableProperty]
+    private bool _phoneNotification = PhoneControl.NotificationEnabled;
+
+    partial void OnPhoneNotificationChanged(bool value) => PhoneControl.NotificationEnabled = value;
+
     // ------------------------------------------ Enceintes sans agent STR
 
     /// <summary>
@@ -260,7 +274,7 @@ public sealed partial class SettingsViewModel : BaseViewModel
     /// </summary>
     public bool ShowLatestQr => UpdateViewModel.IsAvailable;
 
-    /// <summary>« V1.12.0 », sous le nom de l'application dans « À propos ».</summary>
+    /// <summary>« V1.14.0 », sous le nom de l'application dans « À propos ».</summary>
     public string VersionNumber
     {
         get

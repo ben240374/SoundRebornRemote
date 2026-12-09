@@ -1,6 +1,6 @@
 # SoundReborn Remote — Handleiding
 
-Versie 1.12.0 · Android 7 en hoger
+Versie 1.14.0 · Android 7 en hoger
 
 > Talen: [Français](fr.md) · [English](en.md) · [Deutsch](de.md) · **Nederlands** · [Español](es.md) · [Italiano](it.md)
 
@@ -101,7 +101,7 @@ Bovenaan één kaart per bekende speaker, met model en versie van de STR-agent. 
 omlijnde kaart is de bediende speaker; tik op een andere kaart om te wisselen, zonder
 langs de instellingen te gaan.
 
-Onder het kleine speakerpictogram van elke kaart toont een stip de toestand van de speaker: **groen**, hij staat aan (speelt, is gepauzeerd of wacht op een bron); **grijs**, hij staat in stand-by; geen stip, hij antwoordt niet. Elke speaker wordt ongeveer elke 30 seconden opnieuw gelezen, de bediende meteen. De verbinding met de speaker (live of peiling) staat in Instellingen, **Diagnose**. Ernaast tonen bogen de **wifi** van de speaker: vier bij een uitstekend signaal, drie goed, twee redelijk (oranje), één zwak (rood); een **stekker** betekent dat hij met een kabel verbonden is. Niets als het niet bekend is. Het signaal wordt ongeveer elke vijf minuten op de speaker zelf gelezen.
+Onder het kleine speakerpictogram van elke kaart toont een stip de toestand van de speaker: **groen**, hij staat aan (speelt, is gepauzeerd of wacht op een bron); **grijs**, hij staat in stand-by; geen stip, hij antwoordt niet. Elke speaker wordt ongeveer elke 30 seconden opnieuw gelezen, de bediende meteen. De verbinding met de speaker (live of peiling) staat in Instellingen, **Diagnose**. Ernaast tonen bogen de **wifi** van de speaker: vier bij een uitstekend signaal, drie goed, twee redelijk (oranje), één zwak (rood); een **netwerkaansluiting (RJ45)** betekent dat hij met een kabel verbonden is. Niets als het niet bekend is. Het signaal wordt ongeveer elke vijf minuten op de speaker zelf gelezen.
 
 Een speaker die deel uitmaakt van een stereopaar toont de naam van het paar op zijn kaart. Gaat de app naar de achtergrond (geminimaliseerd, of scherm uit), dan vraagt ze de speakers niets meer; bij terugkeer leest ze meteen alles opnieuw. Bestaat er een nieuwere versie van de STR-agent, dan staat die in donkerrood naast de versie ("1.10.2 beschikbaar"). Een SoundTouch Portable toont ook zijn lading ("🔋 62 %", "laadt op", "op netstroom" of de resterende tijd), in rood bij 20 % of minder op batterij (STR-agent 1.10.2 of nieuwer).
 
@@ -134,6 +134,10 @@ bron. Een zender die niets stuurt, of alleen zijn eigen naam, houdt de gewone we
 tekst zonder artiest (een programma, reclame) wordt getoond zoals hij is. Het nummer wordt
 ongeveer elke vijf seconden opnieuw gelezen.
 
+**♪ Welk nummer was dat?**, onderaan de kaart, opent de lijst van nummers die de zenders aankondigden terwijl de app (of haar afspeelmelding) de speaker volgde, de nieuwste eerst, met het uur en de zender. Alleen titels met een artiest worden bewaard: een programma of reclame komt er niet in, en een nummer dat de zender binnen drie kwartier herhaalt, wordt één keer genoteerd. Een tik op een nummer biedt **Zoeken in Spotify** (de app als die geïnstalleerd is, anders de website), Deezer of YouTube, **"Artiest – titel" kopiëren** of **Uit de lijst verwijderen**; **Lijst wissen** wist alles. De lijst blijft op de telefoon (hoogstens 200 nummers) en de app stuurt niets naar die diensten.
+
+Als er niets aangekondigd wordt (een stille zender, de AUX-ingang, Bluetooth), opent **Herkennen met Shazam** de Shazam-app, die via de microfoon van de telefoon naar de speaker luistert; zonder Shazam opent zijn pagina in de Play Store.
+
 ### Bediening
 
 Vier toetsen: stoppen, vorige, afspelen/pauzeren, volgende. Afhankelijk van de bron doen
@@ -152,6 +156,8 @@ alleen als de agent de timer kent. Met STR-agent 1.11.1 of nieuwer wordt de muzi
 Terwijl de Spotify van STR speelt (STR-agent 1.10.0 of nieuwer), komen er twee knoppen bij: **willekeurig afspelen** zet het aan of uit voor de afspeellijst, **herhalen** gaat van geen herhaling naar de hele afspeellijst, dan naar het ene nummer en weer naar geen. Een knop die aan staat is gekleurd; voor het ene nummer verandert het herhaalpictogram.
 
 Terwijl een map uit de muziekbibliotheek op de speaker speelt (gestart vanaf de pagina **Muziekbibliotheek**, een kaart ‘Onlangs beluisterd’ of een toets met een map), verschijnen dezelfde twee knoppen: **willekeurig afspelen** mengt de map, **herhalen** gaat van geen herhaling naar de hele map, dan naar het ene nummer en weer naar geen. De STR-agent onthoudt deze instelling voor de volgende mappen, toetsen inbegrepen. Niets bij een radio, Spotify (zijn eigen knoppen hierboven) of Bluetooth.
+
+**Naar een andere speaker verplaatsen**, onder de slaaptimer, laat wat speelt verdergaan op een andere speaker: kies hem in de lijst, hij neemt de zender of de bibliotheekmap over, daarna gaat de eerste speaker in stand-by en bedient de app de nieuwe. De knop verschijnt alleen als een andere speaker de STR-agent heeft. Het werkt voor een radiozender en voor de muziekbibliotheek (een map, of één nummer); niet voor Spotify, Bluetooth of de AUX-ingang, en niet voor een speaker die een groep leidt (hef de groep eerst op). Een zender begint opnieuw live, een map begint weer bij het begin.
 
 ### Volume
 
@@ -172,6 +178,8 @@ Onder de schuif geeft **Per speaker** een regel per lid van de groep, met een ei
 schuif en eigen toetsen − en +, zodat je de keuken zachter kunt zetten zonder de
 woonkamer aan te raken. Een uitgeschakelde speaker staat vaag en reageert niet: een
 opdracht ernaartoe zou de app alleen voor niets laten wachten.
+
+**Volumeknoppen van de telefoon**: met de app open regelen ze de bediende speaker, in stappen van 2. De telefoon houdt zijn knoppen als hij zelf geluid speelt (voorbeluisteren van een zender, opname), tijdens een gesprek, of als de speaker in stand-by staat. De instelling staat in **Instellingen → Bediening vanaf de telefoon**.
 
 ### Bass en presets
 
@@ -263,6 +271,22 @@ een die al hetzelfde speelt, wordt zonder vraag toegevoegd.
 
 ---
 
+### Buiten de app: melding en widget
+
+**Afspeelmelding.** Als je de app verlaat terwijl de speaker speelt, toont een melding wat er speelt, met de hoes, **vorige**, **afspelen/pauze**, **volgende** en een kruisje om ze te sluiten, in het meldingenpaneel en op het vergrendelscherm. Zolang ze er is, regelen de volumeknoppen van de telefoon de speaker, ook met het scherm uit, en toont de volumeschuif van Android het volume van de speaker. Ze leest ongeveer elke acht seconden opnieuw en verdwijnt vanzelf als de speaker in stand-by gaat, langer dan drie minuten gepauzeerd blijft, niet meer antwoordt, of als je terugkeert naar de app. Een tik op de melding opent de app weer. Nummers die de zender intussen aankondigt, gaan naar **Welk nummer was dat?**.
+
+**Widget.** Lang drukken op het startscherm → **Widgets** → **SoundReborn Remote**. Hij toont de bediende speaker, wat hij speelt en de hoes, zijn toetsen 1 tot 6 met hun naam, volume − en +, en afspelen/pauze. Hij werkt zonder de app te openen; een tik op de titel opent ze. Hij vraagt de speaker niet uit zichzelf: hij wordt bijgewerkt als de app of de melding de speaker leest, en na elke tik.
+
+Beide stel je in via **Instellingen → Bediening vanaf de telefoon**.
+
+### Delen naar de speaker
+
+In een bestanden- of muziekapp speelt **Delen → SoundReborn Remote** een of meer audiobestanden van de telefoon af op de speaker, via wifi, zonder Bluetooth. De telefoon serveert de bestanden en de STR-agent geeft ze aan de speaker als nummers uit de muziekbibliotheek: titel, artiest en hoes komen uit de tags van het bestand. Meerdere bestanden vormen een wachtrij, waarin **vorige** en **volgende** werken (met een oudere agent zonder wachtrij speelt alleen het eerste bestand). Met meerdere speakers met STR vraagt de app welke moet spelen. Een nieuwe deling vervangt de vorige.
+
+De telefoon moet op dezelfde wifi als de speaker blijven, en de app moet blijven leven tijdens het luisteren: de afspeelmelding zorgt daarvoor als je ze verlaat.
+
+Het adres van een stream (radio, podcast), gedeeld als link, speelt op dezelfde manier, als een zender. Een Deezer- of Spotify-link gaat zoals voorheen naar de pagina **Spotify & Deezer**.
+
 ## 5. Het tabblad Presets
 
 ![Presets](../images/03-preselections.jpg)
@@ -324,6 +348,10 @@ keer** toont hoeveel toetsen van de tweede rij een zender hebben.
 
 Een toets die alleen de firmware van de speaker kent, en een lege toets, hebben die knoppen
 niet: de agent zou niets te hernoemen of te wissen hebben.
+
+### De toetsen ordenen
+
+Met de STR-agent 1.8.0 of nieuwer verander je de volgorde van de toetsen in het raster zelf: houd een toets lang ingedrukt, sleep hem op een andere, en de twee wisselen. Tijdens het slepen krijgt de doeltoets een blauwe rand en toont "Bel RTL hier", en de vertrektoets toont wat hij in ruil krijgt (of "Lege toets"). **Toetsen ordenen**, onder het raster, voegt ◀ en ▶ toe om een toets één plaats te verplaatsen. Bel RTL op 1 en Classic 21 op 2: ▶ op Bel RTL, en Classic 21 gaat naar 1. Een toets kan ook naar een lege toets. De toetsen 1 tot 6 en 7 tot 12 (twee keer ingedrukt) worden elk binnen hun eigen rij geordend; ga van **Eén keer** naar **Twee keer** om de andere te ordenen. Elke verplaatsing wordt meteen verstuurd: de toets houdt zijn naam, logo, Spotify-account of map, en de toetsen van de speaker volgen. Tijdens het ordenen start een tik de toets niet; **Klaar** gaat terug naar het gewone raster. Een toets die alleen de speaker kent (opgeslagen vóór STR, zonder naam in de agent) blijft op zijn plaats: sla hem opnieuw op om hem te ordenen.
 
 ### De toetsen naar een andere speaker kopiëren
 
@@ -513,7 +541,7 @@ Het blok **Groepsvolume** verschijnt alleen wanneer er een groep bestaat.
 
 ![Speakerinstellingen](../images/07-reglages-enceintes.jpg)
 
-De rubrieken **Taal** (met het thema), **Startvolume**, **Display van de speaker**, **Wekkers**, **Spotify & Deezer** en **Back-up** zijn ingeklapt: tik op de titel of op de pijl rechts om ze te openen of in te klappen. Bij elke start van de app zijn ze allemaal weer ingeklapt.
+De rubrieken **Taal** (met het thema), **Bediening vanaf de telefoon**, **Startvolume**, **Display van de speaker**, **Wekkers**, **Spotify & Deezer** en **Back-up** zijn ingeklapt: tik op de titel of op de pijl rechts om ze te openen of in te klappen. Bij elke start van de app zijn ze allemaal weer ingeklapt.
 
 **Gekozen speaker**: naam, adres en model. Dit is de speaker die jij hebt gekozen — niet
 per se degene die de opdrachten krijgt. Volgt hij een groep, dan zegt een amberkleurige
@@ -524,6 +552,8 @@ herstart, en wordt onthouden.
 
 **Thema**: Systeem, Licht of Donker. "Systeem" volgt de weergave-instelling van de
 telefoon, inclusief de automatische omschakeling 's avonds.
+
+**Bediening vanaf de telefoon**: twee vakjes, standaard aangevinkt. **Volumeknoppen**: met de app open regelen de knoppen van de telefoon de speaker. **Afspeelmelding**: als je de app tijdens het afspelen verlaat, neemt de melding het over, met de volumeknoppen (zie [Buiten de app](#buiten-de-app-melding-en-widget)). De widget voeg je toe vanaf het startscherm.
 
 **Startvolume**: het niveau dat de speaker krijgt wanneer hij wordt aangezet en begint te
 spelen. Vink het vakje aan, kies het niveau en tik op **Startvolume opslaan**. Een volume
@@ -744,6 +774,8 @@ van de app** en importeer daarna het bestand.
 - **Willekeurig afspelen en herhalen voor een map:** alleen terwijl een map uit de muziekbibliotheek op de speaker speelt. **Verplaatsen in een nummer:** een nummer uit de muziekbibliotheek, terwijl het speelt.
 - **Deezer in huis: STR-agent 1.10.0 of nieuwer.**
 - **Batterij van de Portable: STR-agent 1.10.2 of nieuwer.**
+- **Gedeelde bestanden**: de telefoon serveert ze zelf. Als Android de app stopt (afspeelmelding uitgeschakeld, agressieve batterijbesparing), stopt het afspelen tijdens het lopende nummer.
+- **Widget**: hij werkt zichzelf niet bij; wijzigingen van elders (afstandsbediening, andere telefoon) verschijnen pas bij de volgende lezing.
 
 ---
 

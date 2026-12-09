@@ -164,10 +164,26 @@
                         <CollectionView.ItemTemplate>
                             <DataTemplate x:DataType="vm:PresetTile">
                                 <Border Style="{StaticResource TileCard}" HeightRequest="146">
+                                    <!--
+                                        Appui : la touche joue. Appui long puis glisser sur une autre
+                                        touche : les deux s'échangent ; chaque tuile dit ce qu'elle
+                                        portera une fois la touche lâchée.
+                                    -->
                                     <Border.GestureRecognizers>
                                         <TapGestureRecognizer
                                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=RecallCommand}"
                                             CommandParameter="{Binding .}" />
+                                        <DragGestureRecognizer CanDrag="{Binding CanDrag}"
+                                            DragStartingCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=KeyDragStartCommand}"
+                                            DragStartingCommandParameter="{Binding .}"
+                                            DropCompletedCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=EndKeyDragCommand}" />
+                                        <DropGestureRecognizer AllowDrop="{Binding CanDrop}"
+                                            DragOverCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=KeyDragOverCommand}"
+                                            DragOverCommandParameter="{Binding .}"
+                                            DragLeaveCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=KeyDragLeaveCommand}"
+                                            DragLeaveCommandParameter="{Binding .}"
+                                            DropCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=KeyDropOnCommand}"
+                                            DropCommandParameter="{Binding .}" />
                                     </Border.GestureRecognizers>
 
                                     <Grid RowDefinitions="28,*,Auto">
@@ -177,7 +193,7 @@
                                             non des gestes : ils prennent l'appui pour eux, la
                                             touche n'est pas lancée par la même occasion.
                                         -->
-                                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto" Padding="8,0,0,0">
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto,Auto,Auto" Padding="8,0,0,0">
                                             <Label Grid.Column="0" Text="{Binding Header}" Style="{StaticResource CaptionLabel}"
                                                    FontSize="11" VerticalOptions="Center"
                                                    LineBreakMode="TailTruncation" MaxLines="1" />
@@ -187,6 +203,11 @@
                                                     IsVisible="{Binding CanPreview}"
                                                     SemanticProperties.Description="{DynamicResource L_PreviewOnPhone}"
                                                     ToolTipProperties.Text="{DynamicResource L_PreviewOnPhone}">
+                                                <Border.Triggers>
+                                                    <DataTrigger TargetType="Border" Binding="{Binding IsReordering}" Value="True">
+                                                        <Setter Property="IsVisible" Value="False" />
+                                                    </DataTrigger>
+                                                </Border.Triggers>
                                                 <Border.GestureRecognizers>
                                                     <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=PreviewCommand}" CommandParameter="{Binding .}" />
                                                 </Border.GestureRecognizers>
@@ -203,13 +224,49 @@
                                                     IsVisible="{Binding CanEdit}"
                                                     SemanticProperties.Description="{DynamicResource L_KeyRenameGo}"
                                                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=RenameKeyCommand}"
-                                                    CommandParameter="{Binding .}" />
+                                                    CommandParameter="{Binding .}">
+                                                <Button.Triggers>
+                                                    <DataTrigger TargetType="Button" Binding="{Binding IsReordering}" Value="True">
+                                                        <Setter Property="IsVisible" Value="False" />
+                                                    </DataTrigger>
+                                                </Button.Triggers>
+                                            </Button>
                                             <Button Grid.Column="3" Text="✕" Style="{StaticResource TileIconButton}"
                                                     TextColor="{StaticResource Danger}"
                                                     IsVisible="{Binding CanEdit}"
                                                     SemanticProperties.Description="{DynamicResource L_KeyClearGo}"
                                                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=ClearKeyCommand}"
-                                                    CommandParameter="{Binding .}" />
+                                                    CommandParameter="{Binding .}">
+                                                <Button.Triggers>
+                                                    <DataTrigger TargetType="Button" Binding="{Binding IsReordering}" Value="True">
+                                                        <Setter Property="IsVisible" Value="False" />
+                                                    </DataTrigger>
+                                                </Button.Triggers>
+                                            </Button>
+
+                                            <!-- Rangement : ◀ et ▶ déplacent la touche d'une place ; la flèche inutile garde sa place. -->
+                                            <Button Grid.Column="4" Text="◀" FontSize="14" Style="{StaticResource TileIconButton}"
+                                                    IsVisible="{Binding IsReordering}" IsEnabled="{Binding CanMoveBack}"
+                                                    SemanticProperties.Description="{DynamicResource L_KeyMoveBack}"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=MoveKeyBackCommand}"
+                                                    CommandParameter="{Binding .}">
+                                                <Button.Triggers>
+                                                    <DataTrigger TargetType="Button" Binding="{Binding CanMoveBack}" Value="False">
+                                                        <Setter Property="Opacity" Value="0" />
+                                                    </DataTrigger>
+                                                </Button.Triggers>
+                                            </Button>
+                                            <Button Grid.Column="5" Text="▶" FontSize="14" Style="{StaticResource TileIconButton}"
+                                                    IsVisible="{Binding IsReordering}" IsEnabled="{Binding CanMoveForward}"
+                                                    SemanticProperties.Description="{DynamicResource L_KeyMoveForward}"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PresetsViewModel}}, Path=MoveKeyForwardCommand}"
+                                                    CommandParameter="{Binding .}">
+                                                <Button.Triggers>
+                                                    <DataTrigger TargetType="Button" Binding="{Binding CanMoveForward}" Value="False">
+                                                        <Setter Property="Opacity" Value="0" />
+                                                    </DataTrigger>
+                                                </Button.Triggers>
+                                            </Button>
                                         </Grid>
 
                                         <Image Grid.Row="1" Source="{Binding ArtSource}" Aspect="AspectFit"
@@ -228,6 +285,16 @@
                                                    LineBreakMode="TailTruncation" MaxLines="1"
                                                    HorizontalTextAlignment="Center" />
                                         </VerticalStackLayout>
+
+                                        <!-- Pendant un glisser : « Bel RTL ici », ce que la touche portera une fois lâchée. -->
+                                        <Border Grid.Row="1" Grid.RowSpan="2" VerticalOptions="End" Margin="4" Padding="6,5"
+                                                BackgroundColor="{StaticResource Accent}" StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 8" InputTransparent="True"
+                                                IsVisible="{Binding ShowDropHint}">
+                                            <Label Text="{Binding DropHint}" FontSize="12" FontAttributes="Bold"
+                                                   TextColor="{StaticResource OnAccent}" HorizontalTextAlignment="Center"
+                                                   LineBreakMode="WordWrap" MaxLines="2" />
+                                        </Border>
                                     </Grid>
 
                                     <Border.Triggers>
@@ -235,11 +302,31 @@
                                             <Setter Property="Stroke" Value="{StaticResource Success}" />
                                             <Setter Property="StrokeThickness" Value="2" />
                                         </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsDropTarget}" Value="True">
+                                            <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                            <Setter Property="StrokeThickness" Value="3" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsDragged}" Value="True">
+                                            <Setter Property="Opacity" Value="0.6" />
+                                        </DataTrigger>
                                     </Border.Triggers>
                                 </Border>
                             </DataTemplate>
                         </CollectionView.ItemTemplate>
                     </CollectionView>
+
+                    <!--
+                        Ranger les touches (agent 1.8.0+) : chaque rangée de six se range
+                        seule. Pendant le rangement, un seul bouton : « Terminé ».
+                    -->
+                    <Label Text="{DynamicResource L_KeysReorderHint}" Style="{StaticResource CaptionLabel}"
+                           LineBreakMode="WordWrap" IsVisible="{Binding IsReorderingKeys}" />
+                    <Label Text="{DynamicResource L_KeysDragHint}" Style="{StaticResource CaptionLabel}"
+                           LineBreakMode="WordWrap" IsVisible="{Binding ShowKeysReorder}" />
+                    <Button Text="{DynamicResource L_LocalReorderDone}" Style="{StaticResource AccentButton}"
+                            Command="{Binding ToggleKeysReorderCommand}" IsVisible="{Binding IsReorderingKeys}" />
+                    <Button Text="{DynamicResource L_KeysReorder}" Style="{StaticResource QuietButton}"
+                            Command="{Binding ToggleKeysReorderCommand}" IsVisible="{Binding ShowKeysReorder}" />
 
                     <!-- La liste « Local », à la place de la grille. Visibilité sur la grille englobante (voir LocalPresetsView). -->
                     <Grid IsVisible="{Binding Local.IsShown}">
