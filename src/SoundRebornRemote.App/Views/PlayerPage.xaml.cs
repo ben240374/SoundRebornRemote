@@ -7,6 +7,8 @@ public partial class PlayerPage : ContentPage
 {
     private readonly PlayerViewModel _viewModel;
     private readonly VoiceMessageViewModel _voice;
+    private readonly ScenesViewModel _scenes;
+    private readonly AgentNoticeViewModel _agentNotice;
 
     public PlayerPage()
     {
@@ -17,6 +19,19 @@ public partial class PlayerPage : ContentPage
         _voice = ServiceHelper.Get<VoiceMessageViewModel>();
         VoiceCard.BindingContext = _voice;
         _voice.RecordingStarted += OnRecordingStarted;
+
+        // La carte « Ambiances » : même règle. L'éditeur s'ouvre par-dessus les onglets.
+        _scenes = ServiceHelper.Get<ScenesViewModel>();
+        ScenesCard.BindingContext = _scenes;
+        _scenes.OpenEditor = editor => SceneEditorPage.ShowAsync(Navigation, editor);
+
+        // Comme la rangée des pastilles : une liste changée pendant que l'onglet était
+        // caché (sous l'éditeur, par exemple) garderait l'ancienne hauteur des tuiles.
+        _scenes.Items.CollectionChanged += (_, _) => MainThread.BeginInvokeOnMainThread(RemeasureScenes);
+
+        // Bandeau « agent STR en retard » : même règle.
+        _agentNotice = ServiceHelper.Get<AgentNoticeViewModel>();
+        AgentNotice.BindingContext = _agentNotice;
 
         // Bannière « nouvelle version » : même règle, posée avant la page.
         _update = ServiceHelper.Get<UpdateViewModel>();
@@ -51,6 +66,19 @@ public partial class PlayerPage : ContentPage
         }
     }
 
+    /// <summary>Fait recalculer la grille des ambiances.</summary>
+    private void RemeasureScenes()
+    {
+        try
+        {
+            ((Microsoft.Maui.IView)ScenesFlex).InvalidateMeasure();
+        }
+        catch (Exception)
+        {
+            // Page pas encore affichée : sa première mise en page s'en chargera.
+        }
+    }
+
     private readonly UpdateViewModel _update;
 
     /// <summary>« Titres entendus » : la page de l'historique, par-dessus les onglets.</summary>
@@ -72,6 +100,8 @@ public partial class PlayerPage : ContentPage
         base.OnAppearing();
         _viewModel.OnAppearing();
         RemeasureChips();
+        RemeasureScenes();
+        _agentNotice.Recompute();
 
         // Au plus une fois par jour, et seulement si l'utilisateur ne l'a pas coupé.
         _ = _update.AutoCheckAsync();

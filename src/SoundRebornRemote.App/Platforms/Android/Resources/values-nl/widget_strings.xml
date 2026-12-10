@@ -3,4 +3,6 @@
 <resources>
     <string name="widget_label">SoundReborn Remote</string>
     <string name="widget_description">De toetsen 1 tot 6 van de speaker, volume en afspelen/pauzeren, op het startscherm.</string>
+    <!-- Nom de la tuile des réglages rapides (lecture/pause), dans la liste « Modifier » du volet. -->
+    <string name="tile_label">SoundReborn</string>
 </resources>

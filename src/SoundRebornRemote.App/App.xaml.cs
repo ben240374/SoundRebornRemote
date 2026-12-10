@@ -18,6 +18,9 @@ public partial class App : Application
 
         // Les raccourcis de l'icône suivent la langue de l'application.
         Localization.LanguageChanged += (_, _) => _ = PublishShortcutsAsync();
+
+        // … et la liste des ambiances (les deux premières y figurent).
+        SceneStore.Changed += (_, _) => _ = PublishShortcutsAsync();
     }
 
     protected override Window CreateWindow(IActivationState? activationState)
@@ -75,8 +78,9 @@ public partial class App : Application
     // ---------------------------------------------------------- Raccourcis de l'icône
 
     /// <summary>
-    /// Publie « Tout mettre en veille » et « Touche 1 » à « Touche 3 » dans le menu de
-    /// l'icône (appui long). Sans prise en charge par le système : rien.
+    /// Publie « Tout mettre en veille », les deux premières ambiances et les touches
+    /// 1 à 3 (quatre raccourcis au plus) dans le menu de l'icône (appui long). Sans
+    /// prise en charge par le système : rien.
     /// </summary>
     private static async Task PublishShortcutsAsync()
     {
@@ -102,8 +106,9 @@ public partial class App : Application
     // ---------------------------------------------------------- Texte partagé
 
     /// <summary>
-    /// Un texte partagé vers l'application (« Partager » dans Deezer : il contient
-    /// le lien). L'onglet Réglages s'affiche et la page « Spotify &amp; Deezer »
+    /// Un texte partagé vers l'application. Un lien Spotify ou l'adresse d'un flux
+    /// joue sur l'enceinte (l'onglet Lecture en rend compte) ; sinon (un lien
+    /// Deezer), l'onglet Réglages s'affiche et la page « Spotify &amp; Deezer »
     /// s'ouvre, le lien déjà dans son champ. Au lancement à froid, l'interface
     /// n'existe pas encore : on l'attend quelques secondes.
     /// </summary>
@@ -114,8 +119,15 @@ public partial class App : Application
             return;
         }
 
-        // L'adresse d'un flux (radio, podcast) joue sur l'enceinte ; un lien Deezer
-        // ou Spotify va à la page qui sait le mettre sur une touche.
+        // Un lien Spotify (playlist, album, artiste) démarre sur l'enceinte (agent
+        // 1.15.0) ; l'adresse d'un flux (radio, podcast) joue comme une station ; un
+        // lien Deezer va à la page qui sait le jouer ou le mettre sur une touche.
+        if (SoundReborn.Core.Models.SpotifyLink.Find(text) is { } spotify)
+        {
+            PlayShared(service => service.PlaySpotifyLinkAsync(spotify));
+            return;
+        }
+
         if (SharedAudioService.StreamUrlIn(text) is { } stream)
         {
             PlayShared(service => service.PlayStreamAsync(stream));

@@ -18,11 +18,35 @@ public static class AgentRequirement
     /// <summary>« 1.8.0 », pour les messages.</summary>
     public static string MinimumLabel => $"{Minimum.Major}.{Minimum.Minor}.{Minimum.Build}";
 
+    /// <summary>
+    /// La version de l'agent pour laquelle cette version de l'application est faite :
+    /// en dessous, rien n'est bloqué (les fonctions plus récentes se cachent ou se
+    /// refusent), mais l'onglet Lecture le signale et dit ce qui manque.
+    /// </summary>
+    public static Version Recommended { get; } = new(1, 15, 0);
+
+    /// <summary>« 1.15.0 », pour les messages.</summary>
+    public static string RecommendedLabel => $"{Recommended.Major}.{Recommended.Minor}.{Recommended.Build}";
+
+    /// <summary>Deezer dans la maison, aléatoire et répétition de Spotify, durée d'un message : agent 1.10.0.</summary>
+    public static Version Release110 { get; } = new(1, 10, 0);
+
+    /// <summary>Batterie de la SoundTouch Portable : agent 1.10.2.</summary>
+    public static Version PortableBattery { get; } = new(1, 10, 2);
+
     /// <summary>Copie des touches vers une autre enceinte (POST /api/box/preset-copy) : agent 1.6.5.</summary>
     public static Version PresetCopy { get; } = new(1, 6, 5);
 
     /// <summary>Montée progressive d'un réveil (champ « fadeIn ») : agent 1.13.0.</summary>
     public static Version AlarmFadeIn { get; } = new(1, 13, 0);
+
+    /// <summary>
+    /// Agent 1.15.0 : une annonce sur tout le groupe (« group »), Spotify lancé sans
+    /// touche (POST /api/spotify/play), la sourdine du groupe (/api/box/zone/mute).
+    /// Un agent plus ancien ignore « group » sans rien dire : on ne l'envoie qu'à
+    /// partir de cette version.
+    /// </summary>
+    public static Version Release115 { get; } = new(1, 15, 0);
 
     /// <summary>
     /// Lit « v1.6.3 », « 1.6.3 », « 1.6.3-beta » ou « 1.6 ». Null quand le texte

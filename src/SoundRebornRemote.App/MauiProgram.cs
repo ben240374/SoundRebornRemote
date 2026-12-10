@@ -140,7 +140,17 @@ public static class MauiProgram
         {
             Surfaces = services.GetRequiredService<IRemoteSurfaces>(),
             ExternalApps = services.GetRequiredService<IExternalApps>(),
+            Voice = services.GetRequiredService<VoiceMessageViewModel>(),
+            Scenes = services.GetRequiredService<ScenesViewModel>(),
         });
+
+        // Ambiances : la carte sous les présélections de l'onglet Lecture.
+        builder.Services.AddSingleton<ScenesViewModel>(services => new ScenesViewModel(
+            services.GetRequiredService<SpeakerManager>(),
+            services.GetRequiredService<ZoneLocator>(),
+            services.GetRequiredService<PresetsViewModel>()));
+        // Bandeau de l'onglet Lecture : agent STR plus ancien que la version recommandée.
+        builder.Services.AddSingleton<AgentNoticeViewModel>();
         builder.Services.AddSingleton<PresetsViewModel>();
         builder.Services.AddSingleton<SourcesViewModel>();
         builder.Services.AddSingleton<MultiroomViewModel>();

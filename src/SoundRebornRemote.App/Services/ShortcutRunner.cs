@@ -1,11 +1,13 @@
 using SoundReborn.Core;
+using SoundReborn.Core.Models;
 using SoundRebornRemote.App.ViewModels;
 
 namespace SoundRebornRemote.App.Services;
 
 /// <summary>
 /// Les raccourcis de l'icône de l'application (appui long sur l'icône, dans le
-/// lanceur d'Android) : « Tout mettre en veille » et les touches 1 à 3.
+/// lanceur d'Android) : « Tout mettre en veille », les deux premières ambiances,
+/// puis les touches 1 à 3 tant qu'il reste de la place (quatre raccourcis en tout).
 ///
 /// - « Tout mettre en veille » éteint chaque enceinte connue qui a l'agent STR, par
 ///   POST /api/box/power {"on":false} : une demande d'arrêt, qui ne rallume pas une
@@ -14,6 +16,7 @@ namespace SoundRebornRemote.App.Services;
 ///   enceinte éteinte. Le compte rendu le dit.
 /// - « Touche n » lance la touche sur l'enceinte sélectionnée ; au démarrage de
 ///   l'application, après sa reconnexion.
+/// - Une ambiance se lance comme depuis sa tuile (<see cref="ScenesViewModel"/>).
 ///
 /// Ce qui touche à Android (publication des raccourcis, réception) est dans
 /// App.xaml.cs et MainActivity ; ici, seulement ce qu'ils font.
@@ -25,12 +28,26 @@ public sealed class ShortcutRunner
     /// <summary>« key_1 », « key_2 », « key_3 ».</summary>
     public const string KeyPrefix = "key_";
 
+    /// <summary>« scene_&lt;identifiant&gt; » : une ambiance.</summary>
+    public const string ScenePrefix = "scene_";
+
     /// <summary>Touches proposées dans les raccourcis (le lanceur en montre quatre au plus).</summary>
     public const int ShortcutKeys = 3;
 
-    private readonly SpeakerManager _speakers;
+    /// <summary>Ambiances proposées : les deux premières de la carte.</summary>
+    public const int ShortcutScenes = 2;
 
-    public ShortcutRunner(SpeakerManager speakers) => _speakers = speakers;
+    /// <summary>Raccourcis publiés au plus : ce que tout lanceur affiche.</summary>
+    public const int MaxShortcuts = 4;
+
+    private readonly SpeakerManager _speakers;
+    private readonly ScenesViewModel? _scenes;
+
+    public ShortcutRunner(SpeakerManager speakers, ScenesViewModel? scenes = null)
+    {
+        _speakers = speakers;
+        _scenes = scenes;
+    }
 
     /// <summary>
     /// Les raccourcis à publier, dans la langue de l'application : identifiant, titre
@@ -44,12 +61,24 @@ public sealed class ShortcutRunner
             (StandbyAll, Localization.Get("L_ShortcutStandbyShort"), Localization.Get("L_ShortcutStandbyLong"), "shortcut_power"),
         };
 
-        for (var slot = 1; slot <= ShortcutKeys; slot++)
+        foreach (var scene in SceneStore.Load().Take(ShortcutScenes))
+        {
+            list.Add((ScenePrefix + scene.Id, Clip(scene.Name, 14), Clip(scene.Name, 25), "shortcut_scene"));
+        }
+
+        for (var slot = 1; slot <= ShortcutKeys && list.Count < MaxShortcuts; slot++)
         {
             list.Add((KeyPrefix + slot, Localization.Get("L_ShortcutKeyShort", slot), Localization.Get("L_ShortcutKeyLong", slot), "shortcut_key"));
         }
 
         return list;
+    }
+
+    /// <summary>Coupe un nom trop long pour le lanceur (« Matin cuisi… »).</summary>
+    private static string Clip(string text, int max)
+    {
+        text = text.Trim();
+        return text.Length <= max ? text : text[..(max - 1)].TrimEnd() + "…";
     }
 
     /// <summary>
@@ -61,6 +90,11 @@ public sealed class ShortcutRunner
         if (id == StandbyAll)
         {
             return await StandbyAllAsync(ct).ConfigureAwait(false);
+        }
+
+        if (id is not null && id.StartsWith(ScenePrefix, StringComparison.Ordinal))
+        {
+            return await RunSceneAsync(id[ScenePrefix.Length..]).ConfigureAwait(false);
         }
 
         if (id is not null && id.StartsWith(KeyPrefix, StringComparison.Ordinal) &&
@@ -141,6 +175,25 @@ public sealed class ShortcutRunner
         {
             return false;
         }
+    }
+
+    /// <summary>
+    /// Une ambiance, lancée par la carte de l'onglet Lecture (même déroulement que
+    /// depuis sa tuile). Supprimée depuis la publication des raccourcis : on le dit.
+    /// </summary>
+    private async Task<(string, bool)> RunSceneAsync(string sceneId)
+    {
+        if (_scenes is null)
+        {
+            return ("", false);
+        }
+
+        if (_scenes.Scenes.FirstOrDefault(s => s.Id == sceneId) is not { } scene)
+        {
+            return (Localization.Get("S_ShortcutSceneGone"), true);
+        }
+
+        return await _scenes.RunSceneAsync(scene).ConfigureAwait(false);
     }
 
     private async Task<(string, bool)> PlayKeyAsync(int slot, CancellationToken ct)

@@ -49,12 +49,15 @@ public static class VoiceAnnouncer
     /// Un refus de l'agent (404 d'un agent sans annonce, 4xx…) remonte en
     /// <see cref="SpeakerException"/>. Une réponse perdue après que le clip est
     /// parti compte comme un succès : l'enceinte a de quoi jouer.
+    /// <paramref name="group"/> (agent 1.15.0) : sur toutes les enceintes du groupe.
+    /// L'enceinte visée va chercher le clip une seule fois et le passe aux autres.
     /// </summary>
     public static async Task<VoiceOutcome> SendClipAsync(
         StrApiClient agent,
         byte[] clip,
         int? volume = null,
-        CancellationToken ct = default)
+        CancellationToken ct = default,
+        bool group = false)
     {
         var local = ClipServer.LocalAddressFor(agent.Host, agent.Port);
 
@@ -73,7 +76,7 @@ public static class VoiceAnnouncer
 
         try
         {
-            await agent.AnnounceAsync(null, null, server.UrlFor(local), volume, ct).ConfigureAwait(false);
+            await agent.AnnounceAsync(null, null, server.UrlFor(local), volume, ct, group).ConfigureAwait(false);
         }
         catch (Exception ex) when (server.Served.IsCompleted && ex is OperationCanceledException or HttpRequestException)
         {

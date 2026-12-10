@@ -212,6 +212,11 @@ public sealed partial class BackupViewModel : BaseViewModel
         {
             question.Append("\n\n• ").Append(Localization.Get(app.Settings is null ? "L_BackupRestoreApp" : "L_BackupRestoreAppSettings",
                 app.Presets.Count, app.Texts.Count));
+
+            if (app.Settings?.ReadScenes() is { Count: > 0 } scenes)
+            {
+                question.Append("\n\n• ").Append(Localization.Get("L_BackupRestoreScenes", scenes.Count));
+            }
         }
 
         if (backup.Speaker is { } speakerPart)
@@ -255,6 +260,13 @@ public sealed partial class BackupViewModel : BaseViewModel
                 {
                     await ApplySettingsAsync(settings).ConfigureAwait(true);
                     report.Add(Localization.Get("S_BackupImportedAll", presets, texts));
+
+                    var scenes = settings.ReadScenes();
+
+                    if (scenes.Count > 0)
+                    {
+                        report.Add(Localization.Get("S_BackupScenesImported", ImportScenes(scenes), scenes.Count));
+                    }
                 }
                 else
                 {
@@ -327,7 +339,39 @@ public sealed partial class BackupViewModel : BaseViewModel
             })
             .ToList(),
         SelectedSpeaker = Speakers.SelectedEndpoint?.Host ?? Speakers.LastSelectedHost,
+        Scenes = AppSettingsBackup.ScenesElement(SceneStore.Load()),
     };
+
+    /// <summary>
+    /// Ajoute les ambiances du fichier qui manquent (même identifiant : déjà là),
+    /// dans la limite de huit. Rend le nombre d'ambiances ajoutées.
+    /// </summary>
+    private static int ImportScenes(IReadOnlyList<Scene> incoming)
+    {
+        if (incoming.Count == 0)
+        {
+            return 0;
+        }
+
+        var scenes = SceneStore.Load();
+        var added = 0;
+
+        foreach (var scene in incoming)
+        {
+            if (scenes.Count >= SceneList.MaxCount)
+            {
+                break;
+            }
+
+            if (scenes.All(s => s.Id != scene.Id))
+            {
+                scenes.Add(scene);
+                added++;
+            }
+        }
+
+        return added > 0 && SceneStore.Save(scenes) ? added : 0;
+    }
 
     /// <summary>
     /// Applique les réglages d'un fichier, chacun par le service qui le tient (la

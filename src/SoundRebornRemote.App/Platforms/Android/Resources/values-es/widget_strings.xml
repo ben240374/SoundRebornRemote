@@ -3,4 +3,6 @@
 <resources>
     <string name="widget_label">SoundReborn Remote</string>
     <string name="widget_description">Las teclas 1 a 6 del altavoz, el volumen y reproducir/pausa, en la pantalla de inicio.</string>
+    <!-- Nom de la tuile des réglages rapides (lecture/pause), dans la liste « Modifier » du volet. -->
+    <string name="tile_label">SoundReborn</string>
 </resources>

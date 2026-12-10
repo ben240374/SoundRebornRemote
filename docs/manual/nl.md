@@ -1,6 +1,6 @@
 # SoundReborn Remote — Handleiding
 
-Versie 1.14.0 · Android 7 en hoger
+Versie 1.15.0 · Android 7 en hoger
 
 > Talen: [Français](fr.md) · [English](en.md) · [Deutsch](de.md) · **Nederlands** · [Español](es.md) · [Italiano](it.md)
 
@@ -105,6 +105,8 @@ Onder het kleine speakerpictogram van elke kaart toont een stip de toestand van 
 
 Een speaker die deel uitmaakt van een stereopaar toont de naam van het paar op zijn kaart. Gaat de app naar de achtergrond (geminimaliseerd, of scherm uit), dan vraagt ze de speakers niets meer; bij terugkeer leest ze meteen alles opnieuw. Bestaat er een nieuwere versie van de STR-agent, dan staat die in donkerrood naast de versie ("1.10.2 beschikbaar"). Een SoundTouch Portable toont ook zijn lading ("🔋 62 %", "laadt op", "op netstroom" of de resterende tijd), in rood bij 20 % of minder op batterij (STR-agent 1.10.2 of nieuwer).
 
+**STR-agent achter.** Deze versie van de app is gemaakt voor STR-agent 1.15.0. Heeft een bekende speaker een oudere agent, dan noemt een amberkleurige balk bovenaan het tabblad Afspelen hem met zijn versie en zegt wat er bij hem niet werkt. Er wordt niets geblokkeerd: te nieuwe functies worden verborgen of met een melding geweigerd (alleen groepen en toetsen vragen minstens agent 1.8.0). **Zo werk je bij** legt het bijwerken vanuit de STR-app op de computer uit en opent de pagina van ST Reborn; het kruisje verbergt de balk tot een versie verandert. Een versie die de app niet kon lezen, telt niet.
+
 ### Nu aan het spelen
 
 De hoes, de titel en de bron van wat er speelt. Bij een radiozender diens logo en naam,
@@ -157,7 +159,7 @@ Terwijl de Spotify van STR speelt (STR-agent 1.10.0 of nieuwer), komen er twee k
 
 Terwijl een map uit de muziekbibliotheek op de speaker speelt (gestart vanaf de pagina **Muziekbibliotheek**, een kaart ‘Onlangs beluisterd’ of een toets met een map), verschijnen dezelfde twee knoppen: **willekeurig afspelen** mengt de map, **herhalen** gaat van geen herhaling naar de hele map, dan naar het ene nummer en weer naar geen. De STR-agent onthoudt deze instelling voor de volgende mappen, toetsen inbegrepen. Niets bij een radio, Spotify (zijn eigen knoppen hierboven) of Bluetooth.
 
-**Naar een andere speaker verplaatsen**, onder de slaaptimer, laat wat speelt verdergaan op een andere speaker: kies hem in de lijst, hij neemt de zender of de bibliotheekmap over, daarna gaat de eerste speaker in stand-by en bedient de app de nieuwe. De knop verschijnt alleen als een andere speaker de STR-agent heeft. Het werkt voor een radiozender en voor de muziekbibliotheek (een map, of één nummer); niet voor Spotify, Bluetooth of de AUX-ingang, en niet voor een speaker die een groep leidt (hef de groep eerst op). Een zender begint opnieuw live, een map begint weer bij het begin.
+**Naar een andere speaker verplaatsen**, onder de slaaptimer, laat wat speelt verdergaan op een andere speaker: kies hem in de lijst, hij neemt de zender of de bibliotheekmap over, daarna gaat de eerste speaker in stand-by en bedient de app de nieuwe. De knop verschijnt alleen als een andere speaker de STR-agent heeft. Het werkt voor een radiozender en voor de muziekbibliotheek (een map, of één nummer); niet voor Bluetooth of de AUX-ingang, en niet voor een speaker die een groep leidt (hef de groep eerst op). Een zender begint opnieuw live, een map begint weer bij het begin. Een Spotify-playlist, -album of -artiest gaat ook mee als de speaker van aankomst STR-agent 1.15.0 heeft: hij neemt de playlist over met zijn eigen Spotify-account; lukt dat zijn Spotify-module niet, dan blijft de eerste speaker spelen en zegt de app waarom.
 
 ### Volume
 
@@ -180,6 +182,8 @@ woonkamer aan te raken. Een uitgeschakelde speaker staat vaag en reageert niet: 
 opdracht ernaartoe zou de app alleen voor niets laten wachten.
 
 **Volumeknoppen van de telefoon**: met de app open regelen ze de bediende speaker, in stappen van 2. De telefoon houdt zijn knoppen als hij zelf geluid speelt (voorbeluisteren van een zender, opname), tijdens een gesprek, of als de speaker in stand-by staat. De instelling staat in **Instellingen → Bediening vanaf de telefoon**.
+
+Met STR-agent 1.15.0 loopt het dempen van een groep via de agent, in één verzoek: elke speaker dempt zichzelf of zet zijn geluid weer aan. Een speaker die niet gevolgd heeft, wordt op de gewone manier behandeld (volume naar 0, daarna terug naar het vorige niveau).
 
 ### Bass en presets
 
@@ -211,6 +215,17 @@ moment speelt — zender, album of nummer uit de bibliotheek — op de toets van
 Een Spotify- of Deezer-afspeellijst of -album kan ook worden bewaard (Spotify-toetsen
 vereisen Spotify Premium); AUX en Bluetooth kunnen zo niet worden bewaard.
 
+### Sferen
+
+Onder de presets roept de kaart **Sferen** met één tik een luistersituatie op: welke speakers spelen, wat ze spelen en op welk volume. Bijvoorbeeld ‘Keuken ochtend’: de keuken alleen, Bel RTL, volume 25; ‘Avond’: woonkamer en keuken gegroepeerd, een playlist, 20 en 15, de andere speakers op stand-by, uit over 60 minuten.
+
+- **＋ Nieuwe sfeer** biedt **Wat nu speelt** — de speakers van de huidige groep, wat er speelt en de volumes worden overgenomen, je geeft alleen nog een naam — of **Zelf samenstellen**.
+- In de editor: de naam en een kleur; de speakers om aan te vinken, waarvan één de **hoofd**speaker (die speelt; de andere volgen hem als groep); **Volume van elke speaker instellen**, met een schuifregelaar per speaker (zonder dit vakje veranderen de volumes niet); wat er speelt — een **Toets** van de hoofdspeaker, een **Zender** uit ‘Lokaal’ of ‘★ STR’, een **Spotify**-playlist, -album of -artiest (plak de link), of **Niets wijzigen**; tot slot **Andere speakers op stand-by** en een **Slaaptimer**. **Proberen** start de sfeer zonder hem te bewaren, **Opslaan** bewaart hem.
+- Een tik op een tegel start de sfeer: de hoofdspeaker verlaat de groep die hij volgde, start, de groep vormt zich rond hem (of wordt opgeheven als hij alleen is), elke speaker krijgt zijn volume, daarna gaan de andere op stand-by en start de slaaptimer. Een balk toont de voortgang; de tegel krijgt enkele seconden een groene rand als het klaar is, en de hoofdspeaker wordt de speaker die de app bedient. Een speaker die niet gevonden wordt of niet gevolgd heeft, wordt genoemd.
+- **Bewerken**: een tik op een tegel opent de editor, het kruisje verwijdert de sfeer na bevestiging; **Klaar** gaat terug naar de tegels.
+
+Hoogstens acht sferen, bewaard op de telefoon en in de back-up. De eerste twee verschijnen ook in de snelkoppelingen van het app-pictogram (zie [Gebaren](#9-gebaren)). De groep van een sfeer is een gewone groep: een onthouden permanente groep blijft onthouden. Een groep, een zender, Spotify, de slaaptimer of de toetsen 7 tot 12 vragen de STR-agent op de hoofdspeaker; Spotify vraagt agent 1.15.0 en een Spotify Premium-account op de speaker.
+
 ### Spraakbericht
 
 De kaart **Spraakbericht** laat de speaker spreken en daarna verdergaan met wat hij speelde.
@@ -234,9 +249,7 @@ tekst: helemaal links houdt de speaker zijn volume; anders gaat hij voor het ber
 volume en daarna terug naar het vorige. De microfoon van de telefoon is niet instelbaar: voor
 een luider bericht schuif je deze regelaar hoger.
 
-Het bericht gaat naar de speaker die de opdrachten krijgt. Het speelt nog niet op alle
-speakers van een groep: dat is gepland in de STR-agent. De eerste keer vraagt Android
-toegang tot de microfoon. De kaart verschijnt alleen met de STR-agent.
+Het bericht gaat naar de speaker die de opdrachten krijgt. In een groep, met STR-agent 1.15.0 op die speaker, laat het vakje **Op de hele groep** (eerst aangevinkt) het op elke speaker van de groep spelen, die daarna verdergaat met wat hij speelde; niet aangevinkt spreekt alleen de speaker die de opdrachten krijgt. De eerste keer vraagt Android toegang tot de microfoon. De kaart verschijnt alleen met de STR-agent.
 
 Met STR-agent 1.10.0 of nieuwer zegt de bevestiging van een tekst ook hoeveel seconden het bericht duurt.
 
@@ -279,13 +292,15 @@ een die al hetzelfde speelt, wordt zonder vraag toegevoegd.
 
 Beide stel je in via **Instellingen → Bediening vanaf de telefoon**.
 
+**Tegel bij Snelle instellingen.** Veeg twee keer omlaag vanaf de bovenkant van het scherm, tik op het potlood (**Bewerken**) en zet de tegel **SoundReborn** in het paneel. Hij toont de naam van de bediende speaker en eronder wat die speelt; tijdens het afspelen is hij aan. Een tik speelt of pauzeert zonder de app te openen (in stand-by zet hij de speaker aan); zonder gekozen speaker opent hij de app. Bij het openen van het paneel leest hij de speaker opnieuw, tenzij de app dat net gedaan heeft.
+
 ### Delen naar de speaker
 
 In een bestanden- of muziekapp speelt **Delen → SoundReborn Remote** een of meer audiobestanden van de telefoon af op de speaker, via wifi, zonder Bluetooth. De telefoon serveert de bestanden en de STR-agent geeft ze aan de speaker als nummers uit de muziekbibliotheek: titel, artiest en hoes komen uit de tags van het bestand. Meerdere bestanden vormen een wachtrij, waarin **vorige** en **volgende** werken (met een oudere agent zonder wachtrij speelt alleen het eerste bestand). Met meerdere speakers met STR vraagt de app welke moet spelen. Een nieuwe deling vervangt de vorige.
 
 De telefoon moet op dezelfde wifi als de speaker blijven, en de app moet blijven leven tijdens het luisteren: de afspeelmelding zorgt daarvoor als je ze verlaat.
 
-Het adres van een stream (radio, podcast), gedeeld als link, speelt op dezelfde manier, als een zender. Een Deezer- of Spotify-link gaat zoals voorheen naar de pagina **Spotify & Deezer**.
+Het adres van een stream (radio, podcast), gedeeld als link, speelt op dezelfde manier, als een zender. Een Spotify-link — playlist, album of artiest, gedeeld vanuit de Spotify-app (**Delen → SoundReborn Remote**) — start meteen op de bediende speaker, met het Spotify-account dat er al op staat (STR-agent 1.15.0, Spotify Premium); één nummer start je zo niet. Een Deezer-link gaat zoals voorheen naar de pagina **Spotify & Deezer**.
 
 ## 5. Het tabblad Presets
 
@@ -352,6 +367,8 @@ niet: de agent zou niets te hernoemen of te wissen hebben.
 ### De toetsen ordenen
 
 Met de STR-agent 1.8.0 of nieuwer verander je de volgorde van de toetsen in het raster zelf: houd een toets lang ingedrukt, sleep hem op een andere, en de twee wisselen. Tijdens het slepen krijgt de doeltoets een blauwe rand en toont "Bel RTL hier", en de vertrektoets toont wat hij in ruil krijgt (of "Lege toets"). **Toetsen ordenen**, onder het raster, voegt ◀ en ▶ toe om een toets één plaats te verplaatsen. Bel RTL op 1 en Classic 21 op 2: ▶ op Bel RTL, en Classic 21 gaat naar 1. Een toets kan ook naar een lege toets. De toetsen 1 tot 6 en 7 tot 12 (twee keer ingedrukt) worden elk binnen hun eigen rij geordend; ga van **Eén keer** naar **Twee keer** om de andere te ordenen. Elke verplaatsing wordt meteen verstuurd: de toets houdt zijn naam, logo, Spotify-account of map, en de toetsen van de speaker volgen. Tijdens het ordenen start een tik de toets niet; **Klaar** gaat terug naar het gewone raster. Een toets die alleen de speaker kent (opgeslagen vóór STR, zonder naam in de agent) blijft op zijn plaats: sla hem opnieuw op om hem te ordenen.
+
+De toetsen worden elke 20 seconden vanzelf opnieuw gelezen zolang het tabblad Presets of Afspelen in beeld is: een toets die op een andere telefoon verplaatst, hernoemd of opgeslagen is, verschijnt hier zonder dat je iets doet. Tijdens het slepen of een wijziging wordt niets gelezen, en ook niet als de app op de achtergrond staat.
 
 ### De toetsen naar een andere speaker kopiëren
 
@@ -490,7 +507,7 @@ Terwijl een opname speelt, verschijnen eronder een schuifbalk en een teller: “
 positie en duur. Versleep de balk om door de opname te gaan.
 
 **Onlangs afgespeeld** toont de geschiedenis die de agent bijhoudt: tik op een regel om
-opnieuw te starten.
+opnieuw te starten. Een Spotify-playlist, -album of -artiest uit de lijst start ook opnieuw, met STR-agent 1.15.0 op de speaker.
 
 Een album of map uit de bibliotheek wordt volledig opnieuw afgespeeld, niet alleen het
 eerste nummer. Staat de mediaserver uit, dan zegt de app dat, in plaats van een weergave
@@ -542,6 +559,8 @@ Het blok **Groepsvolume** verschijnt alleen wanneer er een groep bestaat.
 ![Speakerinstellingen](../images/07-reglages-enceintes.jpg)
 
 De rubrieken **Taal** (met het thema), **Bediening vanaf de telefoon**, **Startvolume**, **Display van de speaker**, **Wekkers**, **Spotify & Deezer** en **Back-up** zijn ingeklapt: tik op de titel of op de pijl rechts om ze te openen of in te klappen. Bij elke start van de app zijn ze allemaal weer ingeklapt.
+
+Met STR-agent 1.15.0 kiezen twee knoppen onder **Huidig nummer** wanneer de titel verschijnt: **Altijd**, of **10 s bij elke wissel** (de titel verschijnt tien seconden bij elk nieuw nummer, daarna toont het scherm weer wat het gewoonlijk toont).
 
 **Gekozen speaker**: naam, adres en model. Dit is de speaker die jij hebt gekozen — niet
 per se degene die de opdrachten krijgt. Volgt hij een groep, dan zegt een amberkleurige
@@ -630,6 +649,8 @@ API-eindpunten, en wat elke bekende speaker over de huidige zone verklaart. Dit 
 informatie die bij een probleemmelding hoort. *Logocache legen* dwingt het opnieuw
 ophalen van zenderafbeeldingen af.
 
+**Speaker herstarten** (onder *Speaker bevragen*, STR-agent 1.15.0): na bevestiging herstart de agent de hele speaker — ongeveer een minuut zonder geluid — of, als de speaker niet veilig kan herstarten, alleen de agent, in enkele seconden. De vraag zegt welke van de twee. Geweigerd tijdens een update van de agent.
+
 **Back-up**: één bestand met alles wat verloren kan gaan. Eerst wat alleen op de telefoon
 leeft — de lokale presets, de bewaarde teksten van het spraakbericht en de app-instellingen
 (taal, thema, **Automatisch controleren**, berichtvolume, bekende speakers); een update houdt
@@ -638,6 +659,8 @@ een andere sleutel. Daarna wat de STR-agent voor de geselecteerde speaker bewaar
 toetsen 1 tot 12 (een Spotify-toets met zijn afspeellijst), de wekkers, het start- en
 maximumvolume, de sluimertoets en de scherminstellingen. De kaart noemt de speaker die
 erbij zit; zonder speaker met de STR-agent wordt alleen de app bewaard.
+
+De sferen horen bij de bewaarde instellingen; bij het terugzetten worden de ontbrekende toegevoegd (hoogstens acht).
 
 **In een bestand opslaan** maakt het bestand en opent delen (Drive, e-mail, Bestanden…).
 **Terugzetten uit een bestand…** zegt eerst wat er gaat gebeuren, en na bevestiging:
@@ -685,8 +708,9 @@ stuk.
 
 **Lang drukken op het app-pictogram** (Android-launcher): **Alles stand-by** zet elke
 bekende speaker met STR-agent op stand-by — een speaker zonder agent wordt niet aangeraakt,
-want zijn enige stand-byopdracht zou hem aanzetten als hij uit stond —, en **Toets 1** tot
-**Toets 3** spelen die toets op de geselecteerde speaker. De app opent op het tabblad
+want zijn enige stand-byopdracht zou hem aanzetten als hij uit stond —, daarna komen de
+eerste twee **sferen** en **Toets 1** tot **Toets 3** (op de geselecteerde speaker), vier
+snelkoppelingen in totaal; zonder sferen de drie toetsen. De app opent op het tabblad
 Afspelen en zegt wat er gedaan is. Deze snelkoppelingen kun je op het startscherm zetten.
 
 ---
@@ -746,6 +770,7 @@ van de app** en importeer daarna het bestand.
 - **Geen regeling voor hoge tonen.** De API van de speaker biedt die niet.
 - **De app installeert de STR-agent niet.** Dat vergt systeemtoegang tot de speaker en een
   herstart; dat is het werk van het STR-programma voor pc of Mac.
+- **Agentversie: 1.15.0 aanbevolen, minstens 1.8.0.** Onder 1.15.0 zegt de balk in het tabblad Afspelen wat er ontbreekt.
 - **Spotify wordt vanuit Spotify bediend**, via Spotify Connect.
 - **Het luisteren naar de bibliotheek op het apparaat** stopt wanneer je de pagina verlaat: vooralsnog niet met het scherm uit, en geen bediening op het vergrendelscherm.
 - **Alleen Android.** Er is geen iOS-versie.
@@ -762,9 +787,9 @@ van de app** en importeer daarna het bestand.
   het Spotify-account waarmee de speaker is aangemeld.
 - **Toetsen hernoemen en wissen: STR-agent 1.8.0 of nieuwer; het nummer van een
   Spotify-toets: 1.8.2 of nieuwer.**
-- **Spraakbericht: alleen de gekozen speaker.** Een aankondiging op een hele groep wacht
-  op de STR-agent. De voorgelezen tekst gaat via de stem van Google: hij verlaat je
-  netwerk, en de speaker heeft internettoegang nodig.
+- **Spraakbericht op een hele groep: STR-agent 1.15.0 of nieuwer.** De voorgelezen tekst
+  gaat via de stem van Google: hij verlaat je netwerk, en de speaker heeft internettoegang
+  nodig.
 - **Lokale presets: alleen zenders**, bewaard op deze telefoon.
 - **Spotify: niet verspringen in het nummer.** De voortgangsbalk is af te lezen, maar noch
   de STR-agent noch de Bose-firmware laat toe vooruit of terug te springen in een
@@ -776,6 +801,9 @@ van de app** en importeer daarna het bestand.
 - **Batterij van de Portable: STR-agent 1.10.2 of nieuwer.**
 - **Gedeelde bestanden**: de telefoon serveert ze zelf. Als Android de app stopt (afspeelmelding uitgeschakeld, agressieve batterijbesparing), stopt het afspelen tijdens het lopende nummer.
 - **Widget**: hij werkt zichzelf niet bij; wijzigingen van elders (afstandsbediening, andere telefoon) verschijnen pas bij de volgende lezing.
+- **Sferen: hoogstens acht**, bewaard op deze telefoon (en in de back-up); een andere telefoon ziet ze niet.
+- **Spotify-links, een Spotify-playlist in een sfeer of naar een andere speaker verplaatst: STR-agent 1.15.0 of nieuwer**, met een Spotify Premium-account op de speaker. Eén nummer start je zo niet.
+- **Tegel bij Snelle instellingen**: alleen afspelen/pauzeren.
 
 ---
 

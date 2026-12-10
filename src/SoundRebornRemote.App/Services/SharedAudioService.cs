@@ -1,5 +1,7 @@
 using SoundReborn.Core;
+using SoundReborn.Core.Models;
 using SoundReborn.Core.Sharing;
+using SoundRebornRemote.App.ViewModels;
 
 namespace SoundRebornRemote.App.Services;
 
@@ -137,7 +139,9 @@ public sealed class SharedAudioService : IDisposable
                host.EndsWith("deezer.page.link", StringComparison.Ordinal) ||
                host.EndsWith("dzr.page.link", StringComparison.Ordinal) ||
                host.EndsWith("spotify.com", StringComparison.Ordinal) ||
-               host.EndsWith("spotify.link", StringComparison.Ordinal);
+               host.EndsWith("spotify.link", StringComparison.Ordinal) ||
+               host.EndsWith("spotify.app.link", StringComparison.Ordinal) ||
+               host == "spoti.fi";
     }
 
     /// <summary>Joue l'adresse d'un flux sur l'enceinte pilotée.</summary>
@@ -165,6 +169,58 @@ public sealed class SharedAudioService : IDisposable
         catch (Exception) when (!ct.IsCancellationRequested)
         {
             return (Localization.Get("S_ShareFailed", name), true);
+        }
+    }
+
+    /// <summary>Délai pour suivre un lien court de Spotify (spotify.link…).</summary>
+    public static TimeSpan ShortLinkBudget { get; set; } = TimeSpan.FromSeconds(8);
+
+    /// <summary>
+    /// Un lien Spotify partagé depuis l'application Spotify : la playlist, l'album
+    /// ou l'artiste démarre sur l'enceinte pilotée, avec le compte Spotify qui y
+    /// est déjà (agent 1.15.0). Un morceau seul ne se lance pas ainsi.
+    /// </summary>
+    public async Task<(string Message, bool IsError)> PlaySpotifyLinkAsync(string link, CancellationToken ct = default)
+    {
+        if (_speakers.Current is not { } device)
+        {
+            return (Localization.Get("S_ShareNoSpeaker"), true);
+        }
+
+        if (device.Str is not { } str)
+        {
+            return (Localization.Get("S_ShareNeedsAgent"), true);
+        }
+
+        if (!device.SupportsSpotifyContextPlay)
+        {
+            return (Localization.Get("S_SpotifyLinkNeedsAgent"), true);
+        }
+
+        var parsed = SpotifyLink.IsShortLink(link)
+            ? await SpotifyLink.ResolveShortAsync(_speakers.Http, link, ShortLinkBudget, ct).ConfigureAwait(true)
+            : SpotifyLink.Parse(link);
+
+        if (parsed is not { } spotify)
+        {
+            return (Localization.Get("S_SpotifyLinkUnknown"), true);
+        }
+
+        if (!SpotifyLink.IsPlayableKind(spotify.Kind))
+        {
+            return (Localization.Get("S_SpotifyLinkTrack"), true);
+        }
+
+        var name = device.Endpoint.DisplayName;
+
+        try
+        {
+            await str.PlaySpotifyAsync(spotify.Uri, ct: ct).ConfigureAwait(true);
+            return (Localization.Get("S_SpotifyLinkPlaying", name), false);
+        }
+        catch (Exception ex) when (!ct.IsCancellationRequested)
+        {
+            return (BaseViewModel.ErrorTextOf(ex), true);
         }
     }
 

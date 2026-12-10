@@ -1,6 +1,6 @@
 # SoundReborn Remote — Manual de uso
 
-Versión 1.14.0 · Android 7 y posteriores
+Versión 1.15.0 · Android 7 y posteriores
 
 > Idiomas: [Français](fr.md) · [English](en.md) · [Deutsch](de.md) · [Nederlands](nl.md) · **Español** · [Italiano](it.md)
 
@@ -106,6 +106,8 @@ Bajo el pequeño altavoz de cada tarjeta, un punto indica el estado del altavoz:
 
 Un altavoz que forma parte de un par estéreo muestra el nombre del par en su tarjeta. Cuando la aplicación pasa a segundo plano (minimizada o con la pantalla apagada), deja de consultar los altavoces; al volver, lo relee todo enseguida. Cuando existe una versión más reciente del agente STR, aparece en rojo oscuro junto a la versión («1.10.2 disponible»). Un SoundTouch Portable muestra además su carga («🔋 62 %», «cargando», «conectado a la red» o el tiempo restante), en rojo al 20 % o menos con batería (agente STR 1.10.2 o posterior).
 
+**Agente STR atrasado.** Esta versión de la aplicación está hecha para el agente STR 1.15.0. Cuando un altavoz conocido tiene un agente más antiguo, un aviso ámbar en la parte superior de la pestaña Reproducción lo nombra con su versión y dice lo que no funcionará en él. No se bloquea nada por ello: las funciones demasiado recientes se ocultan o se rechazan con un mensaje (solo los grupos y las teclas requieren como mínimo el agente 1.8.0). **Cómo actualizar** explica la actualización desde la aplicación STR del ordenador y abre la página de ST Reborn; la cruz oculta el aviso hasta que cambie una versión. Una versión que la aplicación no pudo leer no cuenta.
+
 ### En este momento
 
 La carátula, el título y la fuente de lo que suena. Para una emisora, su logotipo y su
@@ -157,7 +159,7 @@ Mientras suena el Spotify de STR (agente STR 1.10.0 o posterior), aparecen dos b
 
 Mientras una carpeta de la biblioteca suena en el altavoz (iniciada desde la página **Biblioteca musical**, una tarjeta de Escuchado recientemente o una tecla que guarda una carpeta), aparecen los mismos dos botones: **aleatorio** mezcla la carpeta, **repetir** pasa de no repetir a toda la carpeta, luego a la pista sola y vuelve a no repetir. El agente STR guarda este ajuste para las carpetas siguientes, teclas incluidas. Nada para una emisora, Spotify (sus propios botones arriba) o el Bluetooth.
 
-**Pasar a otro altavoz**, bajo el temporizador, hace que lo que suena continúe en otro altavoz: elígelo en la lista, retoma la emisora o la carpeta de la biblioteca, luego el altavoz de origen pasa a reposo y la aplicación controla el nuevo. El botón solo aparece si otro altavoz tiene el agente STR. Funciona con una radio y con la biblioteca musical (una carpeta o una pista suelta); no con Spotify, el Bluetooth o la entrada AUX, ni con un altavoz que dirige un grupo (deshaz el grupo antes). Una radio vuelve al directo, una carpeta vuelve a empezar desde el principio.
+**Pasar a otro altavoz**, bajo el temporizador, hace que lo que suena continúe en otro altavoz: elígelo en la lista, retoma la emisora o la carpeta de la biblioteca, luego el altavoz de origen pasa a reposo y la aplicación controla el nuevo. El botón solo aparece si otro altavoz tiene el agente STR. Funciona con una radio y con la biblioteca musical (una carpeta o una pista suelta); no con el Bluetooth o la entrada AUX, ni con un altavoz que dirige un grupo (deshaz el grupo antes). Una radio vuelve al directo, una carpeta vuelve a empezar desde el principio. Una lista, un álbum o un artista de Spotify también pasa cuando el altavoz de llegada tiene el agente STR 1.15.0: retoma la lista con su propia cuenta de Spotify; si su motor de Spotify no lo consigue, el altavoz de origen sigue sonando y la aplicación dice por qué.
 
 ### Volumen
 
@@ -180,6 +182,8 @@ apagado aparece atenuado y no responde: enviarle una orden solo haría esperar a
 aplicación para nada.
 
 **Teclas de volumen del teléfono**: con la aplicación abierta, ajustan el altavoz controlado, de 2 en 2. El teléfono conserva sus teclas cuando él mismo reproduce sonido (escucha previa de una emisora, grabación), durante una llamada o cuando el altavoz está en reposo. El ajuste está en **Ajustes → Control desde el teléfono**.
+
+Con el agente STR 1.15.0, silenciar un grupo pasa por el agente, en una sola petición: cada altavoz se silencia o recupera el sonido por sí mismo. Un altavoz que no siguió se trata de la forma habitual (volumen a 0 y luego el nivel anterior).
 
 ### Graves y presintonías
 
@@ -211,6 +215,17 @@ lo que el altavoz reproduce en este momento — emisora, álbum o pista de la bi
 También se guarda una lista o un álbum de Spotify o Deezer (las teclas de Spotify
 necesitan Spotify Premium); AUX y Bluetooth no se pueden guardar así.
 
+### Ambientes
+
+Bajo las presintonías, la tarjeta **Ambientes** recupera con un toque una situación de escucha: qué altavoces suenan, qué reproducen y a qué volumen. Por ejemplo «Cocina mañana»: la cocina sola, Bel RTL, volumen 25; «Noche»: salón y cocina agrupados, una lista, 20 y 15, los demás altavoces en espera, apagado en 60 minutos.
+
+- **＋ Nuevo ambiente** propone **Lo que suena ahora** —se toman los altavoces del grupo actual, lo que suena y los volúmenes, solo queda poner un nombre— o **Crearlo yo mismo**.
+- En el editor: el nombre y un color; los altavoces que se marcan, uno de ellos el **principal** (el que reproduce; los demás lo siguen en grupo); **Ajustar el volumen de cada altavoz**, con un control por altavoz (sin esta casilla, los volúmenes no cambian); lo que suena —una **Tecla** del altavoz principal, una **Emisora** de «Local» o de «★ STR», una lista, un álbum o un artista de **Spotify** (pega su enlace) o **No cambiar nada**—; por último **Poner los demás altavoces en espera** y un **Temporizador**. **Probar** inicia el ambiente sin guardarlo, **Guardar** lo guarda.
+- Un toque en un mosaico inicia el ambiente: el altavoz principal deja el grupo que seguía, arranca, el grupo se forma a su alrededor (o se deshace si está solo), cada altavoz toma su volumen, luego los demás pasan a espera y arranca el temporizador. Una barra muestra el avance; el mosaico se rodea de verde unos segundos cuando termina, y el altavoz principal pasa a ser el que controla la aplicación. Se nombra el altavoz que no se encuentra o que no siguió.
+- **Editar**: un toque en un mosaico abre el editor, la cruz elimina el ambiente tras confirmarlo; **Hecho** vuelve a los mosaicos.
+
+Ocho ambientes como máximo, guardados en el teléfono y en la copia de seguridad. Los dos primeros aparecen también en los accesos directos del icono (ver [Gestos](#9-gestos)). El grupo de un ambiente es un grupo normal: un grupo permanente memorizado sigue memorizado. Un grupo, una emisora, Spotify, el temporizador o las teclas 7 a 12 requieren el agente STR en el altavoz principal; Spotify requiere el agente 1.15.0 y una cuenta de Spotify Premium en el altavoz.
+
 ### Mensaje de voz
 
 La tarjeta **Mensaje de voz** hace hablar al altavoz y luego le deja volver a lo que sonaba.
@@ -235,9 +250,7 @@ izquierda, el altavoz conserva su volumen; si no, pasa a ese volumen durante el 
 luego vuelve al anterior. El micrófono del teléfono no se puede ajustar: para un mensaje más
 fuerte, sube este control.
 
-El mensaje va al altavoz que recibe las órdenes. Todavía no suena en todos los altavoces de
-un grupo: está previsto en el agente STR. La primera vez, Android pide acceso al micrófono.
-La tarjeta solo aparece con el agente STR.
+El mensaje va al altavoz que recibe las órdenes. En un grupo, con el agente STR 1.15.0 en ese altavoz, la casilla **En todo el grupo** (marcada al principio) lo hace sonar en cada altavoz del grupo, que luego vuelve a lo que reproducía; desmarcada, solo habla el altavoz que recibe las órdenes. La primera vez, Android pide acceso al micrófono. La tarjeta solo aparece con el agente STR.
 
 Con el agente STR 1.10.0 o posterior, la confirmación de un texto también dice cuántos segundos dura el mensaje.
 
@@ -280,13 +293,15 @@ reposo, o que ya reproduce lo mismo, se añade sin preguntar.
 
 Ambos se ajustan en **Ajustes → Control desde el teléfono**.
 
+**Mosaico de ajustes rápidos.** Desliza dos veces hacia abajo desde la parte superior de la pantalla, toca el lápiz (**Editar**) y coloca el mosaico **SoundReborn** en el panel. Muestra el nombre del altavoz controlado y, debajo, lo que reproduce; se ilumina durante la reproducción. Un toque reproduce o pausa sin abrir la aplicación (en reposo, enciende el altavoz); sin altavoz elegido, abre la aplicación. Vuelve a leer el altavoz al abrir el panel, salvo si la aplicación acaba de hacerlo.
+
 ### Compartir con el altavoz
 
 En una aplicación de archivos o de música, **Compartir → SoundReborn Remote** reproduce uno o varios archivos de audio del teléfono en el altavoz, por Wi-Fi, sin Bluetooth. El teléfono sirve los archivos y el agente STR se los pasa al altavoz como pistas de la biblioteca musical: título, artista y carátula vienen de las etiquetas del archivo. Varios archivos forman una cola, donde **anterior** y **siguiente** funcionan (con un agente más antiguo, sin cola de reproducción, solo suena el primer archivo). Con varios altavoces con STR, la aplicación pregunta cuál debe sonar. Un nuevo envío sustituye al anterior.
 
 El teléfono debe seguir en la misma Wi-Fi que el altavoz, y la aplicación debe seguir viva mientras escuchas: la notificación de reproducción se encarga de ello cuando sales.
 
-La dirección de una transmisión (radio, pódcast) compartida como enlace suena igual, como una emisora. Un enlace de Deezer o de Spotify va, como antes, a la página **Spotify y Deezer**.
+La dirección de una transmisión (radio, pódcast) compartida como enlace suena igual, como una emisora. Un enlace de Spotify —lista, álbum o artista, compartido desde la aplicación de Spotify (**Compartir → SoundReborn Remote**)— empieza directamente en el altavoz controlado, con la cuenta de Spotify que ya tiene (agente STR 1.15.0, Spotify Premium); una sola canción no se inicia así. Un enlace de Deezer va, como antes, a la página **Spotify y Deezer**.
 
 ## 5. La pestaña Presintonías
 
@@ -356,6 +371,8 @@ el agente no tendría nada que renombrar ni borrar.
 ### Ordenar las teclas
 
 Con el agente STR 1.8.0 o posterior, el orden de las teclas se cambia en la propia cuadrícula: mantén pulsada una tecla, arrástrala sobre otra, y las dos se intercambian. Al arrastrar, la tecla de destino se enmarca en azul y muestra «Bel RTL aquí», y la tecla de origen muestra lo que recibirá a cambio (o «Tecla vacía»). **Ordenar las teclas**, bajo la cuadrícula, añade ◀ y ▶ para mover una tecla un lugar. Bel RTL en la 1 y Classic 21 en la 2: ▶ sobre Bel RTL, y Classic 21 pasa a la 1. Una tecla también puede ir a una tecla vacía. Las teclas 1 a 6 y 7 a 12 (pulsadas dos veces) se ordenan cada una en su fila; pasa de **Una vez** a **Dos veces** para ordenar la otra. Cada movimiento se envía enseguida: la tecla conserva su nombre, su logotipo, su cuenta de Spotify o su carpeta, y las teclas del altavoz siguen. Mientras se ordena, un toque no lanza la tecla; **Hecho** vuelve a la cuadrícula habitual. Una tecla que solo conoce el altavoz (guardada antes de STR, sin nombre en el agente) se queda en su sitio: guárdala de nuevo para ordenarla.
+
+Las teclas se vuelven a leer solas cada 20 segundos mientras la pestaña Presintonías o la pestaña Reproducción está en pantalla: una tecla movida, renombrada o guardada desde otro teléfono aparece aquí sin tocar nada. No se lee nada durante un arrastre o una modificación, ni con la aplicación en segundo plano.
 
 ### Copiar las teclas a otro altavoz
 
@@ -495,7 +512,7 @@ Mientras suena una grabación, aparecen debajo una barra y un contador: «01:23 
 posición y la duración. Desliza la barra para moverte por la grabación.
 
 **Escuchado recientemente** recoge el historial que lleva el agente: toca una línea para
-volver a empezar.
+volver a empezar. Una lista, un álbum o un artista de Spotify de la lista también se vuelve a iniciar, con el agente STR 1.15.0 en el altavoz.
 
 Un álbum o una carpeta de la biblioteca se reproduce de nuevo por completo, no solo su
 primera pista. Si el servidor multimedia está apagado, la aplicación lo dice en lugar de
@@ -544,6 +561,8 @@ detrás de él sería sustituido.
 ![Ajustes del altavoz](../images/07-reglages-enceintes.jpg)
 
 Las secciones **Idioma** (con el tema), **Control desde el teléfono**, **Volumen de inicio**, **Pantalla del altavoz**, **Alarmas**, **Spotify y Deezer** y **Copia de seguridad** están plegadas: toca su título o la flecha de la derecha para abrirlas o plegarlas. Todas vuelven a estar plegadas cada vez que se inicia la aplicación.
+
+Con el agente STR 1.15.0, dos botones bajo **Canción actual** eligen cuándo se muestra el título: **Siempre** o **10 s en cada cambio** (el título aparece diez segundos con cada canción nueva y luego la pantalla vuelve a lo que muestra habitualmente).
 
 **Altavoz seleccionado**: nombre, dirección y modelo. Es el altavoz que has elegido — no
 necesariamente el que recibe las órdenes. Cuando sigue a un grupo, una línea ámbar
@@ -634,6 +653,8 @@ lista de puntos de API reconocidos, y lo que cada altavoz conocido declara sobre
 en curso. Esta es la información que debe adjuntarse a un informe de problema. *Vaciar
 la caché de logotipos* fuerza la nueva descarga de las imágenes de emisoras.
 
+**Reiniciar el altavoz** (bajo *Consultar el altavoz*, agente STR 1.15.0): tras confirmarlo, el agente reinicia el altavoz entero —alrededor de un minuto sin sonido— o, cuando el altavoz no puede reiniciarse sin riesgo, solo el agente, en unos segundos. La pregunta dice cuál de los dos. Se rechaza durante una actualización del agente.
+
 **Copia de seguridad**: un solo archivo con todo lo que se puede perder. Primero lo que
 solo vive en el teléfono — las presintonías «Local», los textos guardados del mensaje de voz
 y los ajustes de la aplicación (idioma, tema, **Comprobar automáticamente**, volumen de los
@@ -643,6 +664,8 @@ el agente STR guarda para el altavoz seleccionado — las teclas 1 a 12 (una tec
 con su lista), las alarmas, los volúmenes de inicio y máximo, la tecla de repetición y los
 ajustes de la pantalla. La tarjeta nombra el altavoz incluido; sin altavoz con el agente
 STR, solo se guarda la aplicación.
+
+Los ambientes forman parte de los ajustes guardados; al restaurar, se añaden los que faltan (ocho como máximo).
 
 **Guardar en un archivo** crea el archivo y abre el menú de compartir (Drive, correo,
 Archivos…). **Restaurar desde un archivo…** dice primero lo que va a hacer y, tras
@@ -689,10 +712,11 @@ zona libre.
 
 **Pulsación larga en el icono de la aplicación** (lanzador de Android): **Todo en espera**
 pone en espera cada altavoz conocido con agente STR —un altavoz sin agente no se toca,
-porque su única orden de espera lo encendería si estuviera apagado—, y **Tecla 1** a
-**Tecla 3** ponen esa tecla en el altavoz seleccionado. La aplicación se abre en la pestaña
-Reproducción y dice lo que se hizo. Estos accesos directos se pueden poner en la pantalla de
-inicio.
+porque su única orden de espera lo encendería si estuviera apagado—; después vienen los dos
+primeros **ambientes** y **Tecla 1** a **Tecla 3** (en el altavoz seleccionado), cuatro
+accesos directos en total; sin ambientes, las tres teclas. La aplicación se abre en la
+pestaña Reproducción y dice lo que se hizo. Estos accesos directos se pueden poner en la
+pantalla de inicio.
 
 ---
 
@@ -752,6 +776,7 @@ de prueba lanzada desde Visual Studio a la versión publicada. Expórtalas antes
 - **Sin control de agudos.** La API del altavoz no ofrece ninguno.
 - **La aplicación no instala el agente STR.** Eso exige acceso de sistema al altavoz y un
   reinicio; es el trabajo de la herramienta STR para PC o Mac.
+- **Versión del agente: 1.15.0 recomendada, 1.8.0 como mínimo.** Por debajo de la 1.15.0, el aviso de la pestaña Reproducción dice lo que falta.
 - **Spotify se controla desde Spotify**, mediante Spotify Connect.
 - **La escucha de la biblioteca en el dispositivo** se detiene al salir de su página: por ahora no con la pantalla apagada, ni con controles en la pantalla de bloqueo.
 - **Solo Android.** No existe versión para iOS.
@@ -767,9 +792,8 @@ de prueba lanzada desde Visual Studio a la versión publicada. Expórtalas antes
   Spotify con la que el altavoz ha iniciado sesión.
 - **Renombrar y borrar teclas: agente STR 1.8.0 o posterior; la canción de una tecla de
   Spotify: 1.8.2 o posterior.**
-- **Mensaje de voz: solo el altavoz elegido.** Un anuncio en todo un grupo espera al
-  agente STR. El texto leído pasa por la voz de Google: sale de tu red, y el altavoz
-  necesita acceso a internet.
+- **Mensaje de voz en todo un grupo: agente STR 1.15.0 o posterior.** El texto leído
+  pasa por la voz de Google: sale de tu red, y el altavoz necesita acceso a internet.
 - **Presintonías «Local»: solo radios**, guardadas en este teléfono.
 - **Spotify: no se puede avanzar dentro de la canción.** La barra de progreso se puede
   leer, pero ni el agente STR ni el firmware de Bose permiten avanzar o retroceder dentro de
@@ -781,6 +805,9 @@ de prueba lanzada desde Visual Studio a la versión publicada. Expórtalas antes
 - **Batería del Portable: agente STR 1.10.2 o posterior.**
 - **Archivos compartidos**: los sirve el propio teléfono. Si Android detiene la aplicación (notificación de reproducción desactivada, ahorro de batería agresivo), la reproducción se detiene durante la pista en curso.
 - **Widget**: no se actualiza solo; lo que cambia en otro lugar (mando a distancia, otro teléfono) solo aparece en la siguiente lectura.
+- **Ambientes: ocho como máximo**, guardados en este teléfono (y en la copia de seguridad); otro teléfono no los ve.
+- **Enlaces de Spotify, una lista de Spotify en un ambiente o pasada a otro altavoz: agente STR 1.15.0 o posterior**, con una cuenta de Spotify Premium en el altavoz. Una sola canción no se inicia así.
+- **Mosaico de ajustes rápidos**: solo reproducir/pausar.
 
 ---
 

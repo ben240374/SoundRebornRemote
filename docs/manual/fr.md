@@ -1,6 +1,6 @@
 # SoundReborn Remote — Manuel d'utilisation
 
-Version 1.14.0 · Android 7 et suivants
+Version 1.15.0 · Android 7 et suivants
 
 > Langues : **Français** · [English](en.md) · [Deutsch](de.md) · [Nederlands](nl.md) · [Español](es.md) · [Italiano](it.md)
 
@@ -109,6 +109,8 @@ Sous le petit haut-parleur de chaque carte, une pastille dit l'état de l'encein
 
 Une enceinte qui fait partie d'une paire stéréo porte sur sa carte le nom de la paire. Quand l'application passe en arrière-plan (réduite, ou écran éteint), elle cesse d'interroger les enceintes ; à son retour, elle relit tout aussitôt. Quand une version plus récente de l'agent STR existe, elle s'affiche en rouge foncé à côté de la version (« 1.10.2 dispo »). Une SoundTouch Portable montre aussi sa charge (« 🔋 62 % », « en charge », « sur secteur » ou le temps restant), en rouge à 20 % ou moins sur batterie (agent STR 1.10.2 ou plus récent).
 
+**Agent STR en retard.** Cette version de l'application est faite pour l'agent STR 1.15.0. Quand une enceinte connue a un agent plus ancien, un bandeau ambre en haut de l'onglet Lecture la nomme avec sa version et dit ce qui ne marchera pas chez elle. Rien n'est bloqué pour autant : les fonctions trop récentes se cachent ou se refusent en le disant (seuls les groupes et les touches demandent l'agent 1.8.0 au minimum). **Comment mettre à jour** explique la mise à jour depuis l'application STR sur ordinateur et ouvre la page de ST Reborn ; la croix masque le bandeau jusqu'à ce qu'une version change. Une version que l'application n'a pas pu lire ne compte pas.
+
 ### En ce moment
 
 La pochette, le titre et la source de ce qui joue. Pour une radio, le logo de la station
@@ -160,7 +162,7 @@ Quand le Spotify de STR joue (agent STR 1.10.0 ou plus récent), deux boutons s'
 
 Quand un dossier de la bibliothèque joue sur l'enceinte (lancé depuis la page **Bibliothèque musicale**, une carte « Écoutés récemment » ou une touche qui porte un dossier), les mêmes deux boutons apparaissent : **lecture aléatoire** mélange le dossier, **répéter** passe d'aucune répétition à tout le dossier, puis au seul morceau, puis revient à aucune. L'agent STR retient ce réglage pour les dossiers suivants, touches comprises. Rien pour une radio, Spotify (ses propres boutons ci-dessus) ou le Bluetooth.
 
-**Passer à une autre enceinte**, sous la minuterie, fait continuer ce qui joue sur une autre enceinte : choisis-la dans la liste, elle reprend la station ou le dossier de la bibliothèque, puis l'enceinte de départ se met en veille et l'application pilote la nouvelle. Le bouton n'apparaît que si une autre enceinte a l'agent STR. Ça marche pour une radio et pour la bibliothèque musicale (un dossier, ou un morceau seul) ; pas pour Spotify, le Bluetooth ou l'entrée AUX, ni pour une enceinte qui dirige un groupe (défais le groupe d'abord). Une radio repart du direct, un dossier reprend à son début.
+**Passer à une autre enceinte**, sous la minuterie, fait continuer ce qui joue sur une autre enceinte : choisis-la dans la liste, elle reprend la station ou le dossier de la bibliothèque, puis l'enceinte de départ se met en veille et l'application pilote la nouvelle. Le bouton n'apparaît que si une autre enceinte a l'agent STR. Ça marche pour une radio et pour la bibliothèque musicale (un dossier, ou un morceau seul) ; pas pour le Bluetooth ou l'entrée AUX, ni pour une enceinte qui dirige un groupe (défais le groupe d'abord). Une radio repart du direct, un dossier reprend à son début. Une playlist, un album ou un artiste Spotify passe aussi quand l'enceinte d'arrivée a l'agent STR 1.15.0 : elle reprend la playlist avec son propre compte Spotify ; si son moteur Spotify n'y arrive pas, l'enceinte de départ continue de jouer et l'application dit pourquoi.
 
 ### Volume
 
@@ -183,6 +185,8 @@ enceinte éteinte apparaît estompée et ne réagit pas : lui envoyer une comman
 qu'attendre pour rien.
 
 **Touches de volume du téléphone** : application ouverte, elles règlent l'enceinte pilotée, de 2 en 2. Le téléphone garde ses touches quand il joue lui-même du son (écoute d'une station, enregistrement), pendant un appel, ou quand l'enceinte est en veille. Le réglage est dans **Réglages → Contrôle depuis le téléphone**.
+
+Avec l'agent STR 1.15.0, la sourdine d'un groupe passe par l'agent, en une seule demande : chaque enceinte se coupe ou se rallume elle-même. Une enceinte qui n'a pas suivi est reprise par la méthode habituelle (volume à 0, puis niveau d'avant).
 
 ### Graves et présélections
 
@@ -215,6 +219,17 @@ ce que l'enceinte joue en ce moment — station, album ou piste de la bibliothè
 Une playlist ou un album Spotify ou Deezer se garde aussi (les touches Spotify demandent Spotify
 Premium) ; l'AUX et le Bluetooth ne se gardent pas ainsi.
 
+### Ambiances
+
+Sous les présélections, la carte **Ambiances** rappelle d'un appui une situation d'écoute : quelles enceintes jouent, ce qu'elles jouent et à quel volume. Par exemple « Matin cuisine » : la cuisine seule, Bel RTL, volume 25 ; « Soirée » : le salon et la cuisine groupés, une playlist, 20 et 15, les autres enceintes en veille, arrêt dans 60 minutes.
+
+- **＋ Nouvelle ambiance** propose **Ce qui joue maintenant** — les enceintes du groupe en cours, ce qui joue et les volumes sont relevés, il ne reste qu'à nommer l'ambiance — ou **La composer moi-même**.
+- Dans l'éditeur : le nom et une couleur ; les enceintes à cocher, dont une **principale** (celle qui joue ; les autres la suivent en groupe) ; **Régler le volume de chaque enceinte**, avec un curseur par enceinte (sans cette case, les volumes ne changent pas) ; ce qui joue — une **Touche** de l'enceinte principale, une **Station** de « Local » ou de « ★ STR », une playlist, un album ou un artiste **Spotify** (colle son lien), ou **Ne rien changer** ; enfin **Mettre les autres enceintes en veille** et une **Minuterie**. **Essayer** lance l'ambiance sans la garder, **Enregistrer** la garde.
+- Un appui sur une tuile lance l'ambiance : l'enceinte principale quitte le groupe qu'elle suivait, démarre, le groupe se forme autour d'elle (ou se défait s'il n'y a qu'elle), chaque enceinte prend son volume, puis les autres passent en veille et la minuterie démarre. Une barre montre l'avancement ; la tuile s'entoure de vert quelques secondes quand c'est fait, et l'enceinte principale devient celle que l'application pilote. Une enceinte introuvable ou qui n'a pas suivi est nommée.
+- **Modifier** : un appui sur une tuile ouvre l'éditeur, la croix supprime l'ambiance après confirmation ; **Terminé** revient aux tuiles.
+
+Huit ambiances au plus, gardées dans le téléphone et dans la sauvegarde. Les deux premières apparaissent aussi dans les raccourcis de l'icône (voir [Gestes](#9-gestes)). Le groupe d'une ambiance est un groupe ordinaire : un groupe permanent mémorisé le reste. Un groupe, une station, Spotify, la minuterie ou les touches 7 à 12 demandent l'agent STR sur l'enceinte principale ; Spotify demande l'agent 1.15.0 et un compte Spotify Premium sur l'enceinte.
+
 ### Message vocal
 
 La carte **Message vocal** fait parler l'enceinte, puis la laisse reprendre ce qu'elle
@@ -239,9 +254,7 @@ gauche, l'enceinte garde son volume ; sinon elle passe à ce volume le temps du 
 puis revient à celui d'avant. Le micro du téléphone ne se règle pas : pour un message plus
 fort, monte ce curseur.
 
-Le message part vers l'enceinte qui reçoit les commandes. Il ne passe pas encore sur
-toutes les enceintes d'un groupe : c'est prévu dans l'agent STR. La première fois,
-Android demande l'accès au micro. La carte n'apparaît qu'avec l'agent STR.
+Le message part vers l'enceinte qui reçoit les commandes. Dans un groupe, avec l'agent STR 1.15.0 sur cette enceinte, la case **Sur tout le groupe** (cochée au départ) le fait passer sur chaque enceinte du groupe, qui reprend ensuite ce qu'elle jouait ; décochée, seule l'enceinte qui reçoit les commandes parle. La première fois, Android demande l'accès au micro. La carte n'apparaît qu'avec l'agent STR.
 
 Avec l'agent STR 1.10.0 ou plus récent, la confirmation d'un texte lu dit aussi combien de secondes dure le message.
 
@@ -286,13 +299,15 @@ veille, ou qui joue déjà la même chose, est ajoutée sans question.
 
 Les deux se règlent dans **Réglages → Contrôle depuis le téléphone**.
 
+**Tuile des réglages rapides.** Glisse deux fois vers le bas depuis le haut de l'écran, touche le crayon (**Modifier**) et pose la tuile **SoundReborn** dans le volet. Elle porte le nom de l'enceinte pilotée et, dessous, ce qu'elle joue ; elle est allumée pendant la lecture. Un appui fait lecture/pause sans ouvrir l'application (en veille, il rallume l'enceinte) ; sans enceinte choisie, il ouvre l'application. Elle relit l'enceinte à l'ouverture du volet, sauf si l'application vient de le faire.
+
 ### Partager vers l'enceinte
 
 Dans une application de fichiers ou de musique, **Partager → SoundReborn Remote** fait jouer un ou plusieurs fichiers audio du téléphone sur l'enceinte, en Wi-Fi, sans Bluetooth. Le téléphone sert les fichiers et l'agent STR les donne à l'enceinte comme des morceaux de la bibliothèque : titre, artiste et pochette viennent des étiquettes du fichier. Plusieurs fichiers forment une file, où **précédent** et **suivant** fonctionnent (avec un agent plus ancien, sans file de lecture, seul le premier fichier joue). Avec plusieurs enceintes équipées de STR, l'application demande laquelle doit jouer. Un nouveau partage remplace le précédent.
 
 Le téléphone doit rester sur le même Wi-Fi que l'enceinte, et l'application doit rester en vie pendant l'écoute : la notification de lecture s'en charge quand tu la quittes.
 
-L'adresse d'un flux (radio, podcast) partagée comme lien joue de la même façon, comme une station. Un lien Deezer ou Spotify va, comme avant, à la page **Spotify & Deezer**.
+L'adresse d'un flux (radio, podcast) partagée comme lien joue de la même façon, comme une station. Un lien Spotify — playlist, album ou artiste, partagé depuis l'application Spotify (**Partager → SoundReborn Remote**) — démarre directement sur l'enceinte pilotée, avec le compte Spotify qui y est déjà (agent STR 1.15.0, Spotify Premium) ; un morceau seul ne se lance pas ainsi. Un lien Deezer va, comme avant, à la page **Spotify & Deezer**.
 
 ## 5. L'onglet Présélections
 
@@ -362,6 +377,8 @@ boutons : l'agent n'aurait rien à renommer ni à effacer.
 ### Ranger les touches
 
 Avec l'agent STR 1.8.0 ou plus récent, l'ordre des touches se change dans la grille même : appui long sur une touche, puis glisse-la sur une autre, et les deux s'échangent. Pendant le glisser, la touche visée s'entoure de bleu et affiche « Bel RTL ici », et la touche de départ affiche ce qu'elle recevra en échange (ou « Touche vide »). **Ranger les touches**, sous la grille, ajoute ◀ et ▶ pour déplacer une touche d'une place. Bel RTL en 1 et Classic 21 en 2 : ▶ sur Bel RTL, et Classic 21 passe en 1. Une touche peut aussi aller sur une touche vide. Les touches 1 à 6 et 7 à 12 (pressées deux fois) se rangent chacune dans leur rangée ; passe de **Une fois** à **Deux fois** pour ranger l'autre. Chaque déplacement part tout de suite : la touche garde son nom, son logo, son compte Spotify ou son dossier, et les touches de l'enceinte suivent. Pendant le rangement, un appui ne lance pas la touche ; **Terminé** revient à la grille habituelle. Une touche que seule l'enceinte connaît (enregistrée avant STR, sans nom dans l'agent) reste à sa place : enregistre-la à nouveau pour la ranger.
+
+Les touches se relisent d'elles-mêmes toutes les 20 secondes tant que l'onglet Présélections ou l'onglet Lecture est à l'écran : une touche rangée, renommée ou enregistrée depuis un autre téléphone apparaît ici sans rien toucher. Rien n'est relu pendant un glisser ou une modification, ni quand l'application est en arrière-plan.
 
 ### Copier les touches vers une autre enceinte
 
@@ -506,7 +523,7 @@ Pendant l'écoute d'un enregistrement, une barre et un compteur apparaissent sou
 l'enregistrement.
 
 **Écouté récemment** reprend l'historique tenu par l'agent : touche une ligne pour
-relancer.
+relancer. Une playlist, un album ou un artiste Spotify de la liste se relance aussi, avec l'agent STR 1.15.0 sur l'enceinte.
 
 Un album ou un dossier de la bibliothèque est relancé en entier, pas seulement sa
 première piste. Si le serveur de médias est éteint, l'application le dit au lieu
@@ -582,6 +599,8 @@ Chaque case s'enregistre dès qu'on la touche. **Dire bonjour** affiche HELLO et
 l'enceinte sur son écran pendant quelques secondes : pratique pour savoir laquelle est
 laquelle.
 
+Avec l'agent STR 1.15.0, deux pastilles sous **Titre en cours** choisissent quand le titre s'affiche : **Toujours**, ou **10 s à chaque changement** (le titre apparaît dix secondes à chaque nouveau morceau, puis l'écran reprend son affichage habituel).
+
 **Réveils** : ceux de l'enceinte sélectionnée — un réveil ne fait sonner que l'enceinte
 sur laquelle il est enregistré, même dans un groupe. Chaque réveil joue une touche (1 à 6,
 ou 1 à 6 pressée deux fois), à l'heure et les jours choisis (les raccourcis **Lun → Ven**, **Week-end** et **Tous les jours** cochent les jours d'un coup ; chaque case reste modifiable). On règle aussi son volume
@@ -647,6 +666,8 @@ points d'API reconnus, et ce que chaque enceinte connue déclare de la zone en c
 C'est l'information à joindre à un signalement de problème. *Vider le cache des logos*
 force le retéléchargement des images de stations.
 
+**Redémarrer l'enceinte** (sous *Interroger l'enceinte*, agent STR 1.15.0) : après confirmation, l'agent redémarre l'enceinte entière — environ une minute sans son — ou, quand l'enceinte ne peut pas redémarrer sans risque, l'agent seul, en quelques secondes. La question dit lequel des deux. Refusé pendant une mise à jour de l'agent.
+
 **Sauvegarde** : un seul fichier avec tout ce qui peut se perdre. D'abord ce qui ne vit
 que dans le téléphone — les présélections « Local », les textes gardés du message vocal
 et les réglages de l'application (langue, thème, **Vérifier automatiquement**, volume des
@@ -656,6 +677,8 @@ ce que l'agent STR garde pour l'enceinte sélectionnée — les touches 1 à 12 
 Spotify avec sa playlist), les réveils, les volumes de départ et maximum, la touche de
 répétition et les réglages de l'écran. La carte nomme l'enceinte comprise ; sans enceinte
 avec l'agent STR, seule l'application est sauvegardée.
+
+Les ambiances font partie des réglages sauvegardés ; à la restauration, celles qui manquent sont ajoutées (huit au plus).
 
 **Sauvegarder dans un fichier** crée le fichier et ouvre le partage (Drive, e-mail,
 Fichiers…). **Restaurer depuis un fichier…** dit d'abord ce qui va être fait, puis, après
@@ -702,8 +725,9 @@ quoi le volume deviendrait impossible à régler. Commence le geste sur une zone
 
 **Appui long sur l'icône de l'application** (lanceur d'Android) : **Tout en veille** met
 en veille chaque enceinte connue qui a l'agent STR — une enceinte sans agent n'est pas
-touchée, car sa seule commande de veille l'allumerait si elle était éteinte —, et
-**Touche 1** à **Touche 3** lancent la touche sur l'enceinte sélectionnée. L'application
+touchée, car sa seule commande de veille l'allumerait si elle était éteinte —, puis
+viennent les deux premières **ambiances** et **Touche 1** à **Touche 3** (sur l'enceinte
+sélectionnée), quatre raccourcis en tout ; sans ambiance, les trois touches. L'application
 s'ouvre sur l'onglet Lecture et dit ce qui a été fait. On peut poser ces raccourcis sur
 l'écran d'accueil.
 
@@ -764,6 +788,7 @@ dans Réglages → **Sauvegarde** avant, puis importe le fichier.
 - **Pas de réglage des aigus.** L'API de l'enceinte n'en expose aucun.
 - **L'application n'installe pas l'agent STR.** Cela demande un accès système à
   l'enceinte et un redémarrage ; c'est le travail de l'outil STR pour PC ou Mac.
+- **Version de l'agent : 1.15.0 recommandée, 1.8.0 au minimum.** En dessous de la 1.15.0, le bandeau de l'onglet Lecture dit ce qui manque.
 - **Spotify se pilote depuis Spotify**, par Spotify Connect.
 - **L'écoute de la bibliothèque sur l'appareil** s'arrête quand on quitte sa page : pas encore d'écoute écran éteint, ni de commandes sur l'écran de verrouillage.
 - **Android uniquement.** Il n'existe pas de version iOS.
@@ -779,9 +804,9 @@ dans Réglages → **Sauvegarde** avant, puis importe le fichier.
   compte Spotify avec lequel l'enceinte est connectée.
 - **Renommer et effacer une touche : agent STR 1.8.0 ou plus récent ; le morceau d'une
   touche Spotify : 1.8.2 ou plus récent.**
-- **Message vocal : l'enceinte sélectionnée seulement.** L'annonce sur tout un groupe
-  attend l'agent STR. Le texte lu passe par la voix de Google : il quitte ton réseau, et
-  l'enceinte doit avoir accès à internet.
+- **Message vocal sur tout un groupe : agent STR 1.15.0 ou plus récent.** Le texte lu
+  passe par la voix de Google : il quitte ton réseau, et l'enceinte doit avoir accès à
+  internet.
 - **Présélections « Local » : radios seulement**, gardées dans ce téléphone.
 - **Spotify : pas de déplacement dans le morceau.** La barre d'avancement se lit, mais ni
   l'agent STR ni le firmware Bose ne permettent d'avancer ou de reculer dans un titre
@@ -793,6 +818,9 @@ dans Réglages → **Sauvegarde** avant, puis importe le fichier.
 - **Batterie de la Portable : agent STR 1.10.2 ou plus récent.**
 - **Fichiers partagés** : le téléphone les sert lui-même. Si Android arrête l'application (notification de lecture coupée, économie de batterie agressive), la lecture s'arrête au fil du morceau en cours.
 - **Widget** : il ne se met pas à jour seul ; ce qui change ailleurs (télécommande, autre téléphone) n'y apparaît qu'à la relecture suivante.
+- **Ambiances : huit au plus**, gardées dans ce téléphone (et dans la sauvegarde) ; un autre téléphone ne les voit pas.
+- **Liens Spotify, playlist Spotify dans une ambiance ou passée à une autre enceinte : agent STR 1.15.0 ou plus récent**, avec un compte Spotify Premium sur l'enceinte. Un morceau seul ne se lance pas ainsi.
+- **Tuile des réglages rapides** : lecture/pause seulement.
 
 ---
 

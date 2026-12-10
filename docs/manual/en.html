@@ -110,7 +110,7 @@ footer a { color: var(--muted); }
 </div></header>
 <div class="wrap">
 <h1 id="soundreborn-remote--user-manual">SoundReborn Remote — User manual</h1>
-<p>Version 1.14.0 · Android 7 and later</p>
+<p>Version 1.15.0 · Android 7 and later</p>
 <ul class="langbar"><li><a href="fr.html">Français</a></li><li><a href="en.html" aria-current="page">English</a></li><li><a href="de.html">Deutsch</a></li><li><a href="nl.html">Nederlands</a></li><li><a href="es.html">Español</a></li><li><a href="it.html">Italiano</a></li></ul><hr />
 <h2 id="contents">Contents</h2>
 <ol>
@@ -185,6 +185,7 @@ outlined in blue is the one being controlled; tap another card to switch, withou
 through the settings.</p>
 <p>Under the small speaker icon of each card, a dot shows the speaker's state: <strong>green</strong>, it is on (playing, paused or waiting for a source); <strong>grey</strong>, it is in standby; no dot, it does not answer. Each speaker is read again about every 30 seconds, the controlled one at once. The link with the speaker (live or polling) is shown in Settings, <strong>Diagnostics</strong>. Next to it, arcs show the speaker's <strong>Wi-Fi</strong>: four for an excellent signal, three good, two fair (in orange), one weak (in red); a <strong>network socket (RJ45)</strong> means it is connected by a cable. Nothing when it is not known. The signal is read on the speaker itself about every five minutes.</p>
 <p>A speaker that is part of a stereo pair shows the pair's name on its card. When the app goes to the background (minimised, or screen off), it stops asking the speakers; when it comes back, it reads everything again at once. When a newer STR agent version exists, it shows in dark red next to the version ("1.10.2 available"). A SoundTouch Portable also shows its charge ("🔋 62 %", "charging", "on mains" or the time left), in red at 20 % or less on battery (STR agent 1.10.2 or later).</p>
+<p><strong>STR agent behind.</strong> This version of the app is made for STR agent 1.15.0. When a known speaker has an older agent, an amber banner at the top of the Play tab names it with its version and says what will not work on it. Nothing is blocked for all that: features that are too recent hide or are refused with a message (only groups and keys need agent 1.8.0 at least). <strong>How to update</strong> explains the update from the STR desktop app and opens the ST Reborn page; the cross hides the banner until a version changes. A version the app could not read does not count.</p>
 <h3 id="now-playing">Now playing</h3>
 <p>The artwork, title and source of what is playing. For a radio station, its logo and
 name; for Spotify, the album cover.</p>
@@ -220,7 +221,7 @@ app, but a speaker restart cancels it. The link only appears when the agent know
 timer. With STR agent 1.11.1 or later, the music fades out over the last two minutes instead of stopping abruptly.</p>
 <p>While STR's Spotify plays (STR agent 1.10.0 or later), two more buttons appear: <strong>shuffle</strong> turns it on or off for the playlist, <strong>repeat</strong> steps from no repeat to the whole playlist, then to the one song, then back to none. A button that is on is coloured; the repeat icon changes for the one song.</p>
 <p>While a music-library folder plays on the speaker (started from the <strong>Music library</strong> page, a Recently played card or a key that holds a folder), the same two buttons appear: <strong>shuffle</strong> mixes the folder, <strong>repeat</strong> steps from no repeat to the whole folder, then to the one track, then back to none. The STR agent keeps this setting for the next folders, keys included. Nothing for a radio, Spotify (its own buttons above) or Bluetooth.</p>
-<p><strong>Move to another speaker</strong>, under the sleep timer, carries on with what is playing on another speaker: pick it in the list, it takes over the station or the library folder, then the first speaker goes to standby and the app controls the new one. The button only shows when another speaker has the STR agent. It works for a radio and for the music library (a folder, or a single track); not for Spotify, Bluetooth or the AUX input, nor for a speaker leading a group (dissolve the group first). A radio restarts live, a folder starts again from its beginning.</p>
+<p><strong>Move to another speaker</strong>, under the sleep timer, carries on with what is playing on another speaker: pick it in the list, it takes over the station or the library folder, then the first speaker goes to standby and the app controls the new one. The button only shows when another speaker has the STR agent. It works for a radio and for the music library (a folder, or a single track); not for Bluetooth or the AUX input, nor for a speaker leading a group (dissolve the group first). A radio restarts live, a folder starts again from its beginning. A Spotify playlist, album or artist moves too when the target speaker has STR agent 1.15.0: it picks the playlist up with its own Spotify account; if its Spotify engine cannot, the first speaker keeps playing and the app says why.</p>
 <h3 id="volume">Volume</h3>
 <p>Mute, level, minus, slider, plus. The percentage is shown on the right. In a group, mute notes the level of every speaker in the group, the main speaker included, then sets their volume to 0; a second tap gives each one its earlier level back (even if the app was closed in between; a volume raised in between is kept). A speaker that did not follow is named. A speaker on its own keeps its own mute.</p>
 <p>For a stereo pair, the slider is titled "Volume of the stereo pair" followed by the pair's name, and sets both speakers together; there are no <strong>Per speaker</strong> lines.</p>
@@ -236,6 +237,7 @@ its own − and + keys, so you can turn the kitchen down without touching the li
 A speaker that is switched off is dimmed and does not react: sending it a command would
 only make the app wait for nothing.</p>
 <p><strong>Phone volume keys</strong>: with the app open, they set the controlled speaker, in steps of 2. The phone keeps its keys when it plays sound itself (station preview, recording), during a call, or when the speaker is on standby. The setting is in <strong>Settings → Control from the phone</strong>.</p>
+<p>With STR agent 1.15.0, muting a group goes through the agent in a single request: each speaker mutes or unmutes itself. A speaker that did not follow is handled the usual way (volume to 0, then back to its previous level).</p>
 <h3 id="bass-and-presets">Bass and presets</h3>
 <p><img alt="Bass and presets" src="../images/02-lecture-graves.jpg" /></p>
 <p>Bass ranges from -10 to +10 depending on the model. <strong>There is no treble control</strong>: the
@@ -256,6 +258,15 @@ station.</p>
 right now — station, album or library track — on the key you pick. A Spotify or Deezer
 playlist or album is kept too (Spotify keys need Spotify Premium); AUX and Bluetooth
 cannot be kept this way.</p>
+<h3 id="scenes">Scenes</h3>
+<p>Under the presets, the <strong>Scenes</strong> card recalls a listening situation in one tap: which speakers play, what they play and at what volume. For example “Kitchen morning”: the kitchen alone, Bel RTL, volume 25; “Evening”: living room and kitchen grouped, a playlist, 20 and 15, the other speakers on standby, off in 60 minutes.</p>
+<ul>
+<li><strong>＋ New scene</strong> offers <strong>What's playing now</strong> — the speakers of the current group, what plays and the volumes are read, you only name the scene — or <strong>Build it myself</strong>.</li>
+<li>In the editor: the name and a colour; the speakers to tick, one of them the <strong>main</strong> one (it plays; the others follow it as a group); <strong>Set each speaker's volume</strong>, with a slider per speaker (without this box, volumes do not change); what plays — a <strong>Key</strong> of the main speaker, a <strong>Station</strong> from “Local” or “★ STR”, a <strong>Spotify</strong> playlist, album or artist (paste its link), or <strong>Change nothing</strong>; finally <strong>Put the other speakers on standby</strong> and a <strong>Sleep timer</strong>. <strong>Try</strong> starts the scene without keeping it, <strong>Save</strong> keeps it.</li>
+<li>A tap on a tile starts the scene: the main speaker leaves the group it was following, starts, the group forms around it (or is dissolved if it is alone), each speaker takes its volume, then the others go to standby and the sleep timer starts. A bar shows the progress; the tile gets a green border for a few seconds when done, and the main speaker becomes the one the app controls. A speaker that cannot be found or did not follow is named.</li>
+<li><strong>Edit</strong>: a tap on a tile opens the editor, the cross deletes the scene after confirmation; <strong>Done</strong> goes back to the tiles.</li>
+</ul>
+<p>Eight scenes at most, kept on the phone and in the backup. The first two also appear in the app icon shortcuts (see <a href="#9-gestures">Gestures</a>). A scene's group is an ordinary group: a remembered permanent group stays remembered. A group, a station, Spotify, the sleep timer or keys 7 to 12 need the STR agent on the main speaker; Spotify needs agent 1.15.0 and a Spotify Premium account on the speaker.</p>
 <h3 id="voice-message">Voice message</h3>
 <p>The <strong>Voice message</strong> card makes the speaker talk, then lets it go back to what it was
 playing.</p>
@@ -276,9 +287,7 @@ amplifier with a delay, does not swallow its beginning. A text is 200 characters
 way to the left, the speaker keeps its volume; otherwise it switches to that volume for the
 message, then goes back to the previous one. The phone's microphone cannot be adjusted: for
 a louder message, raise this slider.</p>
-<p>The message goes to the speaker that receives the commands. It does not yet play on every
-speaker of a group: that is planned in the STR agent. The first time, Android asks for
-access to the microphone. The card only appears with the STR agent.</p>
+<p>The message goes to the speaker that receives the commands. In a group, with STR agent 1.15.0 on that speaker, the <strong>On the whole group</strong> box (ticked at first) plays it on every speaker of the group, which then goes back to what it was playing; unticked, only the speaker that receives the commands speaks. The first time, Android asks for access to the microphone. The card only appears with the STR agent.</p>
 <p>With STR agent 1.10.0 or later, the confirmation for a text also says how many seconds the message lasts.</p>
 <h3 id="group-with">Group with</h3>
 <p>One chip per speaker, other than the one the commands go to. Tap a chip to add that
@@ -307,10 +316,11 @@ same thing, is added without a question.</p>
 <p><strong>Playback notification.</strong> When you leave the app while the speaker plays, a notification shows what is playing, with the artwork, <strong>previous</strong>, <strong>play/pause</strong>, <strong>next</strong> and a cross to close it, in the notification shade and on the lock screen. While it is there, the phone's volume keys set the speaker, screen off included, and Android's volume slider shows the speaker's volume. It refreshes about every eight seconds and goes away by itself when the speaker goes to standby, stays paused for more than three minutes, stops answering, or when you come back to the app. Tapping the notification reopens the app. Songs the radio announces meanwhile go to <strong>What was that song?</strong>.</p>
 <p><strong>Widget.</strong> Long press on the home screen → <strong>Widgets</strong> → <strong>SoundReborn Remote</strong>. It shows the controlled speaker, what it plays and its artwork, its keys 1 to 6 with their names, volume − and +, and play/pause. It works without opening the app; a tap on the title opens it. It does not poll the speaker by itself: it updates when the app or the notification reads the speaker, and after each tap.</p>
 <p>Both are set in <strong>Settings → Control from the phone</strong>.</p>
+<p><strong>Quick Settings tile.</strong> Swipe down twice from the top of the screen, tap the pencil (<strong>Edit</strong>) and drop the <strong>SoundReborn</strong> tile into the panel. It shows the name of the controlled speaker and, below, what it plays; it is lit while playing. A tap plays or pauses without opening the app (on standby, it switches the speaker on); with no speaker chosen, it opens the app. It reads the speaker again when the panel opens, unless the app has just done so.</p>
 <h3 id="share-to-the-speaker">Share to the speaker</h3>
 <p>In a file or music app, <strong>Share → SoundReborn Remote</strong> plays one or more audio files from the phone on the speaker, over Wi-Fi, without Bluetooth. The phone serves the files and the STR agent hands them to the speaker as music library tracks: title, artist and artwork come from the file's tags. Several files make a queue, where <strong>previous</strong> and <strong>next</strong> work (with an older agent without a play queue, only the first file plays). With several speakers running STR, the app asks which one should play. A new share replaces the previous one.</p>
 <p>The phone must stay on the same Wi-Fi as the speaker, and the app must stay alive while you listen: the playback notification takes care of that when you leave it.</p>
-<p>The address of a stream (radio, podcast) shared as a link plays the same way, as a station. A Deezer or Spotify link goes, as before, to the <strong>Spotify &amp; Deezer</strong> page.</p>
+<p>The address of a stream (radio, podcast) shared as a link plays the same way, as a station. A Spotify link — playlist, album or artist, shared from the Spotify app (<strong>Share → SoundReborn Remote</strong>) — starts straight away on the controlled speaker, with the Spotify account already on it (STR agent 1.15.0, Spotify Premium); a single song cannot be started this way. A Deezer link goes, as before, to the <strong>Spotify &amp; Deezer</strong> page.</p>
 <h2 id="5-the-presets-tab">5. The Presets tab</h2>
 <p><img alt="Presets" src="../images/03-preselections.jpg" /></p>
 <h3 id="the-six-keys">The six keys</h3>
@@ -357,6 +367,7 @@ second row hold a station.</p>
 nothing the agent could rename or clear.</p>
 <h3 id="reordering-the-keys">Reordering the keys</h3>
 <p>With STR agent 1.8.0 or later, the order of the keys changes right in the grid: long-press a key, then drag it onto another, and the two swap. While dragging, the key aimed at gets a blue frame and shows "Bel RTL here", and the starting key shows what it will get in exchange (or "Empty key"). <strong>Reorder the keys</strong>, under the grid, adds ◀ and ▶ to move a key by one place. Bel RTL on 1 and Classic 21 on 2: ▶ on Bel RTL, and Classic 21 moves to 1. A key can also go onto an empty key. Keys 1 to 6 and 7 to 12 (pressed twice) are each reordered within their own row; switch from <strong>Once</strong> to <strong>Twice</strong> to reorder the other one. Each move is sent at once: the key keeps its name, logo, Spotify account or folder, and the speaker's keys follow. While reordering, a tap does not start the key; <strong>Done</strong> goes back to the usual grid. A key only the speaker knows (saved before STR, with no name in the agent) stays where it is: save it again to reorder it.</p>
+<p>The keys are read again by themselves every 20 seconds while the Presets tab or the Play tab is on screen: a key moved, renamed or saved from another phone shows here without touching anything. Nothing is read during a drag or an edit, nor while the app is in the background.</p>
 <h3 id="copy-the-keys-to-another-speaker">Copy the keys to another speaker</h3>
 <p>The <strong>Copy the keys</strong> card copies all the keys of the selected speaker to another STR
 speaker, or to all of them. Tap <strong>Copy to…</strong>, choose the target, then confirm. Each key
@@ -468,7 +479,7 @@ app will not make a new one: first delete the one you no longer need. Recordings
 inside the app and are removed if you uninstall it. The list stays available even when no speaker answers: only recording is then impossible.</p>
 <p>While a recording plays, a slider and a counter appear under it: "01:23 / 04:50", position
 and length. Drag the slider to move within the recording.</p>
-<p><strong>Recently played</strong> shows the history kept by the agent: tap a line to start it again.</p>
+<p><strong>Recently played</strong> shows the history kept by the agent: tap a line to start it again. A Spotify playlist, album or artist in the list starts again too, with STR agent 1.15.0 on the speaker.</p>
 <p>A library album or folder is replayed in full, not just its first track. If the media
 server is switched off, the app says so instead of announcing playback that never
 starts.</p>
@@ -519,6 +530,7 @@ Portable), the same settings as in the STR desktop app: <strong>Current track</s
 start-up</strong>. Only the rows the speaker can do appear, and a speaker without a display shows
 no card. Each box is saved as soon as you tap it. <strong>Say hello</strong> shows HELLO and the
 speaker's name on its display for a few seconds: handy to tell which speaker is which.</p>
+<p>With STR agent 1.15.0, two chips under <strong>Current track</strong> choose when the title shows: <strong>Always</strong>, or <strong>10 s at each change</strong> (the title shows for ten seconds at each new song, then the display goes back to what it usually shows).</p>
 <p><strong>Alarms</strong>: those of the selected speaker — an alarm rings only the speaker it is saved
 on, even in a group. Each alarm plays a key (1 to 6, or 1 to 6 pressed twice) at the time
 and on the days you choose (the <strong>Mon → Fri</strong>, <strong>Weekend</strong> and <strong>Every day</strong> shortcuts tick the days in one go; each box can still be changed). You also set its volume (or keep the speaker's), the
@@ -566,6 +578,7 @@ device ID, firmware version, the agent with its port and its version read live o
 endpoints, and what each known speaker declares about the current zone. This is the
 information to attach to a problem report. <em>Clear the logo cache</em> forces station images
 to be downloaded again.</p>
+<p><strong>Restart the speaker</strong> (under <em>Query the speaker</em>, STR agent 1.15.0): after confirmation, the agent restarts the whole speaker — about a minute without sound — or, when the speaker cannot restart safely, only the agent, in a few seconds. The question says which. Refused while the agent is updating.</p>
 <p><strong>Backup</strong>: one file with everything that can be lost. First what only lives on the
 phone — the local presets, the kept texts of the voice message and the app settings
 (language, theme, <strong>Check automatically</strong>, message volume, known speakers); an update keeps
@@ -574,6 +587,7 @@ APK signed with another key. Then what the STR agent keeps for the selected spea
 1 to 12 (a Spotify key with its playlist), alarms, start and maximum volumes, the snooze key
 and the display settings. The card names the speaker included; without a speaker with the
 STR agent, only the app is backed up.</p>
+<p>Scenes are part of the saved settings; on restore, the missing ones are added (eight at most).</p>
 <p><strong>Save to a file</strong> creates the file and opens sharing (Drive, e-mail, Files…). <strong>Restore
 from a file…</strong> first says what it will do, then, after confirmation: the file's presets and
 texts that are missing are added, without replacing or deleting anything; its settings
@@ -607,8 +621,9 @@ Groups → Settings. The gesture must be brisk; a slow drag is not read as a tab
 the volume would become impossible to set. Start the gesture on a neutral area.</p>
 <p><strong>Long press on the app icon</strong> (Android launcher): <strong>All standby</strong> puts every known speaker
 with the STR agent on standby — a speaker without the agent is left alone, because its
-only standby command would switch it on if it were off —, and <strong>Key 1</strong> to <strong>Key 3</strong> play
-that key on the selected speaker. The app opens on the Play tab and says what was done.
+only standby command would switch it on if it were off —, then come the first two
+<strong>scenes</strong> and <strong>Key 1</strong> to <strong>Key 3</strong> (on the selected speaker), four shortcuts in all;
+without scenes, the three keys. The app opens on the Play tab and says what was done.
 These shortcuts can be dropped on the home screen.</p>
 <hr />
 <h2 id="10-what-to-do-if">10. What to do if…</h2>
@@ -654,6 +669,7 @@ started from Visual Studio to the published version. Export them first in Settin
 <li><strong>No treble control.</strong> The speaker's API exposes none.</li>
 <li><strong>The app does not install the STR agent.</strong> That requires system access to the speaker
   and a reboot; it is the job of the STR tool for PC or Mac.</li>
+<li><strong>Agent version: 1.15.0 recommended, 1.8.0 at least.</strong> Below 1.15.0, the banner in the Play tab says what is missing.</li>
 <li><strong>Spotify is driven from Spotify</strong>, through Spotify Connect.</li>
 <li><strong>Listening to the library on the device</strong> stops when you leave its page: no listening with the screen off, and no lock-screen controls, yet.</li>
 <li><strong>Android only.</strong> There is no iOS version.</li>
@@ -669,9 +685,8 @@ started from Visual Studio to the published version. Export them first in Settin
   speaker is logged in with.</li>
 <li><strong>Renaming and clearing keys: STR agent 1.8.0 or later; the song of a Spotify key: 1.8.2
   or later.</strong></li>
-<li><strong>Voice message: the selected speaker only.</strong> An announcement on a whole group waits
-  for the STR agent. The read text goes through Google's voice: it leaves your network,
-  and the speaker needs internet access.</li>
+<li><strong>Voice message on a whole group: STR agent 1.15.0 or later.</strong> The read text goes
+  through Google's voice: it leaves your network, and the speaker needs internet access.</li>
 <li><strong>Local presets: radios only</strong>, kept on this phone.</li>
 <li><strong>Spotify: no moving within the track.</strong> The progress bar can be read, but neither the
   STR agent nor the Bose firmware can skip forward or back within a Spotify track.
@@ -683,6 +698,9 @@ started from Visual Studio to the published version. Export them first in Settin
 <li><strong>Portable battery: STR agent 1.10.2 or later.</strong></li>
 <li><strong>Shared files</strong>: the phone serves them itself. If Android stops the app (playback notification turned off, aggressive battery saving), playback stops during the current track.</li>
 <li><strong>Widget</strong>: it does not update by itself; changes made elsewhere (remote control, another phone) only show at the next read.</li>
+<li><strong>Scenes: eight at most</strong>, kept on this phone (and in the backup); another phone does not see them.</li>
+<li><strong>Spotify links, a Spotify playlist in a scene or moved to another speaker: STR agent 1.15.0 or later</strong>, with a Spotify Premium account on the speaker. A single song cannot be started this way.</li>
+<li><strong>Quick Settings tile</strong>: play/pause only.</li>
 </ul>
 <hr />
 <h2 id="12-notices">12. Notices</h2>

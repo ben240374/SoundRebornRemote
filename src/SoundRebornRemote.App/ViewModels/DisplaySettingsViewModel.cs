@@ -49,6 +49,16 @@ public sealed partial class DisplaySettingsViewModel : BaseViewModel
     [NotifyPropertyChangedFor(nameof(ModeBoth))]
     private string _trackMode = StrDisplaySetting.ModeBoth;
 
+    /// <summary>L'agent connaît « combien de temps » (1.15.0) : la seconde rangée de pastilles s'affiche.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(BriefRowVisible))]
+    private bool _briefSupported;
+
+    /// <summary>Vrai : « 10 s à chaque changement » ; faux : « toujours ».</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TrackAlways))]
+    private bool _trackBrief;
+
     [ObservableProperty]
     private bool _clockVisible;
 
@@ -91,7 +101,16 @@ public sealed partial class DisplaySettingsViewModel : BaseViewModel
 
     public bool ModeBoth => TrackMode == StrDisplaySetting.ModeBoth;
 
-    partial void OnTrackVisibleChanged(bool value) => OnPropertyChanged(nameof(ModeRowVisible));
+    /// <summary>« Toujours » ou « 10 s à chaque changement » : titre en cours activé, agent qui connaît ce choix.</summary>
+    public bool BriefRowVisible => ModeRowVisible && BriefSupported;
+
+    public bool TrackAlways => !TrackBrief;
+
+    partial void OnTrackVisibleChanged(bool value)
+    {
+        OnPropertyChanged(nameof(ModeRowVisible));
+        OnPropertyChanged(nameof(BriefRowVisible));
+    }
 
     // ---------------------------------------------------------------- Lecture
 
@@ -164,6 +183,8 @@ public sealed partial class DisplaySettingsViewModel : BaseViewModel
             TrackVisible = track.Supported;
             TrackEnabled = track.Supported && track.Enabled;
             TrackMode = track.Mode;
+            BriefSupported = track.Supported && track.Brief is not null;
+            TrackBrief = track.Brief == true;
             ClockVisible = clock.Supported;
             ClockEnabled = clock.Supported && clock.Enabled;
             MessagesVisible = messages.Supported;
@@ -183,7 +204,11 @@ public sealed partial class DisplaySettingsViewModel : BaseViewModel
 
     // ---------------------------------------------------------------- Enregistrement
 
-    partial void OnTrackEnabledChanged(bool value) => Save(StrDisplaySetting.Track, value);
+    partial void OnTrackEnabledChanged(bool value)
+    {
+        OnPropertyChanged(nameof(BriefRowVisible));
+        Save(StrDisplaySetting.Track, value);
+    }
 
     partial void OnClockEnabledChanged(bool value) => Save(StrDisplaySetting.Clock, value);
 
@@ -223,6 +248,26 @@ public sealed partial class DisplaySettingsViewModel : BaseViewModel
         Save(StrDisplaySetting.Track, true);
     }
 
+    /// <summary>« Toujours » ou « 10 s à chaque changement » : enregistré tout de suite.</summary>
+    [RelayCommand]
+    private void SetBrief(string? choice)
+    {
+        if (choice is not ("always" or "brief") || !BriefSupported || !TrackEnabled)
+        {
+            return;
+        }
+
+        var brief = choice == "brief";
+
+        if (brief == TrackBrief)
+        {
+            return;
+        }
+
+        TrackBrief = brief;
+        Save(StrDisplaySetting.Track, true);
+    }
+
     private void Save(string kind, bool enabled)
     {
         if (_applying || _agent is null)
@@ -230,14 +275,15 @@ public sealed partial class DisplaySettingsViewModel : BaseViewModel
             return;
         }
 
-        _ = SaveAsync(_agent, kind, enabled, kind == StrDisplaySetting.Track ? TrackMode : null);
+        var track = kind == StrDisplaySetting.Track;
+        _ = SaveAsync(_agent, kind, enabled, track ? TrackMode : null, track && BriefSupported ? TrackBrief : null);
     }
 
-    private async Task SaveAsync(StrApiClient agent, string kind, bool enabled, string? mode)
+    private async Task SaveAsync(StrApiClient agent, string kind, bool enabled, string? mode, bool? brief)
     {
         try
         {
-            await agent.SetDisplaySettingAsync(kind, enabled, mode).ConfigureAwait(true);
+            await agent.SetDisplaySettingAsync(kind, enabled, mode, default, brief).ConfigureAwait(true);
 
             if (ReferenceEquals(agent, _agent))
             {

@@ -32,6 +32,17 @@ public sealed class AgentInfo
         _ => false,
     };
 
+    /// <summary>« true » sur un agent 1.15.0 et suivants qui lance une playlist Spotify sans touche (POST /api/spotify/play).</summary>
+    [JsonPropertyName("spotifyContextPlay")] public JsonElement SpotifyContextPlay { get; set; }
+
+    [JsonIgnore]
+    public bool SupportsSpotifyContextPlay => SpotifyContextPlay.ValueKind switch
+    {
+        JsonValueKind.True => true,
+        JsonValueKind.String => string.Equals(SpotifyContextPlay.GetString(), "true", StringComparison.OrdinalIgnoreCase),
+        _ => false,
+    };
+
     /// <summary>« true » sur un agent qui sait la lecture aléatoire et la répétition de Spotify (POST /api/spotify/playmode).</summary>
     [JsonPropertyName("spotifyPlayModes")] public JsonElement SpotifyPlayModes { get; set; }
 
@@ -209,9 +220,18 @@ public sealed class RecentEntry
         }
     }
 
-    /// <summary>Vrai quand l'entrée peut être relancée : dossier, ou adresse http.</summary>
+    /// <summary>
+    /// Une playlist, un album ou un artiste Spotify : l'agent 1.15.0 le relance
+    /// (POST /api/spotify/play). Un morceau seul, non.
+    /// </summary>
+    [JsonIgnore] public bool IsSpotifyContext =>
+        string.Equals(Source, "spotify", StringComparison.OrdinalIgnoreCase) &&
+        SpotifyLink.IsPlayableUri(CardUrl);
+
+    /// <summary>Vrai quand l'entrée peut être relancée : dossier, playlist Spotify, ou adresse http.</summary>
     [JsonIgnore] public bool CanReplay =>
         IsQueueCard ||
+        IsSpotifyContext ||
         (!string.IsNullOrWhiteSpace(CardUrl) &&
          CardUrl!.StartsWith("http", StringComparison.OrdinalIgnoreCase));
 }
@@ -259,6 +279,26 @@ public sealed class StrZoneVolume
 
     [JsonPropertyName("average")] public int Average { get; set; }
     [JsonPropertyName("members")] public List<StrZoneMemberVolume> Members { get; set; } = new();
+}
+
+/// <summary>Réponse de POST /api/box/zone/mute (agent 1.15.0) : chaque membre, et s'il a suivi.</summary>
+public sealed class StrZoneMute
+{
+    /// <summary>Vrai quand chaque membre qui a répondu est en sourdine.</summary>
+    [JsonPropertyName("muted")] public bool Muted { get; set; }
+
+    [JsonPropertyName("members")] public List<StrZoneMuteMember> Members { get; set; } = new();
+}
+
+/// <summary>Un membre dans la réponse de POST /api/box/zone/mute.</summary>
+public sealed class StrZoneMuteMember
+{
+    [JsonPropertyName("ip")] public string? Ip { get; set; }
+    [JsonPropertyName("name")] public string? Name { get; set; }
+    [JsonPropertyName("muted")] public bool Muted { get; set; }
+
+    /// <summary>Faux quand l'enceinte n'a pas répondu.</summary>
+    [JsonPropertyName("answered")] public bool Answered { get; set; }
 }
 
 /// <summary>Un membre de zone dans le corps de POST /api/box/zone.</summary>
@@ -390,6 +430,9 @@ public sealed class StrAnnounceRequest
     [JsonPropertyName("lang")] public string? Lang { get; set; }
     [JsonPropertyName("url")] public string? Url { get; set; }
     [JsonPropertyName("volume")] public int? Volume { get; set; }
+
+    /// <summary>Agent 1.15.0 : joué sur toutes les enceintes du groupe. Null : la seule enceinte visée.</summary>
+    [JsonPropertyName("group")] public bool? Group { get; set; }
 }
 
 /// <summary>

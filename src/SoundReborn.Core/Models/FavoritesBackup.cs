@@ -125,6 +125,31 @@ public sealed class AppSettingsBackup
     /// <summary>L'adresse de l'enceinte choisie au moment de la sauvegarde.</summary>
     [JsonPropertyName("selectedSpeaker")] public string? SelectedSpeaker { get; set; }
 
+    /// <summary>
+    /// Les ambiances (1.15.0), telles que le téléphone les garde. Gardées en JSON
+    /// brut : une entrée d'historique peut porter des champs que ce modèle ne
+    /// saurait pas réécrire. Elles sont relues par <see cref="ReadScenes"/>.
+    /// </summary>
+    [JsonPropertyName("scenes")] public JsonElement? Scenes { get; set; }
+
+    /// <summary>Le champ « scenes » d'une liste d'ambiances ; null pour une liste vide.</summary>
+    public static JsonElement? ScenesElement(IEnumerable<Scene> scenes)
+    {
+        var list = scenes.ToList();
+
+        if (list.Count == 0)
+        {
+            return null;
+        }
+
+        using var document = JsonDocument.Parse(SceneList.Serialize(list));
+        return document.RootElement.Clone();
+    }
+
+    /// <summary>Les ambiances du fichier, passées par les mêmes règles que celles du téléphone.</summary>
+    public List<Scene> ReadScenes()
+        => Scenes is { ValueKind: JsonValueKind.Array } element ? SceneList.Parse(element.GetRawText()) : new List<Scene>();
+
     /// <summary>Une copie dont chaque champ respecte les bornes ; les entrées invalides sont écartées.</summary>
     public AppSettingsBackup Sanitized()
     {
@@ -147,6 +172,7 @@ public sealed class AppSettingsBackup
             VoiceVolume = VoiceVolume is int v ? Math.Clamp(v, 0, 100) : null,
             Speakers = speakers,
             SelectedSpeaker = BackupSpeaker.IsHost(SelectedSpeaker) ? SelectedSpeaker!.Trim() : null,
+            Scenes = ScenesElement(ReadScenes()),
         };
     }
 

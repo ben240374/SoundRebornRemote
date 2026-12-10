@@ -5,7 +5,7 @@ using SoundRebornRemote.App.Services;
 namespace SoundRebornRemote.App;
 
 /// <summary>
-/// Le widget et la notification de lecture côté Android. Rien ici ne doit gêner
+/// Le widget, la tuile des réglages rapides et la notification de lecture côté Android. Rien ici ne doit gêner
 /// l'application : chaque appel au système est protégé.
 /// </summary>
 public sealed class AndroidRemoteSurfaces : IRemoteSurfaces
@@ -24,6 +24,9 @@ public sealed class AndroidRemoteSurfaces : IRemoteSurfaces
         {
             // Pas de widget posé, ou lanceur qui refuse : rien à faire.
         }
+
+        // La tuile des réglages rapides se relit (sans tuile posée : rien).
+        SpeakerTileService.RequestUpdate(AppContext);
     }
 
     public void EnterBackground(RemoteSnapshot snapshot)

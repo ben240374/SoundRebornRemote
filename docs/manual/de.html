@@ -110,7 +110,7 @@ footer a { color: var(--muted); }
 </div></header>
 <div class="wrap">
 <h1 id="soundreborn-remote--handbuch">SoundReborn Remote — Handbuch</h1>
-<p>Version 1.14.0 · Android 7 und neuer</p>
+<p>Version 1.15.0 · Android 7 und neuer</p>
 <ul class="langbar"><li><a href="fr.html">Français</a></li><li><a href="en.html">English</a></li><li><a href="de.html" aria-current="page">Deutsch</a></li><li><a href="nl.html">Nederlands</a></li><li><a href="es.html">Español</a></li><li><a href="it.html">Italiano</a></li></ul><hr />
 <h2 id="inhalt">Inhalt</h2>
 <ol>
@@ -190,6 +190,7 @@ Die blau umrandete Karte ist der gesteuerte Lautsprecher; tippe auf eine andere 
 zu wechseln, ohne den Umweg über die Einstellungen.</p>
 <p>Unter dem kleinen Lautsprecher-Symbol jeder Karte zeigt ein Punkt den Zustand des Lautsprechers: <strong>grün</strong>, er ist eingeschaltet (spielt, ist pausiert oder wartet auf eine Quelle); <strong>grau</strong>, er ist im Standby; kein Punkt, er antwortet nicht. Jeder Lautsprecher wird etwa alle 30 Sekunden neu gelesen, der gesteuerte sofort. Die Verbindung zum Lautsprecher (direkt oder Abfrage) steht unter Einstellungen, <strong>Diagnose</strong>. Daneben zeigen Bögen das <strong>WLAN</strong> des Lautsprechers: vier bei sehr gutem Signal, drei gut, zwei ausreichend (orange), einer schwach (rot); eine <strong>Netzwerkbuchse (RJ45)</strong> heißt, dass er per Kabel verbunden ist. Nichts, wenn es nicht bekannt ist. Das Signal wird etwa alle fünf Minuten am Lautsprecher selbst gelesen.</p>
 <p>Ein Lautsprecher, der zu einem Stereopaar gehört, zeigt auf seiner Karte den Namen des Paars. Geht die App in den Hintergrund (minimiert oder Bildschirm aus), fragt sie die Lautsprecher nicht mehr ab; zurück im Vordergrund liest sie sofort alles neu. Gibt es eine neuere Version des STR-Agenten, erscheint sie in Dunkelrot neben der Version („1.10.2 verfügbar“). Eine SoundTouch Portable zeigt außerdem ihren Ladestand („🔋 62 %“, „lädt“, „am Netz“ oder die Restzeit), in Rot bei 20 % oder weniger im Akkubetrieb (STR-Agent 1.10.2 oder neuer).</p>
+<p><strong>STR-Agent im Rückstand.</strong> Diese App-Version ist für den STR-Agenten 1.15.0 gemacht. Hat ein bekannter Lautsprecher einen älteren Agenten, nennt ihn ein bernsteinfarbenes Banner oben im Tab Wiedergabe mit seiner Version und sagt, was bei ihm nicht funktioniert. Gesperrt wird dadurch nichts: Zu neue Funktionen werden ausgeblendet oder mit einer Meldung abgelehnt (nur Gruppen und Tasten verlangen mindestens den Agenten 1.8.0). <strong>So aktualisierst du</strong> erklärt die Aktualisierung über die STR-App auf dem Computer und öffnet die Seite von ST Reborn; das Kreuz blendet das Banner aus, bis sich eine Version ändert. Eine Version, die die App nicht lesen konnte, zählt nicht.</p>
 <h3 id="gerade-läuft">Gerade läuft</h3>
 <p>Cover, Titel und Quelle des Laufenden. Bei einem Radiosender dessen Logo und Name, bei
 Spotify das Albumcover.</p>
@@ -227,7 +228,7 @@ Er läuft weiter, wenn du die App schließt, ein Neustart des Lautsprechers bric
 ab. Der Link erscheint nur, wenn der Agent den Timer kennt. Mit dem STR-Agenten 1.11.1 oder neuer wird die Musik in den letzten zwei Minuten langsam leiser, statt abrupt zu enden.</p>
 <p>Wenn das Spotify von STR spielt (STR-Agent 1.10.0 oder neuer), kommen zwei Tasten hinzu: <strong>Zufallswiedergabe</strong> schaltet sie für die Playlist ein oder aus, <strong>Wiederholen</strong> wechselt von keiner Wiederholung zur ganzen Playlist, dann zum einzelnen Titel und wieder zu keiner. Eine eingeschaltete Taste ist farbig; für den einzelnen Titel ändert sich das Wiederholen-Symbol.</p>
 <p>Während ein Ordner der Musikbibliothek auf dem Lautsprecher spielt (gestartet über die Seite <strong>Musikbibliothek</strong>, eine Karte „Zuletzt gehört“ oder eine Taste mit einem Ordner), erscheinen dieselben zwei Tasten: <strong>Zufallswiedergabe</strong> mischt den Ordner, <strong>Wiederholen</strong> wechselt von keiner Wiederholung zum ganzen Ordner, dann zum einzelnen Stück und wieder zu keiner. Der STR-Agent behält diese Einstellung für die nächsten Ordner, Tasten eingeschlossen. Nichts bei einem Radio, Spotify (seine eigenen Tasten oben) oder Bluetooth.</p>
-<p><strong>Auf einen anderen Lautsprecher wechseln</strong> unter dem Sleep-Timer lässt das Gespielte auf einem anderen Lautsprecher weiterlaufen: Wähle ihn in der Liste, er übernimmt den Sender oder den Bibliotheksordner, dann geht der erste Lautsprecher in Standby, und die App steuert den neuen. Die Schaltfläche erscheint nur, wenn ein anderer Lautsprecher den STR-Agenten hat. Das geht für einen Radiosender und für die Musikbibliothek (ein Ordner oder ein einzelner Titel); nicht für Spotify, Bluetooth oder den AUX-Eingang und nicht für einen Lautsprecher, der eine Gruppe führt (löse die Gruppe zuerst auf). Ein Sender startet live neu, ein Ordner beginnt wieder von vorn.</p>
+<p><strong>Auf einen anderen Lautsprecher wechseln</strong> unter dem Sleep-Timer lässt das Gespielte auf einem anderen Lautsprecher weiterlaufen: Wähle ihn in der Liste, er übernimmt den Sender oder den Bibliotheksordner, dann geht der erste Lautsprecher in Standby, und die App steuert den neuen. Die Schaltfläche erscheint nur, wenn ein anderer Lautsprecher den STR-Agenten hat. Das geht für einen Radiosender und für die Musikbibliothek (ein Ordner oder ein einzelner Titel); nicht für Bluetooth oder den AUX-Eingang und nicht für einen Lautsprecher, der eine Gruppe führt (löse die Gruppe zuerst auf). Ein Sender startet live neu, ein Ordner beginnt wieder von vorn. Eine Spotify-Playlist, ein Album oder ein Interpret wechselt ebenfalls, wenn der Ziellautsprecher den STR-Agenten 1.15.0 hat: Er übernimmt die Playlist mit seinem eigenen Spotify-Konto; schafft sein Spotify-Modul das nicht, spielt der erste Lautsprecher weiter, und die App sagt, warum.</p>
 <h3 id="lautstärke">Lautstärke</h3>
 <p>Stumm, Angleichen, Minus, Regler, Plus. Der Prozentwert steht rechts. In einer Gruppe merkt sich Stumm die Lautstärke jedes Lautsprechers der Gruppe, den Hauptlautsprecher eingeschlossen, und setzt sie dann auf 0; ein zweites Tippen gibt jedem seine vorige Lautstärke zurück (auch wenn die App inzwischen geschlossen war; eine inzwischen erhöhte Lautstärke bleibt). Ein Lautsprecher, der nicht gefolgt ist, wird genannt. Ein einzelner Lautsprecher behält seine eigene Stummschaltung.</p>
 <p>Bei einem Stereopaar heißt der Regler „Lautstärke des Stereopaars“, gefolgt vom Namen des Paars, und regelt beide Lautsprecher zusammen; Zeilen <strong>Pro Lautsprecher</strong> gibt es dann nicht.</p>
@@ -243,6 +244,7 @@ und eigenen Tasten − und + auf, sodass du die Küche leiser stellen kannst, oh
 Wohnzimmer anzurühren. Ein ausgeschalteter Lautsprecher wird blass dargestellt und
 reagiert nicht: Ein Befehl an ihn ließe die App nur vergeblich warten.</p>
 <p><strong>Lautstärketasten des Telefons</strong>: Bei offener App regeln sie den gesteuerten Lautsprecher in Zweierschritten. Das Telefon behält seine Tasten, wenn es selbst Ton abspielt (Vorhören eines Senders, Aufnahme), während eines Anrufs oder wenn der Lautsprecher im Standby ist. Die Einstellung steht unter <strong>Einstellungen → Steuerung vom Telefon</strong>.</p>
+<p>Mit dem STR-Agenten 1.15.0 läuft die Stummschaltung einer Gruppe über den Agenten, in einer einzigen Anfrage: Jeder Lautsprecher schaltet sich selbst stumm oder wieder laut. Ein Lautsprecher, der nicht gefolgt ist, wird auf die gewohnte Weise behandelt (Lautstärke auf 0, dann wieder der vorherige Wert).</p>
 <h3 id="bass-und-presets">Bass und Presets</h3>
 <p><img alt="Bass und Presets" src="../images/02-lecture-graves.jpg" /></p>
 <p>Der Bass reicht je nach Modell von -10 bis +10. <strong>Eine Höhenregelung gibt es nicht</strong>: Die
@@ -266,6 +268,15 @@ Reihe einen Sender tragen.</p>
 Lautsprecher gerade spielt — Sender, Album oder Titel aus der Bibliothek — auf der Taste
 deiner Wahl. Eine Spotify- oder Deezer-Playlist oder ein Album lässt sich ebenfalls speichern
 (Spotify-Tasten brauchen Spotify Premium); AUX und Bluetooth lassen sich so nicht speichern.</p>
+<h3 id="szenen">Szenen</h3>
+<p>Unter den Presets ruft die Karte <strong>Szenen</strong> mit einem Tippen eine Hörsituation ab: welche Lautsprecher spielen, was sie spielen und wie laut. Zum Beispiel „Küche morgens“: die Küche allein, Bel RTL, Lautstärke 25; „Abend“: Wohnzimmer und Küche gruppiert, eine Playlist, 20 und 15, die anderen Lautsprecher in Standby, aus in 60 Minuten.</p>
+<ul>
+<li><strong>＋ Neue Szene</strong> bietet <strong>Was gerade läuft</strong> — die Lautsprecher der aktuellen Gruppe, das Gespielte und die Lautstärken werden übernommen, du gibst nur noch einen Namen — oder <strong>Selbst zusammenstellen</strong>.</li>
+<li>Im Editor: Name und Farbe; die Lautsprecher zum Ankreuzen, einer davon der <strong>Haupt</strong>-Lautsprecher (er spielt, die anderen folgen ihm als Gruppe); <strong>Lautstärke jedes Lautsprechers einstellen</strong>, mit einem Regler pro Lautsprecher (ohne dieses Kästchen bleiben die Lautstärken, wie sie sind); was spielt — eine <strong>Taste</strong> des Hauptlautsprechers, ein <strong>Sender</strong> aus „Lokal“ oder „★ STR“, eine <strong>Spotify</strong>-Playlist, ein Album oder ein Interpret (Link einfügen) oder <strong>Nichts ändern</strong>; schließlich <strong>Andere Lautsprecher in Standby</strong> und ein <strong>Sleep-Timer</strong>. <strong>Testen</strong> startet die Szene, ohne sie zu behalten, <strong>Speichern</strong> behält sie.</li>
+<li>Ein Tippen auf eine Kachel startet die Szene: Der Hauptlautsprecher verlässt die Gruppe, der er folgte, startet, die Gruppe bildet sich um ihn (oder löst sich auf, wenn er allein ist), jeder Lautsprecher nimmt seine Lautstärke, dann gehen die anderen in Standby und der Sleep-Timer startet. Ein Balken zeigt den Fortschritt; die Kachel bekommt für einige Sekunden einen grünen Rahmen, und der Hauptlautsprecher wird der, den die App steuert. Ein Lautsprecher, der nicht gefunden wird oder nicht gefolgt ist, wird genannt.</li>
+<li><strong>Bearbeiten</strong>: Ein Tippen auf eine Kachel öffnet den Editor, das Kreuz löscht die Szene nach Bestätigung; <strong>Fertig</strong> kehrt zu den Kacheln zurück.</li>
+</ul>
+<p>Höchstens acht Szenen, auf dem Telefon und in der Sicherung gespeichert. Die ersten zwei erscheinen auch in den Verknüpfungen des App-Symbols (siehe <a href="#9-gesten">Gesten</a>). Die Gruppe einer Szene ist eine gewöhnliche Gruppe: Eine gespeicherte dauerhafte Gruppe bleibt gespeichert. Eine Gruppe, ein Sender, Spotify, der Sleep-Timer oder die Tasten 7 bis 12 brauchen den STR-Agenten auf dem Hauptlautsprecher; Spotify braucht den Agenten 1.15.0 und ein Spotify-Premium-Konto auf dem Lautsprecher.</p>
 <h3 id="sprachnachricht">Sprachnachricht</h3>
 <p>Die Karte <strong>Sprachnachricht</strong> lässt den Lautsprecher sprechen und danach fortsetzen, was
 er gespielt hat.</p>
@@ -287,9 +298,7 @@ verzögert öffnet, den Anfang nicht verschluckt. Ein Text hat höchstens 200 Ze
 und Text: ganz links behält der Lautsprecher seine Lautstärke; sonst wechselt er für die
 Nachricht auf diese Lautstärke und kehrt danach zur vorherigen zurück. Das Mikrofon des
 Telefons lässt sich nicht einstellen: Für eine lautere Nachricht schiebe diesen Regler hoch.</p>
-<p>Die Nachricht geht an den Lautsprecher, der die Befehle erhält. Auf allen Lautsprechern
-einer Gruppe läuft sie noch nicht: Das ist im STR-Agenten geplant. Beim ersten Mal fragt
-Android nach dem Zugriff auf das Mikrofon. Die Karte erscheint nur mit dem STR-Agenten.</p>
+<p>Die Nachricht geht an den Lautsprecher, der die Befehle erhält. In einer Gruppe, mit dem STR-Agenten 1.15.0 auf diesem Lautsprecher, lässt das Kästchen <strong>In der ganzen Gruppe</strong> (anfangs angekreuzt) sie auf jedem Lautsprecher der Gruppe laufen, der danach weiterspielt, was er gespielt hat; ohne Haken spricht nur der Lautsprecher, der die Befehle erhält. Beim ersten Mal fragt Android nach dem Zugriff auf das Mikrofon. Die Karte erscheint nur mit dem STR-Agenten.</p>
 <p>Mit STR-Agent 1.10.0 oder neuer sagt die Bestätigung eines Textes auch, wie viele Sekunden die Nachricht dauert.</p>
 <h3 id="gruppieren-mit">Gruppieren mit</h3>
 <p>Ein Plättchen je Lautsprecher, außer dem, der die Befehle erhält. Tippe darauf, um den
@@ -319,10 +328,11 @@ im Standby, oder einer, der schon dasselbe spielt, wird ohne Rückfrage hinzugef
 <p><strong>Wiedergabe-Benachrichtigung.</strong> Wenn du die App verlässt, während der Lautsprecher spielt, zeigt eine Benachrichtigung das Gespielte mit Cover, <strong>Zurück</strong>, <strong>Wiedergabe/Pause</strong>, <strong>Weiter</strong> und einem Kreuz zum Schließen, in der Benachrichtigungsleiste und auf dem Sperrbildschirm. Solange sie da ist, regeln die Lautstärketasten des Telefons den Lautsprecher, auch bei ausgeschaltetem Bildschirm, und der Lautstärkeregler von Android zeigt die des Lautsprechers. Sie liest etwa alle acht Sekunden neu und verschwindet von selbst, wenn der Lautsprecher in Standby geht, länger als drei Minuten pausiert, nicht mehr antwortet oder wenn du in die App zurückkehrst. Ein Tippen auf die Benachrichtigung öffnet die App wieder. Titel, die der Sender in dieser Zeit ankündigt, kommen in <strong>Welcher Song war das?</strong>.</p>
 <p><strong>Widget.</strong> Startbildschirm lange drücken → <strong>Widgets</strong> → <strong>SoundReborn Remote</strong>. Es zeigt den gesteuerten Lautsprecher, was er spielt, sein Cover, seine Tasten 1 bis 6 mit Namen, Lautstärke − und + sowie Wiedergabe/Pause. Es funktioniert, ohne die App zu öffnen; ein Tippen auf den Titel öffnet sie. Es fragt den Lautsprecher nicht von selbst ab: Es wird aktualisiert, wenn die App oder die Benachrichtigung den Lautsprecher liest, und nach jedem Tippen.</p>
 <p>Beides wird unter <strong>Einstellungen → Steuerung vom Telefon</strong> eingestellt.</p>
+<p><strong>Kachel der Schnelleinstellungen.</strong> Wische zweimal vom oberen Bildschirmrand nach unten, tippe auf den Stift (<strong>Bearbeiten</strong>) und lege die Kachel <strong>SoundReborn</strong> ins Feld. Sie trägt den Namen des gesteuerten Lautsprechers und darunter, was er spielt; während der Wiedergabe leuchtet sie. Ein Tippen schaltet Wiedergabe/Pause, ohne die App zu öffnen (im Standby schaltet es den Lautsprecher ein); ohne gewählten Lautsprecher öffnet es die App. Beim Öffnen des Felds liest sie den Lautsprecher neu, außer die App hat das gerade getan.</p>
 <h3 id="zum-lautsprecher-teilen">Zum Lautsprecher teilen</h3>
 <p>In einer Datei- oder Musik-App spielt <strong>Teilen → SoundReborn Remote</strong> eine oder mehrere Audiodateien des Telefons auf dem Lautsprecher ab, über WLAN, ohne Bluetooth. Das Telefon stellt die Dateien bereit, und der STR-Agent gibt sie dem Lautsprecher wie Titel der Musikbibliothek: Titel, Interpret und Cover kommen aus den Tags der Datei. Mehrere Dateien bilden eine Warteschlange, in der <strong>Zurück</strong> und <strong>Weiter</strong> funktionieren (mit einem älteren Agenten ohne Warteschlange spielt nur die erste Datei). Bei mehreren Lautsprechern mit STR fragt die App, welcher spielen soll. Ein neues Teilen ersetzt das vorige.</p>
 <p>Das Telefon muss im selben WLAN wie der Lautsprecher bleiben, und die App muss während des Hörens am Leben bleiben: Das übernimmt die Wiedergabe-Benachrichtigung, wenn du sie verlässt.</p>
-<p>Die Adresse eines Streams (Radio, Podcast), als Link geteilt, spielt genauso, wie ein Sender. Ein Deezer- oder Spotify-Link geht wie bisher zur Seite <strong>Spotify &amp; Deezer</strong>.</p>
+<p>Die Adresse eines Streams (Radio, Podcast), als Link geteilt, spielt genauso, wie ein Sender. Ein Spotify-Link — Playlist, Album oder Interpret, aus der Spotify-App geteilt (<strong>Teilen → SoundReborn Remote</strong>) — startet direkt auf dem gesteuerten Lautsprecher, mit dem Spotify-Konto, das dort schon angemeldet ist (STR-Agent 1.15.0, Spotify Premium); ein einzelner Titel lässt sich so nicht starten. Ein Deezer-Link geht wie bisher zur Seite <strong>Spotify &amp; Deezer</strong>.</p>
 <h2 id="5-der-reiter-presets">5. Der Reiter Presets</h2>
 <p><img alt="Presets" src="../images/03-preselections.jpg" /></p>
 <h3 id="die-sechs-tasten">Die sechs Tasten</h3>
@@ -372,6 +382,7 @@ zeigt, wie viele Tasten der zweiten Reihe einen Sender tragen.</p>
 Schaltflächen nicht: Der Agent hätte nichts umzubenennen oder zu löschen.</p>
 <h3 id="tasten-ordnen">Tasten ordnen</h3>
 <p>Mit dem STR-Agenten 1.8.0 oder neuer ändert sich die Reihenfolge der Tasten direkt im Raster: eine Taste lange drücken, dann auf eine andere ziehen, und die beiden tauschen. Beim Ziehen bekommt die Zieltaste einen blauen Rahmen und zeigt „Bel RTL hierher“, und die Ausgangstaste zeigt, was sie im Tausch erhält (oder „Leere Taste“). <strong>Tasten ordnen</strong> unter dem Raster fügt ◀ und ▶ hinzu, um eine Taste um einen Platz zu verschieben. Bel RTL auf 1 und Classic 21 auf 2: ▶ auf Bel RTL, und Classic 21 rückt auf 1. Eine Taste kann auch auf eine leere Taste gehen. Die Tasten 1 bis 6 und 7 bis 12 (zweimal gedrückt) werden jeweils in ihrer Reihe geordnet; wechsle von <strong>Einmal</strong> zu <strong>Zweimal</strong>, um die andere zu ordnen. Jede Verschiebung wird sofort gesendet: Die Taste behält Namen, Logo, Spotify-Konto oder Ordner, und die Tasten des Lautsprechers folgen. Während des Ordnens startet ein Tippen die Taste nicht; <strong>Fertig</strong> kehrt zum gewohnten Raster zurück. Eine Taste, die nur der Lautsprecher kennt (vor STR gespeichert, ohne Namen im Agenten), bleibt an ihrem Platz: Speichere sie neu, um sie zu ordnen.</p>
+<p>Die Tasten werden alle 20 Sekunden von selbst neu gelesen, solange der Reiter Presets oder Wiedergabe zu sehen ist: Eine Taste, die auf einem anderen Telefon verschoben, umbenannt oder gespeichert wurde, erscheint hier, ohne dass du etwas tun musst. Während eines Ziehens oder einer Änderung wird nichts gelesen, ebenso wenig, wenn die App im Hintergrund ist.</p>
 <h3 id="tasten-auf-einen-anderen-lautsprecher-kopieren">Tasten auf einen anderen Lautsprecher kopieren</h3>
 <p>Die Karte <strong>Tasten kopieren</strong> kopiert alle Tasten des gewählten Lautsprechers auf einen
 anderen STR-Lautsprecher oder auf alle. Tippe auf <strong>Kopieren nach…</strong>, wähle das Ziel und
@@ -488,7 +499,7 @@ Die Aufnahmen bleiben in der App und verschwinden, wenn du sie deinstallierst. D
 <p>Während eine Aufnahme läuft, erscheinen darunter ein Schieberegler und ein Zähler:
 „01:23 / 04:50“, Position und Dauer. Zieh den Regler, um dich in der Aufnahme zu bewegen.</p>
 <p><strong>Zuletzt gehört</strong> zeigt den vom Agenten geführten Verlauf: Tippe auf eine Zeile, um
-erneut zu starten.</p>
+erneut zu starten. Eine Spotify-Playlist, ein Album oder ein Interpret aus der Liste startet ebenfalls neu, mit dem STR-Agenten 1.15.0 auf dem Lautsprecher.</p>
 <p>Ein Album oder Ordner aus der Bibliothek wird vollständig erneut abgespielt, nicht nur
 der erste Titel. Ist der Medienserver ausgeschaltet, sagt die App das, statt eine
 Wiedergabe anzukündigen, die nie startet.</p>
@@ -544,6 +555,7 @@ die der Lautsprecher kann, erscheinen; ein Lautsprecher ohne Display zeigt keine
 Jedes Kästchen wird gespeichert, sobald du es antippst. <strong>Hallo sagen</strong> zeigt HELLO und den
 Namen des Lautsprechers für ein paar Sekunden auf seinem Display: praktisch, um die
 Lautsprecher auseinanderzuhalten.</p>
+<p>Mit dem STR-Agenten 1.15.0 wählen zwei Chips unter <strong>Aktueller Titel</strong>, wann der Titel erscheint: <strong>Immer</strong> oder <strong>10 s bei jedem Wechsel</strong> (der Titel erscheint bei jedem neuen Stück zehn Sekunden lang, danach zeigt das Display wieder seine übliche Anzeige).</p>
 <p><strong>Wecker</strong>: die des ausgewählten Lautsprechers — ein Wecker klingelt nur auf dem
 Lautsprecher, auf dem er gespeichert ist, auch in einer Gruppe. Jeder Wecker spielt eine
 Taste (1 bis 6, oder 1 bis 6 zweimal gedrückt) zur gewählten Zeit an den gewählten Tagen (die Kurzwahlen <strong>Mo → Fr</strong>, <strong>Wochenende</strong> und <strong>Täglich</strong> setzen die Tage auf einmal; jedes Kästchen bleibt einzeln änderbar).
@@ -596,6 +608,7 @@ gelesener Version, den Zustand der Benachrichtigungen, den Bassbereich, die List
 erkannten API-Endpunkte und das, was jeder bekannte Lautsprecher über die aktuelle Zone
 sagt. Das sind die Angaben, die in eine Fehlermeldung gehören. <em>Logo-Cache leeren</em>
 erzwingt das erneute Laden der Senderbilder.</p>
+<p><strong>Lautsprecher neu starten</strong> (unter <em>Lautsprecher abfragen</em>, STR-Agent 1.15.0): Nach Bestätigung startet der Agent den ganzen Lautsprecher neu — etwa eine Minute ohne Ton — oder, wenn der Lautsprecher nicht gefahrlos neu starten kann, nur sich selbst, in wenigen Sekunden. Die Frage sagt, was geschieht. Während einer Aktualisierung des Agenten abgelehnt.</p>
 <p><strong>Sicherung</strong>: eine einzige Datei mit allem, was verloren gehen kann. Zuerst, was nur auf
 dem Telefon lebt — die lokalen Presets, die gespeicherten Texte der Sprachnachricht und die
 App-Einstellungen (Sprache, Design, <strong>Automatisch prüfen</strong>, Nachrichtenlautstärke, bekannte
@@ -605,6 +618,7 @@ der STR-Agent für den ausgewählten Lautsprecher bewahrt — die Tasten 1 bis 1
 Spotify-Taste mit ihrer Playlist), die Wecker, Start- und Höchstlautstärke, die
 Schlummertaste und die Display-Einstellungen. Die Karte nennt den enthaltenen Lautsprecher;
 ohne Lautsprecher mit STR-Agent wird nur die App gesichert.</p>
+<p>Die Szenen gehören zu den gesicherten Einstellungen; beim Wiederherstellen werden die fehlenden hinzugefügt (höchstens acht).</p>
 <p><strong>In eine Datei sichern</strong> erstellt die Datei und öffnet das Teilen (Drive, E-Mail,
 Dateien…). <strong>Aus einer Datei wiederherstellen…</strong> sagt zuerst, was geschehen wird, und nach
 Bestätigung: Fehlende Presets und Texte der Datei werden hinzugefügt, ohne etwas zu ersetzen
@@ -645,9 +659,10 @@ Fläche.</p>
 <p><strong>Langes Drücken auf das App-Symbol</strong> (Android-Launcher): <strong>Alle Standby</strong> setzt jeden
 bekannten Lautsprecher mit STR-Agent in Standby — ein Lautsprecher ohne Agent wird nicht
 angetastet, denn sein einziger Standby-Befehl würde ihn einschalten, wenn er aus wäre —,
-und <strong>Taste 1</strong> bis <strong>Taste 3</strong> spielen die Taste auf dem ausgewählten Lautsprecher. Die App
-öffnet sich im Tab Wiedergabe und sagt, was getan wurde. Diese Verknüpfungen lassen sich
-auf den Startbildschirm legen.</p>
+danach folgen die ersten zwei <strong>Szenen</strong> und <strong>Taste 1</strong> bis <strong>Taste 3</strong> (auf dem
+ausgewählten Lautsprecher), insgesamt vier Verknüpfungen; ohne Szenen die drei Tasten. Die
+App öffnet sich im Tab Wiedergabe und sagt, was getan wurde. Diese Verknüpfungen lassen
+sich auf den Startbildschirm legen.</p>
 <hr />
 <h2 id="10-was-tun-wenn">10. Was tun, wenn…</h2>
 <p><strong>Der Suchlauf findet keinen Lautsprecher.</strong>
@@ -693,6 +708,7 @@ vorher unter Einstellungen → <strong>Sicherung</strong> und importiere dann di
 <li><strong>Keine Höhenregelung.</strong> Die API des Lautsprechers bietet keine.</li>
 <li><strong>Die App installiert den STR-Agenten nicht.</strong> Das verlangt Systemzugriff auf den
   Lautsprecher und einen Neustart; dafür ist das STR-Werkzeug für PC oder Mac da.</li>
+<li><strong>Agent-Version: 1.15.0 empfohlen, mindestens 1.8.0.</strong> Unter 1.15.0 sagt das Banner im Tab Wiedergabe, was fehlt.</li>
 <li><strong>Spotify wird aus Spotify gesteuert</strong>, über Spotify Connect.</li>
 <li><strong>Die Wiedergabe der Bibliothek auf dem Gerät</strong> endet, wenn du ihre Seite verlässt: bislang keine Wiedergabe bei ausgeschaltetem Bildschirm und keine Steuerung auf dem Sperrbildschirm.</li>
 <li><strong>Nur Android.</strong> Eine iOS-Fassung gibt es nicht.</li>
@@ -709,9 +725,9 @@ vorher unter Einstellungen → <strong>Sicherung</strong> und importiere dann di
   im Spotify-Konto, mit dem der Lautsprecher angemeldet ist.</li>
 <li><strong>Tasten umbenennen und löschen: STR-Agent 1.8.0 oder neuer; der Titel einer
   Spotify-Taste: 1.8.2 oder neuer.</strong></li>
-<li><strong>Sprachnachricht: nur der gewählte Lautsprecher.</strong> Eine Durchsage auf einer ganzen
-  Gruppe wartet auf den STR-Agenten. Der vorgelesene Text läuft über die Google-Stimme: Er
-  verlässt dein Netz, und der Lautsprecher braucht Internetzugang.</li>
+<li><strong>Sprachnachricht in der ganzen Gruppe: STR-Agent 1.15.0 oder neuer.</strong> Der vorgelesene
+  Text läuft über die Google-Stimme: Er verlässt dein Netz, und der Lautsprecher braucht
+  Internetzugang.</li>
 <li><strong>Lokale Presets: nur Sender</strong>, auf diesem Telefon gespeichert.</li>
 <li><strong>Spotify: kein Springen im Titel.</strong> Der Fortschrittsbalken lässt sich ablesen, aber
   weder der STR-Agent noch die Bose-Firmware erlauben es, in einem Spotify-Titel vor- oder
@@ -723,6 +739,9 @@ vorher unter Einstellungen → <strong>Sicherung</strong> und importiere dann di
 <li><strong>Akku der Portable: STR-Agent 1.10.2 oder neuer.</strong></li>
 <li><strong>Geteilte Dateien</strong>: Das Telefon stellt sie selbst bereit. Beendet Android die App (Wiedergabe-Benachrichtigung ausgeschaltet, aggressives Akkusparen), stoppt die Wiedergabe im laufenden Titel.</li>
 <li><strong>Widget</strong>: Es aktualisiert sich nicht von selbst; Änderungen von anderswo (Fernbedienung, anderes Telefon) erscheinen erst beim nächsten Lesen.</li>
+<li><strong>Szenen: höchstens acht</strong>, auf diesem Telefon gespeichert (und in der Sicherung); ein anderes Telefon sieht sie nicht.</li>
+<li><strong>Spotify-Links, eine Spotify-Playlist in einer Szene oder beim Wechsel auf einen anderen Lautsprecher: STR-Agent 1.15.0 oder neuer</strong>, mit einem Spotify-Premium-Konto auf dem Lautsprecher. Ein einzelner Titel lässt sich so nicht starten.</li>
+<li><strong>Kachel der Schnelleinstellungen</strong>: nur Wiedergabe/Pause.</li>
 </ul>
 <hr />
 <h2 id="12-hinweise">12. Hinweise</h2>

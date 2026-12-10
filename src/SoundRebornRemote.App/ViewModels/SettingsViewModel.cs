@@ -274,7 +274,7 @@ public sealed partial class SettingsViewModel : BaseViewModel
     /// </summary>
     public bool ShowLatestQr => UpdateViewModel.IsAvailable;
 
-    /// <summary>« V1.14.0 », sous le nom de l'application dans « À propos ».</summary>
+    /// <summary>« V1.15.0 », sous le nom de l'application dans « À propos ».</summary>
     public string VersionNumber
     {
         get

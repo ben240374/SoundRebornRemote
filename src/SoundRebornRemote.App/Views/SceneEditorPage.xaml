@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    L'éditeur d'une ambiance, ouvert par-dessus les onglets (page modale : le
+    bouton retour d'Android la referme sans rien garder). Le nom et la couleur,
+    les enceintes (la principale joue, les autres la suivent) et leurs volumes,
+    ce qui joue, puis la veille des autres enceintes et la minuterie.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SoundRebornRemote.App.ViewModels"
+             x:Class="SoundRebornRemote.App.Views.SceneEditorPage"
+             x:DataType="vm:SceneEditorViewModel"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="16,12,16,24" Spacing="14">
+
+                <!-- ================================================= En-tête -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Border Grid.Column="0" Style="{StaticResource IconCircle}" VerticalOptions="Center"
+                            WidthRequest="40" HeightRequest="40" StrokeShape="RoundRectangle 20"
+                            SemanticProperties.Description="{DynamicResource L_Back}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CancelCommand}" />
+                        </Border.GestureRecognizers>
+                        <Path Style="{StaticResource IconPathSmall}" Data="M15.5,4 L17.6,6.1 L11.7,12 L17.6,17.9 L15.5,20 L7.5,12 Z" />
+                    </Border>
+                    <Label Grid.Column="1" Text="{Binding Title}" Style="{StaticResource TitleLabel}" VerticalOptions="Center" />
+                </Grid>
+
+                <!-- ================================================= Nom et couleur -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{DynamicResource L_SceneName}" Style="{StaticResource SectionLabel}" />
+                        <Entry Text="{Binding Name, Mode=TwoWay}" MaxLength="40" ReturnType="Done" />
+
+                        <HorizontalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Colors}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SceneColorOption">
+                                    <Border WidthRequest="30" HeightRequest="30" StrokeShape="RoundRectangle 15"
+                                            StrokeThickness="0" Padding="0"
+                                            BackgroundColor="{Binding Hex, Converter={StaticResource HexColor}}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SceneEditorViewModel}}, Path=SelectColorCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Label Text="✓" TextColor="White" FontAttributes="Bold" FontSize="16"
+                                               HorizontalOptions="Center" VerticalOptions="Center"
+                                               IsVisible="{Binding IsSelected}" />
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ================================================= Enceintes -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{DynamicResource L_SceneSpeakers}" Style="{StaticResource SectionLabel}" />
+                        <Label Text="{DynamicResource L_SceneSpeakersHint}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+
+                        <VerticalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding SpeakerOptions}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SceneSpeakerOption">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
+                                            <CheckBox Grid.Column="0" IsChecked="{Binding IsChecked}"
+                                                      InputTransparent="True" VerticalOptions="Center" />
+                                            <Label Grid.Column="1" Text="{Binding Name}" FontSize="15" VerticalOptions="Center"
+                                                   LineBreakMode="TailTruncation" MaxLines="1" />
+                                            <Grid.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SceneEditorViewModel}}, Path=ToggleSpeakerCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                            </Grid.GestureRecognizers>
+
+                                            <!-- « Principale », ou le bouton pour la choisir. -->
+                                            <Label Grid.Column="2" Text="{DynamicResource L_SceneMain}" FontSize="12"
+                                                   TextColor="{StaticResource Success}" FontAttributes="Bold"
+                                                   VerticalOptions="Center" IsVisible="{Binding IsMain}" />
+                                            <Button Grid.Column="2" Text="{DynamicResource L_SceneMakeMain}" Style="{StaticResource QuietButton}"
+                                                    VerticalOptions="Center" IsVisible="{Binding CanBeMain}"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SceneEditorViewModel}}, Path=MakeMainCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                        </Grid>
+
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Padding="40,0,0,0" IsVisible="{Binding ShowVolume}">
+                                            <Slider Grid.Column="0" Minimum="0" Maximum="100" Value="{Binding Volume, Mode=TwoWay}"
+                                                    VerticalOptions="Center" />
+                                            <Label Grid.Column="1" Text="{Binding VolumeText}" WidthRequest="34"
+                                                   HorizontalTextAlignment="End" VerticalOptions="Center" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4">
+                            <CheckBox Grid.Column="0" IsChecked="{Binding SetsVolumes, Mode=TwoWay}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{DynamicResource L_SceneSetVolumes}" Style="{StaticResource SubtitleLabel}"
+                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ================================================= Ce qui joue -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{DynamicResource L_ScenePlays}" Style="{StaticResource SectionLabel}" />
+
+                        <FlexLayout Wrap="Wrap" Direction="Row" BindableLayout.ItemsSource="{Binding Kinds}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SceneKindOption">
+                                    <Border Style="{StaticResource Chip}" Margin="0,0,8,8" Padding="12,7">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SceneEditorViewModel}}, Path=SelectKindCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{Binding Label}" FontSize="14" />
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                                <Setter Property="StrokeThickness" Value="2" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+
+                        <Picker ItemsSource="{Binding KeyLabels}" SelectedIndex="{Binding SelectedKeyIndex, Mode=TwoWay}"
+                                IsVisible="{Binding ShowKeys}" Title="{DynamicResource L_SceneKindKey}" />
+
+                        <VerticalStackLayout Spacing="6" IsVisible="{Binding ShowStations}">
+                            <Picker ItemsSource="{Binding StationLabels}" SelectedIndex="{Binding SelectedStationIndex, Mode=TwoWay}"
+                                    Title="{DynamicResource L_SceneKindStation}"
+                                    IsVisible="{Binding HasNoStations, Converter={StaticResource InvertedBool}}" />
+                            <Label Text="{DynamicResource L_SceneNoStations}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap"
+                                   IsVisible="{Binding HasNoStations}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="6" IsVisible="{Binding ShowSpotify}">
+                            <Entry Text="{Binding SpotifyText, Mode=TwoWay}" Placeholder="https://open.spotify.com/playlist/…"
+                                   Keyboard="Url" />
+                            <Label Text="{DynamicResource L_SceneSpotifyHint}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+
+                        <Label Text="{Binding CapturedLabel}" FontSize="15" LineBreakMode="WordWrap" IsVisible="{Binding ShowCaptured}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ================================================= Options -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{DynamicResource L_SceneOptions}" Style="{StaticResource SectionLabel}" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4">
+                            <CheckBox Grid.Column="0" IsChecked="{Binding OthersStandby, Mode=TwoWay}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{DynamicResource L_SceneOthersStandby}" Style="{StaticResource SubtitleLabel}"
+                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
+                        </Grid>
+                        <Picker ItemsSource="{Binding SleepLabels}" SelectedIndex="{Binding SelectedSleepIndex, Mode=TwoWay}"
+                                Title="{DynamicResource L_SceneSleep}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="{Binding Message}"
+                       TextColor="{Binding IsError, Converter={StaticResource ErrorColor}}"
+                       FontSize="13" LineBreakMode="WordWrap" IsVisible="{Binding HasMessage}" />
+
+                <Button Text="{DynamicResource L_SceneDelete}" Style="{StaticResource QuietButton}"
+                        Command="{Binding DeleteCommand}" IsVisible="{Binding CanDelete}" HorizontalOptions="Center"
+                        TextColor="{StaticResource Danger}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ================================================= Essayer, Enregistrer (fixes en bas) -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10" Padding="16,8,16,16">
+            <Button Grid.Column="0" Text="{DynamicResource L_SceneTry}" Command="{Binding TryCommand}"
+                    IsEnabled="{Binding IsIdle}" />
+            <Button Grid.Column="1" Text="{DynamicResource L_SceneSave}" Style="{StaticResource AccentButton}"
+                    Command="{Binding SaveCommand}" IsEnabled="{Binding IsIdle}" />
+        </Grid>
+    </Grid>
+</ContentPage>

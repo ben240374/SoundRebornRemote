@@ -167,6 +167,14 @@ public sealed partial class SourcesViewModel : BaseViewModel
             return;
         }
 
+        // Une playlist Spotify ne se relance qu'avec l'agent 1.15.0.
+        if (entry.IsSpotifyContext && !device.SupportsSpotifyContextPlay)
+        {
+            IsError = true;
+            StatusMessage = Localization.Get("S_SpotifyLinkNeedsAgent");
+            return;
+        }
+
         try
         {
             var outcome = await device.Str.ReplayAsync(entry).ConfigureAwait(true);

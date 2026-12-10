@@ -29,6 +29,9 @@ public partial class PresetsPage : ContentPage
 
         // Les favoris STR : relus à chaque visite, ils changent aussi depuis l'ordinateur.
         _ = _viewModel.Favorites.LoadAsync();
+
+        // Les touches : relues d'elles-mêmes tant que l'onglet est à l'écran.
+        _viewModel.BeginWatching();
     }
 
     protected override void OnDisappearing()
@@ -40,5 +43,6 @@ public partial class PresetsPage : ContentPage
 
         // Le rangement des touches se termine en quittant l'onglet.
         _viewModel.IsReorderingKeys = false;
+        _viewModel.EndWatching();
     }
 }

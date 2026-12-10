@@ -497,6 +497,13 @@ public sealed class StrApiClient
     {
         ArgumentNullException.ThrowIfNull(entry);
 
+        // Une playlist, un album ou un artiste Spotify (agent 1.15.0) : relancé en entier.
+        if (entry.IsSpotifyContext)
+        {
+            await PlaySpotifyAsync(entry.CardUrl!, entry.CardName, entry.CardArt, ct).ConfigureAwait(false);
+            return new StrReplayOutcome();
+        }
+
         if (entry.IsQueueCard)
         {
             var card = new StrReplayCardRequest { Key = entry.CardKey!, Name = entry.CardName, Art = entry.CardArt };
@@ -617,6 +624,62 @@ public sealed class StrApiClient
             memberIp is null ? new Dictionary<string, object> { ["value"] = value }
                              : new Dictionary<string, object> { ["value"] = value, ["ip"] = memberIp },
             ct);
+
+    /// <summary>
+    /// POST /api/box/zone/mute (agent 1.15.0) : sourdine (ou levée) de chaque membre
+    /// du groupe, maître compris, par la sourdine propre de chaque enceinte : les
+    /// volumes ne changent pas. La réponse dit qui a suivi. Un agent plus ancien
+    /// répond 404 (<see cref="SpeakerException"/>).
+    /// </summary>
+    public async Task<StrZoneMute> SetZoneMuteAsync(bool muted, CancellationToken ct = default)
+    {
+        var text = await PostJsonReadAsync("/api/box/zone/mute", new { muted }, ct).ConfigureAwait(false);
+
+        try
+        {
+            return JsonSerializer.Deserialize<StrZoneMute>(string.IsNullOrWhiteSpace(text) ? "{}" : text, JsonOptions) ?? new StrZoneMute();
+        }
+        catch (JsonException)
+        {
+            return new StrZoneMute();
+        }
+    }
+
+    /// <summary>
+    /// GET /api/box/restart (agent 1.15.0) : ce que fera un redémarrage sur cette
+    /// enceinte. « speaker » : l'enceinte redémarre entièrement ; « agent » : seul
+    /// ST Reborn redémarre, parce qu'un redémarrage logiciel peut laisser ce modèle
+    /// éteint jusqu'à ce qu'il reste longtemps débranché. Un agent plus ancien
+    /// répond 404 (<see cref="SpeakerException"/>).
+    /// </summary>
+    public async Task<string> GetRestartModeAsync(CancellationToken ct = default)
+        => ReadMode(await GetStringAsync("/api/box/restart", ct).ConfigureAwait(false));
+
+    /// <summary>
+    /// POST /api/box/restart : redémarre comme <see cref="GetRestartModeAsync"/> l'a
+    /// dit, une seconde après la réponse. Refusé (409) pendant une mise à jour de
+    /// l'agent (« updating »), quand un redémarrage est déjà en route
+    /// (« restarting ») ou sur l'agent de secours (« unsafe »).
+    /// </summary>
+    public async Task<string> RestartAsync(CancellationToken ct = default)
+        => ReadMode(await PostJsonReadAsync("/api/box/restart", new { }, ct).ConfigureAwait(false));
+
+    private static string ReadMode(string text)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(string.IsNullOrWhiteSpace(text) ? "{}" : text);
+            return document.RootElement.ValueKind == JsonValueKind.Object &&
+                   document.RootElement.TryGetProperty("mode", out var mode) &&
+                   mode.ValueKind == JsonValueKind.String
+                ? (mode.GetString() ?? "").Trim().ToLowerInvariant()
+                : "";
+        }
+        catch (JsonException)
+        {
+            return "";
+        }
+    }
 
     public Task FormZoneAsync(StrZoneFormRequest request, CancellationToken ct = default)
         => PostJsonAsync("/api/box/zone", request, ct, WakeTimeout);
@@ -971,6 +1034,35 @@ public sealed class StrApiClient
     /// </summary>
     public async Task<StrSpotifyInfo> GetSpotifyInfoAsync(CancellationToken ct = default)
         => StrSpotifyInfo.Parse(await GetStringAsync("/spotify/info", ct).ConfigureAwait(false));
+
+    /// <summary>
+    /// POST /api/spotify/play (agent 1.15.0) : lance une playlist, un album ou un
+    /// artiste sur le moteur Spotify de l'enceinte, avec le compte qui y est déjà,
+    /// sans le mettre sur une touche. Répond quand l'enceinte a pris le flux ; le
+    /// moteur charge ensuite la playlist (jusqu'à 12 s à froid). Un refus (400
+    /// unsupported-spotify-context, 422 spotify-not-logged-in ou
+    /// spotify-premium-required, 503 spotify-no-engine, 409 box-grouped…) remonte
+    /// en <see cref="SpeakerException"/>.
+    /// </summary>
+    public Task PlaySpotifyAsync(string uri, string? name = null, string? art = null, CancellationToken ct = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(uri);
+
+        return PostJsonReadAsync(
+            "/api/spotify/play",
+            new StrSpotifyPlayRequest
+            {
+                Uri = uri.Trim(),
+                Name = string.IsNullOrWhiteSpace(name) ? null : name.Trim(),
+                Art = string.IsNullOrWhiteSpace(art) ? null : art.Trim(),
+            },
+            ct,
+            WakeTimeout);
+    }
+
+    /// <summary>GET /api/spotify/play : comment s'est terminé le dernier lancement. Une fois, quelques secondes après.</summary>
+    public async Task<StrSpotifyPlayState> GetSpotifyPlayStateAsync(CancellationToken ct = default)
+        => StrSpotifyPlayState.Parse(await GetStringAsync("/api/spotify/play", ct).ConfigureAwait(false));
 
     /// <summary>GET /api/deezer/account (agent 1.9.0) : où en est Deezer sur l'enceinte.</summary>
     public async Task<StrDeezerState> GetDeezerStateAsync(CancellationToken ct = default)
@@ -1344,15 +1436,22 @@ public sealed class StrApiClient
 
     /// <summary>
     /// Active ou coupe un réglage de l'écran. Pour le titre en cours,
-    /// <paramref name="mode"/> dit quoi montrer : artist, title ou both.
+    /// <paramref name="mode"/> dit quoi montrer : artist, title ou both ;
+    /// <paramref name="brief"/> (agent 1.15.0) : 10 s à chaque changement, ou
+    /// toujours. Null : pas envoyé (agent qui ne le connaît pas).
     /// </summary>
-    public Task SetDisplaySettingAsync(string kind, bool enabled, string? mode = null, CancellationToken ct = default)
+    public Task SetDisplaySettingAsync(string kind, bool enabled, string? mode = null, CancellationToken ct = default, bool? brief = null)
     {
         var path = StrDisplaySetting.PathOf(kind);
 
-        return kind == StrDisplaySetting.Track
-            ? PostJsonAsync(path, new { enabled, mode = mode ?? StrDisplaySetting.ModeBoth }, ct)
-            : PostJsonAsync(path, new { enabled }, ct);
+        if (kind != StrDisplaySetting.Track)
+        {
+            return PostJsonAsync(path, new { enabled }, ct);
+        }
+
+        return brief is { } value
+            ? PostJsonAsync(path, new { enabled, mode = mode ?? StrDisplaySetting.ModeBoth, brief = value }, ct)
+            : PostJsonAsync(path, new { enabled, mode = mode ?? StrDisplaySetting.ModeBoth }, ct);
     }
 
     /// <summary>POST /api/box/identify : « Trouver cette enceinte », HELLO et son nom sur l'écran.</summary>
@@ -1410,11 +1509,22 @@ public sealed class StrApiClient
     /// Google (fr, en, de, nl, es, it…). Un refus remonte en
     /// <see cref="SpeakerException"/>.
     /// </summary>
+    /// <param name="group">
+    /// Agent 1.15.0 : joué sur toutes les enceintes du groupe de celle-ci, chacune
+    /// reprenant ensuite son volume et ce qu'elle jouait. Un agent plus ancien
+    /// ignore ce champ : l'appelant vérifie la version.
+    /// </param>
     /// <returns>
     /// La durée du message en millisecondes quand l'agent la donne (STR 1.10.0 et
     /// suivants, clip MP3 ou voix de Google), sinon null.
     /// </returns>
-    public async Task<int?> AnnounceAsync(string? text, string? lang, string? url, int? volume = null, CancellationToken ct = default)
+    public async Task<int?> AnnounceAsync(
+        string? text,
+        string? lang,
+        string? url,
+        int? volume = null,
+        CancellationToken ct = default,
+        bool group = false)
     {
         var answer = await PostJsonReadAsync(
             "/api/announce",
@@ -1424,6 +1534,7 @@ public sealed class StrApiClient
                 Lang = string.IsNullOrWhiteSpace(lang) ? null : lang,
                 Url = string.IsNullOrWhiteSpace(url) ? null : url,
                 Volume = volume is { } v ? Math.Clamp(v, 1, 100) : null,
+                Group = group ? true : null,
             },
             ct,
             AnnounceTimeout).ConfigureAwait(false);

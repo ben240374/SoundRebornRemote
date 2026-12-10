@@ -3,4 +3,6 @@
 <resources>
     <string name="widget_label">SoundReborn Remote</string>
     <string name="widget_description">I tasti da 1 a 6 del diffusore, il volume e riproduci/pausa, nella schermata Home.</string>
+    <!-- Nom de la tuile des réglages rapides (lecture/pause), dans la liste « Modifier » du volet. -->
+    <string name="tile_label">SoundReborn</string>
 </resources>

@@ -99,6 +99,18 @@ public sealed class SpeakerDevice : IAsyncDisposable
     /// <summary>Vrai quand l'agent sait la lecture aléatoire et la répétition de son Spotify.</summary>
     public bool SupportsSpotifyPlayModes => Str is not null && Agent?.SupportsSpotifyPlayModes == true;
 
+    /// <summary>
+    /// Vrai quand l'agent annonce au moins la version 1.15.0 : annonce sur tout le
+    /// groupe, Spotify lancé sans touche, sourdine du groupe par l'agent.
+    /// </summary>
+    public bool HasAgent115 => Str is not null && AgentRequirement.IsAtLeast(AgentVersionText, AgentRequirement.Release115);
+
+    /// <summary>
+    /// Vrai quand l'agent lance une playlist Spotify sans touche : il l'annonce
+    /// (« spotifyContextPlay »), ou il est en version 1.15.0 et suivantes.
+    /// </summary>
+    public bool SupportsSpotifyContextPlay => Str is not null && (Agent?.SupportsSpotifyContextPlay == true || HasAgent115);
+
     /// <summary>Vrai quand l'agent annonce une version qui ne sait pas copier les touches vers une autre enceinte.</summary>
     public bool AgentTooOldForPresetCopy => Str is not null && AgentRequirement.IsBelow(AgentVersionText, AgentRequirement.PresetCopy);
 

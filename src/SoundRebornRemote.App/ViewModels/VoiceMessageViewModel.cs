@@ -26,10 +26,12 @@ public sealed partial class SavedVoiceText : ObservableObject
 ///     par Google. Dix textes au plus se gardent dans le téléphone, pour être relus,
 ///     modifiés ou supprimés.
 ///
-/// Le message part vers l'enceinte qui reçoit les ordres. L'annonce sur toutes les
-/// enceintes d'un groupe attend l'agent STR : c'est sur sa liste de souhaits
-/// (discussion #2007), et l'envoyer à chaque enceinte d'un groupe risquerait de le
-/// défaire.
+/// Le message part vers l'enceinte qui reçoit les ordres. Dans un groupe, avec
+/// l'agent 1.15.0, il peut aussi passer sur toutes les enceintes du groupe : la
+/// case « Sur tout le groupe » ajoute « group » à l'annonce, et l'agent le fait
+/// jouer partout, chaque enceinte reprenant ensuite son volume et ce qu'elle
+/// jouait. Avec un agent plus ancien, la case n'apparaît pas (il ignorerait le
+/// champ sans rien dire).
 ///
 /// Sa propre vue-modèle, comme les boutons Spotify : rien ne change dans celle
 /// de la lecture.
@@ -41,6 +43,9 @@ public sealed partial class VoiceMessageViewModel : BaseViewModel
 
     /// <summary>Clé des préférences du volume des annonces (0 : celui de l'enceinte).</summary>
     public const string VolumeKey = "voice_volume";
+
+    /// <summary>Clé des préférences de la case « Sur tout le groupe » (cochée au départ).</summary>
+    public const string WholeGroupKey = "voice_whole_group";
 
     /// <summary>Plafond d'un message : bien en deçà des 8 Mo que l'agent accepte.</summary>
     public static TimeSpan MaxDuration { get; set; } = TimeSpan.FromSeconds(60);
@@ -92,6 +97,7 @@ public sealed partial class VoiceMessageViewModel : BaseViewModel
         _clock = clock;
         _texts = LoadTexts();
         _announceVolume = LoadVolume();
+        _wholeGroup = LoadWholeGroup();
 
         foreach (var text in _texts)
         {
@@ -146,6 +152,40 @@ public sealed partial class VoiceMessageViewModel : BaseViewModel
     private int? Volume => AnnounceVolumePercent > 0 ? AnnounceVolumePercent : null;
 
     /// <summary>
+    /// L'enceinte pilotée fait partie d'un groupe (pas une paire stéréo, qui joue
+    /// déjà ensemble). Posé par l'onglet Lecture, qui lit le groupe.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowGroupChoice), nameof(SendsToGroup))]
+    private bool _isGrouped;
+
+    /// <summary>La case « Sur tout le groupe » ; gardée d'une fois sur l'autre.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SendsToGroup))]
+    private bool _wholeGroup;
+
+    /// <summary>La case est proposée : un groupe, et un agent qui sait (1.15.0).</summary>
+    public bool ShowGroupChoice => IsGrouped && Device?.HasAgent115 == true;
+
+    /// <summary>Le prochain message partira sur tout le groupe.</summary>
+    public bool SendsToGroup => ShowGroupChoice && WholeGroup;
+
+    /// <summary>L'onglet Lecture dit si l'enceinte pilotée est groupée.</summary>
+    public void SetGrouped(bool grouped) => IsGrouped = grouped;
+
+    partial void OnWholeGroupChanged(bool value)
+    {
+        try
+        {
+            Preferences.Default.Set(WholeGroupKey, value);
+        }
+        catch (Exception)
+        {
+            // Réglage non gardé : il vaut pour cette fois.
+        }
+    }
+
+    /// <summary>
     /// Levé quand le micro tourne vraiment : la page le signale d'une vibration,
     /// pour qu'on ne parle pas avant que l'enregistrement ait commencé.
     /// </summary>
@@ -176,6 +216,8 @@ public sealed partial class VoiceMessageViewModel : BaseViewModel
     public void Refresh()
     {
         ShowCard = Device?.Str is not null;
+        OnPropertyChanged(nameof(ShowGroupChoice));
+        OnPropertyChanged(nameof(SendsToGroup));
         OnPropertyChanged(nameof(HoldHint));
         OnPropertyChanged(nameof(VolumeLabel));
     }
@@ -387,16 +429,19 @@ public sealed partial class VoiceMessageViewModel : BaseViewModel
 
         IsSending = true;
         ShowInfo(Localization.Get("S_VoiceSending"));
+        var group = SendsToGroup;
 
         try
         {
-            var outcome = await VoiceAnnouncer.SendClipAsync(agent, clip, Volume).ConfigureAwait(true);
+            var outcome = await VoiceAnnouncer.SendClipAsync(agent, clip, Volume, default, group).ConfigureAwait(true);
 
             switch (outcome)
             {
                 case VoiceOutcome.Delivered:
                     ForgetRetry();
-                    ShowInfo(Localization.Get("S_VoiceSent", SpeakerName()));
+                    ShowInfo(group
+                        ? Localization.Get("S_VoiceSentGroup")
+                        : Localization.Get("S_VoiceSent", SpeakerName()));
                     break;
                 case VoiceOutcome.NoNetwork:
                     KeepForRetry(clip, null);
@@ -451,17 +496,19 @@ public sealed partial class VoiceMessageViewModel : BaseViewModel
 
         IsSending = true;
         ShowInfo(Localization.Get("S_VoiceSending"));
+        var group = SendsToGroup;
 
         try
         {
             var lang = Localization.CultureOf(Localization.Current).TwoLetterISOLanguageName;
-            var durationMs = await agent.AnnounceAsync(text, lang, null, Volume).ConfigureAwait(true);
+            var durationMs = await agent.AnnounceAsync(text, lang, null, Volume, default, group).ConfigureAwait(true);
             ForgetRetry();
 
             // Avec un agent récent, on dit aussi combien de temps le message va durer.
+            var target = group ? Localization.Get("L_VoiceTheGroup") : SpeakerName();
             ShowInfo(durationMs is int ms
-                ? Localization.Get("S_VoiceSpokenFor", SpeakerName(), Math.Max(1, (int)Math.Round(ms / 1000.0)))
-                : Localization.Get("S_VoiceSpoken", SpeakerName()));
+                ? Localization.Get("S_VoiceSpokenFor", target, Math.Max(1, (int)Math.Round(ms / 1000.0)))
+                : Localization.Get("S_VoiceSpoken", target));
         }
         catch (Exception ex)
         {
@@ -662,6 +709,18 @@ public sealed partial class VoiceMessageViewModel : BaseViewModel
         catch (Exception)
         {
             return 0;
+        }
+    }
+
+    private static bool LoadWholeGroup()
+    {
+        try
+        {
+            return Preferences.Default.Get(WholeGroupKey, true);
+        }
+        catch (Exception)
+        {
+            return true;
         }
     }
 

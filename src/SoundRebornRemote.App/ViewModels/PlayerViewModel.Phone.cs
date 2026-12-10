@@ -240,7 +240,11 @@ public sealed partial class PlayerViewModel
 
             if (!outcome.Succeeded)
             {
-                ShowTransferError(RefusalText(outcome.Refusal, outcome.Server, target.Name));
+                // Le moteur Spotify d'arrivée a dit pourquoi (pas de compte, Premium…).
+                var spotifyReason = outcome.Refusal == TransferRefusal.SpotifyFailed || SpotifyFailureText(outcome.Code) is not null;
+                ShowTransferError(spotifyReason
+                    ? Localization.Get("S_TransferSpotifyFailed", target.Name, SpotifyFailureOrGeneric(outcome.Code))
+                    : RefusalText(outcome.Refusal, outcome.Server, target.Name));
                 return;
             }
 
@@ -275,6 +279,7 @@ public sealed partial class PlayerViewModel
         TransferRefusal.Grouped => Localization.Get("S_TransferGrouped"),
         TransferRefusal.ServerOffline => LibraryOfflineMessage(server),
         TransferRefusal.Failed => Localization.Get("S_TransferFailed", speaker),
+        TransferRefusal.TargetTooOld => Localization.Get("S_TransferSpotifyTooOld", speaker),
         _ => Localization.Get("S_TransferNotMovable"),
     };
 }

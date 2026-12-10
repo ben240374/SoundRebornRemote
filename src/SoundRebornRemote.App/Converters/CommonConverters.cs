@@ -44,3 +44,13 @@ public sealed class ReadyOpacityConverter : IValueConverter
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         => throw new NotSupportedException();
 }
+
+/// <summary>Une couleur écrite « #RRGGBB » (la pastille d'une ambiance) ; gris si illisible.</summary>
+public sealed class HexColorConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => value is string text && text.Length == 7 && text[0] == '#' ? Color.FromArgb(text) : Color.FromArgb("#7C8A99");
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}

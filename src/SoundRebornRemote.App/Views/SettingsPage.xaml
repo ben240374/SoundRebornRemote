@@ -179,6 +179,34 @@
                                     </Border>
                                 </Grid>
 
+                                <!-- Agent 1.15.0 : combien de temps le titre reste à l'écran. -->
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="40,0,0,4" IsVisible="{Binding BriefRowVisible}">
+                                    <Border Grid.Column="0" Style="{StaticResource Chip}" Padding="8,6">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding SetBriefCommand}" CommandParameter="always" />
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{DynamicResource L_DisplayAlways}" FontSize="13" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding TrackAlways}" Value="True">
+                                                <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                                <Setter Property="StrokeThickness" Value="2" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                    </Border>
+                                    <Border Grid.Column="1" Style="{StaticResource Chip}" Padding="8,6">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding SetBriefCommand}" CommandParameter="brief" />
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{DynamicResource L_DisplayBrief}" FontSize="13" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding TrackBrief}" Value="True">
+                                                <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                                <Setter Property="StrokeThickness" Value="2" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                    </Border>
+                                </Grid>
+
                                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding ClockVisible}">
                                     <CheckBox Grid.Column="0" IsChecked="{Binding ClockEnabled, Mode=TwoWay}" VerticalOptions="Center" />
                                     <Label Grid.Column="1" Text="{DynamicResource L_DisplayClock}" Style="{StaticResource SubtitleLabel}"
@@ -715,6 +743,9 @@
                 <VerticalStackLayout Spacing="10">
                     <Label Text="{DynamicResource L_Diagnostics}" Style="{StaticResource SectionLabel}" />
                     <Button Text="{DynamicResource L_DiagnoseButton}" Command="{Binding DiagnoseCommand}" />
+
+                    <!-- Agent 1.15.0 : l'agent dit s'il redémarre l'enceinte ou seulement ST Reborn. -->
+                    <Button Text="{DynamicResource L_RestartButton}" Command="{Binding RestartSpeakerCommand}" Style="{StaticResource QuietButton}" />
 
                     <Label Text="{Binding Diagnostics}" FontSize="12" FontFamily="Monospace"
                            IsVisible="{Binding HasDiagnostics}"

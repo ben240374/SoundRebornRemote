@@ -28,6 +28,21 @@ public sealed class StrRefusal
     /// </summary>
     public const string PairCannotLead = "pair-cannot-lead";
 
+    /// <summary>POST /api/spotify/play (agent 1.15.0) : le moteur Spotify n'a pas de compte.</summary>
+    public const string SpotifyNotLoggedIn = "spotify-not-logged-in";
+
+    /// <summary>Un compte Spotify gratuit : le moteur exige Premium.</summary>
+    public const string SpotifyPremiumRequired = "spotify-premium-required";
+
+    /// <summary>Pas de moteur Spotify sur cette enceinte.</summary>
+    public const string SpotifyNoEngine = "spotify-no-engine";
+
+    /// <summary>Autre chose qu'une playlist, un album ou un artiste.</summary>
+    public const string SpotifyUnsupportedContext = "unsupported-spotify-context";
+
+    /// <summary>L'enceinte suit un groupe : elle joue ce que joue son maître.</summary>
+    public const string BoxGrouped = "box-grouped";
+
     private StrRefusal()
     {
     }

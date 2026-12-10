@@ -251,6 +251,12 @@ public sealed class StrDisplaySetting
     /// <summary>Pour le titre en cours : artist, title ou both.</summary>
     public string Mode { get; init; } = ModeBoth;
 
+    /// <summary>
+    /// Titre en cours, agent 1.15.0 : vrai pour « 10 s à chaque changement », faux
+    /// pour « toujours ». Null quand l'agent ne connaît pas ce choix.
+    /// </summary>
+    public bool? Brief { get; init; }
+
     public static string PathOf(string kind) => kind switch
     {
         Track => "/api/box/display-track",
@@ -297,6 +303,9 @@ public sealed class StrDisplaySetting
             };
 
             var mode = StreamingJson.Text(root, "mode").ToLowerInvariant();
+            bool? brief = root.TryGetProperty("brief", out var briefValue) && briefValue.ValueKind is JsonValueKind.True or JsonValueKind.False
+                ? briefValue.GetBoolean()
+                : null;
 
             return new StrDisplaySetting
             {
@@ -304,6 +313,7 @@ public sealed class StrDisplaySetting
                 Supported = supported,
                 Enabled = StreamingJson.Flag(root, "enabled"),
                 Mode = mode is ModeArtist or ModeTitle or ModeBoth ? mode : ModeBoth,
+                Brief = kind == Track ? brief : null,
             };
         }
         catch (JsonException)

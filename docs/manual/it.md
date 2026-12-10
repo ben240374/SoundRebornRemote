@@ -1,6 +1,6 @@
 # SoundReborn Remote — Manuale d'uso
 
-Versione 1.14.0 · Android 7 e successivi
+Versione 1.15.0 · Android 7 e successivi
 
 > Lingue: [Français](fr.md) · [English](en.md) · [Deutsch](de.md) · [Nederlands](nl.md) · [Español](es.md) · **Italiano**
 
@@ -106,6 +106,8 @@ Sotto il piccolo altoparlante di ogni scheda, un pallino indica lo stato del dif
 
 Un diffusore che fa parte di una coppia stereo mostra sulla sua scheda il nome della coppia. Quando l'app passa in secondo piano (ridotta, o schermo spento), smette di interrogare i diffusori; al ritorno rilegge subito tutto. Quando esiste una versione più recente dell'agente STR, compare in rosso scuro accanto alla versione («1.10.2 disponibile»). Un SoundTouch Portable mostra anche la sua carica («🔋 62 %», «in carica», «alla rete» o il tempo restante), in rosso al 20 % o meno a batteria (agente STR 1.10.2 o successivo).
 
+**Agente STR in ritardo.** Questa versione dell'app è fatta per l'agente STR 1.15.0. Quando un diffusore conosciuto ha un agente più vecchio, un avviso ambra in cima alla scheda Riproduzione lo nomina con la sua versione e dice cosa non funzionerà su di lui. Non viene bloccato nulla: le funzioni troppo recenti si nascondono o vengono rifiutate con un messaggio (solo i gruppi e i tasti richiedono almeno l'agente 1.8.0). **Come aggiornare** spiega l'aggiornamento dall'app STR per computer e apre la pagina di ST Reborn; la croce nasconde l'avviso finché una versione non cambia. Una versione che l'app non è riuscita a leggere non conta.
+
 ### Ora
 
 La copertina, il titolo e la sorgente di ciò che suona. Per una radio, il suo logo e il
@@ -157,7 +159,7 @@ Mentre suona lo Spotify di STR (agente STR 1.10.0 o successivo), compaiono due p
 
 Mentre una cartella della libreria suona sul diffusore (avviata dalla pagina **Libreria musicale**, da una scheda Ascoltati di recente o da un tasto che contiene una cartella), compaiono gli stessi due pulsanti: **riproduzione casuale** mescola la cartella, **ripeti** passa da nessuna ripetizione all'intera cartella, poi al solo brano, poi di nuovo a nessuna. L'agente STR conserva questa impostazione per le cartelle successive, tasti compresi. Niente per una radio, Spotify (i suoi pulsanti qui sopra) o il Bluetooth.
 
-**Passa a un altro diffusore**, sotto il timer, fa continuare ciò che suona su un altro diffusore: sceglilo nell'elenco, riprende la stazione o la cartella della libreria, poi il diffusore di partenza va in standby e l'app controlla il nuovo. Il pulsante compare solo se un altro diffusore ha l'agente STR. Funziona per una radio e per la libreria musicale (una cartella o un brano singolo); non per Spotify, il Bluetooth o l'ingresso AUX, né per un diffusore che guida un gruppo (sciogli prima il gruppo). Una radio riparte in diretta, una cartella ricomincia dall'inizio.
+**Passa a un altro diffusore**, sotto il timer, fa continuare ciò che suona su un altro diffusore: sceglilo nell'elenco, riprende la stazione o la cartella della libreria, poi il diffusore di partenza va in standby e l'app controlla il nuovo. Il pulsante compare solo se un altro diffusore ha l'agente STR. Funziona per una radio e per la libreria musicale (una cartella o un brano singolo); non per il Bluetooth o l'ingresso AUX, né per un diffusore che guida un gruppo (sciogli prima il gruppo). Una radio riparte in diretta, una cartella ricomincia dall'inizio. Anche una playlist, un album o un artista Spotify passa quando il diffusore di arrivo ha l'agente STR 1.15.0: riprende la playlist con il proprio account Spotify; se il suo motore Spotify non ci riesce, il diffusore di partenza continua a suonare e l'app dice perché.
 
 ### Volume
 
@@ -180,6 +182,8 @@ spento appare attenuato e non reagisce: mandargli un comando farebbe solo aspett
 per niente.
 
 **Tasti del volume del telefono**: con l'app aperta, regolano il diffusore controllato, di 2 in 2. Il telefono tiene i suoi tasti quando riproduce lui stesso un suono (ascolto di prova di una stazione, registrazione), durante una chiamata o quando il diffusore è in standby. L'impostazione è in **Impostazioni → Controllo dal telefono**.
+
+Con l'agente STR 1.15.0, il silenziamento di un gruppo passa dall'agente, con una sola richiesta: ogni diffusore si silenzia o riattiva il suono da sé. Un diffusore che non ha seguito viene trattato nel modo abituale (volume a 0, poi il livello precedente).
 
 ### Bassi e preselezioni
 
@@ -212,6 +216,17 @@ che il diffusore riproduce in questo momento — stazione, album o brano della l
 Si salva anche una playlist o un album Spotify o Deezer (i tasti Spotify richiedono
 Spotify Premium); AUX e Bluetooth non si possono salvare in questo modo.
 
+### Atmosfere
+
+Sotto le preselezioni, la scheda **Atmosfere** richiama con un tocco una situazione d'ascolto: quali diffusori suonano, cosa suonano e a che volume. Per esempio «Cucina mattina»: la cucina da sola, Bel RTL, volume 25; «Sera»: salotto e cucina in gruppo, una playlist, 20 e 15, gli altri diffusori in standby, spegnimento tra 60 minuti.
+
+- **＋ Nuova atmosfera** propone **Ciò che suona ora** — si rilevano i diffusori del gruppo in corso, ciò che suona e i volumi, resta solo da dare un nome — oppure **Comporla da me**.
+- Nell'editor: il nome e un colore; i diffusori da spuntare, uno dei quali **principale** (quello che suona; gli altri lo seguono in gruppo); **Regola il volume di ogni diffusore**, con un cursore per diffusore (senza questa casella i volumi non cambiano); ciò che suona — un **Tasto** del diffusore principale, una **Stazione** di «Locale» o di «★ STR», una playlist, un album o un artista **Spotify** (incolla il suo link), oppure **Non cambiare nulla**; infine **Metti gli altri diffusori in standby** e un **Timer**. **Prova** avvia l'atmosfera senza salvarla, **Salva** la conserva.
+- Un tocco su una tessera avvia l'atmosfera: il diffusore principale lascia il gruppo che seguiva, parte, il gruppo si forma intorno a lui (o si scioglie se è da solo), ogni diffusore prende il suo volume, poi gli altri vanno in standby e parte il timer. Una barra mostra l'avanzamento; la tessera si contorna di verde per qualche secondo a fine lancio, e il diffusore principale diventa quello che l'app controlla. Un diffusore non trovato o che non ha seguito viene nominato.
+- **Modifica**: un tocco su una tessera apre l'editor, la croce elimina l'atmosfera dopo conferma; **Fatto** torna alle tessere.
+
+Al massimo otto atmosfere, conservate nel telefono e nel backup. Le prime due compaiono anche nelle scorciatoie dell'icona (vedi [Gesti](#9-gesti)). Il gruppo di un'atmosfera è un gruppo normale: un gruppo permanente memorizzato resta memorizzato. Un gruppo, una stazione, Spotify, il timer o i tasti da 7 a 12 richiedono l'agente STR sul diffusore principale; Spotify richiede l'agente 1.15.0 e un account Spotify Premium sul diffusore.
+
 ### Messaggio vocale
 
 La scheda **Messaggio vocale** fa parlare il diffusore, poi lo lascia riprendere ciò che
@@ -236,9 +251,7 @@ sinistra, il diffusore mantiene il suo volume; altrimenti passa a quel volume pe
 messaggio, poi torna a quello di prima. Il microfono del telefono non si regola: per un
 messaggio più forte, alza questo cursore.
 
-Il messaggio va al diffusore che riceve i comandi. Non suona ancora su tutti i diffusori di
-un gruppo: è previsto nell'agente STR. La prima volta Android chiede l'accesso al
-microfono. La scheda compare solo con l'agente STR.
+Il messaggio va al diffusore che riceve i comandi. In un gruppo, con l'agente STR 1.15.0 su quel diffusore, la casella **Su tutto il gruppo** (spuntata all'inizio) lo fa suonare su ogni diffusore del gruppo, che poi riprende ciò che riproduceva; senza spunta parla solo il diffusore che riceve i comandi. La prima volta Android chiede l'accesso al microfono. La scheda compare solo con l'agente STR.
 
 Con l'agente STR 1.10.0 o successivo, la conferma di un testo dice anche quanti secondi dura il messaggio.
 
@@ -284,13 +297,15 @@ diffusore in standby, o che suona già la stessa cosa, viene aggiunto senza doma
 
 Entrambi si regolano in **Impostazioni → Controllo dal telefono**.
 
+**Riquadro delle impostazioni rapide.** Scorri due volte verso il basso dal bordo superiore dello schermo, tocca la matita (**Modifica**) e metti il riquadro **SoundReborn** nel pannello. Porta il nome del diffusore controllato e, sotto, ciò che suona; è acceso durante la riproduzione. Un tocco avvia o mette in pausa senza aprire l'app (in standby accende il diffusore); senza diffusore scelto apre l'app. Rilegge il diffusore all'apertura del pannello, a meno che l'app non l'abbia appena fatto.
+
 ### Condividere verso il diffusore
 
 In un'app di file o di musica, **Condividi → SoundReborn Remote** fa suonare uno o più file audio del telefono sul diffusore, via Wi-Fi, senza Bluetooth. Il telefono serve i file e l'agente STR li passa al diffusore come brani della libreria musicale: titolo, artista e copertina vengono dai tag del file. Più file formano una coda, dove **precedente** e **successivo** funzionano (con un agente più vecchio, senza coda di riproduzione, suona solo il primo file). Con più diffusori dotati di STR, l'app chiede quale deve suonare. Una nuova condivisione sostituisce la precedente.
 
 Il telefono deve restare sulla stessa rete Wi-Fi del diffusore, e l'app deve restare attiva durante l'ascolto: ci pensa la notifica di riproduzione quando la lasci.
 
-L'indirizzo di un flusso (radio, podcast) condiviso come link suona allo stesso modo, come una stazione. Un link Deezer o Spotify va, come prima, alla pagina **Spotify e Deezer**.
+L'indirizzo di un flusso (radio, podcast) condiviso come link suona allo stesso modo, come una stazione. Un link Spotify — playlist, album o artista, condiviso dall'app Spotify (**Condividi → SoundReborn Remote**) — parte direttamente sul diffusore controllato, con l'account Spotify che vi è già (agente STR 1.15.0, Spotify Premium); un singolo brano non si avvia così. Un link Deezer va, come prima, alla pagina **Spotify e Deezer**.
 
 ## 5. La scheda Preselezioni
 
@@ -359,6 +374,8 @@ pulsanti: l'agente non avrebbe nulla da rinominare né da cancellare.
 ### Riordinare i tasti
 
 Con l'agente STR 1.8.0 o successivo, l'ordine dei tasti si cambia direttamente nella griglia: tieni premuto un tasto, trascinalo su un altro, e i due si scambiano. Durante il trascinamento, il tasto di destinazione si incornicia di blu e mostra «Bel RTL qui», e il tasto di partenza mostra ciò che riceverà in cambio (o «Tasto vuoto»). **Riordina i tasti**, sotto la griglia, aggiunge ◀ e ▶ per spostare un tasto di un posto. Bel RTL sull'1 e Classic 21 sul 2: ▶ su Bel RTL, e Classic 21 passa all'1. Un tasto può anche andare su un tasto vuoto. I tasti da 1 a 6 e da 7 a 12 (premuti due volte) si riordinano ciascuno nella propria fila; passa da **Una volta** a **Due volte** per riordinare l'altra. Ogni spostamento parte subito: il tasto conserva nome, logo, account Spotify o cartella, e i tasti del diffusore seguono. Durante il riordino, un tocco non avvia il tasto; **Fatto** torna alla griglia abituale. Un tasto che conosce solo il diffusore (salvato prima di STR, senza nome nell'agente) resta al suo posto: salvalo di nuovo per riordinarlo.
+
+I tasti si rileggono da soli ogni 20 secondi finché la scheda Preselezioni o la scheda Riproduzione è sullo schermo: un tasto spostato, rinominato o salvato da un altro telefono compare qui senza toccare nulla. Non si rilegge nulla durante un trascinamento o una modifica, né con l'app in background.
 
 ### Copiare i tasti su un altro diffusore
 
@@ -499,7 +516,7 @@ Durante l'ascolto di una registrazione, sotto di essa compaiono una barra e un c
 registrazione.
 
 **Ascoltati di recente** mostra la cronologia conservata dall'agente: tocca una riga per
-riavviarla.
+riavviarla. Anche una playlist, un album o un artista Spotify dell'elenco si riavvia, con l'agente STR 1.15.0 sul diffusore.
 
 Un album o una cartella della libreria vengono riprodotti per intero, non solo il primo
 brano. Se il server multimediale è spento, l'app lo dice invece di annunciare una
@@ -548,6 +565,8 @@ di esso verrebbe sostituito.
 ![Impostazioni del diffusore](../images/07-reglages-enceintes.jpg)
 
 Le sezioni **Lingua** (con il tema), **Controllo dal telefono**, **Volume di avvio**, **Display del diffusore**, **Sveglie**, **Spotify e Deezer** e **Backup** sono chiuse: tocca il titolo o la freccia a destra per aprirle o chiuderle. A ogni avvio dell'app sono di nuovo tutte chiuse.
+
+Con l'agente STR 1.15.0, due pulsanti sotto **Brano in corso** scelgono quando compare il titolo: **Sempre**, oppure **10 s a ogni cambio** (il titolo compare per dieci secondi a ogni nuovo brano, poi lo schermo torna a ciò che mostra di solito).
 
 **Diffusore selezionato**: nome, indirizzo e modello. È il diffusore che hai scelto — non
 per forza quello che riceve i comandi. Quando segue un gruppo, una riga in ambra dice dove
@@ -639,6 +658,8 @@ conosciuto dichiara sulla zona attuale. Sono le informazioni da allegare a una
 segnalazione. *Svuota la cache dei loghi* obbliga a scaricare di nuovo le immagini delle
 stazioni.
 
+**Riavvia il diffusore** (sotto *Interroga il diffusore attivo*, agente STR 1.15.0): dopo conferma, l'agente riavvia l'intero diffusore — circa un minuto senza suono — oppure, quando il diffusore non può riavviarsi senza rischi, solo l'agente, in pochi secondi. La domanda dice quale dei due. Rifiutato durante un aggiornamento dell'agente.
+
 **Backup**: un solo file con tutto ciò che si può perdere. Prima ciò che vive solo nel
 telefono — le preselezioni «Locale», i testi salvati del messaggio vocale e le impostazioni
 dell'app (lingua, tema, **Controlla automaticamente**, volume dei messaggi, diffusori
@@ -648,6 +669,8 @@ l'agente STR conserva per il diffusore selezionato — i tasti da 1 a 12 (un tas
 la sua playlist), le sveglie, il volume di avvio e massimo, il tasto posticipa e le
 impostazioni del display. La scheda indica il diffusore incluso; senza diffusore con
 l'agente STR, viene salvata solo l'app.
+
+Le atmosfere fanno parte delle impostazioni salvate; al ripristino si aggiungono quelle mancanti (al massimo otto).
 
 **Salva in un file** crea il file e apre la condivisione (Drive, e-mail, File…).
 **Ripristina da un file…** dice prima cosa farà e, dopo conferma: le preselezioni e i testi
@@ -694,9 +717,10 @@ il volume diventerebbe impossibile da regolare. Inizia il gesto su una zona neut
 
 **Pressione lunga sull'icona dell'app** (launcher di Android): **Tutto standby** mette in
 standby ogni diffusore conosciuto con l'agente STR — un diffusore senza agente non viene
-toccato, perché il suo unico comando di standby lo accenderebbe se fosse spento —, e
-**Tasto 1** a **Tasto 3** avviano quel tasto sul diffusore selezionato. L'app si apre sulla
-scheda Riproduzione e dice cosa è stato fatto. Queste scorciatoie si possono mettere nella
+toccato, perché il suo unico comando di standby lo accenderebbe se fosse spento —, poi
+vengono le prime due **atmosfere** e **Tasto 1** a **Tasto 3** (sul diffusore selezionato),
+quattro scorciatoie in tutto; senza atmosfere, i tre tasti. L'app si apre sulla scheda
+Riproduzione e dice cosa è stato fatto. Queste scorciatoie si possono mettere nella
 schermata iniziale.
 
 ---
@@ -757,6 +781,7 @@ Impostazioni → **Backup**, poi importa il file.
 - **Nessuna regolazione degli acuti.** L'API del diffusore non ne offre.
 - **L'app non installa l'agente STR.** Servono un accesso di sistema al diffusore e un
   riavvio; è il compito dello strumento STR per PC o Mac.
+- **Versione dell'agente: 1.15.0 consigliata, almeno 1.8.0.** Sotto la 1.15.0, l'avviso nella scheda Riproduzione dice cosa manca.
 - **Spotify si comanda da Spotify**, tramite Spotify Connect.
 - **L'ascolto della libreria sul dispositivo** si ferma quando lasci la sua pagina: per ora niente ascolto a schermo spento, né comandi sulla schermata di blocco.
 - **Solo Android.** Non esiste una versione iOS.
@@ -772,9 +797,9 @@ Impostazioni → **Backup**, poi importa il file.
   Spotify con cui è collegato il diffusore.
 - **Rinominare e cancellare i tasti: agente STR 1.8.0 o successivo; il brano di un tasto
   Spotify: 1.8.2 o successivo.**
-- **Messaggio vocale: solo il diffusore scelto.** Un annuncio su un intero gruppo aspetta
-  l'agente STR. Il testo letto passa dalla voce di Google: esce dalla tua rete, e il
-  diffusore deve avere accesso a internet.
+- **Messaggio vocale su un intero gruppo: agente STR 1.15.0 o successivo.** Il testo
+  letto passa dalla voce di Google: esce dalla tua rete, e il diffusore deve avere accesso a
+  internet.
 - **Preselezioni «Locale»: solo radio**, salvate in questo telefono.
 - **Spotify: niente spostamenti nel brano.** La barra di avanzamento si legge, ma né
   l'agente STR né il firmware Bose permettono di andare avanti o indietro in un brano
@@ -786,6 +811,9 @@ Impostazioni → **Backup**, poi importa il file.
 - **Batteria del Portable: agente STR 1.10.2 o successivo.**
 - **File condivisi**: li serve il telefono stesso. Se Android ferma l'app (notifica di riproduzione disattivata, risparmio energetico aggressivo), la riproduzione si ferma durante il brano in corso.
 - **Widget**: non si aggiorna da solo; ciò che cambia altrove (telecomando, altro telefono) compare solo alla lettura successiva.
+- **Atmosfere: al massimo otto**, conservate in questo telefono (e nel backup); un altro telefono non le vede.
+- **Link Spotify, una playlist Spotify in un'atmosfera o passata a un altro diffusore: agente STR 1.15.0 o successivo**, con un account Spotify Premium sul diffusore. Un singolo brano non si avvia così.
+- **Riquadro delle impostazioni rapide**: solo riproduzione/pausa.
 
 ---
 

@@ -52,6 +52,9 @@ public abstract partial class BaseViewModel : ObservableObject
     /// </summary>
     internal static string DescribeError(SpeakerException ste) => Describe(ste);
 
+    /// <summary>Le texte d'une erreur, pour un service qui n'est pas une vue-modèle (partage).</summary>
+    internal static string ErrorTextOf(Exception ex) => ErrorText(ex);
+
     protected static string Describe(SpeakerException ste)
     {
         if (ste.NoRadioMirror)
@@ -110,8 +113,37 @@ public abstract partial class BaseViewModel : ObservableObject
             return Localization.Get("S_StereoCannotExtend");
         }
 
-        return null;
+        // Les codes du moteur Spotify ne valent que pour le lancement d'une playlist :
+        // ailleurs (une touche Spotify qu'on garde, par exemple), l'agent a sa
+        // propre phrase, plus juste, que l'appelant affiche.
+        return ex is SpeakerException { Path: { } path } && path.StartsWith(SpotifyPlayPath, StringComparison.Ordinal)
+            ? SpotifyFailureText(refusal.Code)
+            : null;
     }
+
+    /// <summary>Le lancement d'une playlist Spotify par l'agent (1.15.0).</summary>
+    private const string SpotifyPlayPath = "/api/spotify/play";
+
+    /// <summary>
+    /// Un refus ou un échec du moteur Spotify de STR (POST et GET /api/spotify/play),
+    /// dans la langue de l'application. Null pour un autre code.
+    /// </summary>
+    protected static string? SpotifyFailureText(string? code) => code switch
+    {
+        StrRefusal.SpotifyNotLoggedIn => Localization.Get("S_SpotifyPlayNotLoggedIn"),
+        StrRefusal.SpotifyPremiumRequired => Localization.Get("S_SpotifyPlayPremium"),
+        StrRefusal.SpotifyNoEngine => Localization.Get("S_SpotifyPlayNoEngine"),
+        StrRefusal.SpotifyUnsupportedContext => Localization.Get("S_SpotifyPlayUnsupported"),
+        StrRefusal.BoxGrouped => Localization.Get("S_SpotifyPlayGrouped"),
+        "spotify-not-reachable" => Localization.Get("S_SpotifyPlayNotReachable"),
+        "spotify-account-refused" => Localization.Get("S_SpotifyPlayAccountRefused"),
+        "spotify-stream-refused" or "spotify-play-failed" => Localization.Get("S_SpotifyPlayFailed"),
+        _ => null,
+    };
+
+    /// <summary>Un code d'échec Spotify connu, sinon la phrase générale.</summary>
+    protected static string SpotifyFailureOrGeneric(string? code)
+        => SpotifyFailureText(code) ?? Localization.Get("S_SpotifyPlayFailed");
 
     /// <summary>L'agent de cette enceinte est antérieur à la version minimale : pas de modification de groupe.</summary>
     protected static string AgentTooOldForGroups(SpeakerDevice device)

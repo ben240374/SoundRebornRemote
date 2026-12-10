@@ -1810,6 +1810,10 @@ public sealed partial class PlayerViewModel : BaseViewModel
     /// il passe à 0, et le second appui rend à chacune son niveau d'avant (voir
     /// <see cref="MuteByVolumeAsync"/>). Le groupe est relu au moment de l'appui
     /// quand l'écran ne le connaît pas encore.
+    ///
+    /// Avec l'agent 1.15.0, l'agent sait couper tout le groupe lui-même, sans
+    /// toucher aux volumes (POST /api/box/zone/mute) : c'est essayé d'abord, et
+    /// seules les enceintes qui n'ont pas suivi passent par leur volume.
     /// </summary>
     [RelayCommand]
     private async Task ToggleMuteAsync()
@@ -1858,6 +1862,31 @@ public sealed partial class PlayerViewModel : BaseViewModel
                 return;
             }
 
+            // Agent 1.15.0 : la sourdine du groupe par l'agent, enceinte par enceinte,
+            // sans toucher aux volumes. Ceux qui n'ont pas suivi passent ensuite par
+            // leur volume, comme avant. Une sourdine par le volume encore en cours
+            // (niveaux gardés) se lève comme elle a été posée.
+            var agentMutedSome = false;
+
+            if (device.HasAgent115 && device.Str is { } agentOfGroup && !members.Any(m => HasGroupMuteLevel(m.Ip)))
+            {
+                var stragglers = await ZoneMuteByAgentAsync(device, agentOfGroup, members, wanted).ConfigureAwait(true);
+
+                if (stragglers is not null)
+                {
+                    if (stragglers.Count == 0)
+                    {
+                        ScheduleZoneRefresh();
+                        _muteSetAt = DateTime.UtcNow;
+                        ShowInfo(null);
+                        return;
+                    }
+
+                    agentMutedSome = stragglers.Count < members.Count;
+                    members = stragglers;
+                }
+            }
+
             // Pour une enceinte sans niveau gardé (application réinstallée), la
             // moyenne des niveaux gardés des autres : mieux qu'une enceinte muette.
             var fallback = wanted ? 0 : RestoreFallback(members);
@@ -1889,7 +1918,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
             StatusMessage = Localization.Get("S_GroupMutePartly", string.Join(", ", failed));
 
             // Le maître (l'enceinte commandée) dit l'état affiché.
-            if (failed.Count == members.Count)
+            if (failed.Count == members.Count && !agentMutedSome)
             {
                 IsMuted = !wanted;
             }
@@ -1899,6 +1928,42 @@ public sealed partial class PlayerViewModel : BaseViewModel
             IsMuted = !wanted;
             ShowError(ex);
         }
+    }
+
+    /// <summary>
+    /// La sourdine du groupe par l'agent (POST /api/box/zone/mute). Renvoie les
+    /// membres qui n'ont pas suivi (vide : tous ont suivi), ou null quand l'agent
+    /// n'a pas pu le faire du tout : tout le groupe passe alors par le volume.
+    /// </summary>
+    private async Task<List<StrZoneMemberRef>?> ZoneMuteByAgentAsync(
+        SpeakerDevice device, StrApiClient agent, List<StrZoneMemberRef> members, bool wanted)
+    {
+        StrZoneMute answer;
+
+        try
+        {
+            answer = await agent.SetZoneMuteAsync(wanted).ConfigureAwait(true);
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+
+        if (answer.Members.Count == 0)
+        {
+            return null;
+        }
+
+        // L'agent se désigne par son adresse de bouclage : c'est l'enceinte commandée.
+        static string Reach(string? ip, string host)
+            => string.IsNullOrWhiteSpace(ip) || ip == "127.0.0.1" ? host : ip;
+
+        var followed = answer.Members
+            .Where(m => m.Answered && m.Muted == wanted)
+            .Select(m => Reach(m.Ip, device.Host))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        return members.Where(m => m.Ip is { } ip && !followed.Contains(ip)).ToList();
     }
 
     /// <summary>
@@ -3196,6 +3261,9 @@ public sealed partial class PlayerViewModel : BaseViewModel
         _pageVisible = true;
         _pollTimer ??= CreatePollTimer();
 
+        // Les touches de cet onglet se relisent aussi d'elles-mêmes (autre téléphone).
+        _presetsViewModel.BeginWatching();
+
         if (!_inBackground)
         {
             _pollTimer.Start();
@@ -3234,6 +3302,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
     {
         _pageVisible = false;
         _pollTimer?.Stop();
+        _presetsViewModel.EndWatching();
     }
 
     // ---------------------------------------------------------------- Arrière-plan
@@ -3260,6 +3329,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
         _inBackground = true;
         _pollTimer?.Stop();
         _progressTimer?.Stop();
+        _presetsViewModel.PauseWatching(true);
 
         _quietDevice = Device;
         _backgroundStop = _quietDevice?.Notifications.StopAsync() ?? Task.CompletedTask;
@@ -3279,6 +3349,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
         }
 
         _inBackground = false;
+        _presetsViewModel.PauseWatching(false);
 
         try
         {
