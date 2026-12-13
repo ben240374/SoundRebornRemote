@@ -72,3 +72,5 @@ desktop.ini
 ## les versionner alourdirait l'historique a chaque correction de texte.
 docs/manual/pdf/
 Claude outputs/
+
+Compile.ps1
