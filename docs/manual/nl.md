@@ -1,6 +1,6 @@
 # SoundReborn Remote — Handleiding
 
-Versie 1.15.0 · Android 7 en hoger
+Versie 1.16.0 · Android 7 en hoger
 
 > Talen: [Français](fr.md) · [English](en.md) · [Deutsch](de.md) · **Nederlands** · [Español](es.md) · [Italiano](it.md)
 
@@ -467,6 +467,8 @@ de agent en zegt de app op welke toets hij staat.
 
 **Bluetooth**, **AUX** en **Stand-by** bovenaan: drie rechtstreekse snelkoppelingen.
 
+**Bluetooth** (op een speaker met Bluetooth): **Apparaat koppelen** zet de speaker in koppelmodus; kies hem daarna in de Bluetooth-instellingen van de telefoon, tablet of computer. Zodra het apparaat gekoppeld is, schakelt de speaker vanzelf naar Bluetooth. **Apparaten vergeten** wist na bevestiging alle gekoppelde apparaten: elk moet daarna opnieuw gekoppeld worden.
+
 **Spotify** wordt niet vanuit deze app bediend. Open Spotify op je telefoon en kies de
 speaker in de apparaatkiezer (Spotify Connect): hij verschijnt daar zodra de STR-agent
 draait.
@@ -552,19 +554,23 @@ apart houdt, zou vervangen worden.
 
 Het blok **Groepsvolume** verschijnt alleen wanneer er een groep bestaat.
 
+**Stereopaar**: twee SoundTouch 10 spelen samen in stereo, de gekozen speaker links, de andere rechts. De kaart verschijnt alleen op een SoundTouch 10 met de STR-agent, die ook op de andere speaker moet draaien. Kies de **Rechter speaker**, geef desgewenst een naam en tik op **Paar maken**: beide speakers gaan aan en het paar wordt op elk gecontroleerd voordat het gemeld wordt; dat kan een minuut duren. Een speaker in een multiroomgroep kan geen paar vormen: hef eerst de groep op.
+
+Hoort de speaker bij een paar, dan toont de kaart de naam ervan. **Hernoemen** stuurt de nieuwe naam naar beide speakers (STR-agent 1.16.0). **Paar opheffen** maakt na bevestiging elke speaker weer zelfstandig. **Ontbinden** hoger op de pagina heft alleen de multiroomgroep op en laat het paar staan.
+
 ---
 
 ## 8. Het tabblad Instellingen
 
 ![Speakerinstellingen](../images/07-reglages-enceintes.jpg)
 
-De rubrieken **Taal** (met het thema), **Bediening vanaf de telefoon**, **Startvolume**, **Display van de speaker**, **Wekkers**, **Spotify & Deezer** en **Back-up** zijn ingeklapt: tik op de titel of op de pijl rechts om ze te openen of in te klappen. Bij elke start van de app zijn ze allemaal weer ingeklapt.
-
-Met STR-agent 1.15.0 kiezen twee knoppen onder **Huidig nummer** wanneer de titel verschijnt: **Altijd**, of **10 s bij elke wissel** (de titel verschijnt tien seconden bij elk nieuw nummer, daarna toont het scherm weer wat het gewoonlijk toont).
+De rubrieken **Taal** (met het thema), **Bediening vanaf de telefoon**, **Startvolume**, **Display van de speaker**, **Wekkers**, **Spotify & Deezer**, **Bibliotheek – toetsen** en **Back-up** zijn ingeklapt: tik op de titel of op de pijl rechts om ze te openen of in te klappen. Bij elke start van de app zijn ze allemaal weer ingeklapt.
 
 **Gekozen speaker**: naam, adres en model. Dit is de speaker die jij hebt gekozen — niet
 per se degene die de opdrachten krijgt. Volgt hij een groep, dan zegt een amberkleurige
 regel waar de opdrachten werkelijk heen gaan, en waarom.
+
+**Speaker hernoemen**: de nieuwe naam van de gekozen speaker, die je hier, in Spotify en in andere apps ziet. „&” wordt „+”, „<” en „>” worden verwijderd: met die tekens speelt de speaker geen Spotify of muziekbibliotheek meer. Met de STR-agent gaat de naam via hem.
 
 **Taal**: Nederlands, Frans, Engels, Duits, Spaans, Italiaans. De wijziging geldt meteen, zonder
 herstart, en wordt onthouden.
@@ -586,6 +592,8 @@ opgeslagen, toets leeg)** en **STR-logo bij het opstarten**. Alleen de regels di
 speaker kan, verschijnen; een speaker zonder display toont geen kaart. Elk vakje wordt
 opgeslagen zodra je het aantikt. **Hallo zeggen** toont een paar seconden HELLO en de naam
 van de speaker op zijn display: handig om te weten welke speaker welke is.
+
+Met STR-agent 1.15.0 kiezen twee knoppen onder **Huidig nummer** wanneer de titel verschijnt: **Altijd**, of **10 s bij elke wissel** (de titel verschijnt tien seconden bij elk nieuw nummer, daarna gaat het scherm uit; met **Tijd tijdens afspelen, bij Bluetooth en AUX** aangevinkt toont het in plaats daarvan de tijd).
 
 **Wekkers**: die van de gekozen speaker — een wekker laat alleen de speaker afgaan waarop
 hij is opgeslagen, ook in een groep. Elke wekker speelt een toets (1 tot 6, of 1 tot 6
@@ -622,6 +630,8 @@ nieuwer; bij STR is het nog bèta. De pagina noemt ook de duimtoetsen van de afs
 Met STR 1.10.0 of nieuwer toont de kaart **Deezer in huis** elke STR-speaker en zijn Deezer-aanmelding: die werkt, ontbreekt, wordt door Deezer geweigerd, of de speaker antwoordt niet; en of hij hetzelfde account gebruikt als de speaker van de pagina. **Hierheen kopiëren** stuurt de aanmelding die deze speaker bewaart naar een speaker met hetzelfde account waarop Deezer niet werkt; **Kopiëren naar alle die het nodig hebben** doet dat voor allemaal. Weigert Deezer de huidige aanmelding en bewaart STR een oudere van hetzelfde account, dan zet **Oudere aanmelding gebruiken** die terug.
 
 **Batterij** (SoundTouch Portable, STR-agent 1.10.2 of nieuwer): de lading van de gekozen speaker, het vakje **Pieptoon bij een bijna lege batterij** (de speaker piept bij 20 % en bij 10 %, alleen als hij aan staat), opgeslagen zodra je het aantikt, en **Pieptoon proberen**, dat de waarschuwing toont en meteen piept.
+
+**Bibliotheek – toetsen** (STR-agent 1.17.0): een toets met een map uit de muziekbibliotheek of een afspeellijst gaat normaal verder waar hij stopte. Met **Altijd bij het eerste nummer beginnen** begint elke druk opnieuw vooraan (met een willekeurig nummer bij shuffle). De instelling geldt voor de gekozen speaker en wordt bewaard zodra je het vakje aantikt.
 
 **Zoeken**: de netwerkscan en het handmatig invoeren van een IP-adres. Het zoeken vraagt
 eerst mDNS en doorzoekt het subnet alleen als dat niets oplevert. De scan blijft beperkt
@@ -675,10 +685,9 @@ bewaard. Een Spotify-toets speelt alleen als de speaker met hetzelfde Spotify-ac
 verbonden is. Bestanden van eerdere versies (alleen favorieten of alleen een speaker) zijn
 ook terug te zetten.
 
-**Update** (versie geïnstalleerd vanaf GitHub): hoogstens één keer per dag vraagt de
-app aan GitHub of er een nieuwere versie is; het vakje **Automatisch controleren** zet dat
+**Update** (versie geïnstalleerd vanaf GitHub): bij elke start vraagt de app aan GitHub of er een nieuwere versie is; het vakje **Automatisch controleren** zet dat
 uit. **Nu controleren** doet het op verzoek. Is er een, dan verschijnt ook een balk in het
-tabblad Afspelen (**Nieuw**, **Later**, **Installeren**). **Installeren** downloadt de APK,
+tabblad Afspelen (**Nieuw**, **Later**, **Installeren**). **Later** verbergt hem tot de volgende start. **Installeren** downloadt de APK,
 controleert dat grootte en SHA-256-vingerafdruk precies die van GitHub zijn, en opent dan
 het installatiescherm van Android, waar je bevestigt. De eerste keer vraagt Android om
 SoundReborn Remote toe te staan apps te installeren. Android weigert te installeren over
@@ -799,6 +808,7 @@ van de app** en importeer daarna het bestand.
 - **Willekeurig afspelen en herhalen voor een map:** alleen terwijl een map uit de muziekbibliotheek op de speaker speelt. **Verplaatsen in een nummer:** een nummer uit de muziekbibliotheek, terwijl het speelt.
 - **Deezer in huis: STR-agent 1.10.0 of nieuwer.**
 - **Batterij van de Portable: STR-agent 1.10.2 of nieuwer.**
+- **Stereopaar: twee SoundTouch 10, met de STR-agent op beide.** Een paar hernoemen vraagt agent 1.16.0; **Altijd bij het eerste nummer beginnen** agent 1.17.0.
 - **Gedeelde bestanden**: de telefoon serveert ze zelf. Als Android de app stopt (afspeelmelding uitgeschakeld, agressieve batterijbesparing), stopt het afspelen tijdens het lopende nummer.
 - **Widget**: hij werkt zichzelf niet bij; wijzigingen van elders (afstandsbediening, andere telefoon) verschijnen pas bij de volgende lezing.
 - **Sferen: hoogstens acht**, bewaard op deze telefoon (en in de back-up); een andere telefoon ziet ze niet.

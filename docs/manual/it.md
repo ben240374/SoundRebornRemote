@@ -1,6 +1,6 @@
 # SoundReborn Remote — Manuale d'uso
 
-Versione 1.15.0 · Android 7 e successivi
+Versione 1.16.0 · Android 7 e successivi
 
 > Lingue: [Français](fr.md) · [English](en.md) · [Deutsch](de.md) · [Nederlands](nl.md) · [Español](es.md) · **Italiano**
 
@@ -474,6 +474,8 @@ e l'app indica il tasto che la porta.
 
 **Bluetooth**, **AUX** e **Standby** in alto: tre scorciatoie dirette.
 
+**Bluetooth** (su un diffusore con Bluetooth): **Associa un dispositivo** mette il diffusore in modalità di associazione; poi sceglilo nelle impostazioni Bluetooth del telefono, del tablet o del computer. Una volta associato il dispositivo, il diffusore passa da solo al Bluetooth. **Dimentica i dispositivi** cancella, dopo conferma, tutti i dispositivi associati: ognuno dovrà essere associato di nuovo.
+
 **Spotify** non si comanda da questa app. Apri Spotify sul telefono e scegli il diffusore
 nel selettore dei dispositivi (Spotify Connect): compare lì non appena l'agente STR è in
 funzione.
@@ -558,19 +560,23 @@ Se nessun gruppo suona, è salvato un gruppo normale e tu spunti **Gruppo perman
 l'app chiede anche in questo caso: un gruppo permanente che l'agente tiene da parte dietro
 di esso verrebbe sostituito.
 
+**Coppia stereo**: due SoundTouch 10 suonano insieme in stereo, il diffusore selezionato a sinistra e l'altro a destra. La scheda compare solo su un SoundTouch 10 con l'agente STR, che deve girare anche sull'altro diffusore. Scegli il **Diffusore destro**, dai un nome se vuoi, poi **Crea la coppia**: entrambi i diffusori si accendono e la coppia viene verificata su ciascuno prima di essere annunciata, il che può richiedere un minuto. Un diffusore in un gruppo multiroom non può entrare in una coppia: sciogli prima il gruppo.
+
+Quando il diffusore fa parte di una coppia, la scheda ne mostra il nome. **Rinomina** invia il nuovo nome a entrambi i diffusori (agente STR 1.16.0). **Sciogli la coppia**, dopo conferma, rende ogni diffusore indipendente. **Sciogli**, più in alto, scioglie solo il gruppo multiroom e lascia la coppia com'è.
+
 ---
 
 ## 8. La scheda Impostazioni
 
 ![Impostazioni del diffusore](../images/07-reglages-enceintes.jpg)
 
-Le sezioni **Lingua** (con il tema), **Controllo dal telefono**, **Volume di avvio**, **Display del diffusore**, **Sveglie**, **Spotify e Deezer** e **Backup** sono chiuse: tocca il titolo o la freccia a destra per aprirle o chiuderle. A ogni avvio dell'app sono di nuovo tutte chiuse.
-
-Con l'agente STR 1.15.0, due pulsanti sotto **Brano in corso** scelgono quando compare il titolo: **Sempre**, oppure **10 s a ogni cambio** (il titolo compare per dieci secondi a ogni nuovo brano, poi lo schermo torna a ciò che mostra di solito).
+Le sezioni **Lingua** (con il tema), **Controllo dal telefono**, **Volume di avvio**, **Display del diffusore**, **Sveglie**, **Spotify e Deezer**, **Libreria – tasti** e **Backup** sono chiuse: tocca il titolo o la freccia a destra per aprirle o chiuderle. A ogni avvio dell'app sono di nuovo tutte chiuse.
 
 **Diffusore selezionato**: nome, indirizzo e modello. È il diffusore che hai scelto — non
 per forza quello che riceve i comandi. Quando segue un gruppo, una riga in ambra dice dove
 vanno davvero i comandi, e perché.
+
+**Rinomina il diffusore**: il nuovo nome del diffusore selezionato, quello che si vede qui, in Spotify e nelle altre app. «&» diventa «+», «<» e «>» vengono tolti: con questi caratteri il diffusore non riproduce più Spotify né la libreria musicale. Con l'agente STR, il nome passa da lui.
 
 **Lingua**: italiano, francese, inglese, tedesco, olandese, spagnolo. La modifica è
 immediata, senza riavvio, e viene ricordata.
@@ -592,6 +598,8 @@ vuoto)** e **Logo STR all'avvio**. Compaiono solo le righe che il diffusore sa f
 diffusore senza display non mostra la scheda. Ogni casella si salva appena la tocchi.
 **Saluta** mostra HELLO e il nome del diffusore sul suo display per qualche secondo: utile
 per capire quale diffusore è quale.
+
+Con l'agente STR 1.15.0, due pulsanti sotto **Brano in corso** scelgono quando compare il titolo: **Sempre**, oppure **10 s a ogni cambio** (il titolo compare per dieci secondi a ogni nuovo brano, poi lo schermo si spegne; con **Ora durante la riproduzione, in Bluetooth e AUX** spuntata, mostra invece l'ora).
 
 **Sveglie**: quelle del diffusore selezionato — una sveglia suona solo sul diffusore su cui
 è salvata, anche in un gruppo. Ogni sveglia riproduce un tasto (da 1 a 6, o da 1 a 6 premuto
@@ -628,6 +636,8 @@ Spotify o Deezer comprese. Deezer richiede STR 1.9.0 o successivo; in STR è anc
 Con STR 1.10.0 o successivo, la scheda **Deezer in casa** mostra ogni diffusore STR e il suo accesso Deezer: funziona, non c'è, Deezer lo rifiuta, o il diffusore non risponde; e se usa lo stesso account del diffusore della pagina. **Copia qui** invia l'accesso conservato da questo diffusore a un diffusore dello stesso account su cui Deezer non funziona; **Copia su tutti quelli che ne hanno bisogno** lo fa per tutti. Quando Deezer rifiuta l'accesso attuale e STR ne conserva uno precedente dello stesso account, **Usa l'accesso precedente** lo ripristina.
 
 **Batteria** (SoundTouch Portable, agente STR 1.10.2 o successivo): la carica del diffusore scelto, la casella **Segnale acustico quando la batteria è scarica** (il diffusore emette un segnale al 20 % e al 10 %, solo da acceso), salvata appena la tocchi, e **Prova il segnale**, che mostra l'avviso ed emette subito il segnale.
+
+**Libreria – tasti** (agente STR 1.17.0): un tasto con una cartella della libreria musicale o una playlist di solito riprende da dove si era fermato. Con **Inizia sempre dal primo brano**, ogni pressione riparte dall'inizio (da un brano a caso in riproduzione casuale). L'impostazione vale per il diffusore selezionato e si salva appena si tocca la casella.
 
 **Ricerca**: la ricerca nella rete, e l'inserimento manuale per indirizzo IP. La scoperta
 interroga prima mDNS e scandisce la sottorete solo se non trova nulla. La scansione è
@@ -685,10 +695,9 @@ ha rifiutato. Il gruppo permanente non viene salvato. Un tasto Spotify suona sol
 diffusore è collegato allo stesso account Spotify. Anche i file delle versioni precedenti
 (solo preferiti o solo diffusore) si ripristinano.
 
-**Aggiornamento** (versione installata da GitHub): al massimo una volta al giorno
-l'app chiede a GitHub se è uscita una versione più recente; la casella **Controlla
+**Aggiornamento** (versione installata da GitHub): a ogni avvio l'app chiede a GitHub se è uscita una versione più recente; la casella **Controlla
 automaticamente** lo disattiva. **Controlla ora** lo fa a richiesta. Se c'è, compare anche
-un avviso nella scheda Riproduzione (**Novità**, **Più tardi**, **Installa**). **Installa**
+un avviso nella scheda Riproduzione (**Novità**, **Più tardi**, **Installa**). **Più tardi** lo nasconde fino al prossimo avvio. **Installa**
 scarica l'APK, verifica che abbia esattamente dimensione e impronta SHA-256 pubblicate su
 GitHub, poi apre il programma di installazione di Android, dove confermi. La prima volta
 Android chiede di consentire a SoundReborn Remote di installare app. Android rifiuta di
@@ -809,6 +818,7 @@ Impostazioni → **Backup**, poi importa il file.
 - **Riproduzione casuale e ripetizione di una cartella:** solo mentre una cartella della libreria suona sul diffusore. **Spostarsi nel brano:** un brano della libreria, mentre suona.
 - **Deezer in casa: agente STR 1.10.0 o successivo.**
 - **Batteria del Portable: agente STR 1.10.2 o successivo.**
+- **Coppia stereo: due SoundTouch 10, con l'agente STR su entrambi.** Rinominare una coppia richiede l'agente 1.16.0; **Inizia sempre dal primo brano**, l'agente 1.17.0.
 - **File condivisi**: li serve il telefono stesso. Se Android ferma l'app (notifica di riproduzione disattivata, risparmio energetico aggressivo), la riproduzione si ferma durante il brano in corso.
 - **Widget**: non si aggiorna da solo; ciò che cambia altrove (telecomando, altro telefono) compare solo alla lettura successiva.
 - **Atmosfere: al massimo otto**, conservate in questo telefono (e nel backup); un altro telefono non le vede.

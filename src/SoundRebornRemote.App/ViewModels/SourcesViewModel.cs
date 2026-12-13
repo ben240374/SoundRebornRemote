@@ -69,6 +69,7 @@ public sealed partial class SourcesViewModel : BaseViewModel
 
         Sources.Clear();
         Recent.Clear();
+        HasBluetooth = false;
 
         if (device is null)
         {
@@ -88,6 +89,8 @@ public sealed partial class SourcesViewModel : BaseViewModel
                 // restent visibles mais l'interface les grise.
                 Sources.Add(source);
             }
+
+            UpdateBluetooth();
 
             if (device.Str is not null)
             {

@@ -29,6 +29,7 @@ public sealed partial class SettingsViewModel : BaseViewModel
         Alarms = new AlarmsViewModel(speakers);
         Display = new DisplaySettingsViewModel(speakers);
         Battery = new BatterySettingsViewModel(speakers);
+        FolderKeys = new FolderKeysSettingsViewModel(speakers);
 
         foreach (var speaker in Speakers.KnownSpeakers)
         {
@@ -94,6 +95,9 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
         // La batterie, sur une SoundTouch Portable.
         _ = Battery.LoadAsync();
+
+        // Les touches de dossier (agent 1.17.0).
+        _ = FolderKeys.LoadAsync();
     }
 
     /// <summary>Réveils et volume de départ de l'enceinte désignée.</summary>
@@ -104,6 +108,9 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
     /// <summary>Batterie de l'enceinte désignée (SoundTouch Portable).</summary>
     public BatterySettingsViewModel Battery { get; }
+
+    /// <summary>Touches de dossier de l'enceinte désignée : toujours au premier morceau (agent 1.17.0).</summary>
+    public FolderKeysSettingsViewModel FolderKeys { get; }
 
     /// <summary>Vrai quand les commandes partent vers le maître du groupe, pas vers la sélection.</summary>
     [ObservableProperty]
@@ -274,7 +281,7 @@ public sealed partial class SettingsViewModel : BaseViewModel
     /// </summary>
     public bool ShowLatestQr => UpdateViewModel.IsAvailable;
 
-    /// <summary>« V1.15.0 », sous le nom de l'application dans « À propos ».</summary>
+    /// <summary>« V1.16.0 », sous le nom de l'application dans « À propos ».</summary>
     public string VersionNumber
     {
         get

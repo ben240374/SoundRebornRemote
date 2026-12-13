@@ -48,6 +48,12 @@ public static class AgentRequirement
     /// </summary>
     public static Version Release115 { get; } = new(1, 15, 0);
 
+    /// <summary>Renommer une paire stéréo (POST /api/box/zone/stereo-name) : agent 1.16.0.</summary>
+    public static Version StereoNames { get; } = new(1, 16, 0);
+
+    /// <summary>« 1.16.0 », pour les messages.</summary>
+    public static string StereoNamesLabel => $"{StereoNames.Major}.{StereoNames.Minor}.{StereoNames.Build}";
+
     /// <summary>
     /// Lit « v1.6.3 », « 1.6.3 », « 1.6.3-beta » ou « 1.6 ». Null quand le texte
     /// ne commence pas par au moins deux nombres séparés par un point : une version

@@ -49,6 +49,14 @@ public sealed class StrApiClient
     /// </summary>
     public static TimeSpan WakeTimeout { get; set; } = TimeSpan.FromSeconds(25);
 
+    /// <summary>
+    /// Budget de la création et de la suppression d'une paire stéréo. Le firmware
+    /// travaille une vingtaine de secondes avant de répondre à /addGroup, puis
+    /// l'agent vérifie la paire sur les deux enceintes (jusqu'à 15 s) après les
+    /// avoir réveillées : l'outil PC de STR attend 90 s, on fait de même.
+    /// </summary>
+    public static TimeSpan StereoTimeout { get; set; } = TimeSpan.FromSeconds(90);
+
     private static CancellationTokenSource Budget(TimeSpan? timeout, CancellationToken ct)
     {
         var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -243,6 +251,7 @@ public sealed class StrApiClient
                 Permanent = ReadFlag(root, "permanent", "Permanent", "sticky") ?? false,
                 Stereo = ReadStereoFlag(root),
                 StereoName = ReadStereoName(root),
+                StereoMemberIps = ReadStereoMembers(root),
                 Remembered = ReadRemembered(root),
             };
         }
@@ -303,6 +312,36 @@ public sealed class StrApiClient
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// Les adresses des membres de la paire : « stereo.members[].ip », la forme
+    /// /getGroup que l'agent recopie. Une entrée sans adresse est ignorée.
+    /// </summary>
+    private static IReadOnlyList<string> ReadStereoMembers(JsonElement root)
+    {
+        if (!root.TryGetProperty("stereo", out var stereo) ||
+            stereo.ValueKind != JsonValueKind.Object ||
+            !stereo.TryGetProperty("members", out var members) ||
+            members.ValueKind != JsonValueKind.Array)
+        {
+            return Array.Empty<string>();
+        }
+
+        var ips = new List<string>();
+
+        foreach (var member in members.EnumerateArray())
+        {
+            if (member.ValueKind == JsonValueKind.Object &&
+                ReadText(member, "ip") is { } ip &&
+                !string.IsNullOrWhiteSpace(ip) &&
+                !ips.Contains(ip.Trim(), StringComparer.OrdinalIgnoreCase))
+            {
+                ips.Add(ip.Trim());
+            }
+        }
+
+        return ips;
     }
 
     /// <summary>
@@ -685,6 +724,126 @@ public sealed class StrApiClient
         => PostJsonAsync("/api/box/zone", request, ct, WakeTimeout);
 
     /// <summary>
+    /// POST /api/box/zone avec « stereo : true » — crée une paire stéréo dont
+    /// l'enceinte de cette requête est la gauche. Un 200 ne vaut pas succès :
+    /// l'agent répond 200 avec <c>ok:false</c> quand la paire ne s'est pas formée
+    /// (enceinte dans un groupe, groupe permanent enregistré, firmware qui refuse,
+    /// partenaire qui n'a rien gardé). Un refus franc (400, 409, 502) lève une
+    /// <see cref="SpeakerException"/>.
+    /// </summary>
+    public async Task<StrStereoPairResult> CreateStereoPairAsync(StrStereoPairRequest request, CancellationToken ct = default)
+    {
+        var text = await PostJsonReadAsync("/api/box/zone", request, ct, StereoTimeout).ConfigureAwait(false);
+        return ReadStereoPair(text);
+    }
+
+    private static StrStereoPairResult ReadStereoPair(string body)
+    {
+        if (string.IsNullOrWhiteSpace(body))
+        {
+            // Rien ne dit que la paire existe : on ne l'annonce pas formée.
+            return new StrStereoPairResult { Ok = false };
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(body);
+            var root = document.RootElement;
+
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                return new StrStereoPairResult { Ok = false };
+            }
+
+            return new StrStereoPairResult
+            {
+                Ok = ReadFlag(root, "ok") ?? false,
+                Error = ReadText(root, "error"),
+                Reason = ReadText(root, "reason"),
+                // « inZone » est une liste d'adresses ; « storedGroup » décrit le
+                // groupe enregistré. Leur seule présence suffit.
+                InZone = IsPresent(root, "inZone"),
+                StoredGroup = IsPresent(root, "storedGroup"),
+                Name = ReadText(root, "name"),
+                PartnerIp = ReadText(root, "partnerIP"),
+                CanonicalGroup = ReadText(root, "canonicalGroup"),
+                PartnerMargeSynced = ReadFlag(root, "partnerMargeSynced"),
+                PartnerMargeCleared = ReadFlag(root, "partnerMargeCleared"),
+            };
+        }
+        catch (JsonException)
+        {
+            return new StrStereoPairResult { Ok = false };
+        }
+    }
+
+    /// <summary>Vrai quand le champ existe et dit quelque chose : ni null, ni faux, ni liste vide.</summary>
+    private static bool IsPresent(JsonElement root, string name)
+    {
+        if (!root.TryGetProperty(name, out var value))
+        {
+            return false;
+        }
+
+        return value.ValueKind switch
+        {
+            JsonValueKind.Null or JsonValueKind.Undefined or JsonValueKind.False => false,
+            JsonValueKind.Array => value.GetArrayLength() > 0,
+            JsonValueKind.String => !string.IsNullOrWhiteSpace(value.GetString()),
+            _ => true,
+        };
+    }
+
+    /// <summary>
+    /// POST /api/box/zone/stereo-name (agent 1.16.0) — renomme la paire dont cette
+    /// enceinte fait partie. Chaque moitié garde sa copie de la fiche : il faut
+    /// l'envoyer aux DEUX enceintes. 409 quand l'enceinte ne garde aucune paire.
+    /// </summary>
+    public async Task SetStereoNameAsync(string name, CancellationToken ct = default)
+        => await PostJsonReadAsync("/api/box/zone/stereo-name", new { name }, ct).ConfigureAwait(false);
+
+    /// <summary>
+    /// POST /api/marge/group — pose chez la partenaire le document de la paire que
+    /// l'agent de gauche n'a pas pu lui transmettre. Au mieux : faux sur tout échec.
+    /// Seule une réponse JSON prouve que la fiche est posée ; un agent trop ancien
+    /// répond 200 avec sa page d'accueil.
+    /// </summary>
+    public async Task<bool> SetPairDocumentAsync(string xml, CancellationToken ct = default)
+    {
+        try
+        {
+            using var content = new StringContent(xml, Encoding.UTF8, "application/xml");
+            using var cts = Budget(null, ct);
+            using var response = await _http.PostAsync(BaseUrl + "/api/marge/group", content, cts.Token).ConfigureAwait(false);
+            return IsJsonSuccess(response);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>DELETE /api/marge/group — efface chez la partenaire la fiche d'une paire défaite. Au mieux.</summary>
+    public async Task<bool> ClearPairDocumentAsync(CancellationToken ct = default)
+    {
+        try
+        {
+            using var cts = Budget(null, ct);
+            using var response = await _http.DeleteAsync(BaseUrl + "/api/marge/group", cts.Token).ConfigureAwait(false);
+            return IsJsonSuccess(response);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException)
+        {
+            return false;
+        }
+    }
+
+    private static bool IsJsonSuccess(HttpResponseMessage response)
+        => response.StatusCode == HttpStatusCode.OK &&
+           response.Content.Headers.ContentType?.MediaType is { } type &&
+           type.StartsWith("application/json", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
     /// DELETE /api/box/zone — défait le groupe en cours.
     ///
     /// Un 200 ne vaut pas succès. L'agent répond 200 avec <c>ok:false</c> et le
@@ -706,7 +865,8 @@ public sealed class StrApiClient
             _ => "",
         };
 
-        using var cts = Budget(null, ct);
+        // Défaire une paire touche le firmware des deux enceintes : budget de paire.
+        using var cts = Budget(stereo ? StereoTimeout : null, ct);
         using var response = await _http.DeleteAsync(BaseUrl + "/api/box/zone" + query, cts.Token).ConfigureAwait(false);
         await EnsureSuccessAsync(response, "/api/box/zone", cts.Token).ConfigureAwait(false);
 
@@ -747,6 +907,10 @@ public sealed class StrApiClient
                         error.ValueKind == JsonValueKind.String
                     ? error.GetString()
                     : null,
+                NoPair = ReadFlag(root, "noPair") ?? false,
+                Stereo = ReadFlag(root, "stereo") ?? false,
+                PartnerIp = ReadText(root, "partnerIP"),
+                PartnerMargeCleared = ReadFlag(root, "partnerMargeCleared"),
             };
         }
         catch (JsonException)
@@ -1416,6 +1580,69 @@ public sealed class StrApiClient
     /// </summary>
     public async Task<StrBattery> GetBatteryAsync(CancellationToken ct = default)
         => StrBattery.Parse(await GetStringAsync("/api/box/battery", ct, BatteryTimeout).ConfigureAwait(false));
+
+    /// <summary>
+    /// PUT /api/box/name {"name"} — renomme l'enceinte. L'agent nettoie le nom comme
+    /// <see cref="SpeakerName.Sanitise"/>, l'écrit sur le firmware, recolle le compte
+    /// que le firmware remet à zéro à chaque changement de nom, et répond le nom
+    /// retenu. Renvoie ce nom ; à défaut, celui qu'on a envoyé, nettoyé.
+    /// </summary>
+    public async Task<string> SetSpeakerNameAsync(string name, CancellationToken ct = default)
+    {
+        var clean = SpeakerName.Sanitise(name);
+        using var content = new StringContent(JsonSerializer.Serialize(new { name = clean }, JsonOptions), Encoding.UTF8, "application/json");
+        using var cts = Budget(null, ct);
+        using var response = await _http.PutAsync(BaseUrl + "/api/box/name", content, cts.Token).ConfigureAwait(false);
+        await EnsureSuccessAsync(response, "/api/box/name", cts.Token).ConfigureAwait(false);
+
+        var body = await response.Content.ReadAsStringAsync(cts.Token).ConfigureAwait(false);
+
+        try
+        {
+            using var document = JsonDocument.Parse(string.IsNullOrWhiteSpace(body) ? "{}" : body);
+
+            if (document.RootElement.ValueKind == JsonValueKind.Object &&
+                ReadText(document.RootElement, "name") is { } stored &&
+                !string.IsNullOrWhiteSpace(stored))
+            {
+                return stored.Trim();
+            }
+        }
+        catch (JsonException)
+        {
+            // Réponse illisible d'un agent plus ancien : le nom envoyé fait foi.
+        }
+
+        return clean;
+    }
+
+    /// <summary>
+    /// GET /api/box/folder-keys-from-top (agent 1.17.0) — chaque appui sur une touche
+    /// de dossier ou de liste repart-il du premier morceau ? Null quand l'agent ne
+    /// connaît pas ce réglage (agent plus ancien : 404) ou ne le dit pas pris en charge.
+    /// </summary>
+    public async Task<bool?> GetFolderKeysFromTopAsync(CancellationToken ct = default)
+    {
+        using var document = await GetJsonDocumentAsync("/api/box/folder-keys-from-top", ct).ConfigureAwait(false);
+
+        if (document is null || document.RootElement.ValueKind != JsonValueKind.Object)
+        {
+            return null;
+        }
+
+        var root = document.RootElement;
+
+        if (ReadFlag(root, "supported") != true)
+        {
+            return null;
+        }
+
+        return ReadFlag(root, "enabled") ?? false;
+    }
+
+    /// <summary>PUT /api/box/folder-keys-from-top {"enabled"} : le réglage, pour cette enceinte.</summary>
+    public Task SetFolderKeysFromTopAsync(bool enabled, CancellationToken ct = default)
+        => PutJsonAsync("/api/box/folder-keys-from-top", new { enabled }, ct);
 
     /// <summary>PUT /api/box/battery {"warnTone"} : le bip de batterie faible (à 20 % et 10 %).</summary>
     public Task SetBatteryWarnToneAsync(bool on, CancellationToken ct = default)

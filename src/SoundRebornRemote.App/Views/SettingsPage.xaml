@@ -33,6 +33,10 @@
                     <Label Text="{Binding RedirectNote}" Style="{StaticResource CaptionLabel}"
                            TextColor="{StaticResource Warning}" LineBreakMode="WordWrap"
                            IsVisible="{Binding IsRedirected}" />
+
+                    <!-- Le nom de l'enceinte désignée : dans l'application, l'app Bose et Spotify. -->
+                    <Button Text="{DynamicResource L_SpeakerRename}" Command="{Binding RenameSpeakerCommand}"
+                            Style="{StaticResource QuietButton}" HorizontalOptions="Start" Margin="0,4,0,0" />
                 </VerticalStackLayout>
             </Border>
 
@@ -606,6 +610,34 @@
                                    FontSize="13" LineBreakMode="WordWrap"
                                    IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}" />
                         </VerticalStackLayout>
+                    </Border>
+                </ContentView>
+            </ContentView>
+
+            <!--
+                « Bibliothèque – touches » de l'enceinte DÉSIGNÉE (agent STR 1.17.0) : chaque appui
+                sur une touche de dossier repart du premier morceau. Rubrique repliable, cachée
+                quand l'agent ne connaît pas le réglage.
+            -->
+            <ContentView IsVisible="{Binding FolderKeys.IsAvailable}">
+                <ContentView BindingContext="{Binding FolderKeys}">
+                    <Border x:DataType="vm:FolderKeysSettingsViewModel" Style="{StaticResource Card}">
+                        <views:CollapsibleSection Title="{DynamicResource L_FolderKeysTitle}">
+                            <VerticalStackLayout Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding FromTop, Mode=TwoWay}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{DynamicResource L_FolderKeysFromTop}" Style="{StaticResource SubtitleLabel}"
+                                           VerticalOptions="Center" LineBreakMode="WordWrap" />
+                                </Grid>
+
+                                <Label Text="{DynamicResource L_FolderKeysNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+
+                                <Label Text="{Binding StatusMessage}"
+                                       TextColor="{Binding IsError, Converter={StaticResource ErrorColor}}"
+                                       FontSize="13" LineBreakMode="WordWrap"
+                                       IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}" />
+                            </VerticalStackLayout>
+                        </views:CollapsibleSection>
                     </Border>
                 </ContentView>
             </ContentView>

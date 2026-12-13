@@ -104,6 +104,7 @@ public sealed partial class MultiroomViewModel : BaseViewModel
             IsGrouped = false;
             CanUseGroupVolume = false;
             HasCandidates = false;
+            ResetStereo(canUse: false);
             return;
         }
 
@@ -165,6 +166,8 @@ public sealed partial class MultiroomViewModel : BaseViewModel
             {
                 await LoadGroupVolumeAsync().ConfigureAwait(true);
             }
+
+            await LoadStereoAsync(device).ConfigureAwait(true);
         }
         catch (Exception ex)
         {

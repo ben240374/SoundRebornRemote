@@ -125,8 +125,29 @@ public sealed class BoseApiClient
     public Task SetBassAsync(int bass, CancellationToken ct = default)
         => PostXmlAsync("/bass", $"<bass>{bass.ToString(CultureInfo.InvariantCulture)}</bass>", ct);
 
+    /// <summary>
+    /// POST /name. Le nom passe d'abord par <see cref="SpeakerName.Sanitise"/> : un
+    /// « &amp; » enregistré tel quel empêche le lecteur UPnP du firmware de redémarrer.
+    /// Sert sans agent STR ; avec l'agent, passer par lui (il recolle aussi le
+    /// compte que le firmware remet à zéro à chaque changement de nom).
+    /// </summary>
     public Task SetNameAsync(string name, CancellationToken ct = default)
-        => PostXmlAsync("/name", $"<name>{Xml.Escape(name)}</name>", ct);
+        => PostXmlAsync("/name", $"<name>{Xml.Escape(SpeakerName.Sanitise(name))}</name>", ct);
+
+    /// <summary>
+    /// GET /enterBluetoothPairing : l'enceinte passe en mode appairage et attend un
+    /// appareil. Une fois l'appareil appairé, elle bascule d'elle-même sur Bluetooth.
+    /// Un modèle sans Bluetooth refuse (erreur du firmware).
+    /// </summary>
+    public Task EnterBluetoothPairingAsync(CancellationToken ct = default)
+        => GetXmlAsync("/enterBluetoothPairing", ct);
+
+    /// <summary>
+    /// GET /clearBluetoothPaired : oublie TOUS les appareils appairés. Chacun devra
+    /// être appairé de nouveau. Certaines enceintes jouent une tonalité descendante.
+    /// </summary>
+    public Task ClearBluetoothPairedAsync(CancellationToken ct = default)
+        => GetXmlAsync("/clearBluetoothPaired", ct);
 
     /// <summary>
     /// Appui complet sur une touche : le firmware attend un « press » puis un « release ».

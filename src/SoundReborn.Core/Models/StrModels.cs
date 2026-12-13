@@ -331,6 +331,67 @@ public sealed class StrZoneFormRequest
     // « name » disparaît avec lui : il ne servait qu'à nommer la paire.
 }
 
+/// <summary>
+/// Corps de POST /api/box/zone qui CRÉE une paire stéréo (deux SoundTouch 10,
+/// l'une à gauche, l'autre à droite). Type distinct de <see cref="StrZoneFormRequest"/>
+/// à dessein : « stereo : true » est un ordre de l'agent, jamais un attribut de
+/// groupe, et seul ce type-ci peut l'envoyer.
+/// </summary>
+public sealed class StrStereoPairRequest
+{
+    /// <summary>L'enceinte de gauche : c'est elle qui reçoit la requête et mène la paire.</summary>
+    [JsonPropertyName("master")] public StrZoneMemberRef Master { get; set; } = new();
+
+    /// <summary>L'enceinte de droite, seule. L'agent refuse deux partenaires (400).</summary>
+    [JsonPropertyName("slaves")] public List<StrZoneMemberRef> Slaves { get; set; } = new();
+
+    [JsonPropertyName("mode")] public string Mode { get; set; } = "native";
+
+    [JsonPropertyName("stereo")] public bool Stereo => true;
+
+    /// <summary>Nom de la paire ; null ou vide : l'agent la nomme « Stereo pair ».</summary>
+    [JsonPropertyName("name")] public string? Name { get; set; }
+}
+
+/// <summary>
+/// Réponse de l'agent à la création d'une paire stéréo. L'agent répond 200 même
+/// quand la paire ne s'est pas formée : c'est « ok » qui tranche.
+/// </summary>
+public sealed class StrStereoPairResult
+{
+    public bool Ok { get; init; }
+
+    /// <summary>La phrase de l'agent (en anglais) quand la paire ne s'est pas formée.</summary>
+    public string? Error { get; init; }
+
+    /// <summary>« partnerUnreachable » ou « partnerDidNotStore » : la paire a été défaite aussitôt.</summary>
+    public string? Reason { get; init; }
+
+    /// <summary>Refus : une des deux enceintes est dans un groupe multi-pièces vivant.</summary>
+    public bool InZone { get; init; }
+
+    /// <summary>Refus : l'enceinte garde un groupe permanent que la paire écraserait.</summary>
+    public bool StoredGroup { get; init; }
+
+    /// <summary>Le nom que les enceintes ont retenu, quand l'agent le renvoie.</summary>
+    public string? Name { get; init; }
+
+    public string? PartnerIp { get; init; }
+
+    /// <summary>
+    /// Le document de la paire que l'agent n'a pas pu poser lui-même chez la
+    /// partenaire (les agents de la série I ne se parlent pas) : l'application le
+    /// relaie. Null quand rien n'est à relayer.
+    /// </summary>
+    public string? CanonicalGroup { get; init; }
+
+    /// <summary>Faux ou absent : le document n'a pas atteint la partenaire.</summary>
+    public bool? PartnerMargeSynced { get; init; }
+
+    /// <summary>Après une paire défaite par l'agent : vrai quand la partenaire est déjà nettoyée.</summary>
+    public bool? PartnerMargeCleared { get; init; }
+}
+
 /// <summary>Une suiveuse du groupe que l'agent garde en mémoire quand aucun groupe n'est vivant.</summary>
 public sealed class StrRememberedMember
 {
@@ -360,6 +421,12 @@ public sealed class StrZoneFacts
     public bool Stereo { get; init; }
 
     public string? StereoName { get; init; }
+
+    /// <summary>
+    /// Les adresses des deux moitiés de la paire, telles que l'agent les lit sur le
+    /// firmware (/getGroup). Vide hors paire, ou quand l'agent ne les donne pas.
+    /// </summary>
+    public IReadOnlyList<string> StereoMemberIps { get; init; } = Array.Empty<string>();
 
     /// <summary>
     /// Les suiveuses du groupe enregistré, quand AUCUN groupe n'est vivant. Vide
@@ -418,6 +485,18 @@ public sealed class StrDissolveResult
     public bool StereoPairKept { get; init; }
 
     public string? Error { get; init; }
+
+    /// <summary>« Défaire la paire » : l'agent a cherché une paire et n'en a pas trouvé.</summary>
+    public bool NoPair { get; init; }
+
+    /// <summary>La réponse porte sur une paire stéréo (« stereo : true »).</summary>
+    public bool Stereo { get; init; }
+
+    /// <summary>La partenaire de la paire défaite, quand l'agent la nomme.</summary>
+    public string? PartnerIp { get; init; }
+
+    /// <summary>Faux ou absent : la fiche de la paire reste à effacer chez la partenaire.</summary>
+    public bool? PartnerMargeCleared { get; init; }
 }
 
 /// <summary>

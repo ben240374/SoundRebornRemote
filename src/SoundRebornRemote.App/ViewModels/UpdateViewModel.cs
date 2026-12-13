@@ -9,7 +9,8 @@ namespace SoundRebornRemote.App.ViewModels;
 /// Mise à jour de l'application depuis les versions publiées sur GitHub : la carte
 /// « Mise à jour » des Réglages et la bannière de l'onglet Lecture.
 ///
-/// - Au démarrage, une vérification au plus une fois par jour, qu'on peut couper.
+/// - Au démarrage, une vérification à chaque lancement, qu'on peut couper ; « Plus tard »
+///   cache la bannière jusqu'au lancement suivant.
 /// - « Vérifier maintenant » fait la même chose à la demande.
 /// - « Installer » télécharge l'APK de la version, contrôle sa taille et son
 ///   empreinte SHA-256 contre celles que GitHub publie, puis ouvre l'installateur
@@ -26,10 +27,18 @@ public sealed partial class UpdateViewModel : BaseViewModel
     /// <summary>« Vérifier automatiquement » ; la même clé sert à l'agent STR (AgentUpdateViewModel).</summary>
     public const string AutoKey = "update_auto";
     private const string LastCheckKey = "update_last_check";
-    private const string SkippedKey = "update_skipped";
 
-    /// <summary>Délai minimal entre deux vérifications automatiques.</summary>
+    /// <summary>
+    /// Une application restée ouverte (ou en arrière-plan) plus longtemps que cela
+    /// revérifie au retour sur l'onglet Lecture ; sinon, une fois par lancement.
+    /// </summary>
     public static readonly TimeSpan AutoInterval = TimeSpan.FromHours(24);
+
+    /// <summary>La vérification automatique de ce lancement (null : pas encore faite).</summary>
+    private DateTimeOffset? _launchCheck;
+
+    /// <summary>La version écartée par « Plus tard », pour ce lancement seulement.</summary>
+    private string? _dismissedTag;
 
     private readonly AppUpdateClient _client;
     private readonly IAppInstaller _installer;
@@ -84,7 +93,7 @@ public sealed partial class UpdateViewModel : BaseViewModel
 
     public string CurrentVersionText => Localization.Get("L_UpdateInstalled", _currentVersionLabel);
 
-    /// <summary>« Vérifier automatiquement » : une fois par jour au plus, au démarrage.</summary>
+    /// <summary>« Vérifier automatiquement » : à chaque lancement de l'application.</summary>
     [ObservableProperty]
     private bool _autoCheck;
 
@@ -104,7 +113,7 @@ public sealed partial class UpdateViewModel : BaseViewModel
 
     public string UpdateTitle => Available is null ? "" : Localization.Get("L_UpdateAvailable", Available.Version.ToString(3));
 
-    /// <summary>« Plus tard » sur la bannière : elle ne revient pas pour cette version.</summary>
+    /// <summary>« Plus tard » sur la bannière : cachée jusqu'au prochain lancement.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowBanner))]
     private bool _bannerDismissed;
@@ -127,8 +136,10 @@ public sealed partial class UpdateViewModel : BaseViewModel
     private bool _canOpenPage;
 
     /// <summary>
-    /// Vérification au démarrage : si elle est permise et que la dernière date d'au
-    /// moins un jour. Silencieuse : un échec ne dit rien, on réessaiera demain.
+    /// Vérification au démarrage : à chaque lancement de l'application, si elle est
+    /// permise (et de nouveau si l'application reste ouverte plus d'un jour). Le
+    /// retour sur l'onglet Lecture ne revérifie pas. Silencieuse : un échec ne dit
+    /// rien, on réessaiera au lancement suivant.
     /// </summary>
     public async Task AutoCheckAsync()
     {
@@ -139,13 +150,12 @@ public sealed partial class UpdateViewModel : BaseViewModel
 
         var now = _clock.GetUtcNow();
 
-        if (DateTimeOffset.TryParse(Preferences.Default.Get(LastCheckKey, ""), System.Globalization.CultureInfo.InvariantCulture,
-                System.Globalization.DateTimeStyles.RoundtripKind, out var last) &&
-            now - last < AutoInterval && now >= last)
+        if (_launchCheck is { } last && now - last < AutoInterval && now >= last)
         {
             return;
         }
 
+        _launchCheck = now;
         Preferences.Default.Set(LastCheckKey, now.ToString("O", System.Globalization.CultureInfo.InvariantCulture));
 
         try
@@ -201,20 +211,19 @@ public sealed partial class UpdateViewModel : BaseViewModel
         var newer = latest is not null && latest.Version > _current ? latest : null;
 
         Available = newer;
-        BannerDismissed = newer is not null && Preferences.Default.Get(SkippedKey, "") == newer.Tag;
+        BannerDismissed = newer is not null && _dismissedTag == newer.Tag;
 
         return newer;
     }
 
-    /// <summary>« Plus tard » : la bannière disparaît jusqu'à la version suivante.</summary>
+    /// <summary>
+    /// « Plus tard » : la bannière disparaît pour ce lancement. Au lancement suivant,
+    /// la même version est proposée de nouveau.
+    /// </summary>
     [RelayCommand]
     private void Later()
     {
-        if (Available is not null)
-        {
-            Preferences.Default.Set(SkippedKey, Available.Tag);
-        }
-
+        _dismissedTag = Available?.Tag;
         BannerDismissed = true;
     }
 

@@ -110,7 +110,7 @@ footer a { color: var(--muted); }
 </div></header>
 <div class="wrap">
 <h1 id="soundreborn-remote--handbuch">SoundReborn Remote — Handbuch</h1>
-<p>Version 1.15.0 · Android 7 und neuer</p>
+<p>Version 1.16.0 · Android 7 und neuer</p>
 <ul class="langbar"><li><a href="fr.html">Français</a></li><li><a href="en.html">English</a></li><li><a href="de.html" aria-current="page">Deutsch</a></li><li><a href="nl.html">Nederlands</a></li><li><a href="es.html">Español</a></li><li><a href="it.html">Italiano</a></li></ul><hr />
 <h2 id="inhalt">Inhalt</h2>
 <ol>
@@ -466,6 +466,7 @@ gespeichert, lehnt der Agent ab, und die App nennt die Taste, auf der er liegt.<
 <h2 id="6-der-reiter-quellen">6. Der Reiter Quellen</h2>
 <p><img alt="Quellen" src="../images/04-sources.jpg" /></p>
 <p><strong>Bluetooth</strong>, <strong>AUX</strong> und <strong>Standby</strong> oben: drei direkte Verknüpfungen.</p>
+<p><strong>Bluetooth</strong> (auf einem Lautsprecher mit Bluetooth): <strong>Gerät koppeln</strong> versetzt den Lautsprecher in den Kopplungsmodus; wähle ihn dann in den Bluetooth-Einstellungen von Handy, Tablet oder Computer. Sobald das Gerät gekoppelt ist, schaltet der Lautsprecher von selbst auf Bluetooth. <strong>Geräte vergessen</strong> löscht nach einer Rückfrage alle gekoppelten Geräte: Jedes muss danach neu gekoppelt werden.</p>
 <p><strong>Spotify</strong> wird nicht aus dieser App gesteuert. Öffne Spotify auf dem Telefon und wähle
 den Lautsprecher in der Geräteauswahl (Spotify Connect): Er erscheint dort, sobald der
 STR-Agent läuft.</p>
@@ -531,13 +532,16 @@ und fragt nach, bevor sie an ihrer Stelle eine andere bildet.</p>
 <p>Spielt keine Gruppe, ist eine normale Gruppe gespeichert und du setzt das Häkchen bei
 <strong>Dauerhafte Gruppe</strong>, fragt die App ebenfalls nach: Eine dauerhafte Gruppe, die der Agent
 dahinter zurückhält, würde ersetzt.</p>
+<p><strong>Stereopaar</strong>: Zwei SoundTouch 10 spielen zusammen in Stereo, der ausgewählte Lautsprecher links, der andere rechts. Die Karte erscheint nur auf einem SoundTouch 10 mit STR-Agent, der auch auf dem anderen Lautsprecher laufen muss. Wähle den <strong>Rechten Lautsprecher</strong>, gib bei Bedarf einen Namen ein, dann <strong>Paar erstellen</strong>: Beide Lautsprecher schalten sich ein, und das Paar wird auf jedem geprüft, bevor es gemeldet wird; das kann eine Minute dauern. Ein Lautsprecher in einer Multiroom-Gruppe kann kein Paar bilden: Löse zuerst die Gruppe auf.</p>
+<p>Gehört der Lautsprecher zu einem Paar, zeigt die Karte dessen Namen. <strong>Umbenennen</strong> schickt den neuen Namen an beide Lautsprecher (STR-Agent 1.16.0). <strong>Paar auflösen</strong> macht nach einer Rückfrage jeden Lautsprecher wieder unabhängig. <strong>Auflösen</strong> weiter oben löst nur die Multiroom-Gruppe auf und lässt das Paar bestehen.</p>
 <hr />
 <h2 id="8-der-reiter-einstellungen">8. Der Reiter Einstellungen</h2>
 <p><img alt="Lautsprecher-Einstellungen" src="../images/07-reglages-enceintes.jpg" /></p>
-<p>Die Abschnitte <strong>Sprache</strong> (mit dem Thema), <strong>Steuerung vom Telefon</strong>, <strong>Startlautstärke</strong>, <strong>Lautsprecher-Display</strong>, <strong>Wecker</strong>, <strong>Spotify &amp; Deezer</strong> und <strong>Sicherung</strong> sind eingeklappt: Ein Tippen auf den Titel oder den Pfeil rechts klappt sie auf oder zu. Bei jedem Start der App sind alle wieder eingeklappt.</p>
+<p>Die Abschnitte <strong>Sprache</strong> (mit dem Thema), <strong>Steuerung vom Telefon</strong>, <strong>Startlautstärke</strong>, <strong>Lautsprecher-Display</strong>, <strong>Wecker</strong>, <strong>Spotify &amp; Deezer</strong>, <strong>Bibliothek – Tasten</strong> und <strong>Sicherung</strong> sind eingeklappt: Ein Tippen auf den Titel oder den Pfeil rechts klappt sie auf oder zu. Bei jedem Start der App sind alle wieder eingeklappt.</p>
 <p><strong>Ausgewählter Lautsprecher</strong>: Name, Adresse und Modell. Das ist der Lautsprecher, den
 du gewählt hast — nicht zwingend der, der die Befehle erhält. Folgt er einer Gruppe,
 sagt eine bernsteinfarbene Zeile, wohin die Befehle tatsächlich gehen und warum.</p>
+<p><strong>Lautsprecher umbenennen</strong>: der neue Name des ausgewählten Lautsprechers, der hier, in Spotify und in anderen Apps erscheint. „&amp;“ wird zu „+“, „&lt;“ und „&gt;“ werden entfernt: Mit diesen Zeichen spielt der Lautsprecher weder Spotify noch die Musikbibliothek. Mit STR-Agent läuft der Name über ihn.</p>
 <p><strong>Sprache</strong>: Deutsch, Französisch, Englisch, Niederländisch, Spanisch, Italienisch. Die Umstellung
 gilt sofort, ohne Neustart, und wird gemerkt.</p>
 <p><strong>Thema</strong>: System, Hell oder Dunkel. „System" folgt der Anzeigeeinstellung des Telefons,
@@ -555,7 +559,7 @@ die der Lautsprecher kann, erscheinen; ein Lautsprecher ohne Display zeigt keine
 Jedes Kästchen wird gespeichert, sobald du es antippst. <strong>Hallo sagen</strong> zeigt HELLO und den
 Namen des Lautsprechers für ein paar Sekunden auf seinem Display: praktisch, um die
 Lautsprecher auseinanderzuhalten.</p>
-<p>Mit dem STR-Agenten 1.15.0 wählen zwei Chips unter <strong>Aktueller Titel</strong>, wann der Titel erscheint: <strong>Immer</strong> oder <strong>10 s bei jedem Wechsel</strong> (der Titel erscheint bei jedem neuen Stück zehn Sekunden lang, danach zeigt das Display wieder seine übliche Anzeige).</p>
+<p>Mit dem STR-Agenten 1.15.0 wählen zwei Chips unter <strong>Aktueller Titel</strong>, wann der Titel erscheint: <strong>Immer</strong> oder <strong>10 s bei jedem Wechsel</strong> (der Titel erscheint bei jedem neuen Stück zehn Sekunden lang, danach geht das Display aus; ist <strong>Uhrzeit bei Wiedergabe, Bluetooth und AUX</strong> angehakt, zeigt es stattdessen die Uhrzeit).</p>
 <p><strong>Wecker</strong>: die des ausgewählten Lautsprechers — ein Wecker klingelt nur auf dem
 Lautsprecher, auf dem er gespeichert ist, auch in einer Gruppe. Jeder Wecker spielt eine
 Taste (1 bis 6, oder 1 bis 6 zweimal gedrückt) zur gewählten Zeit an den gewählten Tagen (die Kurzwahlen <strong>Mo → Fr</strong>, <strong>Wochenende</strong> und <strong>Täglich</strong> setzen die Tage auf einmal; jedes Kästchen bleibt einzeln änderbar).
@@ -586,6 +590,7 @@ legt Laufendes auf eine Taste, Spotify- und Deezer-Playlists eingeschlossen. Dee
 braucht STR 1.9.0 oder neuer; bei STR ist es noch Beta. Die Seite nennt auch die Daumentasten der Fernbedienung: Während das Spotify von STR spielt, fügt Daumen hoch den Song zu deinen Lieblingssongs hinzu, Daumen runter entfernt ihn. In der Deezer-Karte öffnet <strong>Bei Deezer abstimmen</strong> die ST-Reborn-Idee in der Deezer-Community, mit den Schritten zum Abstimmen und Kommentieren: Nur Deezer kann neue Anmeldungen wieder ermöglichen.</p>
 <p>Mit STR 1.10.0 oder neuer zeigt die Karte <strong>Deezer im Haus</strong> jeden STR-Lautsprecher und seine Deezer-Anmeldung: Sie funktioniert, fehlt, wird von Deezer abgelehnt, oder der Lautsprecher antwortet nicht; und ob er dasselbe Konto wie der Lautsprecher der Seite nutzt. <strong>Hierher kopieren</strong> schickt die Anmeldung, die dieser Lautsprecher aufbewahrt, an einen Lautsprecher desselben Kontos, auf dem Deezer nicht funktioniert; <strong>Auf alle kopieren, die sie brauchen</strong> tut das für alle. Lehnt Deezer die aktuelle Anmeldung ab und bewahrt STR eine ältere desselben Kontos auf, spielt <strong>Ältere Anmeldung verwenden</strong> sie zurück.</p>
 <p><strong>Akku</strong> (SoundTouch Portable, STR-Agent 1.10.2 oder neuer): der Ladestand des gewählten Lautsprechers, das Kästchen <strong>Signalton bei schwachem Akku</strong> (der Lautsprecher piept bei 20 % und bei 10 %, nur eingeschaltet), gespeichert, sobald du es antippst, und <strong>Signalton testen</strong>, das die Warnung zeigt und sofort piept.</p>
+<p><strong>Bibliothek – Tasten</strong> (STR-Agent 1.17.0): Eine Taste, auf der ein Ordner der Musikbibliothek oder eine Playlist liegt, macht normalerweise dort weiter, wo sie aufgehört hat. Mit <strong>Immer beim ersten Titel beginnen</strong> beginnt jeder Druck von vorn (bei Zufallswiedergabe mit einem zufälligen Titel). Die Einstellung gilt für den ausgewählten Lautsprecher und wird gespeichert, sobald man das Kästchen antippt.</p>
 <p><strong>Suche</strong>: der Netzwerk-Scan und die manuelle Eingabe einer IP-Adresse. Die Suche fragt
 zuerst mDNS und durchsucht das Subnetz nur, wenn dabei nichts gefunden wird. Der
 Durchlauf ist auf private Adressbereiche beschränkt und erreicht damit nie ein Mobilnetz
@@ -632,10 +637,9 @@ wiederhergestellt wurde und was der Lautsprecher abgelehnt hat. Die feste Gruppe
 gesichert. Eine Spotify-Taste spielt nur, wenn der Lautsprecher mit demselben Spotify-Konto
 verbunden ist. Dateien früherer Versionen (nur Favoriten oder nur Lautsprecher) lassen sich
 ebenfalls wiederherstellen.</p>
-<p><strong>Aktualisierung</strong> (von GitHub installierte Version): Höchstens einmal am Tag fragt
-die App bei GitHub, ob eine neuere Version veröffentlicht ist; das Kästchen <strong>Automatisch
+<p><strong>Aktualisierung</strong> (von GitHub installierte Version): Bei jedem Start fragt die App bei GitHub, ob eine neuere Version veröffentlicht ist; das Kästchen <strong>Automatisch
 prüfen</strong> schaltet das ab. <strong>Jetzt prüfen</strong> tut es auf Wunsch. Gibt es eine, erscheint auch
-im Tab Wiedergabe ein Hinweis (<strong>Neuigkeiten</strong>, <strong>Später</strong>, <strong>Installieren</strong>).
+im Tab Wiedergabe ein Hinweis (<strong>Neuigkeiten</strong>, <strong>Später</strong>, <strong>Installieren</strong>). <strong>Später</strong> blendet ihn bis zum nächsten Start aus.
 <strong>Installieren</strong> lädt die APK, prüft, dass Größe und SHA-256-Prüfsumme genau denen auf
 GitHub entsprechen, und öffnet dann den Android-Installer, in dem du bestätigst. Beim
 ersten Mal fragt Android, ob SoundReborn Remote Apps installieren darf. Android lehnt es
@@ -737,6 +741,7 @@ vorher unter Einstellungen → <strong>Sicherung</strong> und importiere dann di
 <li><strong>Zufallswiedergabe und Wiederholen für einen Ordner:</strong> nur, während ein Ordner der Musikbibliothek auf dem Lautsprecher spielt. <strong>Im Stück springen:</strong> ein Stück der Musikbibliothek, während es spielt.</li>
 <li><strong>Deezer im Haus: STR-Agent 1.10.0 oder neuer.</strong></li>
 <li><strong>Akku der Portable: STR-Agent 1.10.2 oder neuer.</strong></li>
+<li><strong>Stereopaar: zwei SoundTouch 10, mit STR-Agent auf beiden.</strong> Ein Paar umbenennen braucht Agent 1.16.0; <strong>Immer beim ersten Titel beginnen</strong> Agent 1.17.0.</li>
 <li><strong>Geteilte Dateien</strong>: Das Telefon stellt sie selbst bereit. Beendet Android die App (Wiedergabe-Benachrichtigung ausgeschaltet, aggressives Akkusparen), stoppt die Wiedergabe im laufenden Titel.</li>
 <li><strong>Widget</strong>: Es aktualisiert sich nicht von selbst; Änderungen von anderswo (Fernbedienung, anderes Telefon) erscheinen erst beim nächsten Lesen.</li>
 <li><strong>Szenen: höchstens acht</strong>, auf diesem Telefon gespeichert (und in der Sicherung); ein anderes Telefon sieht sie nicht.</li>

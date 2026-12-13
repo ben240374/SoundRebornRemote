@@ -1,6 +1,6 @@
 # SoundReborn Remote — Manual de uso
 
-Versión 1.15.0 · Android 7 y posteriores
+Versión 1.16.0 · Android 7 y posteriores
 
 > Idiomas: [Français](fr.md) · [English](en.md) · [Deutsch](de.md) · [Nederlands](nl.md) · **Español** · [Italiano](it.md)
 
@@ -472,6 +472,8 @@ rechaza y la aplicación indica en qué tecla está.
 
 **Bluetooth**, **AUX** y **Reposo** arriba: tres atajos directos.
 
+**Bluetooth** (en un altavoz con Bluetooth): **Emparejar un dispositivo** pone el altavoz en modo de emparejamiento; luego elígelo en los ajustes Bluetooth del teléfono, la tableta o el ordenador. Una vez emparejado el dispositivo, el altavoz pasa solo a Bluetooth. **Olvidar dispositivos** borra, tras confirmar, todos los dispositivos emparejados: habrá que emparejar cada uno de nuevo.
+
 **Spotify** no se controla desde esta aplicación. Abre Spotify en el teléfono y elige el
 altavoz en el selector de dispositivos (Spotify Connect): aparece allí en cuanto el agente
 STR está en marcha.
@@ -554,19 +556,23 @@ Si no suena ningún grupo, hay un grupo normal guardado y marcas **Grupo permane
 aplicación también pide confirmación: un grupo permanente que el agente guardara aparte
 detrás de él sería sustituido.
 
+**Par estéreo**: dos SoundTouch 10 suenan juntos en estéreo, el altavoz seleccionado a la izquierda y el otro a la derecha. La tarjeta solo aparece en un SoundTouch 10 con el agente STR, que también debe funcionar en el otro altavoz. Elige el **Altavoz derecho**, pon un nombre si quieres y pulsa **Crear el par**: los dos altavoces se encienden y el par se comprueba en cada uno antes de anunciarlo, lo que puede tardar un minuto. Un altavoz de un grupo multisala no puede formar un par: deshaz primero el grupo.
+
+Cuando el altavoz forma parte de un par, la tarjeta muestra su nombre. **Renombrar** envía el nuevo nombre a los dos altavoces (agente STR 1.16.0). **Deshacer el par**, tras confirmar, deja cada altavoz independiente. **Disolver**, más arriba, solo deshace el grupo multisala y deja el par como está.
+
 ---
 
 ## 8. La pestaña Ajustes
 
 ![Ajustes del altavoz](../images/07-reglages-enceintes.jpg)
 
-Las secciones **Idioma** (con el tema), **Control desde el teléfono**, **Volumen de inicio**, **Pantalla del altavoz**, **Alarmas**, **Spotify y Deezer** y **Copia de seguridad** están plegadas: toca su título o la flecha de la derecha para abrirlas o plegarlas. Todas vuelven a estar plegadas cada vez que se inicia la aplicación.
-
-Con el agente STR 1.15.0, dos botones bajo **Canción actual** eligen cuándo se muestra el título: **Siempre** o **10 s en cada cambio** (el título aparece diez segundos con cada canción nueva y luego la pantalla vuelve a lo que muestra habitualmente).
+Las secciones **Idioma** (con el tema), **Control desde el teléfono**, **Volumen de inicio**, **Pantalla del altavoz**, **Alarmas**, **Spotify y Deezer**, **Biblioteca – teclas** y **Copia de seguridad** están plegadas: toca su título o la flecha de la derecha para abrirlas o plegarlas. Todas vuelven a estar plegadas cada vez que se inicia la aplicación.
 
 **Altavoz seleccionado**: nombre, dirección y modelo. Es el altavoz que has elegido — no
 necesariamente el que recibe las órdenes. Cuando sigue a un grupo, una línea ámbar
 indica adónde van realmente las órdenes, y por qué.
+
+**Renombrar el altavoz**: el nuevo nombre del altavoz seleccionado, el que se ve aquí, en Spotify y en otras aplicaciones. «&» pasa a «+», «<» y «>» se quitan: con esos caracteres, el altavoz ya no reproduce Spotify ni la biblioteca de música. Con el agente STR, el nombre pasa por él.
 
 **Idioma**: español, francés, inglés, alemán, neerlandés, italiano. El cambio es inmediato, sin
 reiniciar, y queda memorizado.
@@ -588,6 +594,8 @@ tecla vacía)** y **Logo de STR al arrancar**. Solo aparecen las filas que el al
 hacer, y un altavoz sin pantalla no muestra la tarjeta. Cada casilla se guarda en cuanto
 la tocas. **Saludar** muestra HELLO y el nombre del altavoz en su pantalla durante unos
 segundos: práctico para saber cuál es cuál.
+
+Con el agente STR 1.15.0, dos botones bajo **Canción actual** eligen cuándo se muestra el título: **Siempre** o **10 s en cada cambio** (el título aparece diez segundos con cada canción nueva y luego la pantalla se apaga; con **Hora durante la reproducción, en Bluetooth y AUX** marcada, muestra la hora).
 
 **Alarmas**: las del altavoz seleccionado — una alarma solo hace sonar el altavoz en el
 que está guardada, incluso en un grupo. Cada alarma reproduce una tecla (1 a 6, o 1 a 6
@@ -624,6 +632,8 @@ STR 1.9.0 o posterior; en STR aún está en beta. La página recuerda también l
 Con STR 1.10.0 o posterior, la tarjeta **Deezer en casa** muestra cada altavoz STR y su inicio de sesión de Deezer: funciona, no tiene, Deezer lo rechaza o el altavoz no responde; y si usa la misma cuenta que el altavoz de la página. **Copiar aquí** envía el inicio de sesión que guarda este altavoz a un altavoz de la misma cuenta en el que Deezer no funciona; **Copiar a todos los que lo necesitan** lo hace para todos. Cuando Deezer rechaza el inicio de sesión actual y STR guarda uno anterior de la misma cuenta, **Usar el inicio de sesión anterior** lo restaura.
 
 **Batería** (SoundTouch Portable, agente STR 1.10.2 o posterior): la carga del altavoz elegido, la casilla **Pitido cuando la batería está baja** (el altavoz pita al 20 % y al 10 %, solo encendido), guardada en cuanto la tocas, y **Probar el pitido**, que muestra el aviso y pita enseguida.
+
+**Biblioteca – teclas** (agente STR 1.17.0): una tecla con una carpeta de la biblioteca musical o una lista suele seguir donde se quedó. Con **Empezar siempre por la primera pista**, cada pulsación empieza desde el principio (con una pista al azar en aleatorio). El ajuste vale para el altavoz seleccionado y se guarda en cuanto se toca la casilla.
 
 **Búsqueda**: el rastreo de la red y la introducción manual de una dirección IP. El
 descubrimiento pregunta primero por mDNS y solo recorre la subred si no encuentra nada.
@@ -679,10 +689,9 @@ dice qué se restauró y qué rechazó el altavoz. El grupo permanente no se gua
 de Spotify solo suena si el altavoz está conectado a la misma cuenta de Spotify. Los
 archivos de versiones anteriores (solo favoritos o solo altavoz) también se restauran.
 
-**Actualización** (versión instalada desde GitHub): como mucho una vez al día, la
-aplicación pregunta a GitHub si hay una versión más reciente; la casilla **Comprobar
+**Actualización** (versión instalada desde GitHub): en cada inicio, la aplicación pregunta a GitHub si hay una versión más reciente; la casilla **Comprobar
 automáticamente** lo desactiva. **Comprobar ahora** lo hace a petición. Si la hay, aparece
-también un aviso en la pestaña Reproducción (**Novedades**, **Más tarde**, **Instalar**).
+también un aviso en la pestaña Reproducción (**Novedades**, **Más tarde**, **Instalar**). **Más tarde** lo oculta hasta el próximo inicio.
 **Instalar** descarga el APK, comprueba que tiene exactamente el tamaño y la huella SHA-256
 publicados en GitHub y abre el instalador de Android, donde confirmas. La primera vez,
 Android pide permitir que SoundReborn Remote instale aplicaciones. Android se niega a
@@ -803,6 +812,7 @@ de prueba lanzada desde Visual Studio a la versión publicada. Expórtalas antes
 - **Aleatorio y repetir para una carpeta:** solo mientras una carpeta de la biblioteca suena en el altavoz. **Moverse en una pista:** una pista de la biblioteca, mientras suena.
 - **Deezer en casa: agente STR 1.10.0 o posterior.**
 - **Batería del Portable: agente STR 1.10.2 o posterior.**
+- **Par estéreo: dos SoundTouch 10, con el agente STR en ambos.** Renombrar un par requiere el agente 1.16.0; **Empezar siempre por la primera pista**, el agente 1.17.0.
 - **Archivos compartidos**: los sirve el propio teléfono. Si Android detiene la aplicación (notificación de reproducción desactivada, ahorro de batería agresivo), la reproducción se detiene durante la pista en curso.
 - **Widget**: no se actualiza solo; lo que cambia en otro lugar (mando a distancia, otro teléfono) solo aparece en la siguiente lectura.
 - **Ambientes: ocho como máximo**, guardados en este teléfono (y en la copia de seguridad); otro teléfono no los ve.

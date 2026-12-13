@@ -110,7 +110,7 @@ footer a { color: var(--muted); }
 </div></header>
 <div class="wrap">
 <h1 id="soundreborn-remote--user-manual">SoundReborn Remote — User manual</h1>
-<p>Version 1.15.0 · Android 7 and later</p>
+<p>Version 1.16.0 · Android 7 and later</p>
 <ul class="langbar"><li><a href="fr.html">Français</a></li><li><a href="en.html" aria-current="page">English</a></li><li><a href="de.html">Deutsch</a></li><li><a href="nl.html">Nederlands</a></li><li><a href="es.html">Español</a></li><li><a href="it.html">Italiano</a></li></ul><hr />
 <h2 id="contents">Contents</h2>
 <ol>
@@ -450,6 +450,7 @@ refuses and the app says which key holds it.</p>
 <h2 id="6-the-sources-tab">6. The Sources tab</h2>
 <p><img alt="Sources" src="../images/04-sources.jpg" /></p>
 <p><strong>Bluetooth</strong>, <strong>AUX</strong> and <strong>Standby</strong> at the top: three direct shortcuts.</p>
+<p><strong>Bluetooth</strong> (on a speaker that has Bluetooth): <strong>Pair a device</strong> puts the speaker in pairing mode; then pick it in the Bluetooth settings of the phone, tablet or computer. Once the device is paired, the speaker switches to Bluetooth by itself. <strong>Forget devices</strong> erases, after confirmation, every paired device: each one will have to be paired again.</p>
 <p><strong>Spotify</strong> is not driven from this app. Open Spotify on your phone and pick the speaker
 in the device selector (Spotify Connect): it appears there as soon as the STR agent is
 running.</p>
@@ -508,13 +509,16 @@ joins again on the next play. And when a permanent group is waiting for its next
 the app says so and asks before forming a different one in its place.</p>
 <p>If no group is playing, an ordinary group is saved and you tick <strong>Permanent group</strong>, the
 app also asks first: a permanent group the agent keeps aside behind it would be replaced.</p>
+<p><strong>Stereo pair</strong>: two SoundTouch 10 play together in stereo, the selected speaker on the left, the other on the right. The card only appears on a SoundTouch 10 with the STR agent, which must also run on the other speaker. Pick the <strong>Right speaker</strong>, give a name if you like, then <strong>Create the pair</strong>: both speakers switch on and the pair is checked on each before it is reported, which can take a minute. A speaker in a multi-room group cannot join a pair: undo the group first.</p>
+<p>When the speaker is part of a pair, the card shows its name. <strong>Rename</strong> sends the new name to both speakers (STR agent 1.16.0). <strong>Undo the pair</strong>, after confirmation, makes each speaker independent again. <strong>Dissolve</strong>, further up, only undoes the multi-room group and leaves the pair in place.</p>
 <hr />
 <h2 id="8-the-settings-tab">8. The Settings tab</h2>
 <p><img alt="Speaker settings" src="../images/07-reglages-enceintes.jpg" /></p>
-<p>The <strong>Language</strong> (with the theme), <strong>Control from the phone</strong>, <strong>Start volume</strong>, <strong>Speaker display</strong>, <strong>Alarms</strong>, <strong>Spotify &amp; Deezer</strong> and <strong>Backup</strong> sections are folded: tap their title or the arrow on the right to open or fold them. All of them are folded again each time the app starts.</p>
+<p>The <strong>Language</strong> (with the theme), <strong>Control from the phone</strong>, <strong>Start volume</strong>, <strong>Speaker display</strong>, <strong>Alarms</strong>, <strong>Spotify &amp; Deezer</strong>, <strong>Library – keys</strong> and <strong>Backup</strong> sections are folded: tap their title or the arrow on the right to open or fold them. All of them are folded again each time the app starts.</p>
 <p><strong>Selected speaker</strong>: name, address and model. This is the speaker you picked — not
 necessarily the one receiving the commands. When it is following a group, a line in
 amber says where the commands actually go, and why.</p>
+<p><strong>Rename the speaker</strong>: the new name of the selected speaker, the one shown here, in Spotify and in other apps. "&amp;" becomes "+", "&lt;" and "&gt;" are removed: with these characters, the speaker no longer plays Spotify or the music library. With the STR agent, the name goes through it.</p>
 <p><strong>Language</strong>: English, French, German, Dutch, Spanish, Italian. The change is immediate, with no
 restart, and is remembered.</p>
 <p><strong>Theme</strong>: System, Light or Dark. "System" follows the phone's display setting,
@@ -530,7 +534,7 @@ Portable), the same settings as in the STR desktop app: <strong>Current track</s
 start-up</strong>. Only the rows the speaker can do appear, and a speaker without a display shows
 no card. Each box is saved as soon as you tap it. <strong>Say hello</strong> shows HELLO and the
 speaker's name on its display for a few seconds: handy to tell which speaker is which.</p>
-<p>With STR agent 1.15.0, two chips under <strong>Current track</strong> choose when the title shows: <strong>Always</strong>, or <strong>10 s at each change</strong> (the title shows for ten seconds at each new song, then the display goes back to what it usually shows).</p>
+<p>With STR agent 1.15.0, two chips under <strong>Current track</strong> choose when the title shows: <strong>Always</strong>, or <strong>10 s at each change</strong> (the title shows for ten seconds at each new song, then the display goes dark; with <strong>Time during playback, on Bluetooth and AUX</strong> ticked, it shows the time instead).</p>
 <p><strong>Alarms</strong>: those of the selected speaker — an alarm rings only the speaker it is saved
 on, even in a group. Each alarm plays a key (1 to 6, or 1 to 6 pressed twice) at the time
 and on the days you choose (the <strong>Mon → Fri</strong>, <strong>Weekend</strong> and <strong>Every day</strong> shortcuts tick the days in one go; each box can still be changed). You also set its volume (or keep the speaker's), the
@@ -558,6 +562,7 @@ SoundReborn Remote</strong> — and keeps what's playing on a key, Spotify or De
 included. Deezer needs STR 1.9.0 or later; it is still in beta in STR. The page also mentions the remote's thumbs keys: while STR's Spotify plays, thumbs up adds the song to your Liked Songs and thumbs down removes it. In the Deezer card, <strong>Vote at Deezer</strong> opens the ST Reborn idea in the Deezer Community, with the steps to vote and comment: only Deezer can open new sign-ins again.</p>
 <p>With STR 1.10.0 or later, the <strong>Deezer around the home</strong> card shows every STR speaker and its Deezer login: it works, has none, Deezer refuses it, or the speaker does not answer; and whether it uses the same account as the page's speaker. <strong>Copy here</strong> sends the login this speaker keeps to a speaker on the same account whose Deezer does not work; <strong>Copy to all that need it</strong> does it for all of them. When Deezer refuses the current login and STR keeps an older one for the same account, <strong>Use the older login</strong> puts it back.</p>
 <p><strong>Battery</strong> (SoundTouch Portable, STR agent 1.10.2 or later): the selected speaker's charge, the <strong>Beep when the battery is low</strong> box (the speaker beeps at 20 % and again at 10 %, only while on), saved as soon as you tap it, and <strong>Try the beep</strong>, which shows the warning and beeps at once.</p>
+<p><strong>Library – keys</strong> (STR agent 1.17.0): a key holding a music-library folder or a playlist usually resumes where it stopped. With <strong>Always start at the first track</strong>, every press starts from the beginning (a random track with shuffle on). The setting applies to the selected speaker and is saved as soon as the box is touched.</p>
 <p><strong>Search</strong>: the network scan, and manual entry by IP address. Discovery asks mDNS first
 and only sweeps the subnet if that finds nothing. The sweep is restricted to private
 address ranges, so it never reaches a mobile network or a VPN tunnel.</p>
@@ -598,10 +603,10 @@ keys 7 to 12 are skipped; maximum volume and display are only written if the tar
 handles them. The report says what was restored and what the speaker refused. The permanent
 group is not saved. A Spotify key only plays if the speaker is signed in to the same Spotify
 account. Files from earlier versions (favourites only or speaker only) restore too.</p>
-<p><strong>Update</strong> (version installed from GitHub): at most once a day, the app asks GitHub
+<p><strong>Update</strong> (version installed from GitHub): at every launch, the app asks GitHub
 whether a newer version is published; the <strong>Check automatically</strong> box turns that off.
 <strong>Check now</strong> does it on request. When there is one, a banner also appears in the Play
-tab (<strong>What's new</strong>, <strong>Later</strong>, <strong>Install</strong>). <strong>Install</strong> downloads the APK, checks that it
+tab (<strong>What's new</strong>, <strong>Later</strong>, <strong>Install</strong>). <strong>Later</strong> hides it until the next launch. <strong>Install</strong> downloads the APK, checks that it
 has exactly the size and SHA-256 fingerprint published on GitHub, then opens Android's
 installer, where you confirm. The first time, Android asks you to allow SoundReborn Remote
 to install apps. Android refuses to install over an APK signed with another key: a test
@@ -696,6 +701,7 @@ started from Visual Studio to the published version. Export them first in Settin
 <li><strong>Shuffle and repeat for a folder:</strong> only while a music-library folder plays on the speaker. <strong>Moving within a track:</strong> a music-library track, while it plays.</li>
 <li><strong>Deezer around the home: STR agent 1.10.0 or later.</strong></li>
 <li><strong>Portable battery: STR agent 1.10.2 or later.</strong></li>
+<li><strong>Stereo pair: two SoundTouch 10, with the STR agent on both.</strong> Renaming a pair needs agent 1.16.0; <strong>Always start at the first track</strong>, agent 1.17.0.</li>
 <li><strong>Shared files</strong>: the phone serves them itself. If Android stops the app (playback notification turned off, aggressive battery saving), playback stops during the current track.</li>
 <li><strong>Widget</strong>: it does not update by itself; changes made elsewhere (remote control, another phone) only show at the next read.</li>
 <li><strong>Scenes: eight at most</strong>, kept on this phone (and in the backup); another phone does not see them.</li>

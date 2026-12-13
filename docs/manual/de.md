@@ -1,6 +1,6 @@
 # SoundReborn Remote — Handbuch
 
-Version 1.15.0 · Android 7 und neuer
+Version 1.16.0 · Android 7 und neuer
 
 > Sprachen: [Français](fr.md) · [English](en.md) · **Deutsch** · [Nederlands](nl.md) · [Español](es.md) · [Italiano](it.md)
 
@@ -477,6 +477,8 @@ gespeichert, lehnt der Agent ab, und die App nennt die Taste, auf der er liegt.
 
 **Bluetooth**, **AUX** und **Standby** oben: drei direkte Verknüpfungen.
 
+**Bluetooth** (auf einem Lautsprecher mit Bluetooth): **Gerät koppeln** versetzt den Lautsprecher in den Kopplungsmodus; wähle ihn dann in den Bluetooth-Einstellungen von Handy, Tablet oder Computer. Sobald das Gerät gekoppelt ist, schaltet der Lautsprecher von selbst auf Bluetooth. **Geräte vergessen** löscht nach einer Rückfrage alle gekoppelten Geräte: Jedes muss danach neu gekoppelt werden.
+
 **Spotify** wird nicht aus dieser App gesteuert. Öffne Spotify auf dem Telefon und wähle
 den Lautsprecher in der Geräteauswahl (Spotify Connect): Er erscheint dort, sobald der
 STR-Agent läuft.
@@ -564,17 +566,23 @@ Spielt keine Gruppe, ist eine normale Gruppe gespeichert und du setzt das Häkch
 **Dauerhafte Gruppe**, fragt die App ebenfalls nach: Eine dauerhafte Gruppe, die der Agent
 dahinter zurückhält, würde ersetzt.
 
+**Stereopaar**: Zwei SoundTouch 10 spielen zusammen in Stereo, der ausgewählte Lautsprecher links, der andere rechts. Die Karte erscheint nur auf einem SoundTouch 10 mit STR-Agent, der auch auf dem anderen Lautsprecher laufen muss. Wähle den **Rechten Lautsprecher**, gib bei Bedarf einen Namen ein, dann **Paar erstellen**: Beide Lautsprecher schalten sich ein, und das Paar wird auf jedem geprüft, bevor es gemeldet wird; das kann eine Minute dauern. Ein Lautsprecher in einer Multiroom-Gruppe kann kein Paar bilden: Löse zuerst die Gruppe auf.
+
+Gehört der Lautsprecher zu einem Paar, zeigt die Karte dessen Namen. **Umbenennen** schickt den neuen Namen an beide Lautsprecher (STR-Agent 1.16.0). **Paar auflösen** macht nach einer Rückfrage jeden Lautsprecher wieder unabhängig. **Auflösen** weiter oben löst nur die Multiroom-Gruppe auf und lässt das Paar bestehen.
+
 ---
 
 ## 8. Der Reiter Einstellungen
 
 ![Lautsprecher-Einstellungen](../images/07-reglages-enceintes.jpg)
 
-Die Abschnitte **Sprache** (mit dem Thema), **Steuerung vom Telefon**, **Startlautstärke**, **Lautsprecher-Display**, **Wecker**, **Spotify & Deezer** und **Sicherung** sind eingeklappt: Ein Tippen auf den Titel oder den Pfeil rechts klappt sie auf oder zu. Bei jedem Start der App sind alle wieder eingeklappt.
+Die Abschnitte **Sprache** (mit dem Thema), **Steuerung vom Telefon**, **Startlautstärke**, **Lautsprecher-Display**, **Wecker**, **Spotify & Deezer**, **Bibliothek – Tasten** und **Sicherung** sind eingeklappt: Ein Tippen auf den Titel oder den Pfeil rechts klappt sie auf oder zu. Bei jedem Start der App sind alle wieder eingeklappt.
 
 **Ausgewählter Lautsprecher**: Name, Adresse und Modell. Das ist der Lautsprecher, den
 du gewählt hast — nicht zwingend der, der die Befehle erhält. Folgt er einer Gruppe,
 sagt eine bernsteinfarbene Zeile, wohin die Befehle tatsächlich gehen und warum.
+
+**Lautsprecher umbenennen**: der neue Name des ausgewählten Lautsprechers, der hier, in Spotify und in anderen Apps erscheint. „&“ wird zu „+“, „<“ und „>“ werden entfernt: Mit diesen Zeichen spielt der Lautsprecher weder Spotify noch die Musikbibliothek. Mit STR-Agent läuft der Name über ihn.
 
 **Sprache**: Deutsch, Französisch, Englisch, Niederländisch, Spanisch, Italienisch. Die Umstellung
 gilt sofort, ohne Neustart, und wird gemerkt.
@@ -598,7 +606,7 @@ Jedes Kästchen wird gespeichert, sobald du es antippst. **Hallo sagen** zeigt H
 Namen des Lautsprechers für ein paar Sekunden auf seinem Display: praktisch, um die
 Lautsprecher auseinanderzuhalten.
 
-Mit dem STR-Agenten 1.15.0 wählen zwei Chips unter **Aktueller Titel**, wann der Titel erscheint: **Immer** oder **10 s bei jedem Wechsel** (der Titel erscheint bei jedem neuen Stück zehn Sekunden lang, danach zeigt das Display wieder seine übliche Anzeige).
+Mit dem STR-Agenten 1.15.0 wählen zwei Chips unter **Aktueller Titel**, wann der Titel erscheint: **Immer** oder **10 s bei jedem Wechsel** (der Titel erscheint bei jedem neuen Stück zehn Sekunden lang, danach geht das Display aus; ist **Uhrzeit bei Wiedergabe, Bluetooth und AUX** angehakt, zeigt es stattdessen die Uhrzeit).
 
 **Wecker**: die des ausgewählten Lautsprechers — ein Wecker klingelt nur auf dem
 Lautsprecher, auf dem er gespeichert ist, auch in einer Gruppe. Jeder Wecker spielt eine
@@ -636,6 +644,8 @@ braucht STR 1.9.0 oder neuer; bei STR ist es noch Beta. Die Seite nennt auch die
 Mit STR 1.10.0 oder neuer zeigt die Karte **Deezer im Haus** jeden STR-Lautsprecher und seine Deezer-Anmeldung: Sie funktioniert, fehlt, wird von Deezer abgelehnt, oder der Lautsprecher antwortet nicht; und ob er dasselbe Konto wie der Lautsprecher der Seite nutzt. **Hierher kopieren** schickt die Anmeldung, die dieser Lautsprecher aufbewahrt, an einen Lautsprecher desselben Kontos, auf dem Deezer nicht funktioniert; **Auf alle kopieren, die sie brauchen** tut das für alle. Lehnt Deezer die aktuelle Anmeldung ab und bewahrt STR eine ältere desselben Kontos auf, spielt **Ältere Anmeldung verwenden** sie zurück.
 
 **Akku** (SoundTouch Portable, STR-Agent 1.10.2 oder neuer): der Ladestand des gewählten Lautsprechers, das Kästchen **Signalton bei schwachem Akku** (der Lautsprecher piept bei 20 % und bei 10 %, nur eingeschaltet), gespeichert, sobald du es antippst, und **Signalton testen**, das die Warnung zeigt und sofort piept.
+
+**Bibliothek – Tasten** (STR-Agent 1.17.0): Eine Taste, auf der ein Ordner der Musikbibliothek oder eine Playlist liegt, macht normalerweise dort weiter, wo sie aufgehört hat. Mit **Immer beim ersten Titel beginnen** beginnt jeder Druck von vorn (bei Zufallswiedergabe mit einem zufälligen Titel). Die Einstellung gilt für den ausgewählten Lautsprecher und wird gespeichert, sobald man das Kästchen antippt.
 
 **Suche**: der Netzwerk-Scan und die manuelle Eingabe einer IP-Adresse. Die Suche fragt
 zuerst mDNS und durchsucht das Subnetz nur, wenn dabei nichts gefunden wird. Der
@@ -692,10 +702,9 @@ gesichert. Eine Spotify-Taste spielt nur, wenn der Lautsprecher mit demselben Sp
 verbunden ist. Dateien früherer Versionen (nur Favoriten oder nur Lautsprecher) lassen sich
 ebenfalls wiederherstellen.
 
-**Aktualisierung** (von GitHub installierte Version): Höchstens einmal am Tag fragt
-die App bei GitHub, ob eine neuere Version veröffentlicht ist; das Kästchen **Automatisch
+**Aktualisierung** (von GitHub installierte Version): Bei jedem Start fragt die App bei GitHub, ob eine neuere Version veröffentlicht ist; das Kästchen **Automatisch
 prüfen** schaltet das ab. **Jetzt prüfen** tut es auf Wunsch. Gibt es eine, erscheint auch
-im Tab Wiedergabe ein Hinweis (**Neuigkeiten**, **Später**, **Installieren**).
+im Tab Wiedergabe ein Hinweis (**Neuigkeiten**, **Später**, **Installieren**). **Später** blendet ihn bis zum nächsten Start aus.
 **Installieren** lädt die APK, prüft, dass Größe und SHA-256-Prüfsumme genau denen auf
 GitHub entsprechen, und öffnet dann den Android-Installer, in dem du bestätigst. Beim
 ersten Mal fragt Android, ob SoundReborn Remote Apps installieren darf. Android lehnt es
@@ -818,6 +827,7 @@ vorher unter Einstellungen → **Sicherung** und importiere dann die Datei.
 - **Zufallswiedergabe und Wiederholen für einen Ordner:** nur, während ein Ordner der Musikbibliothek auf dem Lautsprecher spielt. **Im Stück springen:** ein Stück der Musikbibliothek, während es spielt.
 - **Deezer im Haus: STR-Agent 1.10.0 oder neuer.**
 - **Akku der Portable: STR-Agent 1.10.2 oder neuer.**
+- **Stereopaar: zwei SoundTouch 10, mit STR-Agent auf beiden.** Ein Paar umbenennen braucht Agent 1.16.0; **Immer beim ersten Titel beginnen** Agent 1.17.0.
 - **Geteilte Dateien**: Das Telefon stellt sie selbst bereit. Beendet Android die App (Wiedergabe-Benachrichtigung ausgeschaltet, aggressives Akkusparen), stoppt die Wiedergabe im laufenden Titel.
 - **Widget**: Es aktualisiert sich nicht von selbst; Änderungen von anderswo (Fernbedienung, anderes Telefon) erscheinen erst beim nächsten Lesen.
 - **Szenen: höchstens acht**, auf diesem Telefon gespeichert (und in der Sicherung); ein anderes Telefon sieht sie nicht.

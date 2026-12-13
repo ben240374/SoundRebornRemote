@@ -52,6 +52,7 @@ for the source code. Release notes and the manuals in PDF are on the
 
 **Sources tab**
 - Bluetooth, AUX and the speaker's own sources; play any stream address.
+- Bluetooth pairing mode in one tap, and forgetting every paired device after confirmation (on a speaker with Bluetooth).
 - Listening history, replayed the right way: a station, a library track, a whole album, or a Spotify playlist, album or artist (STR agent 1.15.0).
 - Music library: the music on your network servers (Synology, FRITZ!Box, Plex…) or on the speaker's USB stick, browsed through the STR agent, with the servers the speaker sees enabled in one tap; a track or a whole folder on the speaker, or a track on the phone itself, with pause, progress and the next track of the folder. Shuffle and repeat (folder, track) while a folder plays on the speaker; a slider to move within a library track, on the speaker and on the phone. A track in a folder plays that track and then the rest of the folder.
 - Record the internet radio that is playing (up to 5 minutes) on the phone; keep the last 10, play them back with a counter and a slider to move within them, share them (WhatsApp, e-mail…) or delete them, even when no speaker is reachable.
@@ -60,16 +61,19 @@ for the source code. Release notes and the manuals in PDF are on the
 - Multi-room groups, including permanent groups that re-form on the next play.
 - Whole-group volume, per-speaker volume, levelling in one tap.
 - Safeguards: asks before replacing a saved permanent group; a stereo pair is never asked to lead a group.
+- Stereo pair of two SoundTouch 10 (the selected one on the left, the other on the right): create it with a name, rename it on both speakers (STR agent 1.16.0), undo it; checked on both speakers before it is reported.
 
 **Settings tab**
 - The selected speaker first, then language and theme, control from the phone, then its start volume, display and alarms; the longer sections (language and theme, control from the phone, start volume, display, alarms, Spotify & Deezer, backup) fold away behind an arrow and are all folded again at every launch.
 - Alarms of each speaker: time on the phone's clock dial, days (with Mon → Fri, Weekend and Every day shortcuts), key, volume, automatic switch-off, snooze. Changes made in other STR apps are kept. Fade in (STR agent 1.13.0 or later). Days without alarms: a date, a period with chosen weekdays, and the national public holidays of eleven countries, kept up to date.
 - Snooze key: choose which remote key (AUX, thumbs up, thumbs down) snoozes a ringing alarm; actions set elsewhere on other keys are kept.
 - Start volume: the level the speaker takes when it is switched on.
+- Rename the selected speaker; "&", "<" and ">" are replaced, since the speaker's firmware cannot handle them.
+- Library – keys: a key holding a music-library folder or a playlist starts at the first track at every press, instead of where it stopped (STR agent 1.17.0).
 - Battery of a SoundTouch Portable: charge, low-battery beep on or off, and a test of the warning (STR agent 1.10.2 or later).
 - Spotify & Deezer page: the Spotify account on the speaker, Deezer state (check again, disconnect), play a Deezer link, keep what plays on a key; with STR 1.10.0 or later, the Deezer login of every speaker around the home, copied to another speaker on request, and the older login put back when Deezer refuses the new one; a reminder of the remote's thumbs keys (Liked Songs), and a link to vote for the ST Reborn idea in the Deezer Community.
 - One backup file: the local presets, kept texts and app settings (language, theme, update check, message volume, known speakers, scenes), plus the selected speaker's keys 1 to 12, alarms, start and maximum volumes, snooze key and display settings; restored after one confirmation, on the same speaker or onto another one.
-- Update from GitHub: at most once a day the app looks for a newer release (can be turned off); *Install* downloads the APK, checks its size and SHA-256 fingerprint against GitHub, then opens Android's installer. Not in the Google Play build.
+- Update from GitHub: at every launch the app looks for a newer release (can be turned off; *Later* hides the banner until the next launch); *Install* downloads the APK, checks its size and SHA-256 fingerprint against GitHub, then opens Android's installer. Not in the Google Play build.
 - In About, a QR code to the latest release on GitHub: another device scans it and downloads the APK. Not in the Google Play build.
 - Speaker discovery (mDNS, then a network sweep) or manual address; flags speakers without the STR agent or with an agent older than 1.8.0, and those whose agent is older than the latest STR release on GitHub (read at most once a day).
 - Speaker display: the current track always, or for 10 s at each change (STR agent 1.15.0).
@@ -158,6 +162,10 @@ attached to the latest release: [English](https://github.com/ben240374/SoundRebo
 | Shortcuts on the app icon (*All standby*, keys 1 to 3) | Android launcher | `POST :8888/api/box/power` `{"on":false}` on each speaker with the agent; `POST :8888/api/play/<slot>` |
 | Now playing, artwork, source | everywhere | WebSocket `:8080` (subprotocol `gabbo`), falling back to `GET /now_playing` |
 | Sources, Bluetooth, AUX | Sources tab | `GET :8090/sources`, `POST :8090/select`, `PUT :8888/api/box/source` |
+| Bluetooth pairing mode, forgetting paired devices | Sources tab | `GET :8090/enterBluetoothPairing`, `GET :8090/clearBluetoothPaired` |
+| Stereo pair (create, rename, undo) | Groups tab | `POST :8888/api/box/zone` with `"stereo": true` and `"name"`, `POST :8888/api/box/zone/stereo-name` on both speakers (agent 1.16.0), `DELETE :8888/api/box/zone?stereo=1`; the pair document is relayed to the partner with `POST/DELETE :8888/api/marge/group` when the agent could not reach it |
+| Renaming the speaker | Settings tab | `PUT :8888/api/box/name`, falling back to `POST :8090/name` without the agent |
+| Library keys from the first track | Settings tab | `GET/PUT :8888/api/box/folder-keys-from-top` (agent 1.17.0) |
 | Playing an arbitrary URL | Sources tab | `POST :8888/api/play` |
 | Recording the internet radio that plays (5 min, last 10 kept, play, share, delete) | Sources tab | stream address from `GET :8888/api/recent`, the STR presets or `now_playing`; the phone opens the station's own stream, never the agent's relay; Android foreground service |
 | Listening history, replayed by kind (station, library track, whole album) | Sources tab | `GET :8888/api/recent`, then `POST :8888/api/play` or `POST :8888/api/queue/replay-card` |
@@ -471,6 +479,7 @@ l'application cherche elle-même les nouvelles versions sur GitHub.
 
 **Onglet Sources**
 - Bluetooth, AUX et les sources de l'enceinte ; lecture de n'importe quelle adresse de flux.
+- Mode appairage Bluetooth d'un appui, et oubli de tous les appareils appairés après confirmation (sur une enceinte qui a le Bluetooth).
 - Historique d'écoute, relancé comme il faut : une station, une piste de bibliothèque, un album entier, ou une playlist, un album ou un artiste Spotify (agent STR 1.15.0).
 - Bibliothèque musicale : la musique de tes serveurs du réseau (Synology, FRITZ!Box, Plex…) ou de la clé USB de l'enceinte, parcourue par l'agent STR, avec les serveurs que l'enceinte voit activés d'un appui ; une piste ou tout un dossier sur l'enceinte, ou une piste sur le téléphone même, avec pause, avancement et morceau suivant du dossier. Aléatoire et répétition (dossier, morceau) pendant qu'un dossier joue sur l'enceinte ; une boule pour avancer ou reculer dans un morceau de la bibliothèque, sur l'enceinte et sur le téléphone. Une piste d'un dossier joue cette piste puis la suite du dossier.
 - Enregistrement sur le téléphone de la radio internet qui joue (5 minutes au plus) ; les 10 derniers enregistrements se réécoutent, avec un compteur et une barre pour s'y déplacer, se partagent (WhatsApp, e-mail…) ou se suppriment, même sans enceinte joignable.
@@ -479,16 +488,19 @@ l'application cherche elle-même les nouvelles versions sur GitHub.
 - Groupes multi-pièces, y compris les groupes permanents qui se reforment à la lecture suivante.
 - Volume de tout le groupe, volume par enceinte, mise à niveau en un appui.
 - Garde-fous : confirmation avant de remplacer un groupe permanent enregistré ; une paire stéréo n'est jamais appelée à diriger un groupe.
+- Paire stéréo de deux SoundTouch 10 (la sélectionnée à gauche, l'autre à droite) : création avec un nom, renommage sur les deux enceintes (agent STR 1.16.0), suppression ; vérifiée sur les deux enceintes avant d'être annoncée.
 
 **Onglet Réglages**
 - L'enceinte sélectionnée d'abord, puis la langue et le thème, le contrôle depuis le téléphone, puis son volume de départ, son écran et ses réveils ; les rubriques longues (langue et thème, contrôle depuis le téléphone, volume de départ, écran, réveils, Spotify & Deezer, sauvegarde) se replient derrière une flèche et sont toutes repliées à chaque lancement.
 - Réveils de chaque enceinte : heure sur le cadran du téléphone, jours (raccourcis Lun → Ven, Week-end, Tous les jours), touche, volume, arrêt automatique, répétition. Les modifications faites dans les autres applications STR sont conservées. Montée progressive (agent STR 1.13.0 ou plus récent). Jours sans réveil : une date, une période avec les jours de la semaine choisis, et les jours fériés nationaux de onze pays, tenus à jour.
 - Touche de répétition : la touche de la télécommande (AUX, pouce levé, pouce baissé) qui répète un réveil qui sonne ; les actions réglées ailleurs sur les autres touches sont gardées.
 - Volume de départ : le niveau que prend l'enceinte quand on l'allume.
+- Renommer l'enceinte sélectionnée ; « & », « < » et « > » sont remplacés, car le firmware de l'enceinte ne les supporte pas.
+- Bibliothèque – touches : une touche qui porte un dossier de la bibliothèque musicale ou une liste de lecture repart du premier morceau à chaque appui, au lieu de reprendre là où elle s'était arrêtée (agent STR 1.17.0).
 - Batterie d'une SoundTouch Portable : charge, bip de batterie faible activé ou non, et essai de l'avertissement (agent STR 1.10.2 ou plus récent).
 - Page Spotify & Deezer : le compte Spotify présent sur l'enceinte, l'état de Deezer (vérifier à nouveau, déconnecter), un lien Deezer à faire jouer, garder ce qui joue sur une touche ; avec STR 1.10.0 ou plus récent, la connexion Deezer de chaque enceinte de la maison, copiée vers une autre enceinte à la demande, et l'ancienne connexion remise quand Deezer refuse la nouvelle ; un rappel des touches pouce de la télécommande (Titres likés), et un lien pour voter pour l'idée ST Reborn dans la communauté Deezer.
 - Une seule sauvegarde : les présélections *Local*, les textes gardés et les réglages de l'application (langue, thème, vérification des mises à jour, volume des messages, enceintes connues, ambiances), plus, pour l'enceinte sélectionnée, les touches 1 à 12, les réveils, les volumes de départ et maximum, la touche de répétition et les réglages de l'écran ; restaurée après une seule confirmation, sur la même enceinte ou sur une autre.
-- Mise à jour depuis GitHub : au plus une fois par jour, l'application cherche une version plus récente (désactivable) ; *Installer* télécharge l'APK, vérifie sa taille et son empreinte SHA-256 auprès de GitHub, puis ouvre l'installateur d'Android. Absent de la version Google Play.
+- Mise à jour depuis GitHub : à chaque lancement, l'application cherche une version plus récente (désactivable ; *Plus tard* cache la bannière jusqu'au prochain lancement) ; *Installer* télécharge l'APK, vérifie sa taille et son empreinte SHA-256 auprès de GitHub, puis ouvre l'installateur d'Android. Absent de la version Google Play.
 - Dans À propos, un QR code vers la dernière version sur GitHub : un autre appareil le scanne et télécharge l'APK. Absent de la version Google Play.
 - Découverte des enceintes (mDNS, puis balayage du réseau) ou adresse manuelle ; signale les enceintes sans agent STR ou avec un agent antérieur à 1.8.0, et celles dont l'agent est plus ancien que la dernière version de STR sur GitHub (lue au plus une fois par jour).
 - Écran de l'enceinte : le titre en cours toujours, ou 10 s à chaque changement (agent STR 1.15.0).
@@ -578,6 +590,10 @@ jointes à la dernière release : [Français](https://github.com/ben240374/Sound
 | Raccourcis de l'icône (*Tout en veille*, touches 1 à 3) | lanceur d'Android | `POST :8888/api/box/power` `{"on":false}` sur chaque enceinte avec agent ; `POST :8888/api/play/<slot>` |
 | Titre en cours, pochette, source | partout | WebSocket `:8080` (sous-protocole `gabbo`), repli sur `GET /now_playing` |
 | Sources, Bluetooth, AUX | onglet Sources | `GET :8090/sources`, `POST :8090/select`, `PUT :8888/api/box/source` |
+| Mode appairage Bluetooth, oubli des appareils appairés | onglet Sources | `GET :8090/enterBluetoothPairing`, `GET :8090/clearBluetoothPaired` |
+| Paire stéréo (création, renommage, suppression) | onglet Groupes | `POST :8888/api/box/zone` avec `"stereo": true` et `"name"`, `POST :8888/api/box/zone/stereo-name` sur les deux enceintes (agent 1.16.0), `DELETE :8888/api/box/zone?stereo=1` ; le document de la paire est relayé à la partenaire par `POST/DELETE :8888/api/marge/group` quand l'agent n'a pas pu la joindre |
+| Renommer l'enceinte | onglet Réglages | `PUT :8888/api/box/name`, sinon `POST :8090/name` sans agent |
+| Touches de la bibliothèque au premier morceau | onglet Réglages | `GET/PUT :8888/api/box/folder-keys-from-top` (agent 1.17.0) |
 | Lecture d'une URL quelconque | onglet Sources | `POST :8888/api/play` |
 | Enregistrement de la radio internet qui joue (5 min, 10 derniers gardés, écoute, partage, suppression) | onglet Sources | adresse du flux tirée de `GET :8888/api/recent`, des présélections STR ou de `now_playing` ; le téléphone ouvre le flux de la station elle-même, jamais le relais de l'agent ; service Android au premier plan |
 | Historique d'écoute, relancé selon sa nature (station, piste, album entier) | onglet Sources | `GET :8888/api/recent`, puis `POST :8888/api/play` ou `POST :8888/api/queue/replay-card` |

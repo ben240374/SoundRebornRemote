@@ -1,6 +1,6 @@
 # SoundReborn Remote — User manual
 
-Version 1.15.0 · Android 7 and later
+Version 1.16.0 · Android 7 and later
 
 > Languages: [Français](fr.md) · **English** · [Deutsch](de.md) · [Nederlands](nl.md) · [Español](es.md) · [Italiano](it.md)
 
@@ -461,6 +461,8 @@ refuses and the app says which key holds it.
 
 **Bluetooth**, **AUX** and **Standby** at the top: three direct shortcuts.
 
+**Bluetooth** (on a speaker that has Bluetooth): **Pair a device** puts the speaker in pairing mode; then pick it in the Bluetooth settings of the phone, tablet or computer. Once the device is paired, the speaker switches to Bluetooth by itself. **Forget devices** erases, after confirmation, every paired device: each one will have to be paired again.
+
 **Spotify** is not driven from this app. Open Spotify on your phone and pick the speaker
 in the device selector (Spotify Connect): it appears there as soon as the STR agent is
 running.
@@ -541,17 +543,23 @@ the app says so and asks before forming a different one in its place.
 If no group is playing, an ordinary group is saved and you tick **Permanent group**, the
 app also asks first: a permanent group the agent keeps aside behind it would be replaced.
 
+**Stereo pair**: two SoundTouch 10 play together in stereo, the selected speaker on the left, the other on the right. The card only appears on a SoundTouch 10 with the STR agent, which must also run on the other speaker. Pick the **Right speaker**, give a name if you like, then **Create the pair**: both speakers switch on and the pair is checked on each before it is reported, which can take a minute. A speaker in a multi-room group cannot join a pair: undo the group first.
+
+When the speaker is part of a pair, the card shows its name. **Rename** sends the new name to both speakers (STR agent 1.16.0). **Undo the pair**, after confirmation, makes each speaker independent again. **Dissolve**, further up, only undoes the multi-room group and leaves the pair in place.
+
 ---
 
 ## 8. The Settings tab
 
 ![Speaker settings](../images/07-reglages-enceintes.jpg)
 
-The **Language** (with the theme), **Control from the phone**, **Start volume**, **Speaker display**, **Alarms**, **Spotify & Deezer** and **Backup** sections are folded: tap their title or the arrow on the right to open or fold them. All of them are folded again each time the app starts.
+The **Language** (with the theme), **Control from the phone**, **Start volume**, **Speaker display**, **Alarms**, **Spotify & Deezer**, **Library – keys** and **Backup** sections are folded: tap their title or the arrow on the right to open or fold them. All of them are folded again each time the app starts.
 
 **Selected speaker**: name, address and model. This is the speaker you picked — not
 necessarily the one receiving the commands. When it is following a group, a line in
 amber says where the commands actually go, and why.
+
+**Rename the speaker**: the new name of the selected speaker, the one shown here, in Spotify and in other apps. "&" becomes "+", "<" and ">" are removed: with these characters, the speaker no longer plays Spotify or the music library. With the STR agent, the name goes through it.
 
 **Language**: English, French, German, Dutch, Spanish, Italian. The change is immediate, with no
 restart, and is remembered.
@@ -573,7 +581,7 @@ start-up**. Only the rows the speaker can do appear, and a speaker without a dis
 no card. Each box is saved as soon as you tap it. **Say hello** shows HELLO and the
 speaker's name on its display for a few seconds: handy to tell which speaker is which.
 
-With STR agent 1.15.0, two chips under **Current track** choose when the title shows: **Always**, or **10 s at each change** (the title shows for ten seconds at each new song, then the display goes back to what it usually shows).
+With STR agent 1.15.0, two chips under **Current track** choose when the title shows: **Always**, or **10 s at each change** (the title shows for ten seconds at each new song, then the display goes dark; with **Time during playback, on Bluetooth and AUX** ticked, it shows the time instead).
 
 **Alarms**: those of the selected speaker — an alarm rings only the speaker it is saved
 on, even in a group. Each alarm plays a key (1 to 6, or 1 to 6 pressed twice) at the time
@@ -608,6 +616,8 @@ included. Deezer needs STR 1.9.0 or later; it is still in beta in STR. The page 
 With STR 1.10.0 or later, the **Deezer around the home** card shows every STR speaker and its Deezer login: it works, has none, Deezer refuses it, or the speaker does not answer; and whether it uses the same account as the page's speaker. **Copy here** sends the login this speaker keeps to a speaker on the same account whose Deezer does not work; **Copy to all that need it** does it for all of them. When Deezer refuses the current login and STR keeps an older one for the same account, **Use the older login** puts it back.
 
 **Battery** (SoundTouch Portable, STR agent 1.10.2 or later): the selected speaker's charge, the **Beep when the battery is low** box (the speaker beeps at 20 % and again at 10 %, only while on), saved as soon as you tap it, and **Try the beep**, which shows the warning and beeps at once.
+
+**Library – keys** (STR agent 1.17.0): a key holding a music-library folder or a playlist usually resumes where it stopped. With **Always start at the first track**, every press starts from the beginning (a random track with shuffle on). The setting applies to the selected speaker and is saved as soon as the box is touched.
 
 **Search**: the network scan, and manual entry by IP address. Discovery asks mDNS first
 and only sweeps the subnet if that finds nothing. The sweep is restricted to private
@@ -658,10 +668,10 @@ handles them. The report says what was restored and what the speaker refused. Th
 group is not saved. A Spotify key only plays if the speaker is signed in to the same Spotify
 account. Files from earlier versions (favourites only or speaker only) restore too.
 
-**Update** (version installed from GitHub): at most once a day, the app asks GitHub
+**Update** (version installed from GitHub): at every launch, the app asks GitHub
 whether a newer version is published; the **Check automatically** box turns that off.
 **Check now** does it on request. When there is one, a banner also appears in the Play
-tab (**What's new**, **Later**, **Install**). **Install** downloads the APK, checks that it
+tab (**What's new**, **Later**, **Install**). **Later** hides it until the next launch. **Install** downloads the APK, checks that it
 has exactly the size and SHA-256 fingerprint published on GitHub, then opens Android's
 installer, where you confirm. The first time, Android asks you to allow SoundReborn Remote
 to install apps. Android refuses to install over an APK signed with another key: a test
@@ -777,6 +787,7 @@ started from Visual Studio to the published version. Export them first in Settin
 - **Shuffle and repeat for a folder:** only while a music-library folder plays on the speaker. **Moving within a track:** a music-library track, while it plays.
 - **Deezer around the home: STR agent 1.10.0 or later.**
 - **Portable battery: STR agent 1.10.2 or later.**
+- **Stereo pair: two SoundTouch 10, with the STR agent on both.** Renaming a pair needs agent 1.16.0; **Always start at the first track**, agent 1.17.0.
 - **Shared files**: the phone serves them itself. If Android stops the app (playback notification turned off, aggressive battery saving), playback stops during the current track.
 - **Widget**: it does not update by itself; changes made elsewhere (remote control, another phone) only show at the next read.
 - **Scenes: eight at most**, kept on this phone (and in the backup); another phone does not see them.

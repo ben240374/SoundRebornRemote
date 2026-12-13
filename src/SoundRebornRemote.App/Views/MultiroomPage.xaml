@@ -84,6 +84,46 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!--
+                Paire stéréo : deux SoundTouch 10, celle-ci à gauche, l'autre à droite.
+                Carte absente sur les autres modèles, qui ne savent pas former de paire.
+            -->
+            <Border Style="{StaticResource Card}" IsVisible="{Binding CanUseStereo}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{DynamicResource L_StereoSection}" Style="{StaticResource SectionLabel}" />
+
+                    <!-- L'enceinte fait partie d'une paire : la renommer ou la défaire. -->
+                    <VerticalStackLayout Spacing="8" IsVisible="{Binding IsStereoPair}">
+                        <Label Text="{Binding StereoPairLabel}" Style="{StaticResource TitleLabel}" />
+                        <Label Text="{DynamicResource L_StereoPairNote}" Style="{StaticResource CaptionLabel}" />
+                        <Entry Text="{Binding StereoName, Mode=TwoWay}" MaxLength="64"
+                               Placeholder="{DynamicResource L_StereoNamePlaceholder}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button Grid.Column="0" Text="{DynamicResource L_StereoRename}"
+                                    Command="{Binding RenameStereoPairCommand}" IsEnabled="{Binding IsStereoIdle}" />
+                            <Button Grid.Column="1" Text="{DynamicResource L_StereoUndo}"
+                                    Command="{Binding UndoStereoPairCommand}" IsEnabled="{Binding IsStereoIdle}" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- Pas encore de paire : choisir l'enceinte de droite et créer la paire. -->
+                    <VerticalStackLayout Spacing="8" IsVisible="{Binding IsNotStereoPair}">
+                        <Label Text="{DynamicResource L_StereoIntro}" Style="{StaticResource CaptionLabel}" />
+                        <Label Text="{DynamicResource L_StereoRight}" Style="{StaticResource SubtitleLabel}" />
+                        <Picker ItemsSource="{Binding StereoPartnerLabels}"
+                                SelectedIndex="{Binding StereoPartnerIndex, Mode=TwoWay}"
+                                Title="{DynamicResource L_StereoRight}"
+                                IsVisible="{Binding HasStereoPartners}" />
+                        <Label Text="{DynamicResource L_StereoNoPartner}" Style="{StaticResource CaptionLabel}"
+                               IsVisible="{Binding HasStereoPartners, Converter={StaticResource InvertedBool}}" />
+                        <Entry Text="{Binding StereoName, Mode=TwoWay}" MaxLength="64"
+                               Placeholder="{DynamicResource L_StereoNamePlaceholder}" />
+                        <Button Text="{DynamicResource L_StereoCreate}" Style="{StaticResource AccentButton}"
+                                Command="{Binding CreateStereoPairCommand}" IsEnabled="{Binding IsStereoIdle}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
             <!-- Seulement quand un groupe existe : sans lui, « Appliquer à tout le groupe » n'a rien à régler. -->
             <Border Style="{StaticResource Card}" IsVisible="{Binding ShowGroupVolume}">
                 <VerticalStackLayout Spacing="10">

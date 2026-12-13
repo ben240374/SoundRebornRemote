@@ -23,6 +23,22 @@
                 <Button Grid.Column="2" Text="{DynamicResource L_StandbyButton}" Command="{Binding StandbyCommand}" />
             </Grid>
 
+            <!--
+                Bluetooth : appairer un appareil, ou faire oublier ceux qui le sont. Seulement
+                sur une enceinte qui annonce la source Bluetooth.
+            -->
+            <Border Style="{StaticResource Card}" IsVisible="{Binding HasBluetooth}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{DynamicResource L_BluetoothTitle}" Style="{StaticResource SectionLabel}" TextTransform="Uppercase" />
+                    <Label Text="{DynamicResource L_BluetoothNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0" Text="{DynamicResource L_BluetoothPair}" Command="{Binding PairBluetoothCommand}" />
+                        <Button Grid.Column="1" Text="{DynamicResource L_BluetoothForget}" Command="{Binding ForgetBluetoothCommand}"
+                                Style="{StaticResource QuietButton}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
             <!-- Spotify -->
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="6">

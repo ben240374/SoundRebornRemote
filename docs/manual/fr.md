@@ -1,6 +1,6 @@
 # SoundReborn Remote — Manuel d'utilisation
 
-Version 1.15.0 · Android 7 et suivants
+Version 1.16.0 · Android 7 et suivants
 
 > Langues : **Français** · [English](en.md) · [Deutsch](de.md) · [Nederlands](nl.md) · [Español](es.md) · [Italiano](it.md)
 
@@ -479,6 +479,8 @@ l'agent refuse et l'application dit sur quelle touche elle se trouve.
 
 **Bluetooth**, **AUX** et **Veille** en haut : trois raccourcis directs.
 
+**Bluetooth** (sur une enceinte qui a le Bluetooth) : **Appairer un appareil** met l'enceinte en mode appairage ; choisis-la ensuite dans les réglages Bluetooth du téléphone, de la tablette ou de l'ordinateur. Une fois l'appareil appairé, l'enceinte passe d'elle-même sur Bluetooth. **Oublier les appareils** efface, après confirmation, tous les appareils appairés : chacun devra être appairé de nouveau.
+
 **Spotify** ne se pilote pas depuis cette application. Ouvre Spotify sur ton téléphone et
 choisis l'enceinte dans le sélecteur d'appareils (Spotify Connect) : elle y apparaît dès
 que l'agent STR tourne.
@@ -565,17 +567,23 @@ Si aucun groupe ne joue, qu'un groupe ordinaire est enregistré et que tu coches
 permanent**, l'application demande aussi confirmation : un groupe permanent que l'agent
 garderait de côté derrière lui serait remplacé.
 
+**Paire stéréo** : deux SoundTouch 10 jouent ensemble en stéréo, l'enceinte sélectionnée à gauche, l'autre à droite. La carte n'apparaît que sur une SoundTouch 10 avec l'agent STR, qui doit aussi tourner sur l'autre enceinte. Choisis l'**Enceinte de droite**, donne un nom si tu veux, puis **Créer la paire** : les deux enceintes s'allument et la paire est vérifiée sur chacune avant d'être annoncée, ce qui peut prendre une minute. Une enceinte d'un groupe multi-pièces ne peut pas entrer dans une paire : défais d'abord le groupe.
+
+Quand l'enceinte fait partie d'une paire, la carte montre son nom. **Renommer** envoie le nouveau nom aux deux enceintes (agent STR 1.16.0). **Défaire la paire**, après confirmation, rend chaque enceinte indépendante. **Dissoudre**, plus haut, ne défait que le groupe multi-pièces et laisse la paire en place.
+
 ---
 
 ## 8. L'onglet Réglages
 
 ![Réglages de l'enceinte](../images/07-reglages-enceintes.jpg)
 
-Les rubriques **Langue** (avec le thème), **Contrôle depuis le téléphone**, **Volume de départ**, **Écran de l'enceinte**, **Réveils**, **Spotify & Deezer** et **Sauvegarde** sont repliées : un appui sur leur titre ou sur la flèche à droite les ouvre ou les replie. Toutes sont repliées à chaque lancement de l'application.
+Les rubriques **Langue** (avec le thème), **Contrôle depuis le téléphone**, **Volume de départ**, **Écran de l'enceinte**, **Réveils**, **Spotify & Deezer**, **Bibliothèque – touches** et **Sauvegarde** sont repliées : un appui sur leur titre ou sur la flèche à droite les ouvre ou les replie. Toutes sont repliées à chaque lancement de l'application.
 
 **Enceinte sélectionnée** : nom, adresse et modèle. C'est l'enceinte que tu as choisie —
 pas forcément celle qui reçoit les commandes. Quand elle suit un groupe, une ligne ambre
 dit où partent réellement les commandes, et pourquoi.
+
+**Renommer l'enceinte** : le nouveau nom de l'enceinte sélectionnée, celui qu'on voit ici, dans Spotify et dans les autres applications. « & » devient « + », « < » et « > » sont retirés : avec ces caractères, l'enceinte ne joue plus ni Spotify ni la bibliothèque musicale. Avec l'agent STR, le nom passe par lui.
 
 **Langue** : français, anglais, allemand, néerlandais, espagnol, italien. Le changement est
 immédiat, sans redémarrage, et il est mémorisé.
@@ -599,7 +607,7 @@ Chaque case s'enregistre dès qu'on la touche. **Dire bonjour** affiche HELLO et
 l'enceinte sur son écran pendant quelques secondes : pratique pour savoir laquelle est
 laquelle.
 
-Avec l'agent STR 1.15.0, deux pastilles sous **Titre en cours** choisissent quand le titre s'affiche : **Toujours**, ou **10 s à chaque changement** (le titre apparaît dix secondes à chaque nouveau morceau, puis l'écran reprend son affichage habituel).
+Avec l'agent STR 1.15.0, deux pastilles sous **Titre en cours** choisissent quand le titre s'affiche : **Toujours**, ou **10 s à chaque changement** (le titre apparaît dix secondes à chaque nouveau morceau, puis l'écran s'éteint ; avec **Heure pendant la lecture, en Bluetooth et AUX** cochée, c'est l'heure qui s'affiche).
 
 **Réveils** : ceux de l'enceinte sélectionnée — un réveil ne fait sonner que l'enceinte
 sur laquelle il est enregistré, même dans un groupe. Chaque réveil joue une touche (1 à 6,
@@ -637,6 +645,8 @@ demande STR 1.9.0 ou plus récent ; il est encore en bêta chez STR. La page rap
 Avec STR 1.10.0 ou plus récent, la carte **Deezer dans la maison** montre chaque enceinte STR et sa connexion Deezer : elle fonctionne, n'en a pas, Deezer la refuse, ou l'enceinte ne répond pas ; et si elle utilise le même compte que l'enceinte de la page. **Copier ici** envoie la connexion que garde cette enceinte à une enceinte du même compte dont Deezer ne fonctionne pas ; **Copier vers toutes celles qui en ont besoin** le fait pour toutes. Quand Deezer refuse la connexion actuelle et que STR en garde une plus ancienne du même compte, **Utiliser l'ancienne connexion** la remet.
 
 **Batterie** (SoundTouch Portable, agent STR 1.10.2 ou plus récent) : la charge de l'enceinte sélectionnée, la case **Bip quand la batterie est faible** (l'enceinte bipe à 20 % puis à 10 %, seulement allumée), enregistrée dès qu'on la touche, et **Essayer le bip**, qui montre l'avertissement et fait le bip tout de suite.
+
+**Bibliothèque – touches** (agent STR 1.17.0) : une touche sur laquelle tu as gardé un dossier de la bibliothèque musicale ou une liste de lecture reprend d'habitude là où elle s'était arrêtée. Avec **Toujours commencer au premier morceau**, chaque appui repart du début (d'un morceau au hasard en lecture aléatoire). Le réglage vaut pour l'enceinte sélectionnée et s'enregistre dès qu'on touche la case.
 
 **Recherche** : le balayage du réseau, et la saisie manuelle d'une adresse IP. La
 découverte interroge d'abord le mDNS et ne balaie le sous-réseau que si elle ne trouve
@@ -693,11 +703,10 @@ l'enceinte a refusé. Le groupe permanent n'est pas sauvegardé. Une touche Spot
 que si l'enceinte est connectée au même compte Spotify. Les fichiers des versions
 précédentes (favoris seuls ou enceinte seule) se restaurent aussi.
 
-**Mise à jour** (version installée depuis GitHub) : l'application regarde au plus une
-fois par jour, auprès de GitHub, si une version plus récente est publiée ; la case
+**Mise à jour** (version installée depuis GitHub) : l'application regarde à chaque lancement, auprès de GitHub, si une version plus récente est publiée ; la case
 **Vérifier automatiquement** le coupe. **Vérifier maintenant** le fait à la demande. Quand
 une version existe, une bannière apparaît aussi dans l'onglet Lecture (**Nouveautés**,
-**Plus tard**, **Installer**). **Installer** télécharge l'APK, vérifie qu'il a exactement
+**Plus tard**, **Installer**). **Plus tard** la cache jusqu'au prochain lancement. **Installer** télécharge l'APK, vérifie qu'il a exactement
 la taille et l'empreinte SHA-256 publiées sur GitHub, puis ouvre l'installateur d'Android,
 où tu confirmes. La première fois, Android demande d'autoriser SoundReborn Remote à
 installer des applications. Android refuse d'installer par-dessus un APK signé d'une
@@ -816,6 +825,7 @@ dans Réglages → **Sauvegarde** avant, puis importe le fichier.
 - **Aléatoire et répétition d'un dossier :** seulement pendant qu'un dossier de la bibliothèque joue sur l'enceinte. **Déplacer la lecture :** un morceau de la bibliothèque, pendant qu'il joue.
 - **Deezer dans la maison : agent STR 1.10.0 ou plus récent.**
 - **Batterie de la Portable : agent STR 1.10.2 ou plus récent.**
+- **Paire stéréo : deux SoundTouch 10, avec l'agent STR sur les deux.** Renommer une paire demande l'agent 1.16.0 ; **Toujours commencer au premier morceau**, l'agent 1.17.0.
 - **Fichiers partagés** : le téléphone les sert lui-même. Si Android arrête l'application (notification de lecture coupée, économie de batterie agressive), la lecture s'arrête au fil du morceau en cours.
 - **Widget** : il ne se met pas à jour seul ; ce qui change ailleurs (télécommande, autre téléphone) n'y apparaît qu'à la relecture suivante.
 - **Ambiances : huit au plus**, gardées dans ce téléphone (et dans la sauvegarde) ; un autre téléphone ne les voit pas.
