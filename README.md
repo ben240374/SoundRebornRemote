@@ -9,8 +9,8 @@ no service in between.
 <p align="center">
   <a href="https://github.com/ben240374/SoundRebornRemote/releases/latest/download/SoundRebornRemote.apk"><img src="https://img.shields.io/badge/Download-APK%20for%20Android-2f7ff0?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK for Android" /></a>
   <a href="https://github.com/ben240374/SoundRebornRemote/releases/latest"><img src="https://img.shields.io/github/v/release/ben240374/SoundRebornRemote?label=version&color=2f7ff0" alt="Latest version" /></a>
+  <a href="https://github.com/ben240374/SoundRebornRemote/releases"><img src="https://img.shields.io/github/downloads/ben240374/SoundRebornRemote/total?label=downloads&color=2f7ff0" alt="Downloads" /></a>
 </p>
-
 **Just want the app?** [Download the APK](https://github.com/ben240374/SoundRebornRemote/releases/latest/download/SoundRebornRemote.apk) (the latest release, always), open it on
 an Android 7.0 or newer phone or tablet and allow the installation when Android asks. No need
 for the source code. Release notes and the manuals in PDF are on the
