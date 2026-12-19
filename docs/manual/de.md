@@ -1,6 +1,6 @@
 # SoundReborn Remote — Handbuch
 
-Version 1.16.0 · Android 7 und neuer
+Version 1.20.0 · Android 7 und neuer
 
 > Sprachen: [Français](fr.md) · [English](en.md) · **Deutsch** · [Nederlands](nl.md) · [Español](es.md) · [Italiano](it.md)
 
@@ -142,6 +142,17 @@ gezeigt, wie er ist. Der Titel wird etwa alle fünf Sekunden neu gelesen.
 **♪ Welcher Song war das?** unten in der Karte öffnet die Liste der Titel, die die Sender angekündigt haben, während die App (oder ihre Wiedergabe-Benachrichtigung) den Lautsprecher verfolgte, der neueste zuerst, mit Uhrzeit und Sender. Nur Titel mit Interpret werden behalten: eine Sendung oder Werbung kommt nicht hinein, und ein Titel, den der Sender innerhalb einer Dreiviertelstunde wiederholt, wird einmal notiert. Ein Tippen auf einen Titel bietet **In Spotify suchen** (die App, wenn installiert, sonst die Website), Deezer oder YouTube, **„Interpret – Titel“ kopieren** oder **Aus der Liste entfernen**; **Liste leeren** löscht alles. Die Liste bleibt auf dem Telefon (höchstens 200 Titel), und die App schickt nichts an diese Dienste.
 
 Wenn nichts angekündigt wird (ein stummer Sender, der AUX-Eingang, Bluetooth), öffnet **Mit Shazam erkennen** die Shazam-App, die den Lautsprecher über das Mikrofon des Telefons hört; ohne Shazam öffnet sich seine Seite im Play Store.
+
+### Bildschirmmodus
+
+Die Schaltfläche **Bildschirmmodus** oben in der Karte **Gerade eben** zeigt im Vollbild und ohne die Android-Leisten, was der Lautsprecher spielt: für ein Handy oder Tablet, das auf einem Möbel steht. Zu sehen sind die Uhrzeit und der Name des Lautsprechers (beides lässt sich ausblenden), das Cover oder Senderlogo und daneben (Querformat) oder darunter (Hochformat) der Titel, der Interpret, die Quelle und der Fortschritt des Stücks, wenn die Quelle ihn liefert. Im Querformat stehen Titel und Tasten mittig im Bereich neben dem Cover, oder je nach Einstellung links oder rechts.
+
+Unter den Titeln:
+
+- ein kleiner **Lautstärkeregler**. Ein Tippen vergrößert ihn: Finger auf den Ring legen und drehen, im Uhrzeigersinn wird es lauter; ein kurzes Tippen in die Mitte schaltet stumm oder wieder laut. Nach einigen Sekunden ohne Berührung (anfangs 5, einstellbar) wird er wieder klein, oder sofort mit einem Tippen daneben. In einer Gruppe regelt er die ganze Gruppe;
+- **zurück**, **Wiedergabe/Pause** und **weiter**. Bei Spotify, Deezer, der Musikbibliothek oder Bluetooth wechseln zurück und weiter den Titel. Sonst (Radio, nichts in Wiedergabe) starten sie das vorherige oder nächste belegte Preset, von 1 bis 12 (1 bis 6 ohne zweite Reihe), im Kreis. Für einen bestimmten Sender schließt du den Bildschirmmodus und gehst über die Presets.
+
+Ein Tippen auf den Bildschirm, abseits der Tasten, zeigt oben rechts ein Kreuz, das den Bildschirmmodus schließt; es verschwindet nach derselben Zeit wie der Regler von selbst. Die Zurück-Taste von Android schließt ebenfalls. Der Bildschirm bleibt an, solange der Modus offen ist. Ohne Berührung während der unter **Einstellungen → Bildschirmmodus** gewählten Zeit (1 bis 15 Minuten, anfangs 5) wird er schwarz; ein Tippen weckt ihn wieder, ohne etwas zu starten. Ein Wischen vom Bildschirmrand zeigt die Android-Leisten kurz an.
 
 ### Steuerung
 
@@ -576,7 +587,7 @@ Gehört der Lautsprecher zu einem Paar, zeigt die Karte dessen Namen. **Umbenenn
 
 ![Lautsprecher-Einstellungen](../images/07-reglages-enceintes.jpg)
 
-Die Abschnitte **Sprache** (mit dem Thema), **Steuerung vom Telefon**, **Startlautstärke**, **Lautsprecher-Display**, **Wecker**, **Spotify & Deezer**, **Bibliothek – Tasten** und **Sicherung** sind eingeklappt: Ein Tippen auf den Titel oder den Pfeil rechts klappt sie auf oder zu. Bei jedem Start der App sind alle wieder eingeklappt.
+Die Abschnitte **Sprache** (mit dem Thema), **Steuerung vom Telefon**, **Bildschirmmodus**, **Startlautstärke**, **Lautsprecher-Display**, **Wecker**, **Spotify & Deezer**, **Bibliothek – Tasten** und **Sicherung** sind eingeklappt: Ein Tippen auf den Titel oder den Pfeil rechts klappt sie auf oder zu. Bei jedem Start der App sind alle wieder eingeklappt.
 
 **Ausgewählter Lautsprecher**: Name, Adresse und Modell. Das ist der Lautsprecher, den
 du gewählt hast — nicht zwingend der, der die Befehle erhält. Folgt er einer Gruppe,
@@ -591,6 +602,8 @@ gilt sofort, ohne Neustart, und wird gemerkt.
 einschließlich der automatischen Umschaltung am Abend.
 
 **Steuerung vom Telefon**: zwei Kästchen, anfangs angehakt. **Lautstärketasten**: Bei offener App regeln die Tasten des Telefons den Lautsprecher. **Wiedergabe-Benachrichtigung**: Wenn du die App während der Wiedergabe verlässt, übernimmt die Benachrichtigung, mit den Lautstärketasten (siehe [Außerhalb der App](#außerhalb-der-app-benachrichtigung-und-widget)). Das Widget wird vom Startbildschirm aus hinzugefügt.
+
+**Bildschirmmodus**: **Bildschirm schwarz nach**: ohne Berührung während 1 bis 15 Minuten (anfangs 5) wird der Bildschirmmodus schwarz; ein Tippen weckt ihn wieder. **Großer Lautstärkeregler bleibt**: ohne Berührung während 3 bis 30 Sekunden (anfangs 5) wird der große Regler wieder klein und das Kreuz zum Schließen verschwindet. **Titel und Tasten im Querformat**: links, in der Mitte (anfangs) oder rechts im Bereich neben dem Cover; im Hochformat bleibt alles mittig. **Uhrzeit anzeigen** und **Namen des Lautsprechers anzeigen**: ohne beides nutzen Cover und Titel die ganze Bildschirmhöhe. Siehe [Bildschirmmodus](#bildschirmmodus).
 
 **Startlautstärke**: die Lautstärke, die der Lautsprecher beim Einschalten annimmt, sobald
 er spielt. Häkchen setzen, Lautstärke wählen, dann **Startlautstärke speichern**. Eine

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Mode « écran » : ce que joue l'enceinte, en plein écran, pour un téléphone ou une
+    tablette posé sur un meuble. Ouvert depuis la carte « En ce moment » de l'onglet
+    Lecture, poussé par-dessus l'onglet (et non en page modale : une page modale
+    d'Android a sa propre fenêtre, qui gardait la barre d'état et ne recevait pas
+    le toucher de réveil). Le bouton retour d'Android ou la croix la referment.
+
+    Les couches, de bas en haut :
+      1. le fond : un appui hors boutons y fait apparaître la croix qui ferme ;
+      2. ce qui joue — l'heure et le nom de l'enceinte (au choix, dans Réglages), la
+         pochette, puis à côté (paysage) ou dessous (portrait) le titre, l'artiste et
+         la source ; sous les titres, une petite molette de volume et les boutons
+         précédent, lecture/pause et suivant ;
+      3. la croix, en haut à droite, le temps de quelques secondes ;
+      4. la molette agrandie, quand on appuie sur la petite ; elle se réduit seule ;
+      5. l'écran noir, après le délai choisi dans Réglages.
+    Le code range la couche 2 selon le sens de l'écran et l'alignement choisi, et
+    dimensionne pochette, textes et boutons d'après la place disponible.
+
+    Toujours sombre, quel que soit le thème : un écran qui reste allumé dans une pièce
+    ne doit pas éclairer comme une lampe.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SoundRebornRemote.App.ViewModels"
+             xmlns:views="clr-namespace:SoundRebornRemote.App.Views"
+             x:Class="SoundRebornRemote.App.Views.ScreenModePage"
+             x:DataType="vm:ScreenModeViewModel"
+             Title="{DynamicResource L_ScreenMode}"
+             BackgroundColor="#0E1218"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <Color x:Key="ScreenText">#F3F6F9</Color>
+        <Color x:Key="ScreenTextSecondary">#AEBAC7</Color>
+        <Color x:Key="ScreenTextMuted">#7A8795</Color>
+        <Color x:Key="ScreenSurface">#171D25</Color>
+        <Color x:Key="ScreenRaised">#252F3A</Color>
+
+        <Style x:Key="ScreenRound" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{StaticResource ScreenRaised}" />
+            <Setter Property="Stroke" Value="Transparent" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="Ellipse" />
+            <Setter Property="WidthRequest" Value="52" />
+            <Setter Property="HeightRequest" Value="52" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+
+        <Style x:Key="ScreenIcon" TargetType="Path">
+            <Setter Property="Fill" Value="{StaticResource ScreenText}" />
+            <Setter Property="Aspect" Value="Uniform" />
+            <Setter Property="WidthRequest" Value="22" />
+            <Setter Property="HeightRequest" Value="22" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid x:Name="Root">
+
+        <!-- ================================================= 1. Le fond : un appui hors boutons montre la croix -->
+        <BoxView Color="Transparent">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding RevealCloseCommand}" />
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <!-- ================================================= 2. Ce qui joue, et les commandes -->
+        <Grid x:Name="MainLayer" RowDefinitions="Auto,*" Padding="28,16,28,20" RowSpacing="8">
+
+            <!-- L'heure et le nom de l'enceinte, chacun au choix ; sans les deux, la ligne disparaît. -->
+            <Grid x:Name="TopBar" Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="16" IsVisible="{Binding ShowTopBar}">
+                <Label x:Name="ClockLabel" Grid.Column="0" Text="{Binding Clock}" FontSize="40" FontAttributes="Bold"
+                       TextColor="{StaticResource ScreenText}" VerticalOptions="Center" IsVisible="{Binding ShowClock}" />
+
+                <Label x:Name="SpeakerLabel" Grid.Column="1" Text="{Binding Player.SpeakerName}" FontSize="16"
+                       TextColor="{StaticResource ScreenTextMuted}" HorizontalOptions="End" VerticalOptions="Center"
+                       HorizontalTextAlignment="End" LineBreakMode="TailTruncation" MaxLines="1"
+                       IsVisible="{Binding ShowSpeaker}" />
+            </Grid>
+
+            <!-- La pochette, puis les titres et les commandes : côte à côte en paysage, l'un sous l'autre en portrait. -->
+            <Grid x:Name="NowContent" Grid.Row="1" VerticalOptions="Center" HorizontalOptions="Fill">
+                <Border x:Name="ArtFrame" BackgroundColor="{StaticResource ScreenSurface}" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 20" WidthRequest="260" HeightRequest="260"
+                        HorizontalOptions="Center" VerticalOptions="Center">
+                    <Grid>
+                        <Image Source="{Binding Player.ArtSource}" Aspect="AspectFit" IsVisible="{Binding Player.HasArt}" />
+                        <Label x:Name="GlyphLabel" Text="{Binding Player.ArtGlyph}" FontSize="80"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               TextColor="{StaticResource ScreenTextMuted}"
+                               IsVisible="{Binding Player.HasArt, Converter={StaticResource InvertedBool}}" />
+                    </Grid>
+                </Border>
+
+                <Grid x:Name="InfoPanel" RowSpacing="16">
+
+                    <!-- Les titres : jamais par-dessus les boutons, même longs. -->
+                    <VerticalStackLayout x:Name="TextsPanel" Grid.Row="0" Spacing="8" IsClippedToBounds="True">
+                        <Label x:Name="TitleLabel" Text="{Binding Player.Title}" FontSize="32" FontAttributes="Bold"
+                               TextColor="{StaticResource ScreenText}" LineBreakMode="TailTruncation" MaxLines="2" />
+
+                        <Label x:Name="SubtitleLabel" Text="{Binding Player.Subtitle}" FontSize="22"
+                               TextColor="{StaticResource ScreenTextSecondary}" LineBreakMode="TailTruncation" MaxLines="2"
+                               IsVisible="{Binding ShowSubtitle}" />
+
+                        <Label x:Name="SourceText" Text="{Binding Player.SourceLabel}" FontSize="16"
+                               TextColor="{StaticResource ScreenTextMuted}" LineBreakMode="TailTruncation" MaxLines="2"
+                               IsVisible="{Binding ShowSource}" />
+
+                        <!-- L'avancement du morceau, quand la source le donne (Spotify, bibliothèque). -->
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,4,0,0"
+                              IsVisible="{Binding Player.HasProgress}">
+                            <ProgressBar Grid.Column="0" Progress="{Binding Player.Progress}" ProgressColor="{StaticResource Accent}"
+                                         VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding Player.ProgressText}" FontSize="13"
+                                   TextColor="{StaticResource ScreenTextMuted}" VerticalOptions="Center" />
+                        </Grid>
+
+                        <!-- Le compte rendu d'une commande (touche lancée, refus de l'agent). -->
+                        <Label x:Name="StatusLabel" Text="{Binding Player.StatusMessage}" FontSize="14"
+                               TextColor="{Binding Player.IsError, Converter={StaticResource ErrorColor}}"
+                               LineBreakMode="TailTruncation" MaxLines="1"
+                               IsVisible="{Binding Player.StatusMessage, Converter={StaticResource StringNotEmpty}}" />
+                    </VerticalStackLayout>
+
+                    <!-- La petite molette (un appui l'agrandit) et les trois boutons, sans texte. -->
+                    <HorizontalStackLayout x:Name="ControlsRow" Grid.Row="1" Spacing="14" VerticalOptions="End">
+                        <views:VolumeKnob x:Name="SmallKnob" IsCompact="True" WidthRequest="72" HeightRequest="72"
+                                          VerticalOptions="Center"
+                                          Value="{Binding Player.Volume, Mode=OneWay}"
+                                          IsMuted="{Binding Player.IsMuted}"
+                                          TapCommand="{Binding OpenVolumeCommand}"
+                                          SemanticProperties.Description="{DynamicResource L_Volume}" />
+
+                        <Border x:Name="PreviousButton" Style="{StaticResource ScreenRound}"
+                                SemanticProperties.Description="{DynamicResource L_ScreenPrevious}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Player.ScreenStepCommand}" CommandParameter="-1" />
+                            </Border.GestureRecognizers>
+                            <Grid>
+                                <!-- Morceau précédent : barre et triangle ; touche précédente : chevron. -->
+                                <Path Style="{StaticResource ScreenIcon}" Data="M7,5 H9.5 V19 H7 Z M18,5 L10,12 L18,19 Z"
+                                      IsVisible="{Binding Player.StepsTracks}" />
+                                <Path Style="{StaticResource ScreenIcon}" Data="M15.4,4 L17,5.6 L10.6,12 L17,18.4 L15.4,20 L7.4,12 Z"
+                                      IsVisible="{Binding Player.StepsTracks, Converter={StaticResource InvertedBool}}" />
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="PlayButton" Style="{StaticResource ScreenRound}" BackgroundColor="{StaticResource Accent}"
+                                WidthRequest="64" HeightRequest="64"
+                                SemanticProperties.Description="{DynamicResource L_ScreenPlayPause}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Player.PlayPauseCommand}" />
+                            </Border.GestureRecognizers>
+                            <Grid>
+                                <Path Style="{StaticResource ScreenIcon}" WidthRequest="26" HeightRequest="26" Fill="White"
+                                      Data="M8,5 L19,12 L8,19 Z"
+                                      IsVisible="{Binding Player.IsPlaying, Converter={StaticResource InvertedBool}}" />
+                                <Path Style="{StaticResource ScreenIcon}" WidthRequest="26" HeightRequest="26" Fill="White"
+                                      Data="M7,5 H11 V19 H7 Z M13,5 H17 V19 H13 Z"
+                                      IsVisible="{Binding Player.IsPlaying}" />
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="NextButton" Style="{StaticResource ScreenRound}"
+                                SemanticProperties.Description="{DynamicResource L_ScreenNext}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Player.ScreenStepCommand}" CommandParameter="1" />
+                            </Border.GestureRecognizers>
+                            <Grid>
+                                <Path Style="{StaticResource ScreenIcon}" Data="M17,5 H14.5 V19 H17 Z M6,5 L14,12 L6,19 Z"
+                                      IsVisible="{Binding Player.StepsTracks}" />
+                                <Path Style="{StaticResource ScreenIcon}" Data="M8.6,4 L7,5.6 L13.4,12 L7,18.4 L8.6,20 L16.6,12 Z"
+                                      IsVisible="{Binding Player.StepsTracks, Converter={StaticResource InvertedBool}}" />
+                            </Grid>
+                        </Border>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- ================================================= 3. La croix, quelques secondes après un appui -->
+        <Border x:Name="CloseButton" Style="{StaticResource ScreenRound}" WidthRequest="48" HeightRequest="48"
+                HorizontalOptions="End" VerticalOptions="Start" Margin="0,16,20,0"
+                IsVisible="False" Opacity="0"
+                SemanticProperties.Description="{DynamicResource L_Back}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnClose" />
+            </Border.GestureRecognizers>
+            <Path Style="{StaticResource ScreenIcon}" WidthRequest="16" HeightRequest="16"
+                  Data="M5,3.6 L12,10.6 L19,3.6 L20.4,5 L13.4,12 L20.4,19 L19,20.4 L12,13.4 L5,20.4 L3.6,19 L10.6,12 L3.6,5 Z" />
+        </Border>
+
+        <!-- ================================================= 4. Molette agrandie -->
+        <Grid x:Name="VolumeLayer" BackgroundColor="#E00B0F14" IsVisible="False" Opacity="0">
+
+            <!-- Un appui à côté de la molette la réduit tout de suite. -->
+            <BoxView Color="Transparent">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding CloseVolumeCommand}" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <views:VolumeKnob x:Name="Knob" WidthRequest="260" HeightRequest="260"
+                              HorizontalOptions="Center" VerticalOptions="Center"
+                              Value="{Binding Player.Volume, Mode=TwoWay}"
+                              IsMuted="{Binding Player.IsMuted}"
+                              TapCommand="{Binding Player.ToggleMuteCommand}"
+                              MutedText="{DynamicResource L_ScreenMuted}"
+                              SemanticProperties.Description="{DynamicResource L_Volume}" />
+        </Grid>
+
+        <!-- ================================================= 5. Écran noir -->
+        <BoxView Color="Black" IsVisible="{Binding IsAsleep}" />
+    </Grid>
+
+</ContentPage>

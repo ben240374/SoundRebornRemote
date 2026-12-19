@@ -1779,6 +1779,57 @@ public sealed partial class PlayerViewModel : BaseViewModel
     [RelayCommand]
     private Task PreviousAsync() => RunAsync(d => d.PreviousAsync());
 
+    // ---------------------------------------------------------------- Mode écran : ◀ ▶
+
+    /// <summary>Sources qui enchaînent des morceaux : les flèches du mode écran y changent de morceau.</summary>
+    private static readonly HashSet<string> TrackSources = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "SPOTIFY", "DEEZER", "AMAZON", "STORED_MUSIC", "UPNP", "BLUETOOTH", "AIRPLAY",
+    };
+
+    /// <summary>
+    /// Les flèches du mode écran changent de morceau (Spotify, Deezer, bibliothèque,
+    /// Bluetooth) ; sinon — radio, AUX, rien en lecture — elles changent de touche.
+    /// </summary>
+    [ObservableProperty]
+    private bool _stepsTracks;
+
+    /// <summary>Ce qui joue enchaîne des morceaux, y compris une touche Spotify relayée par l'agent.</summary>
+    public static bool SkipsTracks(NowPlaying nowPlaying)
+        => !nowPlaying.IsIdle && (TrackSources.Contains(nowPlaying.Source) || IsSpotifyKey(nowPlaying));
+
+    /// <summary>
+    /// Flèche du mode écran (« -1 » ou « 1 ») : morceau précédent ou suivant quand
+    /// la source en enchaîne, sinon touche garnie précédente ou suivante, de 1 à 12.
+    /// Les appuis rapprochés ne s'attendent pas : chacun avance d'une touche.
+    /// </summary>
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task ScreenStepAsync(string? direction)
+    {
+        var step = direction == "-1" ? -1 : 1;
+
+        if (SkipsTracks(_lastNowPlaying))
+        {
+            return step > 0 ? NextAsync() : PreviousAsync();
+        }
+
+        if (Device is null)
+        {
+            IsError = true;
+            StatusMessage = Localization.Get("S_NoSpeaker");
+            return Task.CompletedTask;
+        }
+
+        if (_presetsViewModel.StepSlot(step) is not { } slot)
+        {
+            ShowInfo(Localization.Get("S_ScreenNoPreset"));
+            return Task.CompletedTask;
+        }
+
+        var name = _presetsViewModel.NameOfSlot(slot);
+        return RunAsync(d => d.RecallPresetAsync(slot), Localization.Get("S_PresetStarted", name));
+    }
+
     [RelayCommand]
     private Task StopAsync() => RunAsync(async d =>
     {
@@ -3256,7 +3307,41 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
     // ================================================================ Cycle de vie
 
+    /// <summary>L'onglet Lecture apparaît.</summary>
     public void OnAppearing()
+    {
+        _tabVisible = true;
+        BecomeVisible();
+    }
+
+    /// <summary>L'onglet Lecture disparaît.</summary>
+    public void OnDisappearing()
+    {
+        _tabVisible = false;
+        HideIfUnseen();
+    }
+
+    /// <summary>Le mode « écran » s'ouvre : il montre cette vue-modèle, par-dessus l'onglet.</summary>
+    public void EnterScreenMode()
+    {
+        _screenVisible = true;
+        BecomeVisible();
+    }
+
+    /// <summary>Le mode « écran » se ferme.</summary>
+    public void LeaveScreenMode()
+    {
+        _screenVisible = false;
+        HideIfUnseen();
+    }
+
+    /// <summary>
+    /// L'onglet Lecture et le mode « écran » montrent tous deux cette vue-modèle.
+    /// Chacun a son drapeau : la relecture ne s'arrête que quand AUCUN des deux
+    /// n'est affiché, quel que soit l'ordre dans lequel Android les fait apparaître
+    /// et disparaître, et un double appel de l'un ne fausse rien.
+    /// </summary>
+    private void BecomeVisible()
     {
         _pageVisible = true;
         _pollTimer ??= CreatePollTimer();
@@ -3298,8 +3383,13 @@ public sealed partial class PlayerViewModel : BaseViewModel
         _ = RefreshNetworksAsync(false);
     }
 
-    public void OnDisappearing()
+    private void HideIfUnseen()
     {
+        if (_tabVisible || _screenVisible)
+        {
+            return;
+        }
+
         _pageVisible = false;
         _pollTimer?.Stop();
         _presetsViewModel.EndWatching();
@@ -3308,6 +3398,10 @@ public sealed partial class PlayerViewModel : BaseViewModel
     // ---------------------------------------------------------------- Arrière-plan
 
     private bool _pageVisible;
+
+    /// <summary>L'onglet Lecture est affiché ; le mode « écran » est affiché.</summary>
+    private bool _tabVisible;
+    private bool _screenVisible;
     private bool _inBackground;
     private Task _backgroundStop = Task.CompletedTask;
     private SpeakerDevice? _quietDevice;
@@ -3945,6 +4039,7 @@ public sealed partial class PlayerViewModel : BaseViewModel
         ShowRegularTitle(nowPlaying);
         ArtGlyph = GlyphFor(nowPlaying.Source);
         IsPlaying = nowPlaying.IsPlaying;
+        StepsTracks = SkipsTracks(nowPlaying);
         UpdateProgress(nowPlaying);
         // Pendant le sursis, l'état demandé prime sur celui que l'enceinte annonce
         // encore : elle n'a pas fini de se réveiller, elle ne ment pas.

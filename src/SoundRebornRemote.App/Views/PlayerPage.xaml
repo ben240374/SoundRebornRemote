@@ -256,7 +256,14 @@
             <!-- ================================================= En ce moment -->
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="{DynamicResource L_RightNow}" Style="{StaticResource SectionLabel}" />
+                    <!-- Le mode « écran » : ce qui joue en plein écran, pour un appareil posé sur un meuble. -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Label Grid.Column="0" Text="{DynamicResource L_RightNow}" Style="{StaticResource SectionLabel}"
+                               VerticalOptions="Center" />
+                        <Button Grid.Column="1" Style="{StaticResource QuietButton}" Padding="10,0" HeightRequest="34"
+                                Text="{DynamicResource L_ScreenModeOpen}" Clicked="OnOpenScreenMode"
+                                SemanticProperties.Description="{DynamicResource L_ScreenMode}" />
+                    </Grid>
 
                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
 

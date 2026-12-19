@@ -847,6 +847,182 @@ public sealed partial class PresetsViewModel : BaseViewModel
         }
     }
 
+    // ================================================================ Mode écran : touche précédente / suivante
+    //
+    // Le mode « écran » n'a pas de grille : deux flèches passent d'une touche garnie
+    // à la suivante, sur les douze emplacements (six sans seconde rangée), y compris
+    // ceux de la rangée qui n'est pas affichée.
+
+    /// <summary>Touche lancée par une flèche, gardée le temps que l'enceinte suive (même sursis que la mise en avant).</summary>
+    private int? _steppedSlot;
+    private string? _steppedHost;
+    private DateTime _steppedUntil = DateTime.MinValue;
+
+    /// <summary>
+    /// Les emplacements garnis, dans l'ordre : 1 à 12 quand l'agent gère la seconde
+    /// rangée, 1 à 6 sinon. La rangée affichée fait foi pour ses six touches (c'est
+    /// ce que l'utilisateur voit) ; l'autre vient de la dernière lecture, et seulement
+    /// si cette lecture est celle de l'enceinte pilotée.
+    /// </summary>
+    public IReadOnlyList<int> FilledSlots()
+    {
+        var device = Device;
+        var snapshot = device is not null && IsSnapshotOf(device);
+        var last = HasSecondRow ? PresetKeys.Total : PresetKeys.PerRow;
+        var filled = new List<int>();
+
+        for (var slot = 1; slot <= last; slot++)
+        {
+            var tile = Presets.FirstOrDefault(t => t.Slot == slot);
+            var occupied = tile is not null ? !tile.IsEmpty : snapshot && OccupantOf(slot) is not null;
+
+            if (occupied)
+            {
+                filled.Add(slot);
+            }
+        }
+
+        return filled;
+    }
+
+    /// <summary>
+    /// La touche qui joue, 1 à 12, ou null quand rien ne correspond. D'abord celle
+    /// qu'une flèche vient de lancer, tant que l'enceinte n'a pas suivi ; puis la
+    /// touche verte de la rangée affichée ; enfin, pour l'autre rangée, la même
+    /// correspondance que <see cref="SyncActive"/> — l'adresse, puis le nom — sur la
+    /// dernière lecture des touches.
+    /// </summary>
+    public int? PlayingSlot()
+    {
+        var device = Device;
+
+        if (_steppedSlot is { } stepped &&
+            DateTime.UtcNow < _steppedUntil &&
+            string.Equals(_steppedHost, device?.Host, StringComparison.OrdinalIgnoreCase))
+        {
+            return stepped;
+        }
+
+        var active = Presets.FirstOrDefault(t => t.IsActive && !t.IsEmpty);
+
+        if (active is not null)
+        {
+            return active.Slot;
+        }
+
+        if (_lastSync is not { IsIdle: false } playing || device is null || !IsSnapshotOf(device))
+        {
+            return null;
+        }
+
+        var hidden = FilledSlots().Where(slot => Presets.All(t => t.Slot != slot)).ToList();
+
+        if (!string.IsNullOrWhiteSpace(playing.Location))
+        {
+            foreach (var slot in hidden)
+            {
+                if (AddressesOf(slot).Any(address => string.Equals(address, playing.Location, StringComparison.OrdinalIgnoreCase)))
+                {
+                    return slot;
+                }
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(playing.Station))
+        {
+            foreach (var slot in hidden)
+            {
+                if (string.Equals(OccupantOf(slot)?.Trim(), playing.Station.Trim(), StringComparison.OrdinalIgnoreCase))
+                {
+                    return slot;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>Les adresses sous lesquelles l'enceinte peut annoncer la station d'un emplacement caché.</summary>
+    private IEnumerable<string> AddressesOf(int slot)
+    {
+        if (_lastStore.TryGetValue(slot, out var stored))
+        {
+            if (!string.IsNullOrWhiteSpace(stored.StreamUrl))
+            {
+                yield return stored.StreamUrl;
+            }
+
+            if (!string.IsNullOrWhiteSpace(stored.Uri))
+            {
+                yield return stored.Uri;
+            }
+        }
+
+        if (_lastHardware.TryGetValue(slot, out var hardware) &&
+            hardware.Content?.Location is { } location &&
+            !string.IsNullOrWhiteSpace(location))
+        {
+            yield return location;
+        }
+    }
+
+    /// <summary>
+    /// La touche garnie avant (<paramref name="direction"/> négatif) ou après
+    /// (positif) celle qui joue, en faisant le tour ; null s'il n'y en a pas d'autre.
+    /// La touche retenue devient « celle qui joue » pendant le sursis habituel : des
+    /// appuis rapprochés avancent ainsi d'une touche chacun, au lieu de repartir de
+    /// la station que l'enceinte n'a pas encore quittée.
+    /// </summary>
+    public int? StepSlot(int direction)
+    {
+        var target = Neighbour(FilledSlots(), PlayingSlot(), direction);
+
+        if (target is { } slot)
+        {
+            _steppedSlot = slot;
+            _steppedHost = Device?.Host;
+            _steppedUntil = DateTime.UtcNow + OptimisticGrace;
+
+            // La tuile passe au vert si elle est affichée ; sinon, plus aucune ne l'est.
+            MarkActive(Presets.FirstOrDefault(t => t.Slot == slot), optimistic: true);
+        }
+
+        return target;
+    }
+
+    /// <summary>Le nom de ce que porte un emplacement, comme le montre la grille ; « 3 ×2 » à défaut.</summary>
+    public string NameOfSlot(int slot) => OccupantOf(slot) ?? PresetKeys.Label(slot);
+
+    /// <summary>
+    /// L'emplacement voisin dans une liste triée d'emplacements garnis. Rien ne joue
+    /// (ou ce qui joue n'est sur aucune touche) : la première touche en avançant, la
+    /// dernière en reculant. Null quand la liste est vide ou n'offre rien d'autre.
+    /// </summary>
+    public static int? Neighbour(IReadOnlyList<int> filled, int? current, int direction)
+    {
+        if (filled.Count == 0 || direction == 0)
+        {
+            return null;
+        }
+
+        int target;
+
+        if (current is not { } from)
+        {
+            target = direction > 0 ? filled[0] : filled[^1];
+        }
+        else if (direction > 0)
+        {
+            target = filled.FirstOrDefault(slot => slot > from, filled[0]);
+        }
+        else
+        {
+            target = filled.LastOrDefault(slot => slot < from, filled[^1]);
+        }
+
+        return target == current ? null : target;
+    }
+
     private async Task ApplyAsync(PresetTile tile, PresetInfo? hardware, StrPreset? store)
     {
         // L'agent stocke l'art comme une CHAÎNE de candidats séparés par des « | ».

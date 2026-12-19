@@ -1,6 +1,6 @@
 # SoundReborn Remote — Handleiding
 
-Versie 1.16.0 · Android 7 en hoger
+Versie 1.20.0 · Android 7 en hoger
 
 > Talen: [Français](fr.md) · [English](en.md) · [Deutsch](de.md) · **Nederlands** · [Español](es.md) · [Italiano](it.md)
 
@@ -139,6 +139,17 @@ ongeveer elke vijf seconden opnieuw gelezen.
 **♪ Welk nummer was dat?**, onderaan de kaart, opent de lijst van nummers die de zenders aankondigden terwijl de app (of haar afspeelmelding) de speaker volgde, de nieuwste eerst, met het uur en de zender. Alleen titels met een artiest worden bewaard: een programma of reclame komt er niet in, en een nummer dat de zender binnen drie kwartier herhaalt, wordt één keer genoteerd. Een tik op een nummer biedt **Zoeken in Spotify** (de app als die geïnstalleerd is, anders de website), Deezer of YouTube, **"Artiest – titel" kopiëren** of **Uit de lijst verwijderen**; **Lijst wissen** wist alles. De lijst blijft op de telefoon (hoogstens 200 nummers) en de app stuurt niets naar die diensten.
 
 Als er niets aangekondigd wordt (een stille zender, de AUX-ingang, Bluetooth), opent **Herkennen met Shazam** de Shazam-app, die via de microfoon van de telefoon naar de speaker luistert; zonder Shazam opent zijn pagina in de Play Store.
+
+### Schermmodus
+
+De knop **Schermmodus**, bovenaan de kaart **Op dit moment**, toont schermvullend en zonder de Android-balken wat de speaker speelt: voor een telefoon of tablet die op een meubel staat. Je ziet de tijd en de naam van de speaker (beide kun je verbergen), de hoes of het zenderlogo en ernaast (liggend) of eronder (staand) de titel, de artiest, de bron en de voortgang van het nummer als de bron die geeft. In liggende stand staan titels en knoppen in het midden van de zone naast de hoes, of links of rechts volgens de instelling.
+
+Onder de titels:
+
+- een kleine **volumeknop**. Een tik maakt hem groot: leg je vinger op de ring en draai, met de klok mee om luider te zetten; kort tikken in het midden dempt of zet het geluid weer aan. Na enkele seconden zonder aanraking (standaard 5, instelbaar) wordt hij weer klein, of meteen met een tik ernaast. In een groep regelt hij de hele groep;
+- **vorige**, **afspelen/pauze** en **volgende**. Bij Spotify, Deezer, de muziekbibliotheek of Bluetooth wisselen vorige en volgende van nummer. Anders (radio, niets aan het spelen) starten ze de vorige of volgende ingestelde preset, van 1 tot 12 (1 tot 6 zonder tweede rij), rond en rond. Voor een bepaalde zender sluit je de schermmodus en ga je via de presets.
+
+Een tik op het scherm, naast de knoppen, toont rechtsboven een kruisje dat de schermmodus sluit; het verdwijnt vanzelf na dezelfde tijd als de knop. De terugknop van Android sluit ook. Het scherm blijft aan zolang de modus open is. Zonder aanraking gedurende de tijd die je kiest in **Instellingen → Schermmodus** (1 tot 15 minuten, standaard 5) wordt het zwart; een tik maakt het weer wakker, zonder iets te starten. Een veeg vanaf de rand van het scherm toont de Android-balken even.
 
 ### Bediening
 
@@ -564,7 +575,7 @@ Hoort de speaker bij een paar, dan toont de kaart de naam ervan. **Hernoemen** s
 
 ![Speakerinstellingen](../images/07-reglages-enceintes.jpg)
 
-De rubrieken **Taal** (met het thema), **Bediening vanaf de telefoon**, **Startvolume**, **Display van de speaker**, **Wekkers**, **Spotify & Deezer**, **Bibliotheek – toetsen** en **Back-up** zijn ingeklapt: tik op de titel of op de pijl rechts om ze te openen of in te klappen. Bij elke start van de app zijn ze allemaal weer ingeklapt.
+De rubrieken **Taal** (met het thema), **Bediening vanaf de telefoon**, **Schermmodus**, **Startvolume**, **Display van de speaker**, **Wekkers**, **Spotify & Deezer**, **Bibliotheek – toetsen** en **Back-up** zijn ingeklapt: tik op de titel of op de pijl rechts om ze te openen of in te klappen. Bij elke start van de app zijn ze allemaal weer ingeklapt.
 
 **Gekozen speaker**: naam, adres en model. Dit is de speaker die jij hebt gekozen — niet
 per se degene die de opdrachten krijgt. Volgt hij een groep, dan zegt een amberkleurige
@@ -579,6 +590,8 @@ herstart, en wordt onthouden.
 telefoon, inclusief de automatische omschakeling 's avonds.
 
 **Bediening vanaf de telefoon**: twee vakjes, standaard aangevinkt. **Volumeknoppen**: met de app open regelen de knoppen van de telefoon de speaker. **Afspeelmelding**: als je de app tijdens het afspelen verlaat, neemt de melding het over, met de volumeknoppen (zie [Buiten de app](#buiten-de-app-melding-en-widget)). De widget voeg je toe vanaf het startscherm.
+
+**Schermmodus**: **Scherm zwart na**: zonder aanraking gedurende 1 tot 15 minuten (standaard 5) wordt de schermmodus zwart; een tik maakt hem weer wakker. **Grote volumeknop blijft**: zonder aanraking gedurende 3 tot 30 seconden (standaard 5) wordt de grote knop weer klein en verdwijnt het kruisje om te sluiten. **Titels en knoppen in liggende stand**: links, in het midden (standaard) of rechts van de zone naast de hoes; in staande stand blijft alles gecentreerd. **Tijd tonen** en **Naam van de speaker tonen**: zonder beide gebruiken de hoes en de titels de volle hoogte van het scherm. Zie [Schermmodus](#schermmodus).
 
 **Startvolume**: het niveau dat de speaker krijgt wanneer hij wordt aangezet en begint te
 spelen. Vink het vakje aan, kies het niveau en tik op **Startvolume opslaan**. Een volume

@@ -210,8 +210,40 @@ public class MainActivity : MauiAppCompatActivity
         }
     }
 
+    /// <summary>Vrai du doigt posé au doigt levé, quand ce geste ne sert qu'au mode écran.</summary>
+    private bool _wakeGesture;
+
     public override bool DispatchTouchEvent(MotionEvent? e)
     {
+        // Mode « écran » : un appui sur l'écran noir le rallume, et ce geste-là
+        // s'arrête ici, pour ne pas lancer en plus ce qui se trouvait dessous. Le
+        // doigt posé et le doigt levé sont signalés dans tous les cas : c'est de là
+        // que partent les délais du mode écran (écran noir, molette agrandie).
+        if (e is not null)
+        {
+            var ends = e.ActionMasked is MotionEventActions.Up or MotionEventActions.Cancel;
+
+            if (e.ActionMasked == MotionEventActions.Down)
+            {
+                _wakeGesture = SoundRebornRemote.App.Services.ScreenWake.TouchStarted();
+            }
+
+            if (ends)
+            {
+                SoundRebornRemote.App.Services.ScreenWake.TouchEnded();
+            }
+
+            if (_wakeGesture)
+            {
+                if (ends)
+                {
+                    _wakeGesture = false;
+                }
+
+                return true;
+            }
+        }
+
         try
         {
             Observe(e);

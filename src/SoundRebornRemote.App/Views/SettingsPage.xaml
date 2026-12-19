@@ -88,6 +88,97 @@
             </Border>
 
             <!--
+                Mode écran (onglet Lecture) : après combien de minutes sans toucher l'écran
+                passe au noir, et combien de secondes la molette de volume reste agrandie.
+                Réglages du téléphone ; ils s'enregistrent en glissant.
+            -->
+            <Border Style="{StaticResource Card}">
+                <views:CollapsibleSection Title="{DynamicResource L_ScreenMode}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{DynamicResource L_ScreenSleepLabel}" Style="{StaticResource SubtitleLabel}" LineBreakMode="WordWrap" />
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Slider Grid.Column="0" Maximum="15" Minimum="1" Value="{Binding ScreenSleepMinutes, Mode=TwoWay}"
+                                    VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding ScreenSleepLabel}" WidthRequest="56"
+                                   HorizontalTextAlignment="End" VerticalOptions="Center" />
+                        </Grid>
+
+                        <Label Text="{DynamicResource L_ScreenSleepNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+
+                        <Label Text="{DynamicResource L_ScreenVolumeLabel}" Style="{StaticResource SubtitleLabel}" LineBreakMode="WordWrap"
+                               Margin="0,8,0,0" />
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Slider Grid.Column="0" Maximum="30" Minimum="3" Value="{Binding ScreenVolumeSeconds, Mode=TwoWay}"
+                                    VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding ScreenVolumeLabel}" WidthRequest="56"
+                                   HorizontalTextAlignment="End" VerticalOptions="Center" />
+                        </Grid>
+
+                        <Label Text="{DynamicResource L_ScreenVolumeNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+
+                        <!-- Alignement en paysage : une pastille par choix, la choisie encadrée. -->
+                        <Label Text="{DynamicResource L_ScreenAlignLabel}" Style="{StaticResource SubtitleLabel}" LineBreakMode="WordWrap"
+                               Margin="0,8,0,0" />
+
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                            <Border Grid.Column="0" Style="{StaticResource Chip}" Padding="8,6">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SetScreenAlignmentCommand}" CommandParameter="left" />
+                                </Border.GestureRecognizers>
+                                <Label Text="{DynamicResource L_ScreenAlignLeft}" FontSize="13" HorizontalOptions="Center" />
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding ScreenAlignLeft}" Value="True">
+                                        <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                        <Setter Property="StrokeThickness" Value="2" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource Chip}" Padding="8,6">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SetScreenAlignmentCommand}" CommandParameter="center" />
+                                </Border.GestureRecognizers>
+                                <Label Text="{DynamicResource L_ScreenAlignCenter}" FontSize="13" HorizontalOptions="Center" />
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding ScreenAlignCenter}" Value="True">
+                                        <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                        <Setter Property="StrokeThickness" Value="2" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                            </Border>
+                            <Border Grid.Column="2" Style="{StaticResource Chip}" Padding="8,6">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SetScreenAlignmentCommand}" CommandParameter="right" />
+                                </Border.GestureRecognizers>
+                                <Label Text="{DynamicResource L_ScreenAlignRight}" FontSize="13" HorizontalOptions="Center" />
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding ScreenAlignRight}" Value="True">
+                                        <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                        <Setter Property="StrokeThickness" Value="2" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                            </Border>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4" Margin="0,8,0,0">
+                            <CheckBox Grid.Column="0" IsChecked="{Binding ScreenShowClock, Mode=TwoWay}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{DynamicResource L_ScreenShowClock}" Style="{StaticResource SubtitleLabel}"
+                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4">
+                            <CheckBox Grid.Column="0" IsChecked="{Binding ScreenShowSpeaker, Mode=TwoWay}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{DynamicResource L_ScreenShowSpeaker}" Style="{StaticResource SubtitleLabel}"
+                                   VerticalOptions="Center" LineBreakMode="WordWrap" />
+                        </Grid>
+
+                        <Label Text="{DynamicResource L_ScreenTopNote}" Style="{StaticResource CaptionLabel}" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </views:CollapsibleSection>
+            </Border>
+
+            <!--
                 Volume de départ de l'enceinte DÉSIGNÉE : le niveau qu'elle prend quand on
                 l'allume. Il appartient à la vue-modèle des réveils (même lecture de l'agent).
             -->

@@ -1,6 +1,6 @@
 # SoundReborn Remote — Manual de uso
 
-Versión 1.16.0 · Android 7 y posteriores
+Versión 1.20.0 · Android 7 y posteriores
 
 > Idiomas: [Français](fr.md) · [English](en.md) · [Deutsch](de.md) · [Nederlands](nl.md) · **Español** · [Italiano](it.md)
 
@@ -140,6 +140,17 @@ cual. La canción se vuelve a leer cada cinco segundos aproximadamente.
 **♪ ¿Qué canción era?**, al pie de la tarjeta, abre la lista de canciones que las emisoras anunciaron mientras la aplicación (o su notificación de reproducción) seguía el altavoz, de la más reciente a la más antigua, con la hora y la emisora. Solo se guardan los títulos que indican un artista: un programa o un anuncio no entra, y una canción que la emisora repite en menos de tres cuartos de hora se anota una vez. Al tocar una canción se ofrece **Buscar en Spotify** (la aplicación si está instalada, si no el sitio web), Deezer o YouTube, **Copiar «artista – título»** o **Quitar de la lista**; **Vaciar la lista** lo borra todo. La lista se queda en el teléfono (200 canciones como máximo) y la aplicación no envía nada a esos servicios.
 
 Cuando no se anuncia nada (una emisora muda, la entrada AUX, el Bluetooth), **Identificar con Shazam** abre la aplicación Shazam, que escucha el altavoz por el micrófono del teléfono; sin Shazam, se abre su página de Play Store.
+
+### Modo pantalla
+
+El botón **Modo pantalla**, arriba de la tarjeta **Ahora mismo**, muestra a pantalla completa, sin las barras de Android, lo que suena en el altavoz: para un teléfono o una tableta apoyados en un mueble. Se ve la hora y el nombre del altavoz (ambos se pueden ocultar), la carátula o el logo de la emisora y, al lado (en horizontal) o debajo (en vertical), el título, el artista, la fuente y el avance de la canción cuando la fuente lo da. En horizontal, títulos y botones quedan centrados en la zona junto a la carátula, o alineados a la izquierda o a la derecha según el ajuste.
+
+Bajo los títulos:
+
+- una pequeña **rueda de volumen**. Un toque la agranda: pon el dedo en el anillo y gira, en el sentido de las agujas del reloj para subir; un toque breve en el centro silencia o devuelve el sonido. Vuelve a reducirse tras unos segundos sin tocarla (5 al principio, ajustable), o enseguida con un toque al lado. En un grupo regula todo el grupo;
+- **anterior**, **reproducir/pausa** y **siguiente**. Con Spotify, Deezer, la biblioteca musical o el Bluetooth, anterior y siguiente cambian de canción. Si no (radio, nada en reproducción), lanzan la presintonía guardada anterior o siguiente, de 1 a 12 (de 1 a 6 sin segunda fila), dando la vuelta. Para una emisora concreta, cierra el modo pantalla y pasa por las presintonías.
+
+Un toque en la pantalla, fuera de los botones, muestra arriba a la derecha una cruz que cierra el modo pantalla; desaparece sola tras el mismo tiempo que la rueda. El botón atrás de Android también cierra. La pantalla queda encendida mientras el modo está abierto. Sin tocarla durante el tiempo elegido en **Ajustes → Modo pantalla** (de 1 a 15 minutos, 5 al principio) se pone en negro; un toque la vuelve a encender sin lanzar nada. Un deslizamiento desde el borde de la pantalla muestra un momento las barras de Android.
 
 ### Mandos
 
@@ -566,7 +577,7 @@ Cuando el altavoz forma parte de un par, la tarjeta muestra su nombre. **Renombr
 
 ![Ajustes del altavoz](../images/07-reglages-enceintes.jpg)
 
-Las secciones **Idioma** (con el tema), **Control desde el teléfono**, **Volumen de inicio**, **Pantalla del altavoz**, **Alarmas**, **Spotify y Deezer**, **Biblioteca – teclas** y **Copia de seguridad** están plegadas: toca su título o la flecha de la derecha para abrirlas o plegarlas. Todas vuelven a estar plegadas cada vez que se inicia la aplicación.
+Las secciones **Idioma** (con el tema), **Control desde el teléfono**, **Modo pantalla**, **Volumen de inicio**, **Pantalla del altavoz**, **Alarmas**, **Spotify y Deezer**, **Biblioteca – teclas** y **Copia de seguridad** están plegadas: toca su título o la flecha de la derecha para abrirlas o plegarlas. Todas vuelven a estar plegadas cada vez que se inicia la aplicación.
 
 **Altavoz seleccionado**: nombre, dirección y modelo. Es el altavoz que has elegido — no
 necesariamente el que recibe las órdenes. Cuando sigue a un grupo, una línea ámbar
@@ -581,6 +592,8 @@ reiniciar, y queda memorizado.
 incluido su cambio automático al anochecer.
 
 **Control desde el teléfono**: dos casillas, marcadas al principio. **Teclas de volumen**: con la aplicación abierta, las teclas del teléfono ajustan el altavoz. **Notificación de reproducción**: al salir de la aplicación durante la reproducción, la notificación toma el relevo, con las teclas de volumen (ver [Fuera de la aplicación](#fuera-de-la-aplicación-notificación-y-widget)). El widget se añade desde la pantalla de inicio.
+
+**Modo pantalla**: **Pantalla negra tras**: sin tocar durante 1 a 15 minutos (5 al principio), el modo pantalla se pone en negro; un toque lo vuelve a encender. **Rueda de volumen grande durante**: sin tocar durante 3 a 30 segundos (5 al principio), la rueda grande vuelve a reducirse y la cruz que cierra desaparece. **Títulos y botones en horizontal**: a la izquierda, en el centro (al principio) o a la derecha de la zona junto a la carátula; en vertical todo queda centrado. **Mostrar la hora** y **Mostrar el nombre del altavoz**: sin ninguno de los dos, la carátula y los títulos ocupan toda la altura de la pantalla. Ver [Modo pantalla](#modo-pantalla).
 
 **Volumen de inicio**: el nivel que toma el altavoz al encenderlo y empezar a sonar.
 Marque la casilla, elija el nivel y pulse **Guardar el volumen de inicio**. Un volumen

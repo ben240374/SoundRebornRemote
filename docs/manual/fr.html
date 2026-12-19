@@ -110,7 +110,7 @@ footer a { color: var(--muted); }
 </div></header>
 <div class="wrap">
 <h1 id="soundreborn-remote--manuel-dutilisation">SoundReborn Remote — Manuel d'utilisation</h1>
-<p>Version 1.16.0 · Android 7 et suivants</p>
+<p>Version 1.20.0 · Android 7 et suivants</p>
 <ul class="langbar"><li><a href="fr.html" aria-current="page">Français</a></li><li><a href="en.html">English</a></li><li><a href="de.html">Deutsch</a></li><li><a href="nl.html">Nederlands</a></li><li><a href="es.html">Español</a></li><li><a href="it.html">Italiano</a></li></ul><hr />
 <h2 id="sommaire">Sommaire</h2>
 <ol>
@@ -216,6 +216,14 @@ l'affichage habituel ; un texte sans artiste (une émission, une publicité) s'a
 quel. Le morceau est relu toutes les cinq secondes environ.</p>
 <p><strong>♪ C'était quoi cette chanson ?</strong>, en bas de la carte, ouvre la liste des morceaux que les radios ont annoncés pendant que l'application (ou sa notification de lecture) suivait l'enceinte, du plus récent au plus ancien, avec l'heure et la station. Seuls les titres qui donnent un artiste sont gardés : une émission ou une publicité n'y entre pas, et un morceau que la station répète dans les trois quarts d'heure n'est noté qu'une fois. Un appui sur un morceau propose <strong>Chercher dans Spotify</strong> (l'application si elle est installée, sinon le site), Deezer ou YouTube, <strong>Copier « artiste – titre »</strong> ou <strong>Retirer de la liste</strong> ; <strong>Vider la liste</strong> efface tout. La liste reste sur le téléphone (200 morceaux au plus) et rien n'est envoyé à ces services par l'application.</p>
 <p>Quand rien n'est annoncé (une radio muette, l'entrée AUX, le Bluetooth), <strong>Identifier avec Shazam</strong> ouvre l'application Shazam, qui écoute l'enceinte par le micro du téléphone ; sans Shazam, sa page du Play Store s'ouvre.</p>
+<h3 id="mode-écran">Mode écran</h3>
+<p>Le bouton <strong>Mode écran</strong>, en haut de la carte <strong>En ce moment</strong>, montre ce que joue l'enceinte en plein écran, sans les barres d'Android : pour un téléphone ou une tablette posé sur un meuble. On y voit l'heure et le nom de l'enceinte (l'un et l'autre peuvent être masqués), la pochette ou le logo de la station, et à côté (en paysage) ou dessous (en portrait) le titre, l'artiste, la source, et l'avancement du morceau quand la source le donne. En paysage, titres et boutons sont centrés dans la zone à côté de la pochette, ou alignés à gauche ou à droite selon le réglage.</p>
+<p>Sous les titres :</p>
+<ul>
+<li>une petite <strong>molette de volume</strong>. Un appui l'agrandit : pose le doigt sur l'anneau et tourne, dans le sens des aiguilles d'une montre pour monter ; un appui bref au centre coupe ou rend le son. Elle se réduit après quelques secondes sans toucher (5 au départ, réglable), ou tout de suite par un appui à côté. Dans un groupe, elle règle tout le groupe ;</li>
+<li><strong>précédent</strong>, <strong>lecture/pause</strong> et <strong>suivant</strong>. Sur Spotify, Deezer, la bibliothèque musicale ou le Bluetooth, précédent et suivant changent de morceau. Sinon (radio, rien en lecture), ils lancent la présélection garnie précédente ou suivante, de 1 à 12 (de 1 à 6 sans seconde rangée), en faisant le tour. Pour une station précise, ferme le mode écran et passe par les présélections.</li>
+</ul>
+<p>Un appui sur l'écran, en dehors des boutons, fait apparaître en haut à droite une croix qui ferme le mode écran ; elle disparaît seule après le même délai que la molette. Le bouton retour d'Android ferme aussi. L'écran reste allumé tant que le mode est ouvert. Sans toucher pendant le délai choisi dans <strong>Réglages → Mode écran</strong> (de 1 à 15 minutes, 5 au départ), il passe au noir ; un appui le rallume, sans rien lancer. Un glissement depuis le bord de l'écran montre un instant les barres d'Android.</p>
 <h3 id="commandes">Commandes</h3>
 <p>Quatre touches : arrêt, précédent, lecture/pause, suivant. Selon la source, certaines
 n'ont pas d'effet — une radio en direct ne se rembobine pas.</p>
@@ -538,7 +546,7 @@ garderait de côté derrière lui serait remplacé.</p>
 <hr />
 <h2 id="8-longlet-réglages">8. L'onglet Réglages</h2>
 <p><img alt="Réglages de l'enceinte" src="../images/07-reglages-enceintes.jpg" /></p>
-<p>Les rubriques <strong>Langue</strong> (avec le thème), <strong>Contrôle depuis le téléphone</strong>, <strong>Volume de départ</strong>, <strong>Écran de l'enceinte</strong>, <strong>Réveils</strong>, <strong>Spotify &amp; Deezer</strong>, <strong>Bibliothèque – touches</strong> et <strong>Sauvegarde</strong> sont repliées : un appui sur leur titre ou sur la flèche à droite les ouvre ou les replie. Toutes sont repliées à chaque lancement de l'application.</p>
+<p>Les rubriques <strong>Langue</strong> (avec le thème), <strong>Contrôle depuis le téléphone</strong>, <strong>Mode écran</strong>, <strong>Volume de départ</strong>, <strong>Écran de l'enceinte</strong>, <strong>Réveils</strong>, <strong>Spotify &amp; Deezer</strong>, <strong>Bibliothèque – touches</strong> et <strong>Sauvegarde</strong> sont repliées : un appui sur leur titre ou sur la flèche à droite les ouvre ou les replie. Toutes sont repliées à chaque lancement de l'application.</p>
 <p><strong>Enceinte sélectionnée</strong> : nom, adresse et modèle. C'est l'enceinte que tu as choisie —
 pas forcément celle qui reçoit les commandes. Quand elle suit un groupe, une ligne ambre
 dit où partent réellement les commandes, et pourquoi.</p>
@@ -548,6 +556,7 @@ immédiat, sans redémarrage, et il est mémorisé.</p>
 <p><strong>Thème</strong> : Système, Clair ou Foncé. « Système » suit le réglage d'affichage du
 téléphone, y compris sa bascule automatique le soir.</p>
 <p><strong>Contrôle depuis le téléphone</strong> : deux cases, cochées au départ. <strong>Touches de volume</strong> : application ouverte, les touches du téléphone règlent l'enceinte. <strong>Notification de lecture</strong> : en quittant l'application pendant la lecture, la notification prend le relais, avec les touches de volume (voir <a href="#hors-de-lapplication--notification-et-widget">Hors de l'application</a>). Le widget s'ajoute depuis l'écran d'accueil.</p>
+<p><strong>Mode écran</strong> : <strong>Écran noir après</strong> : de 1 à 15 minutes (5 au départ) sans toucher, le mode écran passe au noir ; un appui le rallume. <strong>Molette de volume agrandie pendant</strong> : de 3 à 30 secondes (5 au départ) sans toucher, la molette agrandie se réduit et la croix qui ferme disparaît. <strong>Titres et boutons en paysage</strong> : à gauche, au centre (au départ) ou à droite de la zone à côté de la pochette ; en portrait, tout reste centré. <strong>Afficher l'heure</strong> et <strong>Afficher le nom de l'enceinte</strong> : sans l'un ni l'autre, la pochette et les titres prennent toute la hauteur de l'écran. Voir <a href="#mode-écran">Mode écran</a>.</p>
 <p><strong>Volume de départ</strong> : le niveau que prend l'enceinte quand on l'allume et qu'elle se met
 à jouer. Coche la case, choisis le niveau, puis <strong>Enregistrer le volume de départ</strong>. Un
 volume réglé pendant l'écoute n'est jamais modifié. Depuis STR 1.11.0, l'enceinte retient aussi, pour chaque station, de combien tu montes ou baisses le volume juste après l'avoir lancée, et la redémarre là la fois suivante (au plus 8 crans, jamais au-delà du volume maximum, pas en groupe). Le volume de départ reste prioritaire : quand une lecture allume l'enceinte, c'est lui qui s'applique, et un réveil garde son propre volume.</p>

@@ -110,7 +110,7 @@ footer a { color: var(--muted); }
 </div></header>
 <div class="wrap">
 <h1 id="soundreborn-remote--user-manual">SoundReborn Remote — User manual</h1>
-<p>Version 1.16.0 · Android 7 and later</p>
+<p>Version 1.20.0 · Android 7 and later</p>
 <ul class="langbar"><li><a href="fr.html">Français</a></li><li><a href="en.html" aria-current="page">English</a></li><li><a href="de.html">Deutsch</a></li><li><a href="nl.html">Nederlands</a></li><li><a href="es.html">Español</a></li><li><a href="it.html">Italiano</a></li></ul><hr />
 <h2 id="contents">Contents</h2>
 <ol>
@@ -209,6 +209,14 @@ the usual display; a text without an artist (a programme, an advert) is shown as
 The song is read again every five seconds or so.</p>
 <p><strong>♪ What was that song?</strong>, at the bottom of the card, opens the list of songs the radios announced while the app (or its playback notification) was following the speaker, newest first, with the time and the station. Only titles that give an artist are kept: a show or an advert does not go in, and a song the station repeats within three quarters of an hour is noted once. A tap on a song offers <strong>Search in Spotify</strong> (the app if installed, otherwise the website), Deezer or YouTube, <strong>Copy "artist – title"</strong> or <strong>Remove from the list</strong>; <strong>Clear the list</strong> erases everything. The list stays on the phone (200 songs at most) and the app sends nothing to these services.</p>
 <p>When nothing is announced (a silent radio, the AUX input, Bluetooth), <strong>Identify with Shazam</strong> opens the Shazam app, which listens to the speaker through the phone's microphone; without Shazam, its Play Store page opens.</p>
+<h3 id="screen-mode">Screen mode</h3>
+<p>The <strong>Screen mode</strong> button, at the top of the <strong>Right now</strong> card, shows what the speaker plays full screen, without Android's bars: for a phone or tablet standing on a shelf. It shows the time and the speaker's name (either can be hidden), the cover or station logo, and beside it (landscape) or below it (portrait) the title, the artist, the source, and the track's progress when the source gives it. In landscape, titles and buttons are centred in the area beside the cover, or aligned left or right as set.</p>
+<p>Under the titles:</p>
+<ul>
+<li>a small <strong>volume dial</strong>. A tap makes it large: put your finger on the ring and turn, clockwise to go up; a short tap in the centre mutes or unmutes. It shrinks back after a few seconds without a touch (5 by default, adjustable), or at once with a tap beside it. In a group it sets the whole group;</li>
+<li><strong>previous</strong>, <strong>play/pause</strong> and <strong>next</strong>. On Spotify, Deezer, the music library or Bluetooth, previous and next change track. Otherwise (radio, nothing playing) they start the previous or next preset that holds something, from 1 to 12 (1 to 6 without the second row), going round. For a particular station, close screen mode and use the presets.</li>
+</ul>
+<p>A tap on the screen, away from the buttons, shows a cross at the top right that closes screen mode; it goes away on its own after the same time as the dial. Android's back button closes it too. The screen stays on while the mode is open. With no touch for the time chosen in <strong>Settings → Screen mode</strong> (1 to 15 minutes, 5 by default) it goes black; a tap brings it back without starting anything. A swipe from the edge of the screen shows Android's bars for a moment.</p>
 <h3 id="controls">Controls</h3>
 <p>Four keys: stop, previous, play/pause, next. Depending on the source some have no
 effect — a live radio stream cannot be rewound.</p>
@@ -514,7 +522,7 @@ app also asks first: a permanent group the agent keeps aside behind it would be 
 <hr />
 <h2 id="8-the-settings-tab">8. The Settings tab</h2>
 <p><img alt="Speaker settings" src="../images/07-reglages-enceintes.jpg" /></p>
-<p>The <strong>Language</strong> (with the theme), <strong>Control from the phone</strong>, <strong>Start volume</strong>, <strong>Speaker display</strong>, <strong>Alarms</strong>, <strong>Spotify &amp; Deezer</strong>, <strong>Library – keys</strong> and <strong>Backup</strong> sections are folded: tap their title or the arrow on the right to open or fold them. All of them are folded again each time the app starts.</p>
+<p>The <strong>Language</strong> (with the theme), <strong>Control from the phone</strong>, <strong>Screen mode</strong>, <strong>Start volume</strong>, <strong>Speaker display</strong>, <strong>Alarms</strong>, <strong>Spotify &amp; Deezer</strong>, <strong>Library – keys</strong> and <strong>Backup</strong> sections are folded: tap their title or the arrow on the right to open or fold them. All of them are folded again each time the app starts.</p>
 <p><strong>Selected speaker</strong>: name, address and model. This is the speaker you picked — not
 necessarily the one receiving the commands. When it is following a group, a line in
 amber says where the commands actually go, and why.</p>
@@ -524,6 +532,7 @@ restart, and is remembered.</p>
 <p><strong>Theme</strong>: System, Light or Dark. "System" follows the phone's display setting,
 including its automatic switch in the evening.</p>
 <p><strong>Control from the phone</strong>: two boxes, ticked by default. <strong>Volume keys</strong>: with the app open, the phone's keys set the speaker. <strong>Playback notification</strong>: when you leave the app during playback, the notification takes over, with the volume keys (see <a href="#outside-the-app-notification-and-widget">Outside the app</a>). The widget is added from the home screen.</p>
+<p><strong>Screen mode</strong>: <strong>Screen goes black after</strong>: with no touch for 1 to 15 minutes (5 by default), screen mode goes black; a tap brings it back. <strong>Large volume dial stays for</strong>: with no touch for 3 to 30 seconds (5 by default), the large dial shrinks back and the closing cross goes away. <strong>Titles and buttons in landscape</strong>: left, centre (default) or right of the area beside the cover; in portrait everything stays centred. <strong>Show the time</strong> and <strong>Show the speaker's name</strong>: with neither, the cover and titles use the full height of the screen. See <a href="#screen-mode">Screen mode</a>.</p>
 <p><strong>Start volume</strong>: the level the speaker takes when it is switched on and starts playing.
 Tick the box, pick the level, then <strong>Save the start volume</strong>. A volume set while
 listening is never changed. Since STR 1.11.0 the speaker also remembers, for each station, how much you turn the volume up or down right after starting it, and starts it there next time (8 steps at most, never above the maximum volume, not in a group). The start volume comes first: when a play switches the speaker on, the start volume applies, and an alarm keeps its own volume.</p>

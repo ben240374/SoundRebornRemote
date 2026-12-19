@@ -95,6 +95,20 @@ public partial class PlayerPage : ContentPage
         }
     }
 
+    /// <summary>Le mode « écran » : ce qui joue en plein écran, par-dessus les onglets.</summary>
+    private async void OnOpenScreenMode(object? sender, EventArgs e)
+    {
+        // « async void » : une exception ici fermerait l'application.
+        try
+        {
+            await ScreenModePage.ShowAsync(Navigation);
+        }
+        catch (Exception)
+        {
+            // Déjà ouvert (double appui) : rien à faire.
+        }
+    }
+
     protected override void OnAppearing()
     {
         base.OnAppearing();

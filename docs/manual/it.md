@@ -1,6 +1,6 @@
 # SoundReborn Remote — Manuale d'uso
 
-Versione 1.16.0 · Android 7 e successivi
+Versione 1.20.0 · Android 7 e successivi
 
 > Lingue: [Français](fr.md) · [English](en.md) · [Deutsch](de.md) · [Nederlands](nl.md) · [Español](es.md) · **Italiano**
 
@@ -140,6 +140,17 @@ così com'è. Il brano viene riletto circa ogni cinque secondi.
 **♪ Che canzone era?**, in fondo alla scheda, apre l'elenco dei brani che le radio hanno annunciato mentre l'app (o la sua notifica di riproduzione) seguiva il diffusore, dal più recente al più vecchio, con l'ora e la stazione. Si tengono solo i titoli che indicano un artista: una trasmissione o una pubblicità non entra, e un brano che la stazione ripete entro tre quarti d'ora viene annotato una volta. Toccando un brano si può scegliere **Cerca in Spotify** (l'app se installata, altrimenti il sito), Deezer o YouTube, **Copia «artista – titolo»** o **Rimuovi dall'elenco**; **Svuota l'elenco** cancella tutto. L'elenco resta sul telefono (200 brani al massimo) e l'app non invia nulla a questi servizi.
 
 Quando non viene annunciato nulla (una radio muta, l'ingresso AUX, il Bluetooth), **Riconosci con Shazam** apre l'app Shazam, che ascolta il diffusore dal microfono del telefono; senza Shazam, si apre la sua pagina del Play Store.
+
+### Modalità schermo
+
+Il pulsante **Modalità schermo**, in alto nella scheda **Ora**, mostra a schermo intero, senza le barre di Android, ciò che suona il diffusore: per un telefono o un tablet appoggiato su un mobile. Si vedono l'ora e il nome del diffusore (entrambi si possono nascondere), la copertina o il logo della stazione e, accanto (in orizzontale) o sotto (in verticale), il titolo, l'artista, la sorgente e l'avanzamento del brano quando la sorgente lo fornisce. In orizzontale, titoli e pulsanti sono centrati nella zona accanto alla copertina, o allineati a sinistra o a destra secondo l'impostazione.
+
+Sotto i titoli:
+
+- una piccola **manopola del volume**. Un tocco la ingrandisce: appoggia il dito sull'anello e gira, in senso orario per alzare; un tocco breve al centro toglie o ridà l'audio. Torna piccola dopo qualche secondo senza tocchi (5 all'inizio, regolabile), o subito con un tocco accanto. In un gruppo regola tutto il gruppo;
+- **precedente**, **riproduci/pausa** e **successivo**. Con Spotify, Deezer, la libreria musicale o il Bluetooth, precedente e successivo cambiano brano. Altrimenti (radio, niente in riproduzione) avviano la preselezione salvata precedente o successiva, da 1 a 12 (da 1 a 6 senza seconda fila), facendo il giro. Per una stazione precisa, chiudi la modalità schermo e passa dalle preselezioni.
+
+Un tocco sullo schermo, fuori dai pulsanti, mostra in alto a destra una croce che chiude la modalità schermo; sparisce da sola dopo lo stesso tempo della manopola. Anche il tasto indietro di Android chiude. Lo schermo resta acceso finché la modalità è aperta. Senza tocchi per il tempo scelto in **Impostazioni → Modalità schermo** (da 1 a 15 minuti, 5 all'inizio) diventa nero; un tocco lo riaccende senza avviare nulla. Uno scorrimento dal bordo dello schermo mostra per un attimo le barre di Android.
 
 ### Comandi
 
@@ -570,7 +581,7 @@ Quando il diffusore fa parte di una coppia, la scheda ne mostra il nome. **Rinom
 
 ![Impostazioni del diffusore](../images/07-reglages-enceintes.jpg)
 
-Le sezioni **Lingua** (con il tema), **Controllo dal telefono**, **Volume di avvio**, **Display del diffusore**, **Sveglie**, **Spotify e Deezer**, **Libreria – tasti** e **Backup** sono chiuse: tocca il titolo o la freccia a destra per aprirle o chiuderle. A ogni avvio dell'app sono di nuovo tutte chiuse.
+Le sezioni **Lingua** (con il tema), **Controllo dal telefono**, **Modalità schermo**, **Volume di avvio**, **Display del diffusore**, **Sveglie**, **Spotify e Deezer**, **Libreria – tasti** e **Backup** sono chiuse: tocca il titolo o la freccia a destra per aprirle o chiuderle. A ogni avvio dell'app sono di nuovo tutte chiuse.
 
 **Diffusore selezionato**: nome, indirizzo e modello. È il diffusore che hai scelto — non
 per forza quello che riceve i comandi. Quando segue un gruppo, una riga in ambra dice dove
@@ -585,6 +596,8 @@ immediata, senza riavvio, e viene ricordata.
 telefono, compreso il passaggio automatico della sera.
 
 **Controllo dal telefono**: due caselle, spuntate all'inizio. **Tasti del volume**: con l'app aperta, i tasti del telefono regolano il diffusore. **Notifica di riproduzione**: lasciando l'app durante la riproduzione, la notifica prende il testimone, con i tasti del volume (vedi [Fuori dall'app](#fuori-dallapp-notifica-e-widget)). Il widget si aggiunge dalla schermata iniziale.
+
+**Modalità schermo**: **Schermo nero dopo**: senza tocchi per 1-15 minuti (5 all'inizio), la modalità schermo diventa nera; un tocco la riaccende. **Manopola del volume grande per**: senza tocchi per 3-30 secondi (5 all'inizio), la manopola grande torna piccola e la croce che chiude sparisce. **Titoli e pulsanti in orizzontale**: a sinistra, al centro (all'inizio) o a destra della zona accanto alla copertina; in verticale tutto resta centrato. **Mostra l'ora** e **Mostra il nome del diffusore**: senza nessuno dei due, la copertina e i titoli occupano tutta l'altezza dello schermo. Vedi [Modalità schermo](#modalità-schermo).
 
 **Volume di avvio**: il livello che il diffusore assume quando viene acceso e inizia a
 suonare. Spunta la casella, scegli il livello, poi **Salva il volume di avvio**. Un volume

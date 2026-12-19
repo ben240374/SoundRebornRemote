@@ -1,6 +1,6 @@
 # SoundReborn Remote — User manual
 
-Version 1.16.0 · Android 7 and later
+Version 1.20.0 · Android 7 and later
 
 > Languages: [Français](fr.md) · **English** · [Deutsch](de.md) · [Nederlands](nl.md) · [Español](es.md) · [Italiano](it.md)
 
@@ -136,6 +136,17 @@ The song is read again every five seconds or so.
 **♪ What was that song?**, at the bottom of the card, opens the list of songs the radios announced while the app (or its playback notification) was following the speaker, newest first, with the time and the station. Only titles that give an artist are kept: a show or an advert does not go in, and a song the station repeats within three quarters of an hour is noted once. A tap on a song offers **Search in Spotify** (the app if installed, otherwise the website), Deezer or YouTube, **Copy "artist – title"** or **Remove from the list**; **Clear the list** erases everything. The list stays on the phone (200 songs at most) and the app sends nothing to these services.
 
 When nothing is announced (a silent radio, the AUX input, Bluetooth), **Identify with Shazam** opens the Shazam app, which listens to the speaker through the phone's microphone; without Shazam, its Play Store page opens.
+
+### Screen mode
+
+The **Screen mode** button, at the top of the **Right now** card, shows what the speaker plays full screen, without Android's bars: for a phone or tablet standing on a shelf. It shows the time and the speaker's name (either can be hidden), the cover or station logo, and beside it (landscape) or below it (portrait) the title, the artist, the source, and the track's progress when the source gives it. In landscape, titles and buttons are centred in the area beside the cover, or aligned left or right as set.
+
+Under the titles:
+
+- a small **volume dial**. A tap makes it large: put your finger on the ring and turn, clockwise to go up; a short tap in the centre mutes or unmutes. It shrinks back after a few seconds without a touch (5 by default, adjustable), or at once with a tap beside it. In a group it sets the whole group;
+- **previous**, **play/pause** and **next**. On Spotify, Deezer, the music library or Bluetooth, previous and next change track. Otherwise (radio, nothing playing) they start the previous or next preset that holds something, from 1 to 12 (1 to 6 without the second row), going round. For a particular station, close screen mode and use the presets.
+
+A tap on the screen, away from the buttons, shows a cross at the top right that closes screen mode; it goes away on its own after the same time as the dial. Android's back button closes it too. The screen stays on while the mode is open. With no touch for the time chosen in **Settings → Screen mode** (1 to 15 minutes, 5 by default) it goes black; a tap brings it back without starting anything. A swipe from the edge of the screen shows Android's bars for a moment.
 
 ### Controls
 
@@ -553,7 +564,7 @@ When the speaker is part of a pair, the card shows its name. **Rename** sends th
 
 ![Speaker settings](../images/07-reglages-enceintes.jpg)
 
-The **Language** (with the theme), **Control from the phone**, **Start volume**, **Speaker display**, **Alarms**, **Spotify & Deezer**, **Library – keys** and **Backup** sections are folded: tap their title or the arrow on the right to open or fold them. All of them are folded again each time the app starts.
+The **Language** (with the theme), **Control from the phone**, **Screen mode**, **Start volume**, **Speaker display**, **Alarms**, **Spotify & Deezer**, **Library – keys** and **Backup** sections are folded: tap their title or the arrow on the right to open or fold them. All of them are folded again each time the app starts.
 
 **Selected speaker**: name, address and model. This is the speaker you picked — not
 necessarily the one receiving the commands. When it is following a group, a line in
@@ -568,6 +579,8 @@ restart, and is remembered.
 including its automatic switch in the evening.
 
 **Control from the phone**: two boxes, ticked by default. **Volume keys**: with the app open, the phone's keys set the speaker. **Playback notification**: when you leave the app during playback, the notification takes over, with the volume keys (see [Outside the app](#outside-the-app-notification-and-widget)). The widget is added from the home screen.
+
+**Screen mode**: **Screen goes black after**: with no touch for 1 to 15 minutes (5 by default), screen mode goes black; a tap brings it back. **Large volume dial stays for**: with no touch for 3 to 30 seconds (5 by default), the large dial shrinks back and the closing cross goes away. **Titles and buttons in landscape**: left, centre (default) or right of the area beside the cover; in portrait everything stays centred. **Show the time** and **Show the speaker's name**: with neither, the cover and titles use the full height of the screen. See [Screen mode](#screen-mode).
 
 **Start volume**: the level the speaker takes when it is switched on and starts playing.
 Tick the box, pick the level, then **Save the start volume**. A volume set while

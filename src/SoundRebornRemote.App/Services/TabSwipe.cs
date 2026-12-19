@@ -40,6 +40,13 @@ public static class TabSwipe
             return;
         }
 
+        // Le mode « écran », posé par-dessus l'onglet Lecture : même raison, et la
+        // molette de volume se tourne d'un geste qui peut ressembler à un balayage.
+        if (ScreenWake.IsActive)
+        {
+            return;
+        }
+
         var sections = bar.Items;
         var current = bar.CurrentItem;
 

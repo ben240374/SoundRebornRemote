@@ -176,6 +176,67 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
     partial void OnPhoneNotificationChanged(bool value) => PhoneControl.NotificationEnabled = value;
 
+    // ------------------------------------------ Mode écran
+
+    /// <summary>
+    /// Minutes sans toucher avant que le mode écran passe au noir (1 à 15). Le
+    /// curseur glisse librement ; on enregistre et on affiche la minute entière.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ScreenSleepLabel))]
+    private double _screenSleepMinutes = ScreenModeSettings.SleepMinutes;
+
+    partial void OnScreenSleepMinutesChanged(double value)
+        => ScreenModeSettings.SleepMinutes = ScreenModeSettings.ClampMinutes((int)Math.Round(value));
+
+    /// <summary>« 5 min » : le même mot dans les six langues.</summary>
+    public string ScreenSleepLabel => $"{ScreenModeSettings.ClampMinutes((int)Math.Round(ScreenSleepMinutes))} min";
+
+    /// <summary>
+    /// Secondes sans toucher avant que la molette de volume agrandie se réduise
+    /// (3 à 30). Même principe que le délai de l'écran noir.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ScreenVolumeLabel))]
+    private double _screenVolumeSeconds = ScreenModeSettings.VolumeSeconds;
+
+    partial void OnScreenVolumeSecondsChanged(double value)
+        => ScreenModeSettings.VolumeSeconds = ScreenModeSettings.ClampSeconds((int)Math.Round(value));
+
+    /// <summary>« 5 s » : le même symbole dans les six langues.</summary>
+    public string ScreenVolumeLabel => $"{ScreenModeSettings.ClampSeconds((int)Math.Round(ScreenVolumeSeconds))} s";
+
+    /// <summary>Alignement des titres et des boutons du mode écran, en paysage : left, center ou right.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ScreenAlignLeft), nameof(ScreenAlignCenter), nameof(ScreenAlignRight))]
+    private string _screenAlignment = ScreenModeSettings.Alignment;
+
+    public bool ScreenAlignLeft => ScreenAlignment == ScreenModeSettings.AlignLeft;
+
+    public bool ScreenAlignCenter => ScreenAlignment == ScreenModeSettings.AlignCenter;
+
+    public bool ScreenAlignRight => ScreenAlignment == ScreenModeSettings.AlignRight;
+
+    /// <summary>Une pastille d'alignement touchée : enregistrée aussitôt.</summary>
+    [RelayCommand]
+    private void SetScreenAlignment(string? alignment)
+    {
+        ScreenModeSettings.Alignment = ScreenModeSettings.NormalizeAlignment(alignment);
+        ScreenAlignment = ScreenModeSettings.Alignment;
+    }
+
+    /// <summary>L'heure en haut du mode écran.</summary>
+    [ObservableProperty]
+    private bool _screenShowClock = ScreenModeSettings.ShowClock;
+
+    partial void OnScreenShowClockChanged(bool value) => ScreenModeSettings.ShowClock = value;
+
+    /// <summary>Le nom de l'enceinte en haut du mode écran.</summary>
+    [ObservableProperty]
+    private bool _screenShowSpeaker = ScreenModeSettings.ShowSpeaker;
+
+    partial void OnScreenShowSpeakerChanged(bool value) => ScreenModeSettings.ShowSpeaker = value;
+
     // ------------------------------------------ Enceintes sans agent STR
 
     /// <summary>
@@ -281,7 +342,7 @@ public sealed partial class SettingsViewModel : BaseViewModel
     /// </summary>
     public bool ShowLatestQr => UpdateViewModel.IsAvailable;
 
-    /// <summary>« V1.16.0 », sous le nom de l'application dans « À propos ».</summary>
+    /// <summary>« V1.20.0 », sous le nom de l'application dans « À propos ».</summary>
     public string VersionNumber
     {
         get
